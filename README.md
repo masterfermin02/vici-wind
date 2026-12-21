@@ -185,3 +185,13 @@ of the logged-in page and run them through `node --check`. It catches broken quo
 - Behaviours that also occur in the original VICIdial in the test environment: the
   `RClookID is undefined` error when recording, the "Calling..." status that stays after
   dispositioning, and "0" on the history button.
+
+## Disclaimer
+
+VICIdial is a registered trademark of the Vicidial Group, which I am not related to in any way.
+
+VICIDIAL is a software suite that is designed to interact with the Asterisk Open-Source PBX Phone
+system to act as a complete inbound/outbound contact center suite with inbound email support as
+well.
+
+http://www.vicidial.org/vicidial.php
