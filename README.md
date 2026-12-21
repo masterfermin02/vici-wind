@@ -34,6 +34,20 @@ Taken in a local test environment with sample data.
 - Light skin for the custom fields, email, internal chat and customer chat iframes.
 - No `<font>` tags in `vicidial.php` or `vdc_script_display.php`.
 - The three "you cannot log out" notices use the on-screen alert box instead of `alert()`.
+- Login screens redrawn as a centred card on a tinted page: 36 px fields, a submit button as
+  wide as the fields and aligned with them, the Timeclock link as a button in the corner and the
+  cursor already in the first field of the phone login.
+- Readability: call buttons use 11 px type (MUTE stays at 10 px), disabled buttons are readable
+  (they were 3.2:1), the contrast check finds no text under 4.5:1 on the idle screen, there is
+  one visible focus ring for keyboard users, and the page behind the panels is slate instead of
+  white (it matches the default panel colour, not a custom `$MAIN_COLOR`).
+- Roomy mode: when the window measured at login is about 1210x760 or larger the main panel gets
+  the `agc-roomy` class (12 px customer fields, 18 px call buttons), and from about 820 px of
+  height also `agc-roomy-tall` (20 px buttons). Smaller windows keep the compact sizes, because
+  the layers under the panel are positioned in pixels.
+- The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
+  buttons, one filled main action per box. They are still the same links, matched by their
+  `onclick` handler in the stylesheet.
 
 It also includes a fix for an upstream bug: since revision 4061, `vdc_email_display.php`
 returned an empty page whenever there was an email to show (the page ended up inside the
@@ -171,6 +185,16 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   text on the screen (size, font, weight, colour, background and position) with the boxes opened
   one by one. The rest (calendar, login, 2FA, iframes) was checked by function and screenshot.
 - Not tested: sending an email reply, downloading an attachment, sending or transferring a chat.
+- The UI/UX pass was rendered at 1024x768, 1210x760, 1280x800, 1366x768 and 1920x1080 with no
+  JavaScript errors on the agent screen. The roomy limits were measured with 15 buttons and 3
+  notice lines injected in the control column: at the lowest height of each tier it ends 2 px
+  (`agc-roomy`) and 20 px (`agc-roomy-tall`) above the layers below. A campaign with more
+  controls than that can overlap them.
+- Still small after this pass: click targets under 24 px (call buttons 16 to 20 px, LOGOUT,
+  D1-D5, volume arrows, MUTE), 10 px customer fields in compact mode, and the panels stay at
+  most 970 px wide in a wider window. Fixing those needs the layout rebuild mentioned below.
+- The new page colour, the login page background and the box action buttons use `:has()` and
+  `:not()` with a complex selector. Browsers without them fall back to the previous look.
 - Left untouched on purpose:
   - The absolutely positioned layers computed in PHP. Changing them means redoing the layout.
   - The XHTML 1.0 Transitional doctype. With `<!DOCTYPE html>` 193 elements move: the button
@@ -184,7 +208,10 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   field under the script. The same happens, at the same position, in the original VICIdial.
 - Behaviours that also occur in the original VICIdial in the test environment: the
   `RClookID is undefined` error when recording, the "Calling..." status that stays after
-  dispositioning, and "0" on the history button.
+  dispositioning, and "0" on the history button, `calendar_db.js` errors on mouse events
+  in the login pages, and login forms that post to `http://:` under `php -S` (it leaves
+  `getenv("SERVER_NAME")` empty). There, pass the login fields in the URL instead:
+  `vicidial.php?phone_login=...&phone_pass=...&VD_login=...&VD_pass=...&VD_campaign=...`.
 
 ## Disclaimer
 

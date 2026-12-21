@@ -1809,7 +1809,7 @@ if ( (strlen($phone_login)<2) or (strlen($phone_pass)<2) )
 	echo "</tr>\n";
 	echo "<tr><td align=\"left\" colspan=\"2\"><span style=\"font-size:x-small\"> &nbsp; </span></td></tr>\n";
 	echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("Phone Login:")."</span> </td>";
-	echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"10\" maxlength=\"20\" value=\"\" /></td></tr>\n";
+	echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"10\" maxlength=\"20\" value=\"\" autofocus=\"autofocus\" /></td></tr>\n";
 	echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("Phone Password:")."</span>  </td>";
 	echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"10\" maxlength=\"100\" value=\"\" /></td></tr>\n";
 	if ($login_submit_once > 0)
@@ -24235,7 +24235,7 @@ $zi=2;
 			}
 		}
 	?>
-    <div class="tw:flex-1 tw:text-center tw:whitespace-nowrap"><div class="tw:text-[10px] tw:leading-[13px] tw:text-slate-500">&nbsp; <span id="status" class="tw:font-semibold tw:text-emerald-700"><?php echo _QXZ("LIVE"); ?></span>&nbsp; &nbsp; <?php echo _QXZ("session ID:"); ?> <span id="sessionIDspan" class="tw:font-mono tw:text-slate-700"></span></div><div class="tw:text-[13px] tw:leading-[15px] tw:text-slate-900">&nbsp; &nbsp;<span id="AgentStatusCalls"></span>&nbsp; &nbsp;<span id="AgentStatusEmails"></span></div></div>
+    <div class="tw:flex-1 tw:text-center tw:whitespace-nowrap"><div class="tw:text-[11px] tw:leading-[13px] tw:text-slate-600">&nbsp; <span id="status" class="tw:font-semibold tw:text-emerald-800"><?php echo _QXZ("LIVE"); ?></span>&nbsp; &nbsp; <?php echo _QXZ("session ID:"); ?> <span id="sessionIDspan" class="tw:font-mono tw:text-slate-700"></span></div><div class="tw:text-[13px] tw:leading-[15px] tw:text-slate-900">&nbsp; &nbsp;<span id="AgentStatusCalls"></span>&nbsp; &nbsp;<span id="AgentStatusEmails"></span></div></div>
     <span id="agc_state_livecall" class="agc-state agc-state-livecall_OFF"><?php echo _QXZ("NO LIVE CALL"); ?></span>
     </div>
 </span>
@@ -24247,7 +24247,7 @@ $zi=2;
 
 <!-- BEGIN *********   Here is the main VICIDIAL display panel -->
 <span style="position:absolute;left:0px;top:46px;z-index:<?php $zi++; echo $zi ?>;" id="MainPanel">
-    <div id="MainTable" class="agc-main" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
+    <div id="MainTable" class="agc-main<?php if ( ($MASTERheight >= 520) and ($MASTERwidth >= 570) ) {echo ' agc-roomy';   if ($MASTERheight >= 580) {echo ' agc-roomy-tall';}} ?>" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
     <div class="agc-main-status">
 	<?php
 	if ($webphone_location == 'bar')

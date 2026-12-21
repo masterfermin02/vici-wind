@@ -54,11 +54,57 @@
 		@apply tw:flex tw:items-start tw:gap-[2px];
 	}
 	.agc-main-controls {
-		@apply tw:box-border tw:w-[152px] tw:flex-none tw:p-px tw:text-center tw:text-[13px];
-		font-family: sans-serif;
+		@apply tw:box-border tw:w-[152px] tw:flex-none tw:p-px tw:text-center tw:font-sans tw:text-[11px] tw:leading-[17px] tw:font-semibold tw:tracking-wide;
 	}
 	.agc-main-controls {
-		@apply tw:text-slate-600;
+		@apply tw:text-slate-700;
+	}
+
+	/*
+	 * Agent screen page. The panels are 970px wide or less inside a wider
+	 * window: the page takes the colour of the main panel instead of white.
+	 */
+	body:has(#MainTable) {
+		background-color: var(--tw-color-slate-200) !important;
+	}
+	/* call seconds counter and the commit link over the main panel */
+	#SecondSspan {
+		@apply tw:font-sans tw:text-[12px] tw:text-slate-700;
+	}
+	/* keyboard focus: one visible ring for every link, button and field */
+	#vicidial_form a:focus-visible,
+	#vicidial_form input:focus-visible,
+	#vicidial_form select:focus-visible,
+	#vicidial_form textarea:focus-visible,
+	#vicidial_form button:focus-visible {
+		outline: 2px solid var(--tw-color-sky-600);
+		outline-offset: 1px;
+	}
+
+	/*
+	 * Roomy mode. vicidial.php adds .agc-roomy to the main panel when the
+	 * window it measured at login leaves room under and beside the call
+	 * controls (about 1210x760 and up): the customer fields get a 12px type and
+	 * the buttons 18px. From about 820px of height it also adds
+	 * .agc-roomy-tall: 20px buttons with a gap. Smaller windows keep the compact
+	 * sizes, because the layers under the panel are positioned in pixels. The
+	 * limits were measured with 15 buttons and 3 notice lines in the column.
+	 */
+	.agc-roomy .agc-main-controls .agc-btn:not(.agc-btn-tall) {
+		height: 18px !important;
+	}
+	.agc-roomy-tall .agc-main-controls .agc-btn:not(.agc-btn-tall) {
+		@apply tw:mb-px;
+		height: 20px !important;
+	}
+	.agc-roomy .agc-form {
+		@apply tw:gap-y-[4px] tw:py-[6px] tw:text-[13px];
+	}
+	.agc-roomy .agc-input {
+		@apply tw:px-1 tw:py-[3px] tw:text-[12px];
+	}
+	.agc-roomy .agc-check {
+		@apply tw:text-[12px];
 	}
 	/* LEAD PREVIEW / ALT PHONE DIAL checkboxes */
 	.agc-check {
@@ -118,7 +164,7 @@
 
 	/* small secondary buttons (-History-) */
 	.agc-btn-sm {
-		@apply tw:box-border tw:cursor-pointer tw:rounded-sm tw:border tw:border-solid tw:border-slate-300 tw:bg-slate-100 tw:px-1.5 tw:py-px tw:font-sans tw:text-[10px] tw:font-semibold tw:text-slate-700 tw:hover:bg-slate-200;
+		@apply tw:box-border tw:cursor-pointer tw:rounded-sm tw:border tw:border-solid tw:border-slate-300 tw:bg-slate-100 tw:px-1.5 tw:py-px tw:font-sans tw:text-[11px] tw:font-semibold tw:text-slate-700 tw:hover:bg-slate-200;
 	}
 
 	/*
@@ -127,7 +173,7 @@
 	 * so the type is small on purpose.
 	 */
 	.agc-btn {
-		@apply tw:box-border tw:inline-flex tw:items-center tw:justify-center tw:overflow-hidden tw:rounded-[3px] tw:border tw:border-solid tw:border-transparent tw:px-1 tw:align-bottom tw:font-sans tw:text-[10px] tw:leading-none tw:font-bold tw:tracking-wide tw:whitespace-nowrap tw:uppercase tw:no-underline tw:select-none;
+		@apply tw:box-border tw:inline-flex tw:items-center tw:justify-center tw:overflow-hidden tw:rounded-[3px] tw:border tw:border-solid tw:border-transparent tw:px-0.5 tw:align-bottom tw:font-sans tw:text-[11px] tw:leading-none tw:font-bold tw:whitespace-nowrap tw:uppercase tw:no-underline tw:select-none;
 	}
 	a > .agc-btn {
 		@apply tw:cursor-pointer tw:hover:brightness-110 tw:active:brightness-95;
@@ -139,7 +185,7 @@
 		@apply tw:text-[12px];
 	}
 	.agc-btn-go {
-		@apply tw:bg-emerald-600 tw:text-white;
+		@apply tw:bg-emerald-700 tw:text-white;
 	}
 	.agc-btn-danger {
 		@apply tw:bg-red-600 tw:text-white;
@@ -165,15 +211,16 @@
 	.agc-btn-paused {
 		@apply tw:border-amber-400 tw:bg-amber-300 tw:text-amber-950;
 	}
+	/* not available right now: flat and pale, but still readable (6:1) */
 	.agc-btn-off {
-		@apply tw:border-slate-400 tw:bg-slate-300 tw:text-slate-500;
+		@apply tw:border-slate-300 tw:bg-slate-100 tw:font-semibold tw:text-slate-600;
 	}
 	.agc-btn-blank {
 		@apply tw:border-slate-400 tw:bg-slate-300;
 	}
 	/* captions that used to be pictures of text (transfer panel) */
 	.agc-btn-caption {
-		@apply tw:box-border tw:inline-flex tw:items-center tw:align-bottom tw:font-sans tw:text-[10px] tw:leading-none tw:font-semibold tw:tracking-wide tw:whitespace-nowrap tw:text-slate-700 tw:uppercase;
+		@apply tw:box-border tw:inline-flex tw:items-center tw:align-bottom tw:font-sans tw:text-[11px] tw:leading-none tw:font-semibold tw:whitespace-nowrap tw:text-slate-700 tw:uppercase;
 	}
 
 	/*
@@ -223,6 +270,119 @@
 		@apply tw:cursor-pointer tw:rounded-sm tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-0.5 tw:font-sans tw:font-semibold tw:text-slate-800 tw:hover:bg-slate-200;
 	}
 
+	/*
+	 * Actions of the full-screen boxes. The agent screen javascript prints them
+	 * as plain links; they are matched by their onclick handler and drawn as
+	 * buttons: one filled main action per box, the rest outlined. Links inside
+	 * the option lists (the selected status repeats the submit handler) are
+	 * left alone.
+	 */
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CallBackDatE_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('NOW'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_MgrApr("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WrapupFinish("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneHangup("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LogouT('DISABLED'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelectContent_create('','ReSET'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WeBForMDispoSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('PREVIEW'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualDialHide("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelectContent_create('YES')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelectContent_create('YES')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchReset("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchReset("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeCancel_mgrapr("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateCancel("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionOK("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionCalL("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneOK("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTClose("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTCheck("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="GroupAliasSelect_submit('','','0')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DiaLInGrouPSelect_submit('')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="hideDiv('SysteMDisablEBoX')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_submit('',"] {
+		@apply tw:my-1 tw:inline-block tw:rounded-md tw:border tw:border-solid tw:px-4 tw:py-1.5 tw:font-sans tw:text-[13px] tw:leading-[18px] tw:font-bold tw:no-underline tw:hover:no-underline;
+	}
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CallBackDatE_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('NOW'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_MgrApr("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateSubmit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WrapupFinish("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneHangup("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LogouT('DISABLED'"] {
+		@apply tw:border-sky-800 tw:text-white tw:hover:text-white;
+		background-color: var(--tw-color-sky-700) !important;
+	}
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelect_submit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CallBackDatE_submit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('NOW'"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelect_submit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelect_submit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchSubmit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchSubmit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_MgrApr("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateSubmit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WrapupFinish("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneHangup("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LogouT('DISABLED'"]:hover {
+		background-color: var(--tw-color-sky-800) !important;
+	}
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelectContent_create('','ReSET'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WeBForMDispoSelect_submit("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('PREVIEW'"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualDialHide("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelectContent_create('YES')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelectContent_create('YES')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchReset("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchReset("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeCancel_mgrapr("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateCancel("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionOK("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionCalL("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneOK("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTClose("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTCheck("],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="GroupAliasSelect_submit('','','0')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DiaLInGrouPSelect_submit('')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="hideDiv('SysteMDisablEBoX')"],
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_submit('',"] {
+		@apply tw:border-slate-400 tw:text-slate-800 tw:hover:text-slate-900;
+		background-color: #fff !important;
+	}
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelectContent_create('','ReSET'"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WeBForMDispoSelect_submit("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NeWManuaLDiaLCalLSubmiT('PREVIEW'"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualDialHide("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CloserSelectContent_create('YES')"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="TerritorySelectContent_create('YES')"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="LeadSearchReset("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ContactSearchReset("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeCancel_mgrapr("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="ManualValidateCancel("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionOK("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="NoneInSessionCalL("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CustomerGoneOK("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTClose("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="CalLBacKsLisTCheck("]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="GroupAliasSelect_submit('','','0')"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DiaLInGrouPSelect_submit('')"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="hideDiv('SysteMDisablEBoX')"]:hover,
+	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_submit('',"]:hover {
+		background-color: var(--tw-color-slate-100) !important;
+	}
+
 	/* small action links placed around the main panel by the javascript */
 	#PauseCodeButtons a,
 	#DiaLlOgButtonspan a,
@@ -270,7 +430,7 @@
 		@apply tw:box-border tw:flex tw:h-[30px] tw:w-[109px] tw:shrink-0 tw:items-center tw:justify-center tw:rounded tw:border tw:border-solid tw:border-transparent tw:text-center tw:font-sans tw:text-[12px] tw:leading-none tw:font-extrabold tw:tracking-wide tw:whitespace-nowrap tw:uppercase;
 	}
 	.agc-state-livecall_OFF {
-		@apply tw:text-slate-400;
+		@apply tw:border-slate-300 tw:bg-slate-100 tw:text-slate-600;
 	}
 	.agc-state-livecall_ON,
 	.agc-state-livechat_ON,
@@ -341,6 +501,11 @@
 	.agc-btn-mute {
 		@apply tw:border-slate-400 tw:bg-white tw:text-slate-800;
 	}
+	/* 52px wide: UNMUTE only fits at 10px */
+	.agc-btn-mute,
+	.agc-btn-unmute {
+		@apply tw:text-[10px];
+	}
 	.agc-btn-unmute {
 		@apply tw:border-red-700 tw:bg-red-600 tw:text-white;
 	}
@@ -393,35 +558,88 @@
 
 	/* login screens (phone login, campaign login, re-login, login errors).
 	   The header and frame colours come from the system settings, so only the
-	   shape, the fields and the button are styled here. */
+	   page, the shape, the fields and the buttons are styled here. */
+	body:has(.agc-login),
+	body:has(.agc-login-plain),
+	body:has(.agc-2fa-title) {
+		@apply tw:m-0 tw:min-h-screen tw:font-sans;
+		background-color: var(--tw-color-slate-200) !important;
+	}
 	.agc-login {
-		@apply tw:overflow-hidden tw:rounded-lg tw:font-sans tw:shadow-lg;
+		@apply tw:max-w-[calc(100vw-24px)] tw:overflow-hidden tw:rounded-xl tw:font-sans tw:shadow-xl;
 		border-collapse: separate;
 		border-spacing: 0;
+		table-layout: fixed;
+	}
+	.agc-login[width="460px"] {
+		@apply tw:w-[500px];
 	}
 	.agc-login td {
-		@apply tw:px-3 tw:py-1.5;
+		@apply tw:px-5 tw:py-2 tw:text-[14px] tw:text-slate-900;
+	}
+	/* header band: logo + screen name */
+	.agc-login tr:first-child td {
+		@apply tw:py-3;
+	}
+	.agc-login .sh_text_white {
+		@apply tw:inline-block tw:font-sans tw:text-[17px] tw:font-semibold;
+	}
+	.agc-login .sh_text_white::first-letter {
+		@apply tw:uppercase;
+	}
+	.agc-login .skb_text,
+	.agc-login .sk_text {
+		@apply tw:font-sans tw:text-[14px] tw:text-slate-900;
+	}
+	.agc-login .sk_text {
+		@apply tw:text-[13px] tw:text-slate-700;
+	}
+	.agc-login td[align="right"] {
+		@apply tw:pr-1;
+	}
+	/* the submit button lines up with the fields above it: with a fixed table
+	   layout the label column is the logo cell (170px + its padding) */
+	.agc-login td[colspan="2"]:has(input[type="submit"]) {
+		@apply tw:pl-[230px] tw:text-left;
 	}
 	.agc-login input[type="text"],
 	.agc-login input[type="password"],
 	.agc-login select {
-		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-sans tw:text-[13px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+		@apply tw:box-border tw:h-[36px] tw:w-full tw:max-w-[280px] tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2.5 tw:font-sans tw:text-[15px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
 	}
 	.agc-login input[type="submit"],
 	.agc-login input[type="button"] {
-		@apply tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800 tw:focus:ring-2 tw:focus:ring-sky-400 tw:focus:outline-none;
+		@apply tw:mt-2 tw:box-border tw:h-[38px] tw:w-full tw:max-w-[280px] tw:cursor-pointer tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-5 tw:font-sans tw:text-[14px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800 tw:focus-visible:ring-2 tw:focus-visible:ring-sky-400 tw:focus-visible:ring-offset-2 tw:focus-visible:outline-none;
 	}
 	.agc-login input[type="submit"]:disabled {
 		@apply tw:cursor-default tw:opacity-60;
 	}
+	/* secondary action next to the submit button (refresh campaign list) */
+	.agc-login #LogiNReseT input[type="button"] {
+		@apply tw:border-slate-400 tw:bg-white tw:px-3 tw:text-[13px] tw:font-semibold tw:text-slate-800 tw:hover:bg-slate-100;
+	}
 	.agc-login a {
 		@apply tw:font-semibold tw:text-sky-800;
+	}
+	.agc-login .body_tiny {
+		@apply tw:font-sans tw:text-[11px] tw:text-slate-600;
+	}
+	/* "Logging in..." shown under the card while the form is sent */
+	#LoginLoadingBox .skb_text {
+		@apply tw:font-sans tw:text-[14px] tw:text-slate-700;
+	}
+	/* timeclock link above the login card */
+	a[href^="./timeclock.php"] {
+		@apply tw:absolute tw:top-3 tw:right-4 tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-3 tw:py-1.5 tw:no-underline tw:hover:bg-slate-100 tw:focus-visible:ring-2 tw:focus-visible:ring-sky-400 tw:focus-visible:outline-none;
+	}
+	a[href^="./timeclock.php"] .sb_text {
+		@apply tw:font-sans tw:text-[13px] tw:font-semibold tw:text-slate-800;
 	}
 
 	/* login error screens without the framed table (campaign not allowed,
 	   no leads in the hopper, no available sessions) */
 	.agc-login-plain {
-		@apply tw:mx-auto tw:mt-12 tw:box-border tw:w-[420px] tw:max-w-full tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:p-5 tw:font-sans tw:text-[13px] tw:text-slate-800 tw:shadow-lg;
+		@apply tw:mx-auto tw:mt-[10vh] tw:box-border tw:w-[470px] tw:max-w-[calc(100vw-24px)] tw:rounded-xl tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:p-6 tw:font-sans tw:text-[14px] tw:text-slate-900 tw:shadow-xl;
 	}
 	.agc-login-msg {
 		@apply tw:mt-0 tw:mb-4 tw:rounded tw:border tw:border-solid tw:border-red-300 tw:bg-red-50 tw:px-3 tw:py-2 tw:font-bold tw:text-red-800;
@@ -430,35 +648,38 @@
 		@apply tw:mb-2 tw:flex tw:items-center tw:gap-2 tw:font-bold;
 	}
 	.agc-login-field > span:first-child {
-		@apply tw:w-[90px] tw:shrink-0 tw:text-right;
+		@apply tw:w-[110px] tw:shrink-0 tw:text-right;
 	}
 	.agc-login-plain input[type="text"],
 	.agc-login-plain input[type="password"],
 	.agc-login-plain select {
-		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-sans tw:text-[13px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+		@apply tw:box-border tw:h-[36px] tw:w-[240px] tw:max-w-full tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2.5 tw:font-sans tw:text-[15px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
 	}
 	.agc-login-plain input[type="submit"] {
-		@apply tw:mt-2 tw:ml-[98px] tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+		@apply tw:mt-3 tw:ml-[118px] tw:box-border tw:h-[38px] tw:w-[240px] tw:cursor-pointer tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-5 tw:font-sans tw:text-[14px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800 tw:focus-visible:ring-2 tw:focus-visible:ring-sky-400 tw:focus-visible:ring-offset-2 tw:focus-visible:outline-none;
 	}
 
 	/* two-factor authentication screens (method chooser, code entry, messages) */
+	body:has(.agc-2fa-title) {
+		@apply tw:text-center;
+	}
 	.agc-2fa-icon {
-		@apply tw:mt-8 tw:align-middle;
+		@apply tw:mt-[8vh] tw:align-middle;
 	}
 	.agc-2fa-title {
-		@apply tw:align-middle tw:font-sans tw:text-[18px] tw:text-slate-800;
+		@apply tw:align-middle tw:font-sans tw:text-[20px] tw:text-slate-900;
 	}
 	.agc-2fa {
-		@apply tw:font-sans tw:text-[13px] tw:leading-snug tw:text-slate-800;
+		@apply tw:font-sans tw:text-[14px] tw:leading-snug tw:text-slate-900;
 	}
 	.agc-2fa td {
-		@apply tw:px-3 tw:py-2;
+		@apply tw:px-4 tw:py-3;
 	}
 	.agc-2fa input[type="text"] {
-		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-mono tw:text-[14px] tw:tracking-widest tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+		@apply tw:box-border tw:h-[36px] tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2.5 tw:font-sans tw:text-[16px] tw:tracking-widest tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
 	}
 	.agc-2fa button {
-		@apply tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+		@apply tw:box-border tw:h-[38px] tw:min-w-[160px] tw:cursor-pointer tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-5 tw:font-sans tw:text-[14px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800 tw:focus-visible:ring-2 tw:focus-visible:ring-sky-400 tw:focus-visible:ring-offset-2 tw:focus-visible:outline-none;
 	}
 	.agc-2fa-msg {
 		@apply tw:mx-auto tw:my-4 tw:box-border tw:w-fit tw:max-w-[640px] tw:rounded tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-4 tw:py-2 tw:font-sans tw:text-[14px] tw:text-slate-800;
