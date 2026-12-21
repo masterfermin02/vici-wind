@@ -41,10 +41,13 @@ Taken in a local test environment with sample data.
   (they were 3.2:1), the contrast check finds no text under 4.5:1 on the idle screen, there is
   one visible focus ring for keyboard users, and the page behind the panels is slate instead of
   white (it matches the default panel colour, not a custom `$MAIN_COLOR`).
-- Roomy mode: when the window measured at login is about 1210x760 or larger the main panel gets
-  the `agc-roomy` class (12 px customer fields, 18 px call buttons), and from about 820 px of
-  height also `agc-roomy-tall` (20 px buttons). Smaller windows keep the compact sizes, because
-  the layers under the panel are positioned in pixels.
+- Responsive layout: the agent screen is a CSS grid that follows the real window instead of the
+  width and height measured at login. Header and tabs on top, call controls in a fixed left
+  column, the customer form (or the script, form, email and chat panels) filling the rest, the
+  transfer / hot keys / comments panels opening under it, and a dock at the bottom with volume,
+  mute, status and the action links. The full-screen boxes are fixed to the window, the agents
+  view is a drawer on the right, and under 900 px the customer form shows one field per row.
+  Call buttons are 30 px tall and customer fields use 13 px type at every size.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -55,7 +58,10 @@ returned an empty page whenever there was an email to show (the page ended up in
 lead the page responds empty instead of with an empty form.
 
 The logic does not change: the `id`s, `name`s, JavaScript functions and server calls are the
-same. The screen still uses its absolutely positioned layers computed in PHP.
+same. `vicidial.php` still prints every layer with the pixel coordinates it computes at login;
+the stylesheet places the layers in the grid by `id` and overrides those coordinates (see the
+"Responsive shell" section of `css/tailwind.src.css`). The only markup added for it is the
+`agc-app` class on the form and the `agcDock` wrapper around the bottom action layers.
 
 ## Installing on a VICIdial server
 
@@ -185,18 +191,27 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   text on the screen (size, font, weight, colour, background and position) with the boxes opened
   one by one. The rest (calendar, login, 2FA, iframes) was checked by function and screenshot.
 - Not tested: sending an email reply, downloading an attachment, sending or transferring a chat.
-- The UI/UX pass was rendered at 1024x768, 1210x760, 1280x800, 1366x768 and 1920x1080 with no
-  JavaScript errors on the agent screen. The roomy limits were measured with 15 buttons and 3
-  notice lines injected in the control column: at the lowest height of each tier it ends 2 px
-  (`agc-roomy`) and 20 px (`agc-roomy-tall`) above the layers below. A campaign with more
-  controls than that can overlap them.
-- Still small after this pass: click targets under 24 px (call buttons 16 to 20 px, LOGOUT,
-  D1-D5, volume arrows, MUTE), 10 px customer fields in compact mode, and the panels stay at
-  most 970 px wide in a wider window. Fixing those needs the layout rebuild mentioned below.
+- The responsive layout was rendered at 720x900, 1280x800 and 1440x900 after logging in with a
+  deliberately wrong window size (640x480, 800x600, 1920x1080), and a logged-in session was
+  resized live from 1440 to 720 px and back. Checked: idle, dialing, transfer panel, script and
+  form tabs, agents view, web phone on the side, calls in queue, hot keys list, disposition
+  (also minimised), callback calendar, and every full-screen box opened one by one. No
+  JavaScript errors, no horizontal scroll, no text under 4.5:1 contrast on the idle screen.
+- Not rendered with the new layout: `$webphone_location = 'bar'` (an option edited in
+  `vicidial.php`; the grid shows that web phone as a strip above the dock and ignores its pixel
+  spacers), the state descriptions banner, the `LEFT_EDGE` script frame option, a second script
+  tab, and windows under 640 px. Check those before relying on them.
+- Under 900 px the agents view and the side web phone cover the right part of the screen instead
+  of pushing it; close them with their "View -" link in the dock.
+- The contents of the full-screen boxes and of the script / form / email / chat frames were
+  stretched to the window, not redesigned.
+- Click targets still under 24 px: the D1-D5 links, LEAD SEARCH, commit / refresh, and the
+  links in the dock.
 - The new page colour, the login page background and the box action buttons use `:has()` and
   `:not()` with a complex selector. Browsers without them fall back to the previous look.
 - Left untouched on purpose:
-  - The absolutely positioned layers computed in PHP. Changing them means redoing the layout.
+  - The pixel geometry computed in PHP and the `showDiv` / `hideDiv` logic: the grid is applied
+    from the stylesheet, so the upstream file keeps merging cleanly.
   - The XHTML 1.0 Transitional doctype. With `<!DOCTYPE html>` 193 elements move: the button
     column drops about 5 px, the main panel grows 11 px and the content of several boxes drops
     up to 31 px.
@@ -204,8 +219,6 @@ of the logged-in page and run them through `node --check`. It catches broken quo
     is to interrupt the agent.
   - The `<font>` tags in other files: `vdc_db_query.php` (call log, queue and agents view
     responses), `functions.php`, `chat_db_query.php` and the two chat files.
-- With hot keys active and comments on all tabs, the HOT KEYS button covers part of the comments
-  field under the script. The same happens, at the same position, in the original VICIdial.
 - Behaviours that also occur in the original VICIdial in the test environment: the
   `RClookID is undefined` error when recording, the "Calling..." status that stays after
   dispositioning, and "0" on the history button, `calendar_db.js` errors on mouse events

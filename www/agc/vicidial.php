@@ -24165,7 +24165,7 @@ $zi=2;
 <body onload="begin_all_refresh();"  onunload="BrowserCloseLogout();"> <!-- alert_box('BIG ALERT', '36', 'Courier', '#FF0', 'bold|italics'); //-->
 <!-- <canvas id="confetti-canvas" style="display:block;z-index:999999;pointer-events:none"></canvas> //-->
 
-<form name=vicidial_form id=vicidial_form onsubmit="return false;">
+<form name=vicidial_form id=vicidial_form class="agc-app" onsubmit="return false;">
 
 <span style="position:absolute;left:0px;top:0px;z-index:300;" id="LoadingBox">
     <table border="0" bgcolor="white" width="<?php echo $JS_browser_width ?>px" height="<?php echo $JS_browser_height ?>px"><tr><td align="center" valign="top">
@@ -24183,7 +24183,7 @@ $zi=2;
 <!-- ZZZZZZZZZZZZ  header -->
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="Header">
-    <div class="tw:box-border tw:flex tw:h-[46px] tw:items-start tw:justify-between tw:border-b tw:border-slate-200 tw:bg-white tw:px-1 tw:font-sans tw:text-[11px] tw:leading-[13px] tw:text-slate-600" style="width:<?php echo $MNwidth ?>px">
+    <div class="agc-topline">
     <div class="tw:truncate">
     <input type="hidden" name="extension" id="extension" />
     <input type="hidden" name="custom_field_values" id="custom_field_values" value="" />
@@ -24208,7 +24208,7 @@ $zi=2;
 
 <!-- ZZZZZZZZZZZZ  tabs -->
 <span style="position:absolute;left:0px;top:13px;z-index:<?php $zi++; echo $zi ?>;" id="Tabs">
-    <div class="tw:box-border tw:flex tw:h-[30px] tw:items-center tw:gap-1 tw:px-1 tw:font-sans" style="width:<?php echo $MNwidth ?>px">
+    <div class="agc-tabbar">
     <a href="#" onclick="MainPanelToFront('NO','YES');" class="tw:block tw:h-[30px] tw:shrink-0 tw:overflow-hidden tw:rounded" style="background-color:#<?php echo $SSstd_row5_background ?>"><img src="<?php echo $selected_logo ?>" alt="MAIN" width="115px" height="30px" border="0" class="tw:block" /></a>
     <a href="#" onclick="ScriptPanelToFront('YES');" class="agc-tab"><?php echo _QXZ("SCRIPT"); ?></a>
 	<?php if ($SSenable_second_script > 0)
@@ -24247,7 +24247,7 @@ $zi=2;
 
 <!-- BEGIN *********   Here is the main VICIDIAL display panel -->
 <span style="position:absolute;left:0px;top:46px;z-index:<?php $zi++; echo $zi ?>;" id="MainPanel">
-    <div id="MainTable" class="agc-main<?php if ( ($MASTERheight >= 520) and ($MASTERwidth >= 570) ) {echo ' agc-roomy';   if ($MASTERheight >= 580) {echo ' agc-roomy-tall';}} ?>" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
+    <div id="MainTable" class="agc-main" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
     <div class="agc-main-status">
 	<?php
 	if ($webphone_location == 'bar')
@@ -24504,8 +24504,8 @@ $zi=2;
     </div>
 
     </div>
-    <div style="height:<?php echo $BPheight ?>px">&nbsp;</div>
-    <div>&nbsp;</div>
+    <div class="agc-main-buffer" style="height:<?php echo $BPheight ?>px">&nbsp;</div>
+    <div class="agc-main-buffer">&nbsp;</div>
     </div>
 </span>
 <!-- END *********   Here is the main VICIDIAL display panel -->
@@ -24516,6 +24516,8 @@ $zi=2;
 
 <span style="position:absolute;left:0px;top:<?php echo $DBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="debugbottomspan"></span>
 
+<!-- dock: status, volume, links (laid out by .agc-dock in css/tailwind.src.css) -->
+<div id="agcDock" class="agc-dock">
 <span style="position:absolute;left:300px;top:<?php echo $MBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="DiaLlOgButtonspan">
 <span id="ManuaLDiaLButtons"><span class="body_text"><span id="MDstatusSpan"><a href="#" onclick="NeWManuaLDiaLCalL('NO','','','','','YES','YES');return false;"><?php echo _QXZ("MANUAL DIAL"); ?></a></span>&nbsp; &nbsp; 
 <?php if ( ($agentcall_manual == '1') and (!preg_match("/ONLY/",$manual_dial_lead_id)) ) { ?>
@@ -24671,6 +24673,9 @@ if ($agent_display_dialable_leads > 0)
 </span></span>
 
 <span style="position:absolute;left:<?php echo $MUwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteSpan"></span>
+
+</div>
+<!-- end of dock -->
 
 <span style="position:absolute;left:<?php echo $AMwidth ?>px;top:<?php echo $SRheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="MainCommit">
 <a href="#" onclick="CustomerData_update('YES')"><span class="body_small"><?php echo _QXZ("commit"); ?></span></a>
