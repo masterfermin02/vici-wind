@@ -228,6 +228,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 </head>
 <link rel="stylesheet" href="css/vicidial_stylesheet.css">
 <link rel="stylesheet" href="css/simpletree.css">
+<link rel="stylesheet" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>">
 <script language="JavaScript">
 
 // ################################################################################
@@ -753,7 +754,7 @@ function MgrAgentAutoRefresh() {
 
 </script>
 <title><?php echo _QXZ("ADMINISTRATION: Agent/Manager Chat Interface"); ?></title>
-<body onLoad="MgrAgentAutoRefresh();" onUnLoad="clearInterval(rInt);"><!-- DisplayMgrAgentChat(<?php echo $priority_chat; ?>); -->
+<body class="agc-frame agc-frame-chat" onLoad="MgrAgentAutoRefresh();" onUnLoad="clearInterval(rInt);"><!-- DisplayMgrAgentChat(<?php echo $priority_chat; ?>); -->
 <span id="AgentChatSpan" name="AgentChatSpan" style="display: block;">
 <?php
 echo "<form name='agent_manager_chat_form' id='agent_manager_chat_form'>";

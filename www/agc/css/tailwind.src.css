@@ -1,0 +1,539 @@
+/*
+ * Tailwind CSS source for the VICIdial agent screen (www/agc/vicidial.php).
+ *
+ * DO NOT EDIT css/tailwind.css by hand: it is generated from this file.
+ *   npm install          (once, from the project root)
+ *   npm run build:css    (or: npm run watch:css)
+ *
+ * Every Tailwind utility carries the "tw:" prefix (tw:flex, tw:hover:underline)
+ * so it cannot collide with class names used by campaign scripts, custom
+ * fields or css/custom.css.
+ *
+ * Preflight (Tailwind's CSS reset) is intentionally NOT imported: most of the
+ * agent screen is still legacy table/<font> markup that a global reset would
+ * restyle. Only the theme and the utilities are loaded.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+
+/* Only scan the agent screen for class names. */
+@source "../vicidial.php";
+@source "../agc_ui.php";
+
+@layer components {
+	/* top tab buttons (SCRIPT, FORM, EMAIL...) */
+	.agc-tab {
+		@apply tw:box-border tw:inline-flex tw:h-[26px] tw:shrink-0 tw:items-center tw:rounded tw:border tw:border-solid tw:border-slate-300 tw:bg-slate-100 tw:px-2 tw:font-sans tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-700 tw:uppercase tw:no-underline;
+		@apply tw:hover:border-sky-600 tw:hover:bg-sky-600 tw:hover:text-white;
+	}
+
+	/* text links inside converted panels */
+	.agc-link {
+		@apply tw:font-sans tw:text-[12px] tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline;
+	}
+
+	/* white card around the customer information form */
+	.agc-card {
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:shadow-sm;
+	}
+
+	/*
+	 * Main panel: status line on top, then the call controls column (left) and
+	 * the customer data column (right). Paddings and gaps reproduce the spacing
+	 * of the table this replaced, because the layers below the panel are
+	 * positioned in pixels by vicidial.php.
+	 */
+	.agc-main {
+		@apply tw:box-border tw:px-px tw:py-[2px];
+	}
+	.agc-main-status {
+		@apply tw:min-h-[19px] tw:p-px;
+	}
+	.agc-main-body {
+		@apply tw:flex tw:items-start tw:gap-[2px];
+	}
+	.agc-main-controls {
+		@apply tw:box-border tw:w-[152px] tw:flex-none tw:p-px tw:text-center tw:text-[13px];
+		font-family: sans-serif;
+	}
+	.agc-main-controls {
+		@apply tw:text-slate-600;
+	}
+	/* LEAD PREVIEW / ALT PHONE DIAL checkboxes */
+	.agc-check {
+		@apply tw:font-sans tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-700;
+	}
+	.agc-check input {
+		@apply tw:align-middle;
+	}
+	.agc-main-data {
+		@apply tw:flex-none tw:p-px tw:text-left;
+	}
+	.agc-form-heading {
+		@apply tw:text-center tw:leading-[24px];
+	}
+
+	/*
+	 * Customer information form: a 6 column grid (label, control) x 3.
+	 * 550px wide like the old table, growing only if the fields need more.
+	 */
+	.agc-form {
+		@apply tw:box-border tw:grid tw:w-[550px] tw:min-w-min tw:items-center tw:gap-x-[4px] tw:gap-y-[2px] tw:px-[4px] tw:py-[2px] tw:font-sans tw:text-[12px] tw:text-slate-700;
+		grid-template-columns: repeat(3, fit-content(90px) auto);
+	}
+	.agc-form-label {
+		@apply tw:text-right;
+	}
+	.agc-form-control {
+		@apply tw:text-left;
+	}
+	.agc-form-span3 {
+		@apply tw:col-span-3;
+	}
+	.agc-form-span5 {
+		@apply tw:col-span-5;
+	}
+	.agc-form-row {
+		@apply tw:col-span-full;
+	}
+
+	/*
+	 * Customer form fields. The 10px font is kept on purpose: field widths come
+	 * from the size="" attribute and the screen geometry is computed in pixels
+	 * by vicidial.php, so a bigger or wider font would push the absolute-positioned
+	 * layers out of place.
+	 */
+	.agc-input {
+		@apply tw:rounded-sm tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-0.5 tw:py-[2px] tw:text-[10px] tw:text-slate-900 tw:outline-none;
+		font-family: sans-serif; /* same face as the legacy .cust_form so size="" widths do not change */
+		@apply tw:focus:border-sky-500 tw:focus:ring-1 tw:focus:ring-sky-500;
+	}
+	.agc-input[readonly] {
+		@apply tw:bg-slate-100 tw:text-slate-500;
+	}
+	.agc-textarea {
+		@apply tw:overflow-auto;
+	}
+
+	/* small secondary buttons (-History-) */
+	.agc-btn-sm {
+		@apply tw:box-border tw:cursor-pointer tw:rounded-sm tw:border tw:border-solid tw:border-slate-300 tw:bg-slate-100 tw:px-1.5 tw:py-px tw:font-sans tw:text-[10px] tw:font-semibold tw:text-slate-700 tw:hover:bg-slate-200;
+	}
+
+	/*
+	 * Agent screen buttons, printed by agc_btn() in vicidial.php. They replace the
+	 * vdc_LB_*.gif / vdc_XB_*.gif pictures and keep their pixel size (set inline),
+	 * so the type is small on purpose.
+	 */
+	.agc-btn {
+		@apply tw:box-border tw:inline-flex tw:items-center tw:justify-center tw:overflow-hidden tw:rounded-[3px] tw:border tw:border-solid tw:border-transparent tw:px-1 tw:align-bottom tw:font-sans tw:text-[10px] tw:leading-none tw:font-bold tw:tracking-wide tw:whitespace-nowrap tw:uppercase tw:no-underline tw:select-none;
+	}
+	a > .agc-btn {
+		@apply tw:cursor-pointer tw:hover:brightness-110 tw:active:brightness-95;
+	}
+	.agc-btn-mid {
+		@apply tw:align-middle;
+	}
+	.agc-btn-tall {
+		@apply tw:text-[12px];
+	}
+	.agc-btn-go {
+		@apply tw:bg-emerald-600 tw:text-white;
+	}
+	.agc-btn-danger {
+		@apply tw:bg-red-600 tw:text-white;
+	}
+	.agc-btn-hold {
+		@apply tw:bg-violet-600 tw:text-white;
+	}
+	.agc-btn-xfer {
+		@apply tw:bg-sky-700 tw:text-white;
+	}
+	.agc-btn-rec {
+		@apply tw:border-rose-300 tw:bg-rose-100 tw:text-rose-800;
+	}
+	.agc-btn-recording {
+		@apply tw:bg-rose-600 tw:text-white;
+	}
+	.agc-btn-plain {
+		@apply tw:border-slate-400 tw:bg-white tw:text-slate-800;
+	}
+	.agc-btn-ready {
+		@apply tw:border-emerald-400 tw:bg-emerald-100 tw:text-emerald-900;
+	}
+	.agc-btn-paused {
+		@apply tw:border-amber-400 tw:bg-amber-300 tw:text-amber-950;
+	}
+	.agc-btn-off {
+		@apply tw:border-slate-400 tw:bg-slate-300 tw:text-slate-500;
+	}
+	.agc-btn-blank {
+		@apply tw:border-slate-400 tw:bg-slate-300;
+	}
+	/* captions that used to be pictures of text (transfer panel) */
+	.agc-btn-caption {
+		@apply tw:box-border tw:inline-flex tw:items-center tw:align-bottom tw:font-sans tw:text-[10px] tw:leading-none tw:font-semibold tw:tracking-wide tw:whitespace-nowrap tw:text-slate-700 tw:uppercase;
+	}
+
+	/*
+	 * Full-screen boxes (disposition, pause codes, callbacks, manual dial, lead
+	 * search, alerts...). Most of their content is still legacy markup built by
+	 * the agent screen javascript, so it is restyled from the outside here.
+	 * !important is only used where that markup carries an inline style, and to
+	 * win over the unlayered rules of css/style.css.
+	 */
+	.agc-modal {
+		@apply tw:bg-slate-100 tw:font-sans tw:text-slate-800;
+	}
+	.agc-modal-plain {
+		@apply tw:bg-white;
+	}
+	/* warnings: nobody in session, customer hung up, session disabled... */
+	.agc-modal-warn {
+		@apply tw:bg-amber-100;
+	}
+	.agc-modal .sd_text {
+		@apply tw:text-slate-900;
+		font-size: 17px !important;
+	}
+	.agc-modal a {
+		@apply tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline;
+	}
+	/* yellow highlight = the selected status / an action link: keep it visible */
+	.agc-modal [style*="BACKGROUND-COLOR: #FFFFCC"] {
+		@apply tw:rounded;
+		background-color: var(--tw-color-amber-200) !important;
+	}
+	/* option lists (statuses, pause codes, in-groups, territories) */
+	.agc-modal td[bgcolor="#99FF99"] {
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:p-2 tw:shadow-sm;
+	}
+	.agc-modal td[bgcolor="#99FF99"] a {
+		@apply tw:inline-block tw:rounded tw:px-2 tw:py-0.5 tw:hover:bg-sky-100 tw:hover:no-underline;
+	}
+	.agc-modal input[type="text"],
+	.agc-modal input[type="password"],
+	.agc-modal select,
+	.agc-modal textarea {
+		@apply tw:rounded-sm tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-1 tw:py-[2px] tw:text-slate-900 tw:outline-none tw:focus:border-sky-500 tw:focus:ring-1 tw:focus:ring-sky-500;
+	}
+	.agc-modal input[type="button"],
+	.agc-modal input[type="submit"] {
+		@apply tw:cursor-pointer tw:rounded-sm tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-0.5 tw:font-sans tw:font-semibold tw:text-slate-800 tw:hover:bg-slate-200;
+	}
+
+	/* small action links placed around the main panel by the javascript */
+	#PauseCodeButtons a,
+	#DiaLlOgButtonspan a,
+	#AgentViewLink a,
+	#callsinqueuelink a,
+	#dialableleadsspan a,
+	#MainCommit a,
+	#MaiNfooterspan a,
+	#AgentMuteANDPreseTDiaL a {
+		@apply tw:font-sans tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline;
+	}
+	#MaiNfooterspan {
+		@apply tw:font-sans tw:text-slate-600;
+	}
+
+	/* transfer - conference panel */
+	#TransferMain table[bgcolor="#CCCCFF"] {
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-sky-200 tw:bg-sky-50 tw:shadow-sm;
+	}
+
+	/* alert_box(): the in-page alert dialog */
+	.agc-alert {
+		@apply tw:box-border tw:w-[410px] tw:overflow-hidden tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:font-sans tw:text-[13px] tw:text-slate-800 tw:shadow-xl;
+	}
+	.agc-alert-title {
+		@apply tw:border-b tw:border-solid tw:border-amber-300 tw:bg-amber-100 tw:px-3 tw:py-2 tw:font-bold tw:text-amber-950;
+		border-width: 0 0 1px;
+	}
+	.agc-alert-body {
+		@apply tw:flex tw:items-start tw:gap-3 tw:px-4 tw:py-5;
+	}
+	.agc-alert-body > div {
+		@apply tw:min-w-0 tw:flex-1 tw:text-center;
+	}
+	.agc-alert-actions {
+		@apply tw:px-4 tw:pb-4 tw:text-center;
+	}
+	.agc-alert-ok {
+		@apply tw:min-w-[80px] tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-700 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[13px] tw:font-semibold tw:text-white tw:hover:bg-sky-800 tw:focus:ring-2 tw:focus:ring-sky-400 tw:focus:outline-none;
+	}
+
+	/* header state badges: live call / chat / email indicator and the chat tabs
+	   (agc_state() in vicidial.php switches the agc-state-* class) */
+	.agc-state {
+		@apply tw:box-border tw:flex tw:h-[30px] tw:w-[109px] tw:shrink-0 tw:items-center tw:justify-center tw:rounded tw:border tw:border-solid tw:border-transparent tw:text-center tw:font-sans tw:text-[12px] tw:leading-none tw:font-extrabold tw:tracking-wide tw:whitespace-nowrap tw:uppercase;
+	}
+	.agc-state-livecall_OFF {
+		@apply tw:text-slate-400;
+	}
+	.agc-state-livecall_ON,
+	.agc-state-livechat_ON,
+	.agc-state-liveemail_ON {
+		@apply tw:border-emerald-700 tw:bg-emerald-600 tw:text-white tw:shadow-sm;
+	}
+	.agc-state-livecall_DEAD,
+	.agc-state-livechat_DEAD {
+		@apply tw:border-red-700 tw:bg-red-600 tw:text-white tw:shadow-sm;
+	}
+	.agc-chat-tab {
+		@apply tw:block tw:shrink-0 tw:no-underline;
+	}
+	.agc-state-internal_chat_OFF,
+	.agc-state-customer_chat_OFF,
+	.agc-state-internal_chat_ON,
+	.agc-state-customer_chat_ON,
+	.agc-state-internal_chat_ALERT,
+	.agc-state-customer_chat_ALERT {
+		@apply tw:w-[67px] tw:flex-col tw:border-slate-300 tw:bg-slate-100 tw:text-[10px] tw:leading-[12px] tw:font-bold tw:text-slate-700;
+	}
+	.agc-chat-tab:hover .agc-state {
+		@apply tw:border-sky-600;
+	}
+	.agc-state-internal_chat_ON,
+	.agc-state-customer_chat_ON,
+	.agc-state-internal_chat_ALERT,
+	.agc-state-customer_chat_ALERT {
+		@apply tw:border-red-400 tw:bg-red-50 tw:text-red-700;
+	}
+	.agc-state-internal_chat_ALERT,
+	.agc-state-customer_chat_ALERT {
+		animation: agc-blink 1s steps(2, start) infinite;
+	}
+	@keyframes agc-blink {
+		to {
+			background-color: var(--tw-color-red-600);
+			color: #fff;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.agc-state-internal_chat_ALERT,
+		.agc-state-customer_chat_ALERT {
+			@apply tw:bg-red-600 tw:text-white;
+			animation: none;
+		}
+	}
+
+	/* volume and mute controls */
+	.agc-btn-vol {
+		@apply tw:border-slate-400 tw:bg-white tw:p-0 tw:text-[9px] tw:text-slate-700;
+	}
+	.agc-btn-volup::before {
+		content: "\25B2";
+	}
+	.agc-btn-voldown::before {
+		content: "\25BC";
+	}
+	.agc-btn-vol.agc-btn-off {
+		@apply tw:border-slate-300 tw:bg-slate-200 tw:text-slate-400;
+	}
+	#VolumeControlSpan {
+		@apply tw:leading-none;
+	}
+	#VolumeDownSpan {
+		@apply tw:mt-px tw:inline-block;
+	}
+	.agc-btn-mute {
+		@apply tw:border-slate-400 tw:bg-white tw:text-slate-800;
+	}
+	.agc-btn-unmute {
+		@apply tw:border-red-700 tw:bg-red-600 tw:text-white;
+	}
+
+	/* disposition hot keys boxes */
+	#HotKeyActionBox > table,
+	#HotKeyEntriesBox > table {
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-amber-300 tw:bg-amber-50 tw:font-sans tw:text-slate-800 tw:shadow-md;
+		border-collapse: separate;
+	}
+	#HotKeyActionBox > table tr,
+	#HotKeyEntriesBox > table tr {
+		@apply tw:bg-transparent;
+	}
+	#HotKeyEntriesBox > table td {
+		@apply tw:px-2 tw:py-1 tw:align-top;
+	}
+	#HotKeyEntriesBox .skb_text {
+		@apply tw:inline-block tw:min-w-[14px] tw:rounded-sm tw:border tw:border-solid tw:border-amber-400 tw:bg-white tw:text-center tw:font-bold tw:text-amber-900;
+	}
+
+	/* side panels: calls in queue, other agents, web phone */
+	#callsinqueuedisplay {
+		@apply tw:box-border tw:border-t tw:border-solid tw:border-slate-300;
+		border-width: 1px 0 0;
+	}
+	#AgentViewSpan,
+	#webphoneSpan {
+		@apply tw:box-border tw:border-l tw:border-solid tw:border-slate-300;
+		border-width: 0 0 0 1px;
+	}
+	#callsinqueuedisplay .body_text,
+	#AgentViewSpan .body_text {
+		@apply tw:font-sans tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-600 tw:uppercase;
+	}
+	#AgentViewStatus table,
+	#callsinqueuelist table {
+		@apply tw:font-sans;
+	}
+	#AgentStatusSpan {
+		@apply tw:font-sans tw:text-[11px] tw:text-slate-700;
+	}
+
+	#callsinqueuelist td[bgcolor="#CCCCCC"] {
+		@apply tw:bg-slate-200 tw:text-slate-700;
+	}
+	#callsinqueuelist td {
+		@apply tw:py-px;
+	}
+
+	/* login screens (phone login, campaign login, re-login, login errors).
+	   The header and frame colours come from the system settings, so only the
+	   shape, the fields and the button are styled here. */
+	.agc-login {
+		@apply tw:overflow-hidden tw:rounded-lg tw:font-sans tw:shadow-lg;
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+	.agc-login td {
+		@apply tw:px-3 tw:py-1.5;
+	}
+	.agc-login input[type="text"],
+	.agc-login input[type="password"],
+	.agc-login select {
+		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-sans tw:text-[13px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+	}
+	.agc-login input[type="submit"],
+	.agc-login input[type="button"] {
+		@apply tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800 tw:focus:ring-2 tw:focus:ring-sky-400 tw:focus:outline-none;
+	}
+	.agc-login input[type="submit"]:disabled {
+		@apply tw:cursor-default tw:opacity-60;
+	}
+	.agc-login a {
+		@apply tw:font-semibold tw:text-sky-800;
+	}
+
+	/* login error screens without the framed table (campaign not allowed,
+	   no leads in the hopper, no available sessions) */
+	.agc-login-plain {
+		@apply tw:mx-auto tw:mt-12 tw:box-border tw:w-[420px] tw:max-w-full tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:p-5 tw:font-sans tw:text-[13px] tw:text-slate-800 tw:shadow-lg;
+	}
+	.agc-login-msg {
+		@apply tw:mt-0 tw:mb-4 tw:rounded tw:border tw:border-solid tw:border-red-300 tw:bg-red-50 tw:px-3 tw:py-2 tw:font-bold tw:text-red-800;
+	}
+	.agc-login-field {
+		@apply tw:mb-2 tw:flex tw:items-center tw:gap-2 tw:font-bold;
+	}
+	.agc-login-field > span:first-child {
+		@apply tw:w-[90px] tw:shrink-0 tw:text-right;
+	}
+	.agc-login-plain input[type="text"],
+	.agc-login-plain input[type="password"],
+	.agc-login-plain select {
+		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-sans tw:text-[13px] tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+	}
+	.agc-login-plain input[type="submit"] {
+		@apply tw:mt-2 tw:ml-[98px] tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+	}
+
+	.agc-login-alert {
+		@apply tw:inline-block tw:rounded tw:border tw:border-solid tw:border-red-300 tw:bg-red-50 tw:px-3 tw:py-2 tw:font-sans tw:text-[13px] tw:text-red-800;
+	}
+	.agc-login-alert:empty {
+		@apply tw:hidden;
+	}
+
+	/* callback date picker: 12 month calendar */
+	.agc-cal-grid {
+		border-spacing: 6px;
+	}
+	.agc-cal {
+		@apply tw:overflow-hidden tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:font-sans tw:shadow-sm;
+		border-collapse: separate;
+		border-spacing: 1px;
+	}
+	.agc-cal td {
+		@apply tw:h-[16px] tw:w-[20px] tw:p-0 tw:text-center tw:text-[10px] tw:leading-[16px];
+	}
+	.agc-cal .agc-cal-month {
+		@apply tw:h-[20px] tw:bg-slate-700 tw:text-[12px] tw:leading-[20px] tw:font-bold tw:text-white;
+	}
+	.agc-cal .agc-cal-dow {
+		@apply tw:font-bold tw:text-slate-500;
+	}
+	.agc-cal .agc-cal-day {
+		@apply tw:rounded-sm tw:font-semibold tw:text-slate-800;
+	}
+	.agc-cal .agc-cal-day a {
+		@apply tw:block tw:rounded-sm tw:text-sky-800 tw:no-underline;
+	}
+	.agc-cal .agc-cal-day[onclick] {
+		@apply tw:cursor-pointer;
+	}
+	.agc-cal .agc-cal-day[onclick]:hover,
+	.agc-cal .agc-cal-day a:hover {
+		@apply tw:bg-sky-600 tw:text-white;
+	}
+	.agc-cal .agc-cal-today {
+		@apply tw:bg-rose-200 tw:ring-1 tw:ring-rose-500 tw:ring-inset;
+	}
+	.agc-cal .agc-cal-past {
+		@apply tw:bg-slate-100 tw:font-normal tw:text-slate-400;
+	}
+	.agc-cal .agc-cal-holiday {
+		@apply tw:bg-amber-300;
+	}
+	.agc-cal .agc-cal-off {
+		@apply tw:font-normal tw:text-slate-400;
+	}
+
+	/* iframe pages of the agent screen (custom fields form, internal chat).
+	   Their content is written by administrators, so only the base font,
+	   the form controls and the buttons are styled. */
+	.agc-frame {
+		@apply tw:font-sans tw:text-slate-800;
+	}
+	.agc-frame input[type="text"],
+	.agc-frame input[type="password"],
+	.agc-frame select,
+	.agc-frame textarea {
+		@apply tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:font-sans tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+	}
+	.agc-frame input[readonly],
+	.agc-frame input:disabled,
+	.agc-frame textarea[readonly] {
+		@apply tw:bg-slate-100 tw:text-slate-600;
+	}
+	.agc-frame input[type="button"],
+	.agc-frame input[type="submit"],
+	.agc-frame button {
+		@apply tw:cursor-pointer tw:rounded tw:font-sans;
+	}
+	.agc-frame-chat tr[bgcolor="#E6E6E6"] {
+		@apply tw:bg-slate-100;
+	}
+	.agc-frame-chat .scrolling_transcript,
+	.agc-frame-chat .scrolling_chat_display {
+		@apply tw:rounded tw:border! tw:border-solid! tw:border-slate-300! tw:bg-white;
+	}
+	.agc-frame-chat input.green_btn,
+	.agc-frame-chat input.blue_btn,
+	.agc-frame-chat input.red_btn {
+		@apply tw:border tw:border-solid tw:px-2 tw:py-1 tw:text-[11px]! tw:font-bold tw:tracking-wide tw:text-white! tw:hover:brightness-110;
+		filter: none !important;
+	}
+	.agc-frame-chat input.green_btn {
+		@apply tw:border-emerald-700! tw:bg-emerald-600!;
+	}
+	.agc-frame-chat input.blue_btn {
+		@apply tw:border-sky-800! tw:bg-sky-700!;
+	}
+	.agc-frame-chat input.red_btn {
+		@apply tw:border-red-700! tw:bg-red-600!;
+	}
+}

@@ -28,6 +28,7 @@
 
 require("dbconnect_mysqli.php");
 require("functions.php");
+require_once("agc_ui.php");
 
 $php_script = 'vdc_chat_display.php';
 
@@ -257,6 +258,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 </script>
 
 <link rel="stylesheet" type="text/css" href="css/simpletree.css" />
+<link rel="stylesheet" type="text/css" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>" />
 
 <script language="Javascript">
 var clickMute=<?php echo $clickmute; ?>;
@@ -265,10 +267,10 @@ var campaign="<?php echo $campaign; ?>";
 var dial_method="<?php echo $dial_method; ?>";
 var email_invite_lead_id="<?php echo $email_invite_lead_id; ?>";
 // Borrowed from parent window - need these to toggle controls when agent is starting chats
-var DiaLControl_auto_HTML = "<a href=\"#\" onclick=\"AutoDial_ReSume_PauSe('VDADready','','','','','','','YES');\"><img src=\"./images/<?php echo _QXZ("vdc_LB_paused.gif") ?>\" border=\"0\" alt=\"You are paused\" /></a>";
-var DiaLControl_auto_HTML_OFF = "<img src=\"./images/<?php echo _QXZ("vdc_LB_blank_OFF.gif") ?>\" border=\"0\" alt=\"pause button disabled\" />";
-var DiaLControl_inbound_manual_HTML = "<a href=\"#\" onclick=\"AutoDial_ReSume_PauSe('VDADready','','','','','','','YES');\"><img src=\"./images/<?php echo _QXZ("vdc_LB_paused.gif"); ?>\" border=\"0\" alt=\"You are paused\" /></a><br /><a href=\"#\" onclick=\"ManualDialNext('','','','','','0','','','YES');\"><img src=\"./images/<?php echo _QXZ("vdc_LB_dialnextnumber.gif"); ?>\" border=\"0\" alt=\"Dial Next Number\" /></a>";
-var DiaLControl_inbound_manual_HTML_OFF = "<img src=\"./images/<?php echo _QXZ("vdc_LB_blank_OFF.gif"); ?>\" border=\"0\" alt=\"pause button disabled\" /><br /><img src=\"./images/<?php echo _QXZ("vdc_LB_dialnextnumber_OFF.gif"); ?>\" border=\"0\" alt=\"Dial Next Number\" />";
+var DiaLControl_auto_HTML = "<a href=\"#\" onclick=\"AutoDial_ReSume_PauSe('VDADready','','','','','','','YES');\"><?php echo agc_btn("vdc_LB_paused.gif","You are paused"); ?></a>";
+var DiaLControl_auto_HTML_OFF = "<?php echo agc_btn("vdc_LB_blank_OFF.gif","pause button disabled"); ?>";
+var DiaLControl_inbound_manual_HTML = "<a href=\"#\" onclick=\"AutoDial_ReSume_PauSe('VDADready','','','','','','','YES');\"><?php echo agc_btn("vdc_LB_paused.gif","You are paused"); ?></a><br /><a href=\"#\" onclick=\"ManualDialNext('','','','','','0','','','YES');\"><?php echo agc_btn("vdc_LB_dialnextnumber.gif","Dial Next Number"); ?></a>";
+var DiaLControl_inbound_manual_HTML_OFF = "<?php echo agc_btn("vdc_LB_blank_OFF.gif","pause button disabled"); ?><br /><?php echo agc_btn("vdc_LB_dialnextnumber_OFF.gif","Dial Next Number"); ?>";
 
 // Show parent alert
 	function chat_alert_box(temp_message)
@@ -889,7 +891,7 @@ if($child_window) {
 	$inchat_html.="<BR><BR><input type='button' class='red_btn' name='close_window_btn' id='close_window_btn' value=\""._QXZ("CLOSE WINDOW")."\" onClick='LeaveChat(\"close_window\")'>";
 }
 ?>
-<body onLoad="<?php echo $autojoin_js_fx; ?>" onUnload="javascript:clearInterval(rInt); LeaveChat();">
+<body class="agc-frame agc-frame-chat" onLoad="<?php echo $autojoin_js_fx; ?>" onUnload="javascript:clearInterval(rInt); LeaveChat();">
 <?php 
 echo "<!-- ";
 if ($DB)

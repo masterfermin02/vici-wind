@@ -1,0 +1,13 @@
+{
+  "name": "vicidial-wind",
+  "private": true,
+  "description": "Tailwind CSS build for the VICIdial agent screen (www/agc)",
+  "scripts": {
+    "build:css": "tailwindcss -i www/agc/css/tailwind.src.css -o www/agc/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i www/agc/css/tailwind.src.css -o www/agc/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

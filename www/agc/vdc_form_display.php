@@ -979,6 +979,7 @@ if ($SUBMIT_only < 1)
 	echo "<script language=\"JavaScript\" src=\"calendar_db.js\"></script>\n";
 	echo "	<link rel=\"stylesheet\" href=\"calendar.css\">\n";
 	echo "	<link rel=\"stylesheet\" href=\"./css/vicidial_stylesheet.css\">\n";
+	echo "	<link rel=\"stylesheet\" href=\"./css/tailwind.css?v=".@filemtime('css/tailwind.css')."\">\n";
 	echo "	<script language=\"Javascript\">\n";
 	echo "  var orig_URL = '$vdcURL';\n";
 	echo "	var ajax_timeout=0;\n";
@@ -1228,7 +1229,7 @@ if ($SUBMIT_only < 1)
 	echo "	</script>\n";
 	echo "	<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=utf-8\">\n";
 	echo "</head>\n";
-	echo "<BODY BGCOLOR=\"#" . $bgcolor . "\" marginheight=0 marginwidth=0 leftmargin=0 topmargin=0 onload=\"parent.document.getElementById('FORM_LOADED').value='1';\">";
+	echo "<BODY class=\"agc-frame agc-frame-form\" BGCOLOR=\"#" . $bgcolor . "\" marginheight=0 marginwidth=0 leftmargin=0 topmargin=0 onload=\"parent.document.getElementById('FORM_LOADED').value='1';\">";
 	echo "\n";
 	echo "<form action=./vdc_form_display.php method=POST name=form_custom_fields id=form_custom_fields>\n";
 	echo "<input type=hidden name=lead_id id=lead_id value=\"$lead_id\">\n";
