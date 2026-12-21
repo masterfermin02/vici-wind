@@ -2,3 +2,7 @@ node_modules/
 .playwright-mcp/
 .DS_Store
 *.log
+# runtime logs written by the agent screen
+www/agc/vicidial_auth_entries.txt
+www/agc/project_auth_entries.txt
+www/agc/vicidial_debug.txt

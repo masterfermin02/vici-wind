@@ -441,6 +441,29 @@
 		@apply tw:mt-2 tw:ml-[98px] tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
 	}
 
+	/* two-factor authentication screens (method chooser, code entry, messages) */
+	.agc-2fa-icon {
+		@apply tw:mt-8 tw:align-middle;
+	}
+	.agc-2fa-title {
+		@apply tw:align-middle tw:font-sans tw:text-[18px] tw:text-slate-800;
+	}
+	.agc-2fa {
+		@apply tw:font-sans tw:text-[13px] tw:leading-snug tw:text-slate-800;
+	}
+	.agc-2fa td {
+		@apply tw:px-3 tw:py-2;
+	}
+	.agc-2fa input[type="text"] {
+		@apply tw:box-border tw:rounded tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:font-mono tw:text-[14px] tw:tracking-widest tw:text-slate-900 tw:focus:border-sky-600 tw:focus:ring-2 tw:focus:ring-sky-300 tw:focus:outline-none;
+	}
+	.agc-2fa button {
+		@apply tw:cursor-pointer tw:rounded tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1 tw:font-sans tw:text-[12px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+	}
+	.agc-2fa-msg {
+		@apply tw:mx-auto tw:my-4 tw:box-border tw:w-fit tw:max-w-[640px] tw:rounded tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-4 tw:py-2 tw:font-sans tw:text-[14px] tw:text-slate-800;
+	}
+
 	.agc-login-alert {
 		@apply tw:inline-block tw:rounded tw:border tw:border-solid tw:border-red-300 tw:bg-red-50 tw:px-3 tw:py-2 tw:font-sans tw:text-[13px] tw:text-red-800;
 	}
@@ -514,6 +537,26 @@
 	.agc-frame button {
 		@apply tw:cursor-pointer tw:rounded tw:font-sans;
 	}
+	/* inbound email frame: received message on top, reply form below */
+	.agc-frame-email table[bgcolor="#CCCCCC"] {
+		@apply tw:rounded tw:bg-slate-300;
+	}
+	.agc-frame-email td {
+		@apply tw:px-2 tw:py-1 tw:text-[13px];
+	}
+	.agc-frame-email td[align="right"] {
+		@apply tw:bg-slate-50 tw:font-semibold tw:text-slate-600;
+	}
+	.agc-frame-email pre {
+		@apply tw:m-0 tw:font-sans;
+	}
+	.agc-frame-email textarea {
+		@apply tw:box-border tw:w-full tw:p-1 tw:text-[13px];
+	}
+	.agc-frame-email input[type="button"],
+	.agc-frame-email input[type="submit"] {
+		@apply tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-3 tw:py-1 tw:text-[11px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+	}
 	.agc-frame-chat tr[bgcolor="#E6E6E6"] {
 		@apply tw:bg-slate-100;
 	}
@@ -524,8 +567,14 @@
 	.agc-frame-chat input.green_btn,
 	.agc-frame-chat input.blue_btn,
 	.agc-frame-chat input.red_btn {
-		@apply tw:border tw:border-solid tw:px-2 tw:py-1 tw:text-[11px]! tw:font-bold tw:tracking-wide tw:text-white! tw:hover:brightness-110;
+		@apply tw:border tw:border-solid tw:px-2 tw:py-1 tw:text-[11px]! tw:font-bold tw:text-white! tw:hover:brightness-110;
 		filter: none !important;
+	}
+	/* buttons with a fixed inline width keep all of it for the label */
+	.agc-frame-chat input.green_btn[style*="width"],
+	.agc-frame-chat input.blue_btn[style*="width"],
+	.agc-frame-chat input.red_btn[style*="width"] {
+		@apply tw:px-0;
 	}
 	.agc-frame-chat input.green_btn {
 		@apply tw:border-emerald-700! tw:bg-emerald-600!;

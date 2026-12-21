@@ -1202,18 +1202,18 @@ if (preg_match('/--A--TABLEper_call_notes--B--/i',$script_text))
 			{$NOTESout .= _QXZ("CALL LOG FOR THIS LEAD:")."<br>\n";}
 		$NOTESout .= "<TABLE CELLPADDING=0 CELLSPACING=1 BORDER=0>";
 		$NOTESout .= "<TR>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:10px;font-family:sans-serif;\"><B> &nbsp; # &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("DATE/TIME")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("AGENT")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("LENGTH")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("STATUS")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("PHONE")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("CAMPAIGN")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("IN/OUT")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("ALT")." &nbsp; </font></TD>";
-		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("HANGUP")." &nbsp; </font></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:10px;font-family:sans-serif;\"><B> &nbsp; # &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("DATE/TIME")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("AGENT")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("LENGTH")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("STATUS")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("PHONE")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("CAMPAIGN")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("IN/OUT")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("ALT")." &nbsp; </B></span></TD>";
+		$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\"><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("HANGUP")." &nbsp; </B></span></TD>";
 	#	$NOTESout .= "</TR><TR>";
-	#	$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\" COLSPAN=9><font style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("FULL NAME")." &nbsp; </font></TD>";
+	#	$NOTESout .= "<TD BGCOLOR=\"#CCCCCC\" COLSPAN=9><span style=\"font-size:11px;font-family:sans-serif;\"><B> &nbsp; "._QXZ("FULL NAME")." &nbsp; </B></span></TD>";
 		$NOTESout .= "</TR>";
 
 
@@ -1358,19 +1358,19 @@ if (preg_match('/--A--TABLEper_call_notes--B--/i',$script_text))
 
 			$u++;
 			$NOTESout .= "<tr $bgcolor>";
-			$NOTESout .= "<td><font size=1>$u</td>";
-			$NOTESout .= "<td align=right><font size=2>$ALLcall_date[$i]</td>";
-			$NOTESout .= "<td align=right><font size=2> $ALLuser[$i]</td>\n";
-			$NOTESout .= "<td align=right><font size=2> $ALLlength_in_sec[$i]</td>\n";
-			$NOTESout .= "<td align=right><font size=2> $ALLstatus[$i]</td>\n";
-			$NOTESout .= "<td align=right><font size=2> $ALLphone_code[$i] $phone_number_display </td>\n";
-			$NOTESout .= "<td align=right><font size=2> $ALLcampaign_id[$i] </td>\n";
-			$NOTESout .= "<td align=right><font size=2> "._QXZ("$ALLin_out[$i]")." </td>\n";
-			$NOTESout .= "<td align=right><font size=2> "._QXZ("$ALLalt_dial[$i]")." </td>\n";
-			$NOTESout .= "<td align=right><font size=2> "._QXZ("$ALLhangup_reason[$i]")." </td>\n";
+			$NOTESout .= "<td><span style=\"font-size:x-small\">$u</span></td>";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\">$ALLcall_date[$i]</span></td>";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> $ALLuser[$i]</span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> $ALLlength_in_sec[$i]</span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> $ALLstatus[$i]</span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> $ALLphone_code[$i] $phone_number_display </span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> $ALLcampaign_id[$i] </span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> "._QXZ("$ALLin_out[$i]")." </span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> "._QXZ("$ALLalt_dial[$i]")." </span></td>\n";
+			$NOTESout .= "<td align=right><span style=\"font-size:small\"> "._QXZ("$ALLhangup_reason[$i]")." </span></td>\n";
 			$NOTESout .= "</TR><TR>";
 			$NOTESout .= "<td></td>";
-			$NOTESout .= "<TD $bgcolor COLSPAN=9 align=left><font style=\"font-size:11px;font-family:sans-serif;\"> $Allcall_notes[$i] </font></TD>";
+			$NOTESout .= "<TD $bgcolor COLSPAN=9 align=left><span style=\"font-size:11px;font-family:sans-serif;\"> $Allcall_notes[$i] </span></TD>";
 			$NOTESout .= "</tr>\n";
 			}
 
@@ -1402,7 +1402,7 @@ if ( (preg_match('/--A--EMAILinbound_message--B--/i',$script_text)) and (strlen(
 		$EMAILout .= "<tr><td align=right bgcolor=white width=150>"._QXZ("Subject").": </td><td align=left bgcolor=white>$Esubject</td></tr>";
 		$EMAILout .= "<tr><td align=right bgcolor=white width=150>"._QXZ("To").": </td><td align=left bgcolor=white>$Eemail_to</td></tr>";
 		$EMAILout .= "<tr><td align=right bgcolor=white width=150>"._QXZ("From").": </td><td align=left bgcolor=white>$Eemail_from_name &lt;$Eemail_from&gt;</td></tr>";
-		$EMAILout .= "<tr><td align=left colspan=2 bgcolor=white><font face='courier'>$Emessage</font></td></tr>";
+		$EMAILout .= "<tr><td align=left colspan=2 bgcolor=white><span style='font-family:courier'>$Emessage</span></td></tr>";
 
 		$att_stmt="SELECT * from inbound_email_attachments where email_row_id='$email_row_id'";
 		$att_rslt=mysql_to_mysqli($att_stmt, $link);

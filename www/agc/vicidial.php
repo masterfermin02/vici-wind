@@ -1918,7 +1918,7 @@ else
 				{
 				$subhead_font = "style=\"font-family:HELVETICA;font-size:14;color:BLACK;font-weight:bold;\"";
 
-				echo "<img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" SIZE=4><B> "._QXZ("Two-Factor-Authentication")."</B></FONT><BR><CENTER>\n";
+				echo "<img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42 class=\"agc-2fa-icon\"> <b class=\"agc-2fa-title\"> "._QXZ("Two-Factor-Authentication")."</b><BR><CENTER>\n";
 
 				if ( ($SStwo_factor_auth_hours < 1) or ($SStwo_factor_container == '') or ($SStwo_factor_container == '---DISABLED---') )
 					{
@@ -2085,7 +2085,7 @@ else
 				if ( ($stage=='SUBMIT') or ($stage==_QXZ("SUBMIT")) )
 					{
 					$auth_fail=0;
-					echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>";
+					echo "<div class=\"agc-2fa-msg\">";
 					if (strlen($rank) < 2)
 						{
 						echo _QXZ("Please go back and enter a valid authorization code")." |1|" . strlen($rank) . "|";   $auth_fail++;
@@ -2112,7 +2112,7 @@ else
 								if ($DB) {echo "|$stmt|\n";}
 								$rslt=mysql_to_mysqli($stmt, $link);
 
-								echo _QXZ("Authorization code accepted, you may now continue")."<br><br>\n";
+								echo _QXZ("Authorization code accepted, you may now continue")."</div>\n";
 
 								echo "<title>"._QXZ("Agent web client: 2FA Auth")."</title>\n";
 								echo "</head>\n";
@@ -2178,7 +2178,7 @@ else
 							$rslt=mysql_to_mysqli($stmt, $link);
 							}
 						}
-					echo "<br></FONT>\n";
+					echo "</div>\n";
 					exit;
 					}
 
@@ -2232,7 +2232,7 @@ else
 							{
 							$stmt = "INSERT INTO vicidial_agent_function_log set agent_log_id='0',user='$VD_login',function='2FA_send',event_time=NOW(),campaign_id='-ADMIN-',user_group='$LOGuser_group',lead_id='0',uniqueid='SUCCESS',caller_code='$ip',stage='$stage',comments='EMAIL: $LOGemail';";
 
-							echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREemail<br></FONT>\n";
+							echo "<div class=\"agc-2fa-msg\">"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREemail</div>\n";
 							}
 						else
 							{
@@ -2266,7 +2266,7 @@ else
 						if ($DB) {echo "|$stmt|\n";}
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number<br></FONT>\n";
+						echo "<div class=\"agc-2fa-msg\">"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number</div>\n";
 						}
 
 					### Send auth code by SMS
@@ -2323,7 +2323,7 @@ else
 						if ($DB) {echo "|$stmt|\n";}
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number<br></FONT>\n";
+						echo "<div class=\"agc-2fa-msg\">"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number</div>\n";
 						}
 
 					echo "<title>"._QXZ("Agent web client: 2FA Auth")."</title>\n";
@@ -2355,7 +2355,7 @@ else
 
 					echo "<center>\n";
 					echo "<TABLE WIDTH=800><TR><TD>\n";
-					echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+					echo "<div class=\"agc-2fa\">";
 
 					echo "<br><form action=$PHP_SELF method=POST name=userform id=userform>\n";
 					echo "<input type=hidden name=ADD value=99999701>\n";
@@ -2385,7 +2385,7 @@ else
 
 
 					echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><button style='background-color:#$SSbutton_color' onclick=\"code_2FA();\">"._QXZ("SUBMIT")."</button></td></tr>\n";
-					echo "</TABLE></center></form>\n";
+					echo "</TABLE></center></form></div></TD></TR></TABLE></center>\n";
 					exit;
 					}
 				##### END send out AUTH CODE and show auth-code entry page #####
@@ -2413,7 +2413,7 @@ else
 
 						echo "<center>\n";
 						echo "<TABLE WIDTH=800><TR><TD>\n";
-						echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+						echo "<div class=\"agc-2fa\">";
 
 						echo "<br><form action=$PHP_SELF method=POST name=userform id=userform>\n";
 						echo "<input type=hidden name=ADD value=99999701>\n";
@@ -2476,7 +2476,7 @@ else
 						echo "</td></tr>\n";
 
 						#echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
-						echo "</TABLE></center></form>\n";
+						echo "</TABLE></center></form></div></TD></TR></TABLE></center>\n";
 						exit;
 						}
 					}
@@ -2636,9 +2636,9 @@ else
 				echo "</tr>\n";
 				echo "<tr><td colspan=2 align=\"center\"><span class=\"sk_text\"><BR>"._QXZ("Note: Passwords may be up to 100 characters in length, and you may only use letters and numbers in your password").". <BR> &nbsp; </span></td></tr>";
 				echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("New Password").": </span> </td>";
-				echo "<td align=\"left\"><input type=\"password\" name=\"new_pass1\" id=\"new_pass1\" size=\"60\" maxlength=\"100\" onkeyup=\"return pwdChanged('new_pass1','pass_length1');\" /> &nbsp; <font size=1 face=\"Arial,Helvetica\"><span id=\"pass_length1\"></font></td></tr>\n";
+				echo "<td align=\"left\"><input type=\"password\" name=\"new_pass1\" id=\"new_pass1\" size=\"60\" maxlength=\"100\" onkeyup=\"return pwdChanged('new_pass1','pass_length1');\" /> &nbsp; <span style=\"font-size:x-small;font-family:Arial,Helvetica\"><span id=\"pass_length1\"></span></span></td></tr>\n";
 				echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("Confirm New Password").":  </span> </td>";
-				echo "<td align=\"left\"><input type=\"password\" name=\"new_pass2\" id=\"new_pass2\" size=\"60\" maxlength=\"100\" onkeyup=\"return pwdChanged('new_pass2','pass_length2');\" /> &nbsp; <font size=1 face=\"Arial,Helvetica\"><span id=\"pass_length2\"></font></td></tr>\n";
+				echo "<td align=\"left\"><input type=\"password\" name=\"new_pass2\" id=\"new_pass2\" size=\"60\" maxlength=\"100\" onkeyup=\"return pwdChanged('new_pass2','pass_length2');\" /> &nbsp; <span style=\"font-size:x-small;font-family:Arial,Helvetica\"><span id=\"pass_length2\"></span></span></td></tr>\n";
 				if ($login_submit_once > 0)
 					{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
 				else
@@ -4508,7 +4508,7 @@ else
 		echo "<td align=\"left\" valign=\"bottom\" bgcolor=\"#$SSmenu_background\" width=\"170\"><img src=\"$selected_logo\" border=\"0\" height=\"45\" width=\"170\" alt=\"Agent Screen\" /></td>";
 		echo "<td align=\"center\" valign=\"middle\" bgcolor=\"#$SSmenu_background\"> <span class=\"sh_text_white\">"._QXZ("Login Error")."</span></td>";
 		echo "</tr>\n";
-		echo "<tr><td align=\"center\" colspan=\"2\"><font size=\"1\"> &nbsp; <br /><font size=\"3\">"._QXZ("Sorry, your phone login and password are not active in this system, please try again:")." <br /> &nbsp;</font></td></tr>\n";
+		echo "<tr><td align=\"center\" colspan=\"2\"><span style=\"font-size:x-small\"> &nbsp; <br /><span style=\"font-size:medium\">"._QXZ("Sorry, your phone login and password are not active in this system, please try again:")." <br /> &nbsp;</span></span></td></tr>\n";
 		echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("Phone Login:")."</span> </td>";
 		echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"20\" maxlength=\"20\" value=\"$phone_login\"></td></tr>\n";
 		echo "<tr><td align=\"right\"><span class=\"skb_text\">"._QXZ("Phone Password:")."</span>  </td>";
@@ -17392,7 +17392,7 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 				var mgrapr_ct=0;
 				document.vicidial_form.PauseCodeSelection.value = '';		
 				var VD_pause_codes_ct_half = parseInt(VD_pause_codes_ct / 2);
-                PauseCode_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td colspan=\"2\"><font class=sh_text'> <?php echo _QXZ("PAUSE CODE"); ?></font></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"PauseCodeSelectA\">";
+                PauseCode_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td colspan=\"2\"> <?php echo _QXZ("PAUSE CODE"); ?></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"PauseCodeSelectA\">";
 				var loop_ct = 0;
 				while (loop_ct < VD_pause_codes_ct)
 					{
@@ -17409,15 +17409,15 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 						}
 					loop_ct++;
 					if (loop_ct == VD_pause_codes_ct_half) 
-                        {PauseCode_HTML = PauseCode_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><font class=\"log_text\"><span id=PauseCodeSelectB>";}
+                        {PauseCode_HTML = PauseCode_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=PauseCodeSelectB>";}
 					}
 
 				if (agent_pause_codes_active=='FORCE')
 					{var Go_BacK_LinK = '';}
 				else
-                    {var Go_BacK_LinK = "<font size=\"3\" face=\"Arial, Helvetica, sans-serif\" style=\"BACKGROUND-COLOR: #FFFFCC\"><b><a href=\"#\" onclick=\"PauseCodeSelect_submit('','YES');return false;\"><?php echo _QXZ("Go Back"); ?></a>";}
+                    {var Go_BacK_LinK = "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"PauseCodeSelect_submit('','YES');return false;\"><?php echo _QXZ("Go Back"); ?></a></b></span>";}
 
-                PauseCode_HTML = PauseCode_HTML + "</span></font></td></tr></table><br /><br />" + Go_BacK_LinK;
+                PauseCode_HTML = PauseCode_HTML + "</span></span></td></tr></table><br /><br />" + Go_BacK_LinK;
 				document.getElementById("PauseCodeSelectContent").innerHTML = PauseCode_HTML;
 
 				agent_events('pause_code_open', '', aec);   aec++;
@@ -17501,7 +17501,7 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 		showDiv('PresetsSelectBox');
 		Presets_HTML = '';
 		document.vicidial_form.PresetSelection.value = '';		
-        Presets_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"400px\"><tr><td bgcolor=\"#CCCCFF\" height=<?php echo $HTheight ?> width=\"400px\" valign=\"bottom\"><font class=\"log_text\">";
+        Presets_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"400px\"><tr><td bgcolor=\"#CCCCFF\" height=<?php echo $HTheight ?> width=\"400px\" valign=\"bottom\"><span class=\"log_text\">";
 		var loop_ct = 0;
 		while (loop_ct < VD_preset_names_ct)
 			{
@@ -17548,7 +17548,7 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
             Presets_HTML = Presets_HTML + "</a></b></span><br />";
 			}
 
-        Presets_HTML = Presets_HTML + "</td></tr></table><br /><br /><table cellpadding=\"0\" cellspacing=\"0\"><tr><td width=\"330px\" align=\"left\"><span style=\"BACKGROUND-COLOR: #CCCCFF;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"hideDiv('PresetsSelectBox');return false;\"><?php echo _QXZ("Close"); ?> [X]</a></b></span></td></tr></table>";
+        Presets_HTML = Presets_HTML + "</span></td></tr></table><br /><br /><table cellpadding=\"0\" cellspacing=\"0\"><tr><td width=\"330px\" align=\"left\"><span style=\"BACKGROUND-COLOR: #CCCCFF;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"hideDiv('PresetsSelectBox');return false;\"><?php echo _QXZ("Close"); ?> [X]</a></b></span></td></tr></table>";
 		document.getElementById("PresetsSelectBoxContent").innerHTML = Presets_HTML;
 		}
 
@@ -17729,12 +17729,12 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
             GroupAlias_HTML = GroupAlias_HTML + "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:small;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"GroupAliasSelect_submit('" + VARgroup_alias_ids[loop_ct] + "','" + VARcaller_id_numbers[loop_ct] + "','1');return false;\">" + VARgroup_alias_ids[loop_ct] + " - " + VARgroup_alias_names[loop_ct] + " - " + VARcaller_id_numbers[loop_ct] + "</a></b></span><br /><br />";
 			loop_ct++;
 			if (loop_ct == VD_group_aliases_ct_half) 
-                {GroupAlias_HTML = GroupAlias_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><font class=\"log_text\"><span id=GroupAliasSelectB>";}
+                {GroupAlias_HTML = GroupAlias_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=GroupAliasSelectB>";}
 			}
 
-        var Go_BacK_LinK = "<font size=\"3\" face=\"Arial, Helvetica, sans-serif\" style=\"BACKGROUND-COLOR: #FFFFCC\"><b><a href=\"#\" onclick=\"GroupAliasSelect_submit('','','0');return false;\"><?php echo _QXZ("Go Back"); ?></a>";
+        var Go_BacK_LinK = "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"GroupAliasSelect_submit('','','0');return false;\"><?php echo _QXZ("Go Back"); ?></a></b></span>";
 
-        GroupAlias_HTML = GroupAlias_HTML + "</span></font></td></tr></table><br /><br />" + Go_BacK_LinK;
+        GroupAlias_HTML = GroupAlias_HTML + "</span></span></td></tr></table><br /><br />" + Go_BacK_LinK;
 		document.getElementById("GroupAliasSelectContent").innerHTML = GroupAlias_HTML;
 		if (focus_blur_enabled==1)
 			{
@@ -17762,12 +17762,12 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
             DiaLInGrouP_HTML = DiaLInGrouP_HTML + "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:small;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"DiaLInGrouPSelect_submit('" + VARdialingroups[loop_ct] + "','1');return false;\">" + VARdialingroups[loop_ct] + "</a></b></span><br /><br />";
 			loop_ct++;
 			if (loop_ct == VD_dial_ingroups_ct_half) 
-                {DiaLInGrouP_HTML = DiaLInGrouP_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><font class=\"log_text\"><span id=DiaLInGrouPSelectB>";}
+                {DiaLInGrouP_HTML = DiaLInGrouP_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=DiaLInGrouPSelectB>";}
 			}
 
-        var Go_BacK_LinK = "<font size=\"3\" face=\"Arial, Helvetica, sans-serif\" style=\"BACKGROUND-COLOR: #FFFFCC\"><b><a href=\"#\" onclick=\"DiaLInGrouPSelect_submit('');return false;\"><?php echo _QXZ("Go Back"); ?></a>";
+        var Go_BacK_LinK = "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"DiaLInGrouPSelect_submit('');return false;\"><?php echo _QXZ("Go Back"); ?></a></b></span>";
 
-        DiaLInGrouP_HTML = DiaLInGrouP_HTML + "</span></font></td></tr></table><br /><br />" + Go_BacK_LinK;
+        DiaLInGrouP_HTML = DiaLInGrouP_HTML + "</span></span></td></tr></table><br /><br />" + Go_BacK_LinK;
 		document.getElementById("DiaLInGrouPSelectContent").innerHTML = DiaLInGrouP_HTML;
 		if (focus_blur_enabled==1)
 			{
@@ -19085,14 +19085,14 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 		HidEGenDerPulldown();
 		if ( (VU_agent_choose_ingroups == '1') && (manager_ingroups_set < 1) )
 			{
-            var live_CSC_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td><span class='sd_text'><?php echo _QXZ("GROUPS NOT SELECTED"); ?></span></td><td><span class='sd_text'><?php echo _QXZ("SELECTED GROUPS"); ?></span></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><font class=\"log_text\"><span id=CloserSelectAdd> &nbsp; <a href=\"#\" onclick=\"CloserSelect_change('-----ADD-ALL-----','ADD');return false;\"><b>--- <?php echo _QXZ("ADD ALL"); ?> ---</b><br />";
+            var live_CSC_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td><span class='sd_text'><?php echo _QXZ("GROUPS NOT SELECTED"); ?></span></td><td><span class='sd_text'><?php echo _QXZ("SELECTED GROUPS"); ?></span></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=CloserSelectAdd> &nbsp; <a href=\"#\" onclick=\"CloserSelect_change('-----ADD-ALL-----','ADD');return false;\"><b>--- <?php echo _QXZ("ADD ALL"); ?> ---</b><br />";
 			var loop_ct = 0;
 			while (loop_ct < INgroupCOUNT)
 				{
                 live_CSC_HTML = live_CSC_HTML + "<a href=\"#\" onclick=\"CloserSelect_change('" + VARingroups[loop_ct] + "','ADD');return false;\">" + VARingroups[loop_ct] + "<br />";
 				loop_ct++;
 				}
-            live_CSC_HTML = live_CSC_HTML + "</span></font></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=CloserSelectDelete></span></span></td></tr></table>";
+            live_CSC_HTML = live_CSC_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=CloserSelectDelete></span></span></td></tr></table>";
 
 			document.vicidial_form.CloserSelectList.value = '';
 			document.getElementById("CloserSelectContent").innerHTML = live_CSC_HTML;
@@ -19301,14 +19301,14 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 			HidEGenDerPulldown();
 			if (agent_choose_territories > 0)
 				{
-                var live_TERR_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td><span class='sd_text'><?php echo _QXZ("TERRITORIES NOT SELECTED"); ?></span></td><td><span class='sd_text'><?php echo _QXZ("SELECTED TERRITORIES"); ?></span></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><font class=\"log_text\"><span id=TerritorySelectAdd> &nbsp; <a href=\"#\" onclick=\"TerritorySelect_change('-----ADD-ALL-----','ADD');return false;\"><b>--- <?php echo _QXZ("ADD ALL"); ?> ---</b><br />";
+                var live_TERR_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td><span class='sd_text'><?php echo _QXZ("TERRITORIES NOT SELECTED"); ?></span></td><td><span class='sd_text'><?php echo _QXZ("SELECTED TERRITORIES"); ?></span></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=TerritorySelectAdd> &nbsp; <a href=\"#\" onclick=\"TerritorySelect_change('-----ADD-ALL-----','ADD');return false;\"><b>--- <?php echo _QXZ("ADD ALL"); ?> ---</b><br />";
 				var loop_ct = 0;
 				while (loop_ct < territoryCOUNT)
 					{
                     live_TERR_HTML = live_TERR_HTML + "<a href=\"#\" onclick=\"TerritorySelect_change('" + VARterritories[loop_ct] + "','ADD');return false;\">" + VARterritories[loop_ct] + "<br />";
 					loop_ct++;
 					}
-                live_TERR_HTML = live_TERR_HTML + "</span></font></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=TerritorySelectDelete></span></span></td></tr></table>";
+                live_TERR_HTML = live_TERR_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=TerritorySelectDelete></span></span></td></tr></table>";
 
 				document.vicidial_form.TerritorySelectList.value = '';
 				document.getElementById("TerritorySelectContent").innerHTML = live_TERR_HTML;
@@ -19548,18 +19548,18 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 		check_for_conf_calls(session_id, '0');
 
 		if (MD_channel_look==1)
-			{alert("<?php echo _QXZ("You cannot log out during a Dial attempt. Wait 50 seconds for the dial to fail out if it is not answered"); ?>");}
+			{alert_box("<?php echo _QXZ("You cannot log out during a Dial attempt. Wait 50 seconds for the dial to fail out if it is not answered"); ?>");}
 		else
 			{
 			if ( (VD_live_customer_call==1) || (MD_channel_look==1) )
 				{
-				alert("<?php echo _QXZ("STILL A LIVE CALL! Hang it up then you can log out."); ?>\n" + VD_live_customer_call);
+				alert_box("<?php echo _QXZ("STILL A LIVE CALL! Hang it up then you can log out."); ?><br />" + VD_live_customer_call);
 				}
 			else
 				{
 				if (alt_dial_status_display==1)
 					{
-					alert("<?php echo _QXZ("You are in ALT dial mode, you must finish the lead before logging out."); ?>\n" + reselect_alt_dial);
+					alert_box("<?php echo _QXZ("You are in ALT dial mode, you must finish the lead before logging out."); ?><br />" + reselect_alt_dial);
 					}
 				else
 					{
@@ -24517,11 +24517,11 @@ $zi=2;
 <span style="position:absolute;left:0px;top:<?php echo $DBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="debugbottomspan"></span>
 
 <span style="position:absolute;left:300px;top:<?php echo $MBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="DiaLlOgButtonspan">
-<span id="ManuaLDiaLButtons"><font class="body_text"><span id="MDstatusSpan"><a href="#" onclick="NeWManuaLDiaLCalL('NO','','','','','YES','YES');return false;"><?php echo _QXZ("MANUAL DIAL"); ?></a></span>&nbsp; &nbsp; 
+<span id="ManuaLDiaLButtons"><span class="body_text"><span id="MDstatusSpan"><a href="#" onclick="NeWManuaLDiaLCalL('NO','','','','','YES','YES');return false;"><?php echo _QXZ("MANUAL DIAL"); ?></a></span>&nbsp; &nbsp; 
 <?php if ( ($agentcall_manual == '1') and (!preg_match("/ONLY/",$manual_dial_lead_id)) ) { ?>
 <a href="#" onclick="NeWManuaLDiaLCalL('FAST','','','','','YES','YES');return false;"><?php echo _QXZ("FAST DIAL"); ?></a>
 <?php } ?>
-</span>&nbsp; &nbsp; </font>
+</span></span><span class="body_text">&nbsp; &nbsp; </span>
 <span id="CallLogButtons"><span class="body_text"><span id="CallLogLinkSpan"><a href="#" onclick="VieWCalLLoG();return false;"><?php echo _QXZ("VIEW CALL LOG"); ?></a></span><br /></span></span>
 </span>
 
@@ -24570,10 +24570,10 @@ if ( ($SSwebrtc_ping_url != '') and ($disable_ping_widget < 1) )
 
 <span style="position:absolute;left:<?php echo $SCwidth ?>px;top:<?php echo $SCheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="SecondSspan"><span class="body_text"> <?php echo _QXZ("seconds:"); ?> 
 <span id="SecondSDISP"> &nbsp; &nbsp; </span></span>
-</font></span>
+</span>
 
 <span style="position:absolute;left:5px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="VolumeControlSpan"><span id="VolumeUpSpan"><?php echo agc_btn("vdc_volume_up_off.gif"); ?></span><br /><span id="VolumeDownSpan"><?php echo agc_btn("vdc_volume_down_off.gif"); ?></span>
-</font></span>
+</span>
 
 <span style="position:absolute;left:35px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentStatusSpan"><span class="body_text">
 <?php echo _QXZ("Your Status:"); ?> <span id="AgentStatusStatus"></span> <br /><?php echo _QXZ("Calls Dialing:"); ?> <span id="AgentStatusDiaLs"></span>
@@ -24594,7 +24594,7 @@ if ( ($SSwebrtc_ping_url != '') and ($disable_ping_widget < 1) )
 
 <span style="position:absolute;left:0px;top:<?php echo $CQheight ?>px;width:<?php echo $MNwidth ?>px;overflow:scroll;z-index:<?php $zi++; echo $zi ?>;background-color:<?php echo $SIDEBAR_COLOR ?>;" id="callsinqueuedisplay"><table cellpadding="0" cellspacing="0" border="0"><tr><td width="5px" rowspan="2">&nbsp;</td><td align="center"><span class="body_text"><?php echo _QXZ("Calls In Queue:"); ?> &nbsp; </span></td></tr><tr><td align="center"><span id="callsinqueuelist">&nbsp;</span></td></tr></table></span>
 
-<font class="body_small"><span style="position:absolute;left:<?php echo $CLwidth ?>px;top:<?php echo $QLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="callsinqueuelink">
+<span class="body_small"><span style="position:absolute;left:<?php echo $CLwidth ?>px;top:<?php echo $QLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="callsinqueuelink">
 <?php 
 if ($view_calls_in_queue > 0)
 	{ 
@@ -24604,7 +24604,7 @@ if ($view_calls_in_queue > 0)
 		{echo "<a href=\"#\" onclick=\"show_calls_in_queue('SHOW');\">"._QXZ("Show Calls In Queue")."</a>\n";}
 	}
 ?>
-</span></font>
+</span></span>
 
 <span style="position:absolute;left:300px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="CallbacksButtons"><span class="body_text">
 <span id="CBstatusSpan"><?php echo _QXZ("X ACTIVE CALLBACKS"); ?></span> <br />
@@ -24661,14 +24661,14 @@ if ($is_webphone=='Y')
 	}
 ?>
 
-<font class="body_small"><span style="position:absolute;left:165px;top:<?php echo $SDLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="dialableleadsspan">
+<span class="body_small"><span style="position:absolute;left:165px;top:<?php echo $SDLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="dialableleadsspan">
 <?php 
 if ($agent_display_dialable_leads > 0)
 	{ 
     echo _QXZ("Dialable Leads:")." &nbsp;\n";
 	}
 ?>
-</span></font>
+</span></span>
 
 <span style="position:absolute;left:<?php echo $MUwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteSpan"></span>
 
@@ -24711,7 +24711,7 @@ if ($agent_display_dialable_leads > 0)
 	if ($state_descriptions_banner > 0)
         {echo "<img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\" /><br />\n";}
 	?>
-    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><font class="sb_text"><div class="noscroll_form" id="FormContents"><iframe src="./vdc_form_display.php?lead_id=&list_id=&stage=WELCOME" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="vcFormIFrame" name="vcFormIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></font></td></tr></table>
+    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><div class="noscroll_form" id="FormContents"><iframe src="./vdc_form_display.php?lead_id=&list_id=&stage=WELCOME" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="vcFormIFrame" name="vcFormIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></td></tr></table>
 </span>
 
 <span style="position:absolute;left:154px;top:<?php echo $SFheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="EmailPanel">
@@ -24721,7 +24721,7 @@ if ($agent_display_dialable_leads > 0)
 	if ($state_descriptions_banner > 0)
         {echo "<img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\" /><br />\n";}
 	?>
-    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><font class="sb_text"><div class="noscroll_form" id="EmailContents"><iframe src="./vdc_email_display.php?lead_id=&list_id=&stage=WELCOME" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="vcEmailIFrame" name="vcEmailIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></font></td></tr></table>
+    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><div class="noscroll_form" id="EmailContents"><iframe src="./vdc_email_display.php?lead_id=&list_id=&stage=WELCOME" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="vcEmailIFrame" name="vcEmailIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></td></tr></table>
 </span>
 
 <span style="position:absolute;left:154px;top:<?php echo $SFheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="CustomerChatPanel">
@@ -24731,7 +24731,7 @@ if ($agent_display_dialable_leads > 0)
 	if ($state_descriptions_banner > 0)
         {echo "<img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\" /><br />\n";}
 	?>
-    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><font class="sb_text"><div class="noscroll_form" id="ChatContents"><iframe src="./vdc_chat_display.php?lead_id=&list_id=&dial_method=<?php echo $dial_method; ?>&stage=WELCOME&server_ip=<?php echo $server_ip; ?>&user=<?php echo $VD_login.$VARchatgroupsURL ?>" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="CustomerChatIFrame" name="CustomerChatIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></font></td></tr></table>
+    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><div class="noscroll_form" id="ChatContents"><iframe src="./vdc_chat_display.php?lead_id=&list_id=&dial_method=<?php echo $dial_method; ?>&stage=WELCOME&server_ip=<?php echo $server_ip; ?>&user=<?php echo $VD_login.$VARchatgroupsURL ?>" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="CustomerChatIFrame" name="CustomerChatIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></td></tr></table>
 </span>
 
 <span style="position:absolute;left:154px;top:<?php echo $SFheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="InternalChatPanel">
@@ -24741,7 +24741,7 @@ if ($agent_display_dialable_leads > 0)
 	if ($state_descriptions_banner > 0)
         {echo "<img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\" /><br />\n";}
 	?>
-    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><font class="sb_text"><div class="noscroll_form" id="InternalChatContents"><iframe src="./agc_agent_manager_chat_interface.php?action=BLANK" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="InternalChatIFrame" name="InternalChatIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></font></td></tr></table>
+    <table border="0" bgcolor="<?php echo $SCRIPT_COLOR ?>" width="<?php echo $SSwidth ?>px" height="<?php echo $SSheight ?>px"><tr><td align="left" valign="top"><div class="noscroll_form" id="InternalChatContents"><iframe src="./agc_agent_manager_chat_interface.php?action=BLANK" style="background-color:transparent;" scrolling="auto" frameborder="0" allowtransparency="true" id="InternalChatIFrame" name="InternalChatIFrame" width="<?php echo $SDwidth ?>px" height="<?php echo $SSheight ?>px" STYLE="z-index:<?php $zi++; echo $zi ?>"> </iframe></div></td></tr></table>
 </span>
 
 
@@ -24790,7 +24790,7 @@ if ($agent_display_dialable_leads > 0)
     <tr valign="top">
     <td align="left" height="30px">
 	<span class="text_input" id="TransferMaindiv">
-	<font class="body_text">
+	<span class="body_text">
     <?php echo agc_btn("vdc_XB_header.gif","Transfer - Conference",1); ?> &nbsp; &nbsp; &nbsp; &nbsp; <span id="XfeRDiaLGrouPSelecteD"></span> &nbsp; &nbsp; <span id="XfeRCID"></span><br />
 
     <table cellpadding="0" cellspacing="1" border="0">
@@ -24896,7 +24896,7 @@ if ($agent_display_dialable_leads > 0)
 
  </table>
 
-	</font>
+	</span>
 	</span>
 	</td>
     </tr></table>
@@ -24930,10 +24930,10 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:12px;z-index:<?php $zi++; echo $zi ?>;" id="NoneInSessionBox">
-    <table border="0" bgcolor="#CCFFFF" class="agc-modal agc-modal-warn" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center"> <font class="sd_text"><?php echo _QXZ("No one is in your session:"); ?> <span id="NoneInSessionID"></span><br />
+    <table border="0" bgcolor="#CCFFFF" class="agc-modal agc-modal-warn" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center"> <span class="sd_text"><?php echo _QXZ("No one is in your session:"); ?> <span id="NoneInSessionID"></span><br />
 	<a href="#" onclick="NoneInSessionOK();return false;"><?php echo _QXZ("Go Back"); ?></a>
     <br /><br />
-	<span id="NoneInSessionLink"><a href="#" onclick="NoneInSessionCalL();return false;"><?php echo _QXZ("Call Agent Again"); ?></a></font></span>
+	<span id="NoneInSessionLink"><a href="#" onclick="NoneInSessionCalL();return false;"><?php echo _QXZ("Call Agent Again"); ?></a></span></span>
     </td></tr></table>
 </span>
 
@@ -25025,7 +25025,7 @@ if ($agent_display_dialable_leads > 0)
 	?>
     <input type="hidden" name="CallBackDatESelectioN" id="CallBackDatESelectioN" />
     <input type="hidden" name="CallBackTimESelectioN" id="CallBackTimESelectioN" />
-	<span id="CallBackDatEPrinT"><font class="sh_text"><?php echo _QXZ("Select a Date Below"); ?></span> &nbsp;
+	<span id="CallBackDatEPrinT"><span class="sh_text"><?php echo _QXZ("Select a Date Below"); ?></span></span><span class="sh_text"> &nbsp;
 	<span id="CallBackTimEPrinT"></span> &nbsp; &nbsp;
 	<?php echo _QXZ("Hour:"); ?> 
     <select size="1" name="CBT_hour" id="CBT_hour">
@@ -25104,7 +25104,7 @@ if ($agent_display_dialable_leads > 0)
 		}
 	else
 		{
-		echo "<span id=\"CallBackTimezone\"><font class=\"sh_text\"></span> &nbsp;\n";
+		echo "<span id=\"CallBackTimezone\"></span> &nbsp;\n";
 		}
 	echo "<br />";
 
@@ -25121,7 +25121,7 @@ if ($agent_display_dialable_leads > 0)
 
     <a href="#" onclick="CallBackDatE_submit();return false;"><?php echo _QXZ("SUBMIT"); ?></a><br /><br />
 	<span id="CallBackDateContent"><?php echo  "$CCAL_OUT" ?></span>
-    <br /><br /> &nbsp;</font>
+    <br /><br /> &nbsp;</span>
     </td></tr></table>
 </span>
 
@@ -25185,7 +25185,6 @@ if ($agent_display_dialable_leads > 0)
 	<span id="SCForceDialSpan"> <?php echo _QXZ("Lead Info"); ?> </span>
 	<br /><br /> &nbsp;
 	<!--<a href="#" onclick="hideDiv('SCForceDialBox');return false;"><?php echo _QXZ("Close Box"); ?></a>-->
-	</font>
 	</td></tr></table>
 </span>
 
@@ -25206,7 +25205,7 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="NeWManuaLDiaLBox">
-    <table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("NEW MANUAL DIAL LEAD FOR %1s in campaign %2s:",0,'',$VD_login,$VD_campaign); ?></span><br /><br /><font class="sh_text"><?php echo _QXZ("Enter information below for the new lead you wish to call."); ?>
+    <table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("NEW MANUAL DIAL LEAD FOR %1s in campaign %2s:",0,'',$VD_login,$VD_campaign); ?></span><br /><br /><span class="sh_text"><?php echo _QXZ("Enter information below for the new lead you wish to call."); ?>
  <br />
 	<?php 
 	if (!preg_match("/X/i",$manual_dial_prefix))
@@ -25304,7 +25303,7 @@ if ($agent_display_dialable_leads > 0)
 		 &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; \n";
 		 }
 	 ?>
-	<a href="#" onclick="ManualDialHide();return false;"><?php echo _QXZ("Go Back"); ?></a></font>
+	<a href="#" onclick="ManualDialHide();return false;"><?php echo _QXZ("Go Back"); ?></a></span>
     </td></tr></table>
 </span>
 
@@ -25404,15 +25403,15 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="SearcHContactsDisplaYBox">
-	<table border="0" bgcolor="#CCFFFF" class="agc-modal agc-modal-warn" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> &nbsp; &nbsp; &nbsp; <span class="sd_text"><?php echo _QXZ("SEARCH FOR A CONTACT:"); ?></span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <font class="sh_text"><a href="#" onclick="ContactSearcHVieWClose();return false;">close [X]</a><br />
+	<table border="0" bgcolor="#CCFFFF" class="agc-modal agc-modal-warn" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> &nbsp; &nbsp; &nbsp; <span class="sd_text"><?php echo _QXZ("SEARCH FOR A CONTACT:"); ?></span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span class="sh_text"><a href="#" onclick="ContactSearcHVieWClose();return false;">close [X]</a><br />
 	<?php
 	if ($webphone_location == 'bar')
 		{echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$webphone_height."px\" /><br />\n";}
 	?>
 	<br /><br />
 	<?php echo _QXZ("Notes: when doing a search for a contact, wildcard or partial search terms are not allowed. <br />Contact search requests are all logged in the system."); ?>
-	<br /><br />
-	<center>
+	<br /><br /></span>
+	<center><span class="sh_text">
 	<table border="0">
 	<tr>
 	<td class="sh_text" align="right"> <?php echo _QXZ("Office Number:"); ?> </td><td align="left"><input type="text" size="18" maxlength="20" name="contacts_phone_number" id="contacts_phone_number"></td>
@@ -25442,7 +25441,7 @@ if ($agent_display_dialable_leads > 0)
 	<td align="center" colspan="2"><span class="sh_text"><br /> <a href="#" onclick="ContactSearchSubmit();return false;"><?php echo _QXZ("SUBMIT SEARCH"); ?></a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="#" onclick="ContactSearchReset('YES');return false;"><?php echo _QXZ("reset form"); ?></a></span></td>
 	</tr>
 	</table>
-	<br /><br /> &nbsp;</font>
+	<br /><br /> &nbsp;</span></center>
 	</td></tr></table>
 </span>
 
@@ -25458,7 +25457,7 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="SearcHForMDisplaYBox">
-	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> &nbsp; &nbsp; &nbsp; <span class="sd_text"><?php echo _QXZ("SEARCH FOR A LEAD:"); ?></span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <font class="sh_text"><a href="#" onclick="LeaDSearcHVieWClose();return false;"><?php echo _QXZ("close"); ?> [X]</a><br />
+	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> &nbsp; &nbsp; &nbsp; <span class="sd_text"><?php echo _QXZ("SEARCH FOR A LEAD:"); ?></span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span class="sh_text"><a href="#" onclick="LeaDSearcHVieWClose();return false;"><?php echo _QXZ("close"); ?> [X]</a><br />
 	<?php
 	if ($webphone_location == 'bar')
 		{echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$webphone_height."px\" /><br />\n";}
@@ -25546,7 +25545,7 @@ if ($agent_display_dialable_leads > 0)
 	<td align="center" colspan="2"><br /> <span class="sh_text"><a href="#" onclick="LeadSearchSubmit();return false;"><?php echo _QXZ("SUBMIT SEARCH"); ?></a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="#" onclick="LeadSearchReset();return false;"><?php echo _QXZ("reset form"); ?></a></span></td>
 	</tr>
 	</table>
-	<br /><br /> &nbsp;
+	<br /><br /> &nbsp;</center></span>
 	</td></tr></table>
 </span>
 
@@ -25605,7 +25604,7 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="PauseCodeMgrAprBox">
-	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("Pause Code Manager Approval"); ?>:</span><br /><br /><font class="sh_text">
+	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("Pause Code Manager Approval"); ?>:</span><br /><br /><span class="sh_text">
 	<?php
 	if ($webphone_location == 'bar')
 		{echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$webphone_height."px\" /><br />\n";}
@@ -25620,10 +25619,10 @@ if ($agent_display_dialable_leads > 0)
 	<?php echo _QXZ("Manager Password"); ?>: <input type="password" size="20" name="MgrApr_pass" id="MgrApr_pass" maxlength="100" class="cust_form" value="" />
 	<br /><br />
 
-	<font size="3" face="Arial, Helvetica, sans-serif" style="BACKGROUND-COLOR: #FFFFCC"><b><a href="#" onclick="PauseCodeSelect_MgrApr();return false;"><?php echo _QXZ("Submit"); ?></a></font> &nbsp; &nbsp; 
-	<font size="3" face="Arial, Helvetica, sans-serif" style="BACKGROUND-COLOR: #FFFFCC"><b><a href="#" onclick="PauseCodeCancel_mgrapr();return false;"><?php echo _QXZ("Cancel"); ?></a></font>
+	<span style="BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif"><b><a href="#" onclick="PauseCodeSelect_MgrApr();return false;"><?php echo _QXZ("Submit"); ?></a></b></span> &nbsp; &nbsp; 
+	<span style="BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif"><b><a href="#" onclick="PauseCodeCancel_mgrapr();return false;"><?php echo _QXZ("Cancel"); ?></a></b></span>
 
-	<br /><br /> &nbsp;</font>
+	<br /><br /> &nbsp;</span>
 	</td></tr></table>
 </span>
 
@@ -25679,7 +25678,7 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="ManualValidateBox">
-	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("Manual Dial Validation"); ?>:</span><br /><br /><font class="sh_text">
+	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("Manual Dial Validation"); ?>:</span><br /><br /><span class="sh_text">
 	<?php
 	if ($webphone_location == 'bar')
 		{echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$webphone_height."px\" /><br />\n";}
@@ -25692,10 +25691,10 @@ if ($agent_display_dialable_leads > 0)
 	<?php echo _QXZ("Enter number to dial to confirm"); ?>: <input type="text" size="20" name="ManualValidateEntry" id="ManualValidateEntry" maxlength="20" class="cust_form" value="" />
 	<br /><br />
 
-	<font size="3" face="Arial, Helvetica, sans-serif" style="BACKGROUND-COLOR: #FFFFCC"><b><a href="#" onclick="ManualValidateSubmit();return false;"><?php echo _QXZ("Submit"); ?></a></font> &nbsp; &nbsp; 
-	<font size="3" face="Arial, Helvetica, sans-serif" style="BACKGROUND-COLOR: #FFFFCC"><b><a href="#" onclick="ManualValidateCancel();return false;"><?php echo _QXZ("Cancel"); ?></a></font>
+	<span style="BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif"><b><a href="#" onclick="ManualValidateSubmit();return false;"><?php echo _QXZ("Submit"); ?></a></b></span> &nbsp; &nbsp; 
+	<span style="BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif"><b><a href="#" onclick="ManualValidateCancel();return false;"><?php echo _QXZ("Cancel"); ?></a></b></span>
 
-	<br /><br /> &nbsp;</font>
+	<br /><br /> &nbsp;</span>
 	</td></tr></table>
 </span>
 
@@ -25703,10 +25702,10 @@ if ($agent_display_dialable_leads > 0)
 <? $zi = ($zi + 100); ?>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="blind_monitor_alert_span">
-	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("ALERT :"); ?></span><br /><font class="sh_text">
-	<b><font color="red" size="5"> &nbsp; &nbsp; <span id="blind_monitor_alert_span_contents"></span></b></font>
+	<table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("ALERT :"); ?></span><br /><span class="sh_text">
+	<b><span style="color:red;font-size:x-large"> &nbsp; &nbsp; <span id="blind_monitor_alert_span_contents"></span></span></b>
 	<br /><br /> <a href="#" onclick="hideDiv('blind_monitor_alert_span');return false;"><?php echo _QXZ("Go Back"); ?></a>
-	</font>
+	</span>
 	</td></tr></table>
 </span>
 

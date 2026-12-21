@@ -418,12 +418,12 @@ if ( ($lead_id>0) or ($email_row_id>0) )
 				header('Content-Disposition: attachment; filename="'.$filename.'"');
 				echo $file_contents;
 			}
-		}
-	} else {
+		} else {
 ?>
 	<html>
 	<head>
 	<title><?php echo _QXZ("AGENT email frame"); ?></title>
+	<link rel="stylesheet" type="text/css" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>" />
 	</head>
 	<script language="Javascript">
 	function ParseFileName() 
@@ -475,13 +475,14 @@ if ( ($lead_id>0) or ($email_row_id>0) )
 	<style type="text/css">
 	pre { white-space: pre-wrap; }
 	</style>
-	<body>
+	<body class="agc-frame agc-frame-email">
 	<form action='<?php echo $PHP_SELF ?>' method='post' name="email_display_form" id="email_display_form" onSubmit="if (this.submitted) return false; this.submitted=true" enctype="multipart/form-data">
 	<?php echo $EMAIL_form; ?>
 	</form>
 	</body>
 	</html>
 <?php
+		}
 	}
 } else {
 	echo _QXZ("No email to display");

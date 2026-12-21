@@ -9,7 +9,7 @@ Pantalla del agente de [VICIdial](https://www.vicidial.org/) con una capa visual
   sin cambios.
 - **Licencia:** AGPLv2, la misma de VICIdial (ver `docs/LICENSE.txt`).
 
-El primer commit del repositorio es el VICIdial original y el segundo son los cambios, así que
+El primer commit del repositorio es el VICIdial original y los siguientes son los cambios, así que
 `git diff <primer-commit> HEAD -- www/agc` muestra exactamente qué se tocó.
 
 ## Qué cambia
@@ -19,8 +19,15 @@ El primer commit del repositorio es el VICIdial original y el segundo son los ca
 - Cuadros de pantalla completa (disposición, códigos de pausa, callbacks, marcación manual,
   búsqueda de leads, avisos), alerta del agente, hotkeys, llamadas en cola, vista de agentes y
   calendario de callbacks con estilo nuevo.
-- Pantallas de login.
-- Estilo ligero en los iframes de campos personalizados, chat interno y chat de cliente.
+- Pantallas de login, incluidas las de error y las de doble factor (2FA).
+- Estilo ligero en los iframes de campos personalizados, correo, chat interno y chat de cliente.
+- Sin etiquetas `<font>` en `vicidial.php` ni en `vdc_script_display.php`.
+- Los tres avisos de "no puedes salir" usan el cuadro de alerta de la pantalla en vez de `alert()`.
+
+Incluye además un arreglo de un fallo del original: desde la revisión 4061,
+`vdc_email_display.php` devolvía una página vacía cuando había un correo que mostrar (la página
+quedó dentro de la rama "sin correo"). Aquí se muestra de nuevo. Como efecto, cuando no hay
+correo para ese lead la página responde vacía en lugar de un formulario vacío.
 
 No cambia la lógica: los `id`, `name`, funciones JavaScript y llamadas al servidor son los mismos.
 La pantalla sigue usando sus capas con posición absoluta calculadas en PHP.
@@ -40,6 +47,8 @@ Requiere un VICIdial en la misma versión base (trunk r4073 / agente 2.14-733c).
    | `vdc_chat_display.php` | modificado |
    | `vdc_form_display.php` | modificado |
    | `agc_agent_manager_chat_interface.php` | modificado |
+   | `vdc_email_display.php` | modificado |
+   | `vdc_script_display.php` | modificado |
    | `agc_ui.php` | **nuevo, obligatorio** |
    | `css/tailwind.css` | **nuevo, obligatorio** |
 
@@ -146,15 +155,21 @@ Revisión útil después de tocar cadenas JavaScript generadas por PHP: guardar 
 ## Estado y límites
 
 - Probado en Firefox sobre macOS, sin Asterisk: ninguna llamada conectada, parqueo ni tripartita.
-- No se pudieron ver: pantalla de doble factor, error "no available sessions", iframe de correo
-  (`vdc_email_display.php`, sin cambios) y un chat de cliente en curso.
-- Quedan 36 etiquetas `<font>` en `vicidial.php`: están sin cerrar o mal anidadas y el navegador
-  las repara de una forma que da estilo al contenido que sigue; quitarlas implica rehacer esos
-  cuadros.
-- Sin tocar a propósito: los `alert()` nativos, el doctype XHTML, las capas con posición absoluta
-  y `vdc_script_display.php`.
-- Con hotkeys activos, el botón HOT KEYS tapa la barra de comentarios bajo el guion; no se
-  comparó con el original.
-- Comportamientos que también ocurren en el VICIdial original en este entorno de prueba: error
+- La eliminación de las etiquetas `<font>` se comparó contra la versión anterior midiendo todos
+  los textos de la pantalla (tamaño, fuente, peso, color, fondo y posición) con los cuadros
+  abiertos uno por uno. El resto (calendario, login, 2FA, iframes) se revisó por función y captura.
+- Sin probar: enviar una respuesta de correo, descargar un adjunto, enviar o transferir un chat.
+- Sin tocar a propósito:
+  - Las capas con posición absoluta calculadas en PHP. Cambiarlas es rehacer el layout.
+  - El doctype XHTML 1.0 Transitional. Con `<!DOCTYPE html>` se mueven 193 elementos: la
+    columna de botones baja unos 5 px, el panel principal crece 11 px y el contenido de varios
+    cuadros baja hasta 31 px.
+  - Los dos `alert()` de "Incoming:" que se activan con la opción de alerta de llamada entrante:
+    su función es interrumpir al agente.
+  - Las etiquetas `<font>` de otros archivos: `vdc_db_query.php` (respuestas de historial, cola
+    y vista de agentes), `functions.php`, `chat_db_query.php` y los dos archivos de chat.
+- Con hotkeys activos y comentarios en todas las pestañas, el botón HOT KEYS tapa parte del campo
+  de comentarios bajo el guion. Ocurre igual, en la misma posición, en el VICIdial original.
+- Comportamientos que también ocurren en el VICIdial original en el entorno de prueba: error
   `RClookID is undefined` al grabar, estado "Calling..." que queda tras disponer, y "0" en el
   botón de historial.
