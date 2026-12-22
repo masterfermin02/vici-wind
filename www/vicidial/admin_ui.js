@@ -12,6 +12,7 @@
 //   notices   the result of a save, also as a floating notice
 //   help      the help of a field in a side panel, reachable with the keyboard
 //   lists     a filter box and column sort on the listings
+//   sections  an index of the titled parts of a long form (the user form)
 //
 // The visible texts come from admin_header.php (span#adm-ui-txt), so they go through
 // the translation of the system.
@@ -249,12 +250,24 @@
 			req.send('action=grab_help_text&help_id=' + encodeURIComponent(String(helpId).replace('#', '')));
 		};
 		// the icons are images with a click handler: let the keyboard reach them
-		each(doc.querySelectorAll('img[onclick*="FillAndShowHelpDiv"]'), function (img) {
-			img.tabIndex = 0;
-			img.setAttribute('role', 'button');
-			if (!img.getAttribute('alt')) { img.setAttribute('aria-label', txt('help', 'Help')); }
-			img.className += (img.className ? ' ' : '') + 'adm-help-icon';
-		});
+		function reach(scope) {
+			each(scope.querySelectorAll('img[onclick*="FillAndShowHelpDiv"]:not(.adm-help-icon)'), function (img) {
+				img.tabIndex = 0;
+				img.setAttribute('role', 'button');
+				if (!img.getAttribute('alt')) { img.setAttribute('aria-label', txt('help', 'Help')); }
+				img.className += (img.className ? ' ' : '') + 'adm-help-icon';
+			});
+		}
+		reach(doc);
+		// some rows are written later by the page (the options of a call menu)
+		var main = doc.querySelector('main.adm-content');
+		if (main && win.MutationObserver) {
+			var pending = null;
+			new win.MutationObserver(function () {
+				if (pending) { return; }
+				pending = setTimeout(function () { pending = null; reach(main); }, 200);
+			}).observe(main, { childList: true, subtree: true });
+		}
 		doc.addEventListener('keydown', function (e) {
 			var t = e.target;
 			if (!t || t.tagName != 'IMG' || !/(^| )adm-help-icon( |$)/.test(t.className)) { return; }
@@ -377,6 +390,39 @@
 		});
 	}
 
+	// ---- sections: the titled parts of a long form, as an index above it ----
+	function sections() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		each(main.querySelectorAll('table.adm-form'), function (table) {
+			var found = [];
+			each(table.rows, function (r) {
+				if (r.parentNode.parentNode !== table && r.parentNode !== table) { return; }
+				if (r.cells.length != 1 || r.cells[0].colSpan < 2) { return; }
+				var c = r.cells[0], t = clean(c.textContent).replace(/:$/, '');
+				if (c.querySelector('input, select, textarea, img, table, a') || !c.querySelector('font[color="white" i] b')) { return; }
+				if (t.length < 3 || t.length > 90) { return; }
+				r.className += (r.className ? ' ' : '') + 'adm-section';
+				found.push([r, t]);
+			});
+			if (found.length < 3) { return; }
+			var nav = make('nav', 'adm-sections');
+			nav.setAttribute('aria-label', txt('sections', 'Sections'));
+			each(found, function (f) {
+				var b = make('button', 'adm-sections-item', f[1]);
+				b.type = 'button';
+				b.setAttribute('form', 'adm-ui-none');
+				b.addEventListener('click', function () {
+					f[0].cells[0].tabIndex = -1;
+					f[0].scrollIntoView({ block: 'start' });
+					f[0].cells[0].focus({ preventScroll: true });
+				});
+				nav.appendChild(b);
+			});
+			table.parentNode.insertBefore(nav, table);
+		});
+	}
+
 	function start() {
 		run('menu', menu);
 		run('save row', saveRow);
@@ -384,6 +430,7 @@
 		run('notices', notices);
 		run('help', help);
 		run('lists', lists);
+		run('sections', sections);
 	}
 	if (doc.readyState == 'loading') { doc.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();

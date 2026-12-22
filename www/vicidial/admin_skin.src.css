@@ -865,7 +865,7 @@ html.agc-dark body.adm-skin .adm-content font[color="#000" i] { color: inherit; 
 html.agc-dark body.adm-skin .adm-content,
 html.agc-dark body.adm-skin .adm-content td,
 html.agc-dark body.adm-skin .adm-content th { color: var(--tw-color-slate-900); }
-html.agc-dark body.adm-skin .adm-content [bgcolor] { background-color: transparent !important; }
+html.agc-dark body.adm-skin .adm-content [bgcolor]:not(#audio_chooser_span *) { background-color: transparent !important; }
 html.agc-dark body.adm-skin .adm-content img[src$="help.png"] { filter: invert(1); }
 /* the title icon is black on a light square: turned over as a whole, hue kept */
 html.agc-dark body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) { background: #cbd5e1; filter: invert(1) hue-rotate(180deg); }
@@ -1108,3 +1108,84 @@ body.adm-skin .adm-content table:is(.adm-form, .adm-list) tr[bgcolor="black" i] 
    black with an inline style (the home page, some reports pages) follow the text */
 html.agc-dark body.adm-skin .adm-content table.adm-kpis img.adm-kpi-icon { background: #12305a; filter: none; }
 html.agc-dark body.adm-skin .adm-content font[style*=";color:black" i] { color: inherit !important; }
+
+
+/* ==== second pass: narrow forms, choosers, bands in dark mode, sections ==== */
+
+/* ---- narrow windows: a form reads top to bottom ----
+   A row of two cells (label, field) puts one over the other, so the form is as
+   wide as the window and the save row can stay in view there too. Rows with more
+   cells (grids) keep their table layout. Needs :has(); without it nothing changes. */
+@media (max-width: 760px) {
+	body.adm-skin .adm-content table.adm-form { display: block; width: auto !important; }
+	body.adm-skin .adm-content table.adm-form > tbody { display: block; }
+	body.adm-skin .adm-content table.adm-form > tbody > tr:not(.adm-hid):not(:has(> td:nth-child(3))) { display: block; }
+	body.adm-skin .adm-content table.adm-form > tbody > tr:not(.adm-hid):not(:has(> td:nth-child(3))) > td {
+		display: block;
+		width: auto !important;
+		@apply tw:text-left;
+	}
+	body.adm-skin .adm-content table.adm-form > tbody > tr:not(.adm-hid):not(:has(> td:nth-child(3))) > td:first-child:not(:only-child) { @apply tw:border-b-0 tw:pb-0.5; }
+	body.adm-skin .adm-content table.adm-form > tbody > tr:not(.adm-hid):not(:has(> td:nth-child(3))) > td:nth-child(2) { @apply tw:pt-0.5; }
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > input[type="text"],
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > select,
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > textarea { max-width: 100%; }
+}
+
+/* ---- choosers (audio, music on hold, voicemail, colours ...): upstream opens them
+   at the height of the click and 220px from the left, under the top bar. Here they
+   sit in the middle of the window, above everything. ---- */
+body.adm-skin #audio_chooser_span {
+	position: fixed !important;
+	top: 50% !important;
+	left: 50% !important;
+	z-index: 60 !important;
+	transform: translate(-50%, -50%);
+	max-width: calc(100vw - 16px);
+	max-height: calc(100vh - 16px);
+	overflow: auto;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12), 0 30px 70px -20px rgb(2 6 23 / 0.6), 0 0 0 100vmax rgb(2 6 23 / 0.35);
+}
+body.adm-skin #audio_chooser_span:empty { display: none; }
+body.adm-skin #audio_chooser_span iframe { display: block; max-width: 100%; }
+
+/* ---- dark mode: the bands that mean something keep a tint ----
+   (after-hours and codec rows, QueueMetrics, default field labels) */
+html.agc-dark body.adm-skin .adm-content :is([bgcolor="#CCFFFF" i], [bgcolor="#E0FFFF" i], [bgcolor="#AFEEEE" i]):not(#audio_chooser_span *) { background-color: rgb(34 211 238 / 0.10) !important; }
+html.agc-dark body.adm-skin .adm-content :is([bgcolor="#99FFCC" i], [bgcolor="#B1E4BB" i]):not(#audio_chooser_span *) { background-color: rgb(52 211 153 / 0.11) !important; }
+html.agc-dark body.adm-skin .adm-content [bgcolor="#CCCCCC" i]:not(#audio_chooser_span *) { background-color: rgb(148 163 184 / 0.13) !important; }
+
+/* ---- sections of a long form: a heading row and an index above the form ---- */
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td {
+	@apply tw:border-0 tw:border-t tw:border-solid tw:border-slate-200 tw:bg-slate-100! tw:px-5 tw:pt-5 tw:pb-2 tw:text-left;
+	scroll-margin-top: 120px;
+}
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section { scroll-margin-top: 120px; }
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td font,
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td b { @apply tw:text-[13px] tw:font-semibold tw:text-slate-700; }
+body.adm-skin .adm-sections { @apply tw:mx-auto tw:mt-3 tw:flex tw:max-w-full tw:flex-wrap tw:gap-1.5 tw:text-left; }
+body.adm-skin .adm-content button.adm-sections-item,
+body.adm-skin .adm-content button.adm-sections-item:hover {
+	@apply tw:cursor-pointer tw:rounded-full tw:border tw:border-solid tw:border-slate-300 tw:px-3 tw:py-1 tw:text-[12px] tw:font-medium tw:text-slate-700;
+	@apply tw:font-sans;
+	background: var(--tw-color-white) !important;
+	color: var(--tw-color-slate-700) !important;
+	box-shadow: none;
+}
+body.adm-skin .adm-content button.adm-sections-item:hover { border-color: var(--tw-color-sky-700); color: var(--tw-color-sky-800) !important; }
+body.adm-skin .adm-content button.adm-sections-item:focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
+
+/* narrow windows: the table that upstream wraps a page in, and the row of tabs of a
+   campaign, stop asking for more width than the window has */
+@media (max-width: 760px) {
+	body.adm-skin .adm-content > table:not([class]):has(> tbody > tr:only-child > td:only-child),
+	body.adm-skin .adm-content > table:not([class]):has(> tbody > tr:only-child > td:only-child) > tbody,
+	body.adm-skin .adm-content > table:not([class]):has(> tbody > tr:only-child > td:only-child) > tbody > tr,
+	body.adm-skin .adm-content > table:not([class]):has(> tbody > tr:only-child > td:only-child) > tbody > tr > td { display: block; width: auto !important; }
+	body.adm-skin .adm-content table:has(> tbody > tr > td font.sub_sub_head_links),
+	body.adm-skin .adm-content table:has(> tbody > tr > td font.sub_sub_head_links) > tbody { display: block; width: auto !important; }
+	body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) { display: flex; flex-wrap: wrap; }
+	body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) > td { display: block; width: auto !important; }
+}

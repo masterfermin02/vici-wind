@@ -187,6 +187,16 @@ The custom fields form, email and customer chat pictures were taken before the t
           the fields is the order in which they are sent).
         - The home page shows its four figures as tiles, and the voicemail and QC blocks
           as cards of their own.
+        - A form with titled parts (the user form) gets an index of them above it.
+    - **Narrow windows and pop-ups** (CSS only): under 760 px a form row puts the label
+      over the field, so the user, in-group and system settings forms fit the window
+      (the campaign form still scrolls sideways there, because of the table of its lists
+      under the form); the choosers (audio, music on hold, voicemail, colours) open in
+      the middle of the window, above the top bar, instead of at the height of the click;
+      in dark mode the rows that upstream colours to mean something (after-hours, codecs,
+      QueueMetrics, default labels) keep a tint. These were looked at in Firefox on the
+      user and campaign forms; the content of a chooser is upstream's own page and stays
+      light.
     - **Look** (`admin_skin.css`, generated, scoped to `body.adm-skin`): dark sidebar with the
       selected section and sub-section marked, a light top bar, list headings and hover,
       and form rows, inputs, selects and buttons with the typeface of the agent screen. The
