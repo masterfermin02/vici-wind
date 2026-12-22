@@ -888,6 +888,19 @@
 	.agc-app .agc-input {
 		@apply tw:box-border tw:max-w-full tw:rounded tw:px-2 tw:py-[5px] tw:text-[13px];
 	}
+	/* name row: title, first, middle initial and last share the line and wrap
+	   as a unit; the two names take the free space */
+	.agc-app .agc-form-control:has(> #title) {
+		@apply tw:flex tw:flex-wrap tw:items-center tw:gap-x-1.5 tw:gap-y-1;
+		font-size: 0;
+	}
+	.agc-app .agc-form-control:has(> #title) > label {
+		@apply tw:text-[13px];
+	}
+	.agc-app .agc-form-control:has(> #title) > #first_name,
+	.agc-app .agc-form-control:has(> #title) > #last_name {
+		@apply tw:min-w-[110px] tw:flex-1;
+	}
 	.agc-app .agc-form-control > input.agc-input:only-child,
 	.agc-app .agc-form-control > textarea.agc-input:only-child {
 		@apply tw:w-full;
@@ -1121,10 +1134,38 @@
 		width: 100% !important;
 	}
 	/* other agents / web phone: a drawer on the right edge */
+	/* web phone as a bar ($webphone_location = 'bar'): a strip at the top of the
+	   dock, as tall as $webphone_height; the pixel spacers that made room for
+	   it and for the state banner in the old layout are not needed */
 	.agc-dock > #webphoneSpan[style*="overflow:hidden"] {
 		position: static !important;
-		@apply tw:-order-1 tw:basis-full;
+		@apply tw:-order-1 tw:basis-full tw:rounded-md;
 	}
+	.agc-app img[alt="webphone-bar spacer"],
+	.agc-app img[alt="webphone-bar spacer"] + br,
+	.agc-app img[alt="banner spacer"],
+	.agc-app img[alt="banner spacer"] + br {
+		@apply tw:hidden;
+	}
+	/* state descriptions banner: a line of its own under the tabs */
+	.agc-app > #BannerPanel {
+		position: static !important;
+		grid-column: 1 / -1;
+		grid-row: 3;
+		align-self: start;
+		@apply tw:text-center;
+	}
+	.agc-app > #BannerPanel > table {
+		width: 100% !important;
+	}
+	.agc-app:has(> #BannerPanel > table) > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH),
+	.agc-app:has(> #BannerPanel > table) > #MainPanel {
+		@apply tw:mt-6;
+	}
+	.agc-app:has(> #BannerPanel > table) > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
+		@apply tw:mt-[58px];
+	}
+
 	.agc-dock > #AgentViewSpan,
 	.agc-dock > #webphoneSpan:not([style*="overflow:hidden"]) {
 		position: fixed !important;
@@ -1218,6 +1259,142 @@
 		width: 100% !important;
 		height: 100% !important;
 	}
+	/*
+	 * Dialog look for the full-screen boxes: the box is an opaque backdrop (two
+	 * boxes can be open at once, so it must hide what is under it) and its
+	 * table is a card sized by its content and centred in the window. Boxes
+	 * marked agc-modal-plain (covers, custom wrap-up page) stay edge to edge.
+	 */
+	.agc-app > span:has(> table.agc-modal:not(.agc-modal-plain)) {
+		@apply tw:bg-slate-200 tw:px-4 tw:py-8 tw:text-center;
+	}
+	.agc-app > :is(span, #agcDock) > table.agc-modal:not(.agc-modal-plain) {
+		width: auto !important;
+		height: auto !important;
+		min-width: min(100%, 560px);
+		max-width: 100%;
+		@apply tw:mx-auto tw:rounded-xl tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-6 tw:py-5 tw:text-[13px] tw:leading-5 tw:shadow-lg;
+	}
+	.agc-app > :is(span, #agcDock) > table.agc-modal.agc-modal-warn:not(.agc-modal-plain) {
+		@apply tw:border-amber-400 tw:bg-amber-50;
+	}
+	.agc-app .agc-modal .sd_text {
+		@apply tw:mb-2 tw:inline-block tw:tracking-tight;
+		font-size: 19px !important;
+	}
+	.agc-app .agc-modal .sh_text {
+		@apply tw:text-slate-600;
+		font-size: 13px !important;
+		font-weight: 400 !important;
+	}
+	.agc-app .agc-modal .body_text {
+		@apply tw:font-medium tw:text-slate-700;
+	}
+	.agc-app .agc-modal input[type="text"],
+	.agc-app .agc-modal input[type="password"],
+	.agc-app .agc-modal select,
+	.agc-app .agc-modal textarea {
+		@apply tw:my-0.5 tw:rounded-md tw:px-2 tw:font-sans tw:text-[13px]!;
+	}
+	.agc-app .agc-modal input[type="text"],
+	.agc-app .agc-modal input[type="password"],
+	.agc-app .agc-modal select:not([size]):not([multiple]) {
+		height: 30px !important;
+		box-sizing: border-box;
+	}
+	.agc-app .agc-modal input[type="checkbox"],
+	.agc-app .agc-modal input[type="radio"] {
+		@apply tw:h-4 tw:w-4 tw:align-middle tw:accent-sky-700;
+	}
+	/* the callbacks list has no title element: its first line is the title */
+	.agc-app #CallBacKsLisTBox td > .sh_text:first-child {
+		@apply tw:mb-2 tw:block;
+	}
+	.agc-app #CallBacKsLisTBox td > .sh_text:first-child::first-line {
+		@apply tw:text-slate-900;
+		font-size: 19px;
+		font-weight: 700;
+		line-height: 34px;
+	}
+	/* manual dial: the group pickers leave an empty block when unused */
+	.agc-app #NeWManuaLDiaLBox center:not(:has(span:not(:empty))) {
+		@apply tw:hidden;
+	}
+	/* lists of records (callbacks, call log, search results) */
+	.agc-app .agc-modal .log_text,
+	.agc-app .agc-modal .log_title,
+	.agc-app .agc-modal .log_text_red {
+		font-family: var(--tw-font-sans) !important;
+		font-size: 12px !important;
+	}
+	.agc-app .agc-modal [class^="scroll_"] td {
+		@apply tw:px-2 tw:py-1.5;
+	}
+	.agc-app .agc-modal [class^="scroll_"] {
+		height: auto !important;
+		max-height: 60vh;
+		width: auto !important;
+		max-width: calc(100vw - 50px);
+		@apply tw:my-3 tw:overflow-auto;
+	}
+	.agc-app .agc-modal [class^="scroll_"] > table {
+		width: 100% !important;
+		@apply tw:border-collapse;
+	}
+	/* legacy pixel widths inside a card give way to the window */
+	.agc-app .agc-modal textarea {
+		width: 100% !important;
+		max-width: 640px;
+		box-sizing: border-box;
+	}
+	.agc-app .agc-modal table[width$="px"] {
+		width: auto !important;
+		max-width: 100%;
+	}
+	.agc-app .agc-modal input[type="text"] {
+		max-width: 100%;
+	}
+	@media (max-width: 640px) {
+		.agc-app .agc-modal td[bgcolor="#99FF99"] {
+			display: block;
+			width: auto !important;
+			height: auto !important;
+			@apply tw:mb-1.5;
+		}
+	}
+	/* callback calendar: the months flow and wrap instead of four per row */
+	.agc-app .agc-modal table.agc-cal-grid,
+	.agc-app .agc-modal table.agc-cal-grid > tbody {
+		@apply tw:mx-auto tw:flex tw:max-w-[680px] tw:flex-wrap tw:justify-center tw:gap-2;
+		width: auto !important;
+	}
+	.agc-app .agc-modal table.agc-cal-grid > tbody > tr {
+		display: contents;
+	}
+	.agc-app .agc-modal table.agc-cal-grid > tbody > tr > td {
+		@apply tw:block;
+	}
+	.agc-app .agc-modal #CallBackCommenTsField {
+		width: 100%;
+		max-width: 440px;
+		box-sizing: border-box;
+	}
+	/* option lists inside a card: flat, the card already frames them */
+	.agc-app .agc-modal td[bgcolor="#99FF99"] {
+		@apply tw:bg-slate-50 tw:shadow-none;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] a {
+		@apply tw:py-1 tw:text-[13px];
+	}
+	@media (max-width: 640px) {
+		.agc-app > span:has(> table.agc-modal:not(.agc-modal-plain)) {
+			@apply tw:px-2 tw:py-3;
+		}
+		.agc-app > :is(span, #agcDock) > table.agc-modal:not(.agc-modal-plain) {
+			@apply tw:px-3 tw:py-3;
+		}
+	}
+
 	/* wrap-up timer and callback time zone note: tied to the window, not the page */
 	.agc-app > #TimerSpan {
 		position: fixed !important;

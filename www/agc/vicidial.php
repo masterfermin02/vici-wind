@@ -1294,6 +1294,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 <link rel="stylesheet" type="text/css" href="css/tailwind.css?v='.@filemtime('css/tailwind.css').'" />
 <link rel="stylesheet" type="text/css" href="css/custom.css" />
 <script language="JavaScript" src="calendar_db.js"></script>
+<script language="JavaScript">window.A_TCALSIDX = window.A_TCALSIDX || []; // calendar_db.js reads this on every scroll, and the page can scroll now</script>
 <script language="JavaScript" src="confetti.php"></script>';
 if ($SSagent_screen_timer == 'setWTTimeout')
 	{

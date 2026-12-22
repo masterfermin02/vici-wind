@@ -24,6 +24,14 @@ Taken in a local test environment with sample data.
 | --- | --- |
 | ![Call disposition](docs/screenshots/disposition.png) | ![Callback calendar](docs/screenshots/callback-calendar.png) |
 
+| Manual dial | Callbacks list |
+| --- | --- |
+| ![Manual dial](docs/screenshots/manual-dial.png) | ![Callbacks list](docs/screenshots/callbacks-list.png) |
+
+The same agent screen in a 400 px wide window:
+
+<img src="docs/screenshots/agent-screen-narrow.png" alt="Agent screen in a narrow window" width="320" />
+
 ## What changes
 
 - Buttons, state indicators (live call, chat), volume and MUTE are CSS instead of GIF images.
@@ -44,8 +52,9 @@ Taken in a local test environment with sample data.
 - Responsive layout: the agent screen is a CSS grid that follows the real window instead of the
   width and height measured at login. Header and tabs on top, call controls in a fixed left
   column, the customer form (or the script, form, email and chat panels) filling the rest, the
-  transfer / hot keys / comments panels opening under it, and a dock at the bottom with volume,
-  mute, status and the action links. The full-screen boxes are fixed to the window, the agents
+  transfer and comments panels opening under it (the hot keys list is a popover), and a dock at the bottom with volume,
+  mute, status and the action links. The full-screen boxes (disposition, pause codes, manual
+  dial, callbacks, lead search...) are dialog cards centred on an opaque backdrop, the agents
   view is a drawer on the right, and under 900 px the customer form shows one field per row.
   Call buttons are 30 px tall and customer fields use 13 px type at every size.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
@@ -197,14 +206,16 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   form tabs, agents view, web phone on the side, calls in queue, hot keys list, disposition
   (also minimised), callback calendar, and every full-screen box opened one by one. No
   JavaScript errors, no horizontal scroll, no text under 4.5:1 contrast on the idle screen.
-- Not rendered with the new layout: `$webphone_location = 'bar'` (an option edited in
-  `vicidial.php`; the grid shows that web phone as a strip above the dock and ignores its pixel
-  spacers), the state descriptions banner, the `LEFT_EDGE` script frame option, a second script
-  tab, and windows under 640 px. Check those before relying on them.
+- Also rendered: `$webphone_location = 'bar'` (the web phone becomes a strip at the top of the
+  dock, as tall as `$webphone_height`), the state descriptions banner (injected by hand, as a
+  line under the tabs), and a 400 px wide window, where the full-screen boxes, the disposition
+  list and the callback calendar fit without horizontal scroll.
+- Not rendered with the new layout: the `LEFT_EDGE` script frame option, a second script tab,
+  and a connected call (the test setup has no Asterisk).
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
   of pushing it; close them with their "View -" link in the dock.
-- The contents of the full-screen boxes and of the script / form / email / chat frames were
-  stretched to the window, not redesigned.
+- The script / form / email / chat frames load their own pages; those were stretched to the
+  window, not redesigned.
 - Click targets still under 24 px: the D1-D5 links, LEAD SEARCH, commit / refresh, and the
   links in the dock.
 - The new page colour, the login page background and the box action buttons use `:has()` and
