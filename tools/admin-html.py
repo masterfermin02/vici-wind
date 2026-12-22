@@ -26,6 +26,12 @@ Usage: python3 tools/admin-html.py [--check]   (--check only reports)
    upstream gives them), adm-btn on the submit buttons, adm-title-icon on the icon
    that opens a page title, adm-msg-ok on the bold line that reports a saved change
    and a span.adm-msg-err around the line that reports a refused one.
+
+5. Two lines around the title map capture the name of the page (it is printed inside
+   <title>) in $adm_page_name; admin_header.php prints it as the h1 of the top bar.
+
+6. Home page (ADD=999990): class adm-kpis on the table of the four figures, adm-kpi-icon
+   on their icons, and the two padding rows of the summary become a new table each.
 """
 import re
 import sys
@@ -45,7 +51,8 @@ existing_ids = set(re.findall(r'\bid=' + Q + r'([A-Za-z_][A-Za-z0-9_]*)', src, f
 js_ids = set(re.findall(r'getElementById\(\\?[\'"]([A-Za-z_][A-Za-z0-9_]*)', src))
 
 stats = {'labels': 0, 'skip_id': 0, 'skip_link': 0, 'skip_type': 0, 'skip_used': 0, 'th_rows': 0, 'hid_rows': 0,
-         'forms': 0, 'lists': 0, 'btns': 0, 'titles': 0, 'msg_ok': 0, 'msg_err': 0}   # th_rows counts lines
+         'forms': 0, 'lists': 0, 'btns': 0, 'titles': 0, 'msg_ok': 0, 'msg_err': 0,
+         'page_name': 0, 'home': 0}   # th_rows counts lines
 
 def fix_row(m):
     lab, ctl, name = m.group('lab'), m.group('ctl'), m.group('name')
@@ -148,6 +155,35 @@ for line in lines:
             in_head = True
     out.append(line)
 new = '\n'.join(out)
+
+# 5. The name of the page: upstream prints it inside <title>. Two lines capture it in
+#    $adm_page_name so that admin_header.php can print it as the h1 of the top bar.
+MARK = '# adm: page name'
+if MARK not in new:
+    t_open = 'echo "<title>"._QXZ("ADMINISTRATION").": ";\n'
+    t_close = 'echo "</title>\\n";\n'
+    i = new.find(t_open)
+    j = new.find(t_close, i) if i >= 0 else -1
+    if i >= 0 and j > i:
+        new = new[:j] + '$adm_page_name = trim(ob_get_contents()); ob_end_flush();  ' + MARK + '\n' + new[j:]
+        new = new[:i + len(t_open)] + 'ob_start();  ' + MARK + '\n' + new[i + len(t_open):]
+        stats['page_name'] += 1
+
+# 6. The home page (ADD=999990): the four figures on top are tiles, not page titles,
+#    and the voicemail and QC rows become tables (cards) of their own.
+KPI_T = 'echo "<center>";\n\t\techo "<TABLE width=$section_width cellpadding=6 cellspacing=0>\\n";'
+if KPI_T in new:
+    new = new.replace(KPI_T, 'echo "<center>";\n\t\techo "<TABLE class=adm-kpis width=$section_width cellpadding=6 cellspacing=0>\\n";', 1)
+    stats['home'] += 1
+def kpi_icon(m):
+    stats['home'] += 1
+    return m.group(0).replace('class=adm-title-icon', 'class=adm-kpi-icon')
+new = re.sub(r'rowspan=2><a href=[^\n]*?<img class=adm-title-icon src=\\"images/icon_(?:users|agentsincalls|calls|ringing)\.png\\"', kpi_icon, new)
+def pad(m):
+    stats['home'] += 1
+    return m.group(1) + 'echo "</TABLE>\\n<TABLE class=\\"adm-form adm-card\\" width=$section_width cellspacing=2>\\n";  # adm: card'
+PAD = re.compile(r"(\t+)echo \"<tr>\";\n\t+echo \"<td align='left' colspan='4'>&nbsp;</td>\";  # Padding\n\t+echo \"</tr>\";")
+new = PAD.sub(pad, new)
 print(stats, 'changed' if new != src else 'no change')
 if not check and new != src:
     open(PATH, 'w', encoding='latin-1', newline='').write(new)

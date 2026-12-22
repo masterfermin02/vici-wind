@@ -8475,6 +8475,7 @@ if ( ($SSadmin_modify_refresh > 1) and (preg_match("/^3/",$ADD)) )
 	}
 echo "<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=utf-8\">\n";
 echo "<title>"._QXZ("ADMINISTRATION").": ";
+ob_start();  # adm: page name
 
 ### set the default screen to the user list
 if ( (!isset($ADD)) or (strlen($ADD)<1) )   {$ADD="999990";}
@@ -8914,6 +8915,7 @@ if ($ADD==999984)		{$hh='reports';		echo _QXZ("CRASHED DATABASE TABLES");}
 if ($ADD==999983)		{$hh='reports';		echo _QXZ("SERVER DRIVE PARTITIONS");}
 if ($ADD==999982)		{$hh='reports';		echo _QXZ("INTERNAL PROCESS LOGS");}
 
+$adm_page_name = trim(ob_get_contents()); ob_end_flush();  # adm: page name
 echo "</title>\n";
 
 if ( ($ADD==999993) or ($ADD==999992) or ($ADD==730000000000000) or ($ADD==830000000000000) )
@@ -54456,18 +54458,18 @@ if ($ADD==999990)
 		echo "<BR><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<center>";
-		echo "<TABLE width=$section_width cellpadding=6 cellspacing=0>\n";
+		echo "<TABLE class=adm-kpis width=$section_width cellpadding=6 cellspacing=0>\n";
 		echo "<tr"; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='realtime_report.php?report_display_type=HTML';\"";} echo ">";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_users.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-kpi-icon src=\"images/icon_users.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Agents Logged In")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_agentsincalls.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-kpi-icon src=\"images/icon_agentsincalls.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Agents In Calls")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_calls.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-kpi-icon src=\"images/icon_calls.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Active Calls")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_ringing.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-kpi-icon src=\"images/icon_ringing.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Calls Ringing")."</font></td>";
 		echo "</tr>";
 		echo "<tr"; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='realtime_report.php?report_display_type=HTML';\"";} echo ">";
@@ -54504,9 +54506,7 @@ if ($ADD==999990)
 		$vm_rows=mysqli_num_rows($rslt);
 		if ($vm_rows>0) 
 			{
-			echo "<tr>";
-			echo "<td align='left' colspan='4'>&nbsp;</td>";  # Padding
-			echo "</tr>";
+			echo "</TABLE>\n<TABLE class=\"adm-form adm-card\" width=$section_width cellspacing=2>\n";  # adm: card
 			echo "<tr bgcolor=black>";
 			echo "<th scope=col  align='center'><font style=\"font-family:HELVETICA;font-size:14;color:white;font-weight:bold;\">&nbsp; "._QXZ("Voicemail Box")." &nbsp;</font></th>\n";
 			echo "<th scope=col  align='center'><font style=\"font-family:HELVETICA;font-size:14;color:white;font-weight:bold;\">&nbsp; "._QXZ("New")." &nbsp;</font></th>\n";
@@ -54539,9 +54539,7 @@ if ($ADD==999990)
 
 		if ($SSqc_features_active>0) 
 			{
-			echo "<tr>";
-			echo "<td align='left' colspan='4'>&nbsp;</td>";  # Padding
-			echo "</tr>";
+			echo "</TABLE>\n<TABLE class=\"adm-form adm-card\" width=$section_width cellspacing=2>\n";  # adm: card
 			echo "<tr>";
 			echo "<td align='left' colspan='4'><font style=\"font-family:HELVETICA;font-size:16;color:black;font-weight:bold;\">"._QXZ("Quality Control stats").":</font></td>";
 			echo "</tr>";

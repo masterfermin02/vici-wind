@@ -24,6 +24,11 @@
  *   adm-form         a form table: one card, one field per row
  *   adm-list         a listing table: dark heading row, rows that light up
  *   adm-title-icon   the icon that opens a page title
+ *   adm-crumb        section and name of the page (h1) in the top bar
+ *   adm-burger       button of the menu on narrow windows
+ *   adm-save-cell    cell of the main SUBMIT, sticky (set by admin_ui.js)
+ *   adm-confirm, adm-toast, adm-help, adm-filter, adm-sort: made by admin_ui.js
+ *   adm-kpis, adm-kpi-icon, adm-card: the home page
  *   adm-tabs         the strip of sections of a campaign (matched by content)
  *   adm-msg-ok / adm-msg-err   the result of saving a form
  *   adm-hid          a row that only carries hidden fields
@@ -866,3 +871,240 @@ html.agc-dark body.adm-skin .adm-content img[src$="help.png"] { filter: invert(1
 html.agc-dark body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) { background: #cbd5e1; filter: invert(1) hue-rotate(180deg); }
 html.agc-dark body.adm-skin .adm-top { background: var(--tw-color-white); }
 html.agc-dark body.adm-skin .adm-topbar .adm-alert { background: var(--tw-color-red-100); }
+
+
+/* ==== behaviours (admin_ui.js and the markup admin_header.php adds for it) ====
+   Everything here is reached through a class that a script sets (html.adm-js,
+   .adm-open, .adm-sticky-ok, …) or sits in an element that the script makes, so a
+   page without scripts keeps the look it had. Only the smaller title in the page
+   needs :has(); nothing else here does. */
+
+/* ---- where the page is: section, then the name of the page as its h1 ---- */
+body.adm-skin .adm-crumb { @apply tw:flex tw:min-w-0 tw:flex-wrap tw:items-baseline tw:gap-x-2; }
+body.adm-skin .adm-crumb-sec { @apply tw:text-[13px] tw:font-medium tw:text-slate-500; letter-spacing: 0; }
+body.adm-skin .adm-crumb-sep { @apply tw:text-[15px] tw:font-normal tw:text-slate-400; }
+body.adm-skin h1.adm-crumb-page { @apply tw:m-0 tw:min-w-0 tw:text-[17px] tw:font-semibold tw:tracking-tight tw:text-slate-900; overflow-wrap: anywhere; }
+/* the name is in the top bar now: the one in the page steps back */
+body.adm-skin .adm-content font:has(> :is(.adm-title-icon, img[width="42"][height="42"])):not(:has(.adm-msg-ok, .adm-msg-err)),
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font:not(:has(.adm-msg-ok, .adm-msg-err)) {
+	@apply tw:text-[15px] tw:text-slate-700;
+}
+
+/* ---- the button of the menu: narrow windows only, and only with scripts ---- */
+body.adm-skin .adm-burger { @apply tw:hidden; }
+@media (max-width: 900px) {
+	html.adm-js body.adm-skin .adm-side { @apply tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-3; }
+	html.adm-js body.adm-skin .adm-logo { @apply tw:m-0; }
+	html.adm-js body.adm-skin .adm-burger {
+		@apply tw:inline-flex tw:cursor-pointer tw:items-center tw:gap-2 tw:rounded-lg tw:border tw:border-solid tw:bg-transparent tw:px-3 tw:py-2 tw:text-[13.5px] tw:font-medium;
+		@apply tw:font-sans;
+		border-color: rgba(226, 232, 240, 0.28);
+		color: rgba(241, 245, 249, 0.92);
+	}
+	html.adm-js body.adm-skin .adm-burger:hover { background: rgba(255, 255, 255, 0.08); }
+	html.adm-js body.adm-skin .adm-burger-icon {
+		@apply tw:block tw:h-[10px] tw:w-4;
+		border-top: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		box-shadow: inset 0 2px 0 -0px transparent;
+		background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+	}
+	html.adm-js body.adm-skin .adm-side .adm-menu { @apply tw:mt-2 tw:w-full; }
+	html.adm-js body.adm-skin .adm-side:not(.adm-open) .adm-menu { @apply tw:hidden; }
+}
+body.adm-skin .adm-burger:focus-visible { outline: 2px solid var(--tw-color-sky-300); outline-offset: 2px; }
+
+/* ---- save row: the cell of the main SUBMIT stays at the bottom of the window.
+   A sticky cell needs the window as its scroller, so the content stops scrolling
+   on its own; the script only allows that when the page then fits the window. */
+body.adm-skin .adm-content table.adm-form { overflow: clip; }
+body.adm-skin .adm-content.adm-sticky-ok { overflow-x: visible; }
+body.adm-skin .adm-content.adm-sticky-ok td.adm-save-cell {
+	@apply tw:sticky tw:bottom-0 tw:z-[5];
+	background: var(--tw-color-slate-50) !important;
+	box-shadow: 0 -1px 0 var(--tw-color-slate-200), 0 -10px 18px -14px rgb(15 23 42 / 0.45);
+}
+
+/* ---- buttons of the pieces the script makes ---- */
+body.adm-skin .adm-ui-btn {
+	@apply tw:cursor-pointer tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3.5 tw:py-2 tw:text-[13.5px] tw:font-medium tw:text-slate-800;
+	@apply tw:font-sans;
+}
+body.adm-skin .adm-ui-btn:hover { @apply tw:border-slate-400 tw:bg-slate-50; }
+/* the same red in light and dark: the text on it is white in both */
+body.adm-skin .adm-ui-btn-danger { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+body.adm-skin .adm-ui-btn-danger:hover { border-color: #991b1b; background: #991b1b; }
+body.adm-skin .adm-ui-btn[disabled] { @apply tw:cursor-default tw:opacity-60; }
+body.adm-skin :is(.adm-ui-btn, .adm-toast-x, .adm-filter-box, .adm-sort):focus-visible,
+body.adm-skin .adm-content img.adm-help-icon:focus-visible {
+	outline: 2px solid var(--tw-color-sky-500);
+	outline-offset: 2px;
+}
+
+/* ---- confirm: before a link that deletes ---- */
+body.adm-skin dialog.adm-confirm {
+	@apply tw:w-[min(420px,calc(100vw-32px))] tw:rounded-xl tw:border tw:border-solid tw:border-slate-200 tw:bg-white tw:p-6 tw:text-slate-900;
+	@apply tw:font-sans;
+	box-shadow: 0 24px 60px -20px rgb(2 6 23 / 0.55);
+}
+body.adm-skin dialog.adm-confirm::backdrop { background: rgb(2 6 23 / 0.5); }
+body.adm-skin .adm-confirm-title { @apply tw:m-0 tw:text-[17px] tw:font-semibold tw:tracking-tight; }
+body.adm-skin .adm-confirm-what { @apply tw:mt-3 tw:mb-0 tw:text-[14px] tw:font-medium; overflow-wrap: anywhere; }
+body.adm-skin .adm-confirm-note { @apply tw:mt-1 tw:mb-0 tw:text-[13px] tw:text-slate-500; }
+body.adm-skin .adm-confirm-row { @apply tw:mt-6 tw:flex tw:justify-end tw:gap-2; }
+
+/* ---- notices: the answer of a save, floating over the page ---- */
+body.adm-skin .adm-toasts {
+	@apply tw:fixed tw:top-[72px] tw:right-4 tw:z-[45] tw:flex tw:w-[min(380px,calc(100vw-24px))] tw:flex-col tw:gap-2;
+}
+body.adm-skin .adm-toast {
+	@apply tw:grid tw:items-start tw:gap-x-3 tw:rounded-lg tw:border tw:border-solid tw:border-slate-200 tw:bg-white tw:py-3 tw:pr-2 tw:pl-4 tw:text-[13px] tw:text-slate-800;
+	@apply tw:font-sans;
+	grid-template-columns: minmax(0, 1fr) auto;
+	border-left: 4px solid var(--tw-color-emerald-600);
+	box-shadow: 0 14px 34px -18px rgb(2 6 23 / 0.5);
+}
+body.adm-skin .adm-toast-err { border-left-color: var(--tw-color-red-600); }
+body.adm-skin .adm-toast-kind { @apply tw:col-start-1 tw:text-[13px] tw:font-semibold tw:text-emerald-800; }
+body.adm-skin .adm-toast-err .adm-toast-kind { @apply tw:text-red-700; }
+body.adm-skin .adm-toast-text { @apply tw:col-start-1 tw:mt-0.5 tw:leading-snug; overflow-wrap: anywhere; }
+body.adm-skin .adm-toast-x {
+	@apply tw:col-start-2 tw:row-span-2 tw:row-start-1 tw:h-7 tw:w-7 tw:cursor-pointer tw:rounded-md tw:border-0 tw:bg-transparent tw:p-0 tw:text-[18px] tw:leading-none tw:text-slate-500;
+}
+body.adm-skin .adm-toast-x:hover { @apply tw:bg-slate-100 tw:text-slate-900; }
+@media (max-width: 900px) { body.adm-skin .adm-toasts { @apply tw:top-3 tw:right-3; } }
+
+/* ---- help: a panel on the side in place of the box at the pointer ---- */
+body.adm-skin .adm-help {
+	@apply tw:fixed tw:top-0 tw:right-0 tw:bottom-0 tw:z-40 tw:flex tw:w-[min(420px,100vw)] tw:flex-col tw:border-0 tw:border-l tw:border-solid tw:border-slate-200 tw:bg-white tw:text-slate-800;
+	@apply tw:font-sans;
+	box-shadow: -18px 0 40px -24px rgb(2 6 23 / 0.5);
+}
+body.adm-skin .adm-help[hidden] { @apply tw:hidden; }
+body.adm-skin .adm-help-head { @apply tw:flex tw:items-center tw:justify-between tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:px-5 tw:py-3; }
+body.adm-skin .adm-help-title { @apply tw:m-0 tw:text-[13px] tw:font-medium tw:text-slate-500; }
+body.adm-skin .adm-help-body { @apply tw:overflow-y-auto tw:px-5 tw:py-4 tw:text-[14px] tw:leading-relaxed; }
+body.adm-skin .adm-help-body table.help_td {
+	@apply tw:w-full tw:border-0 tw:bg-transparent;
+	box-shadow: none;
+	color: inherit;
+}
+body.adm-skin .adm-help-body table.help_td td { @apply tw:p-0 tw:text-[14px] tw:leading-relaxed; background: transparent; color: inherit; }
+body.adm-skin .adm-help-body table.help_td td[onclick] { @apply tw:hidden; }
+body.adm-skin .adm-help-body table.help_td .help_bold { @apply tw:mb-2 tw:block tw:text-[17px] tw:font-semibold tw:tracking-tight tw:text-slate-900; }
+body.adm-skin .adm-content img.adm-help-icon { @apply tw:cursor-pointer tw:rounded-full; }
+
+/* ---- lists: filter box and headings that sort ---- */
+body.adm-skin .adm-filter { @apply tw:mx-auto tw:mb-2 tw:flex tw:max-w-full tw:flex-wrap tw:items-center tw:gap-x-2 tw:gap-y-1 tw:text-left tw:text-[13px] tw:text-slate-600; }
+body.adm-skin .adm-filter-label { @apply tw:font-medium; }
+body.adm-skin .adm-content .adm-filter-box {
+	@apply tw:w-56 tw:max-w-full tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1.5 tw:text-[13.5px] tw:text-slate-900;
+	@apply tw:font-sans;
+}
+body.adm-skin .adm-filter-note { @apply tw:text-[12.5px] tw:text-slate-500; }
+body.adm-skin .adm-content tr.adm-filtered { display: none; }
+body.adm-skin .adm-content tr.adm-nomatch > td { @apply tw:px-3 tw:py-4 tw:text-center tw:text-[13px] tw:text-slate-500; }
+body.adm-skin .adm-content button.adm-sort,
+body.adm-skin .adm-content button.adm-sort:hover {
+	@apply tw:m-0 tw:inline-flex tw:cursor-pointer tw:items-baseline tw:gap-1 tw:rounded tw:border-0 tw:p-0 tw:text-left;
+	background: transparent !important;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+}
+body.adm-skin .adm-content button.adm-sort::after { content: "\2195"; @apply tw:text-[11px] tw:font-normal tw:opacity-40; }
+body.adm-skin .adm-content button.adm-sort:hover::after { @apply tw:opacity-90; }
+body.adm-skin .adm-content [aria-sort="ascending"] > button.adm-sort::after { content: "\2191"; @apply tw:opacity-100; }
+body.adm-skin .adm-content [aria-sort="descending"] > button.adm-sort::after { content: "\2193"; @apply tw:opacity-100; }
+
+/* ---- home page: the four figures as tiles ----
+   The table keeps its rows and cells (a click on a row still opens the real-time
+   report); the cells are laid out as a grid: icon, name and number per tile. */
+html body.adm-skin .adm-content table.adm-kpis {
+	@apply tw:mx-auto tw:grid tw:w-full tw:max-w-[860px];
+	grid-template-columns: auto minmax(0, 1fr) 12px auto minmax(0, 1fr) 12px auto minmax(0, 1fr) 12px auto minmax(0, 1fr);
+}
+html body.adm-skin .adm-content table.adm-kpis > tbody,
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr { display: contents; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr > td {
+	@apply tw:border-0 tw:border-solid tw:border-slate-200 tw:px-4 tw:text-left;
+	background: var(--tw-color-white) !important;
+}
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td { grid-row: 1; @apply tw:border-t tw:pt-3.5 tw:pb-0; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(3n+1) {
+	grid-row: 1 / span 2;
+	@apply tw:flex tw:items-center tw:rounded-l-xl tw:border-b tw:border-l tw:py-3.5 tw:pr-0;
+}
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(3n+2) { @apply tw:rounded-tr-xl tw:border-r; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(3n) {
+	grid-row: 1 / span 2;
+	@apply tw:border-0 tw:p-0 tw:text-[0px];
+	background: transparent !important;
+}
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td { grid-row: 2; @apply tw:rounded-br-xl tw:border-r tw:border-b tw:pt-0 tw:pb-3; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(1) { grid-column: 2; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(2) { grid-column: 5; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(3) { grid-column: 8; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(4) { grid-column: 11; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(1) { grid-column: 1; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(2) { grid-column: 2; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(3) { grid-column: 3; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(4) { grid-column: 4; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(5) { grid-column: 5; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(6) { grid-column: 6; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(7) { grid-column: 7; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(8) { grid-column: 8; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(9) { grid-column: 9; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(10) { grid-column: 10; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(11) { grid-column: 11; }
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td font {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: var(--tw-color-slate-500) !important;
+	@apply tw:font-sans!;
+}
+html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td font {
+	font-size: 28px !important;
+	font-weight: 600 !important;
+	line-height: 1.15;
+	color: var(--tw-color-slate-900) !important;
+	font-variant-numeric: tabular-nums;
+	@apply tw:font-sans!;
+}
+html body.adm-skin .adm-content table.adm-kpis img.adm-kpi-icon {
+	@apply tw:m-0 tw:block tw:h-10 tw:w-10 tw:rounded-lg tw:p-1.5;
+	background: var(--adm-side);
+	filter: none;
+}
+@media (max-width: 900px) {
+	html body.adm-skin .adm-content table.adm-kpis {
+		grid-template-columns: auto minmax(0, 1fr) 12px auto minmax(0, 1fr);
+		grid-template-rows: auto auto 12px auto auto;
+	}
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(6) { display: none; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(n+7) { grid-row: 4; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(3n+1):nth-child(n+7) { grid-row: 4 / span 2; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(7) { grid-column: 1; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(8) { grid-column: 2; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(9) { grid-column: 3; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(10) { grid-column: 4; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:first-child > td:nth-child(11) { grid-column: 5; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(n+3) { grid-row: 5; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(3) { grid-column: 2; }
+	html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td:nth-child(4) { grid-column: 5; }
+}
+/* voicemail and QC are tables of their own under the summary */
+body.adm-skin .adm-content table.adm-card { @apply tw:mt-4; }
+/* headings of the summary: upstream sets them white with an inline style */
+body.adm-skin .adm-content table:is(.adm-form, .adm-list) tr[bgcolor="black" i] font[style] { color: var(--tw-color-slate-600) !important; font-size: 12px !important; }
+
+/* narrow windows: the bar of the menu is as tall as what it holds */
+@media (max-width: 900px) {
+	body.adm-skin .adm-shell { grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+	html.adm-js body.adm-skin .adm-side { align-content: flex-start; }
+}
+
+/* dark mode: the tile icons are white already, and headings that upstream sets
+   black with an inline style (the home page, some reports pages) follow the text */
+html.agc-dark body.adm-skin .adm-content table.adm-kpis img.adm-kpi-icon { background: #12305a; filter: none; }
+html.agc-dark body.adm-skin .adm-content font[style*=";color:black" i] { color: inherit !important; }

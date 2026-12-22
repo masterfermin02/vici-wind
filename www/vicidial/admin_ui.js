@@ -1,0 +1,389 @@
+// admin_ui.js - behaviours of the admin skin (pages with the long header)
+//
+// Loaded with "defer" by admin_header.php. Plain ES5, no dependencies. Each part is
+// an addition on top of the page as upstream prints it: without this file every page
+// works as before. Nothing here adds, moves or renames a form control: the elements
+// it creates carry data-adm-ui, have no form owner and no name.
+//
+//   menu      Esc closes the menu on narrow windows (the button itself is handled by
+//             the inline script of the header, so the menu opens without this file)
+//   save row  the row of the main SUBMIT of a long form stays at the bottom of the window
+//   confirm   a dialog before a link that deletes or removes
+//   notices   the result of a save, also as a floating notice
+//   help      the help of a field in a side panel, reachable with the keyboard
+//   lists     a filter box and column sort on the listings
+//
+// The visible texts come from admin_header.php (span#adm-ui-txt), so they go through
+// the translation of the system.
+(function () {
+	'use strict';
+	var doc = document, win = window, root = doc.documentElement;
+	var txtEl = doc.getElementById('adm-ui-txt');
+
+	function txt(key, fallback) {
+		var v = txtEl ? txtEl.getAttribute('data-' + key) : '';
+		return v || fallback;
+	}
+	function make(tag, cls, text) {
+		var e = doc.createElement(tag);
+		if (cls) { e.className = cls; }
+		if (text !== undefined && text !== null) { e.textContent = text; }
+		e.setAttribute('data-adm-ui', '');
+		return e;
+	}
+	function clean(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+	function run(name, fn) {
+		try { fn(); } catch (err) { if (win.console && win.console.error) { win.console.error('admin_ui ' + name, err); } }
+	}
+	function each(list, fn) { for (var i = 0; i < list.length; i++) { fn(list[i], i); } }
+
+	// ---- menu: Esc closes it and gives the focus back to its button ----
+	function menu() {
+		var side = doc.querySelector('.adm-side'), btn = side ? side.querySelector('.adm-burger') : null;
+		if (!btn) { return; }
+		doc.addEventListener('keydown', function (e) {
+			if (e.key != 'Escape' && e.keyCode != 27) { return; }
+			if (!/(^| )adm-open( |$)/.test(side.className) || !side.contains(doc.activeElement)) { return; }
+			side.className = side.className.replace(/ ?adm-open/, '');
+			btn.setAttribute('aria-expanded', 'false');
+			btn.focus();
+		});
+	}
+
+	// ---- save row: sticky at the bottom, when that does not make the page scroll sideways ----
+	function saveRow() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		var best = null, bestH = 0;
+		each(main.querySelectorAll('table.adm-form'), function (t) {
+			var cell = null;
+			each(t.rows, function (r) {
+				each(r.cells, function (c) {
+					if (c.colSpan > 1 && c.querySelector('input[type=submit]') && !c.querySelector('table')) { cell = c; }
+				});
+			});
+			if (cell && t.offsetHeight > bestH) { best = cell; bestH = t.offsetHeight; }
+		});
+		if (!best) { return; }
+		best.className += (best.className ? ' ' : '') + 'adm-save-cell';
+		var timer = null;
+		var table = best.closest ? best.closest('table') : null;
+		function check() {
+			var on = (table ? table.offsetHeight : bestH) > win.innerHeight;
+			main.classList.toggle('adm-sticky-ok', on);
+			// a main that no longer scrolls on its own must not make the page scroll sideways
+			if (on && root.scrollWidth > root.clientWidth) { main.classList.remove('adm-sticky-ok'); }
+		}
+		check();
+		win.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(check, 150); });
+		if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) { doc.fonts.ready.then(check); }
+	}
+
+	// ---- confirm: links that delete or remove ask first ----
+	function destructive(a) {
+		var href = a.getAttribute('href') || '', q = href.indexOf('?');
+		if (q < 0 || /^\s*javascript:/i.test(href)) { return false; }
+		var p = {};
+		each(href.slice(q + 1).split('#')[0].split('&'), function (kv) {
+			var i = kv.indexOf('=');
+			if (i > 0) { p[kv.slice(0, i).toLowerCase()] = kv.slice(i + 1).toLowerCase(); }
+		});
+		var add = p.add || '', action = p.action || '', stage = p.stage || '';
+		// every ADD=6... of admin.php deletes, removes, clears or logs out, but for 660 and
+		// 661 (the results of a search)
+		if (/^6\d*$/.test(add) && add != '660' && add != '661') { return true; }
+		// ...DELETE..., but not the page that only asks (DELETE_CUSTOM_FIELD_CONFIRMATION)
+		if (action.indexOf('delete') >= 0 && !/confirmation$/.test(action)) { return true; }
+		// DELETE, FILEDELETE, PHRASEDELETE, DELMIX, REMOVE
+		return /delete$/.test(stage) || stage == 'delmix' || stage == 'remove';
+	}
+	function confirmLinks() {
+		var dlg = null, title, what, ok, cancel, target = null, busy = false;
+		function build() {
+			dlg = make('dialog', 'adm-confirm');
+			dlg.setAttribute('aria-labelledby', 'adm-confirm-h');
+			title = make('h2', 'adm-confirm-title', txt('confirm-title', 'Confirm action'));
+			title.id = 'adm-confirm-h';
+			what = make('p', 'adm-confirm-what');
+			var note = make('p', 'adm-confirm-note', txt('undone', 'This cannot be undone.'));
+			var row = make('div', 'adm-confirm-row');
+			cancel = make('button', 'adm-ui-btn', txt('cancel', 'Cancel'));
+			ok = make('button', 'adm-ui-btn adm-ui-btn-danger', txt('confirm', 'Confirm'));
+			cancel.type = 'button'; ok.type = 'button';
+			cancel.setAttribute('form', 'adm-ui-none'); ok.setAttribute('form', 'adm-ui-none');
+			row.appendChild(cancel); row.appendChild(ok);
+			dlg.appendChild(title); dlg.appendChild(what); dlg.appendChild(note); dlg.appendChild(row);
+			doc.body.appendChild(dlg);
+			cancel.addEventListener('click', function () { dlg.close(); });
+			ok.addEventListener('click', function () {
+				if (busy || !target) { return; }
+				busy = true; ok.disabled = true;
+				win.location.href = target.href;
+			});
+			// Tab stays between the two buttons
+			dlg.addEventListener('keydown', function (e) {
+				if (e.key != 'Tab' && e.keyCode != 9) { return; }
+				e.preventDefault();
+				(doc.activeElement === cancel ? ok : cancel).focus();
+			});
+			dlg.addEventListener('close', function () { var t = target; target = null; if (t && !busy && t.focus) { t.focus(); } });
+		}
+		function label(a) {
+			var s = clean(a.textContent) || clean(a.getAttribute('title'));
+			var row = a.closest ? a.closest('tr') : null;
+			if (row && row.cells.length > 1 && !row.cells[0].contains(a)) {
+				var first = clean(row.cells[0].textContent);
+				if (first && first.length < 60) { s += ': ' + first; }
+			}
+			return s.slice(0, 160);
+		}
+		function onClick(e) {
+			if (e.defaultPrevented || !e.target || !e.target.closest) { return; }
+			if (e.type == 'auxclick' && e.button != 1) { return; }
+			var a = e.target.closest('a[href]');
+			if (!a || a.closest('[data-adm-ui]') || !destructive(a)) { return; }
+			e.preventDefault();
+			e.stopPropagation();
+			if (!win.HTMLDialogElement || !doc.createElement('dialog').showModal) {
+				if (win.confirm(label(a) + '\n' + txt('undone', 'This cannot be undone.'))) { win.location.href = a.href; }
+				return;
+			}
+			if (!dlg) { build(); }
+			if (dlg.open) { return; }
+			target = a; busy = false; ok.disabled = false;
+			what.textContent = label(a);
+			dlg.showModal();
+			cancel.focus();
+		}
+		// capture: rows that open a record on click have their own handler
+		doc.addEventListener('click', onClick, true);
+		doc.addEventListener('auxclick', onClick, true);
+	}
+
+	// ---- notices: what a save answered, also as a floating notice ----
+	function notices() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		var seen = {}, box = null, n = 0;
+		each(main.querySelectorAll('.adm-msg-ok, .adm-msg-err'), function (m) {
+			var s = clean(m.textContent);
+			if (!s || seen[s] || n >= 6) { return; }
+			seen[s] = 1; n++;
+			var err = /(^| )adm-msg-err( |$)/.test(m.className);
+			if (!box) { box = make('div', 'adm-toasts'); doc.body.appendChild(box); }
+			var t = make('div', 'adm-toast ' + (err ? 'adm-toast-err' : 'adm-toast-ok'));
+			t.setAttribute('role', err ? 'alert' : 'status');
+			var kind = make('strong', 'adm-toast-kind', err ? txt('error', 'Error') : txt('success', 'Success'));
+			var body = make('span', 'adm-toast-text', s.slice(0, 400));
+			var x = make('button', 'adm-toast-x', '\u00d7');
+			x.type = 'button';
+			x.setAttribute('form', 'adm-ui-none');
+			x.setAttribute('aria-label', txt('close', 'Close'));
+			t.appendChild(kind); t.appendChild(body); t.appendChild(x);
+			box.appendChild(t);
+			function close() { if (t.parentNode) { t.parentNode.removeChild(t); } }
+			x.addEventListener('click', close);
+			if (!err) {
+				// a success goes away on its own, unless the pointer or the focus is on it
+				var timer = setTimeout(close, 6000);
+				var hold = function () { clearTimeout(timer); };
+				var go = function () { clearTimeout(timer); timer = setTimeout(close, 6000); };
+				t.addEventListener('mouseenter', hold); t.addEventListener('mouseleave', go);
+				t.addEventListener('focusin', hold); t.addEventListener('focusout', go);
+			}
+		});
+	}
+
+	// ---- help: a side panel in place of the box that upstream puts at the pointer ----
+	function help() {
+		if (typeof win.FillAndShowHelpDiv != 'function') { return; }
+		var panel = null, body, closeBtn, opener = null, xhr = null;
+		function build() {
+			panel = make('aside', 'adm-help');
+			panel.setAttribute('role', 'dialog');
+			panel.setAttribute('aria-modal', 'false');
+			panel.setAttribute('aria-labelledby', 'adm-help-h');
+			panel.hidden = true;
+			var head = make('div', 'adm-help-head');
+			var h = make('h2', 'adm-help-title', txt('help', 'Help'));
+			h.id = 'adm-help-h';
+			closeBtn = make('button', 'adm-ui-btn adm-help-x', txt('close', 'Close'));
+			closeBtn.type = 'button';
+			closeBtn.setAttribute('form', 'adm-ui-none');
+			body = make('div', 'adm-help-body');
+			head.appendChild(h); head.appendChild(closeBtn);
+			panel.appendChild(head); panel.appendChild(body);
+			doc.body.appendChild(panel);
+			closeBtn.addEventListener('click', hide);
+			panel.addEventListener('keydown', function (e) {
+				if (e.key == 'Escape' || e.keyCode == 27) { e.stopPropagation(); hide(); }
+			});
+		}
+		function hide() {
+			if (!panel || panel.hidden) { return; }
+			if (xhr) { xhr.abort(); xhr = null; }
+			panel.hidden = true;
+			body.textContent = '';
+			var o = opener; opener = null;
+			if (o && o.focus && doc.body.contains(o)) { o.focus(); }
+		}
+		win.ClearAndHideHelpDiv = hide;
+		win.FillAndShowHelpDiv = function (e, helpId) {
+			if (!panel) { build(); }
+			opener = (e && (e.currentTarget && e.currentTarget.nodeType == 1 ? e.currentTarget : e.target)) || doc.activeElement;
+			if (opener && opener.nodeType != 1) { opener = null; }
+			if (xhr) { xhr.abort(); }
+			body.textContent = txt('loading', 'Loading help...');
+			panel.hidden = false;
+			closeBtn.focus();
+			var req = xhr = new XMLHttpRequest();
+			req.open('POST', 'display_help.php');
+			req.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+			req.onreadystatechange = function () {
+				if (req.readyState != 4 || req !== xhr) { return; }
+				xhr = null;
+				// the same answer of the same page that upstream writes into its help box
+				if (req.status == 200 && clean(req.responseText)) { body.innerHTML = req.responseText; }
+				else { body.textContent = txt('help-failed', 'Help could not be loaded.'); }
+			};
+			req.send('action=grab_help_text&help_id=' + encodeURIComponent(String(helpId).replace('#', '')));
+		};
+		// the icons are images with a click handler: let the keyboard reach them
+		each(doc.querySelectorAll('img[onclick*="FillAndShowHelpDiv"]'), function (img) {
+			img.tabIndex = 0;
+			img.setAttribute('role', 'button');
+			if (!img.getAttribute('alt')) { img.setAttribute('aria-label', txt('help', 'Help')); }
+			img.className += (img.className ? ' ' : '') + 'adm-help-icon';
+		});
+		doc.addEventListener('keydown', function (e) {
+			var t = e.target;
+			if (!t || t.tagName != 'IMG' || !/(^| )adm-help-icon( |$)/.test(t.className)) { return; }
+			if (e.key == 'Enter' || e.key == ' ' || e.keyCode == 13 || e.keyCode == 32) { e.preventDefault(); t.click(); }
+		});
+		doc.addEventListener('keydown', function (e) {
+			if ((e.key == 'Escape' || e.keyCode == 27) && panel && !panel.hidden && !doc.querySelector('dialog[open]')) { hide(); }
+		});
+	}
+
+	// ---- lists: filter box and column sort ----
+	function span(row) { var n = 0; each(row.cells, function (c) { n += c.colSpan || 1; }); return n; }
+	function lists() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		var paged = !!main.querySelector('a[href*="start_count="]');
+		each(main.querySelectorAll('table.adm-list'), function (table) {
+			var rows = table.rows, head = null, hi = -1, i;
+			for (i = 0; i < rows.length && !head; i++) {
+				if (rows[i].querySelector('th') || /^black$/i.test(rows[i].getAttribute('bgcolor') || '')) {
+					if (rows[i].parentNode.parentNode === table || rows[i].parentNode === table) { head = rows[i]; hi = i; }
+				}
+			}
+			if (!head) { return; }
+			var cols = span(head), data = [], plain = true, flat = true;
+			if (cols < 2) { return; }
+			for (i = hi + 1; i < rows.length; i++) {
+				var r = rows[i];
+				if (/(^| )adm-hid( |$)/.test(r.className)) { continue; }
+				if (r.cells.length < 2 || span(r) != cols || r.querySelector('input[type=submit], button') || r.querySelector('th')) {
+					if (data.length) { break; }
+					continue;
+				}
+				if (r.querySelector('input, select, textarea')) { plain = false; }
+				if (r.cells.length != cols) { flat = false; }
+				data.push(r);
+			}
+			if (data.length < 2) { return; }
+
+			// filter
+			var wrap = make('div', 'adm-filter');
+			var id = 'adm-filter-' + Math.random().toString(36).slice(2, 8);
+			var lab = make('label', 'adm-filter-label', txt('filter', 'Filter rows'));
+			lab.setAttribute('for', id);
+			var box = make('input', 'adm-filter-box');
+			box.type = 'search'; box.id = id;
+			box.setAttribute('form', 'adm-ui-none');
+			box.setAttribute('autocomplete', 'off');
+			wrap.appendChild(lab); wrap.appendChild(box);
+			if (paged) { wrap.appendChild(make('span', 'adm-filter-note', txt('page-only', 'Filters the rows of this page only'))); }
+			table.parentNode.insertBefore(wrap, table);
+			var none = make('tr', 'adm-nomatch');
+			var noneCell = make('td', '', txt('nomatch', 'No matching rows'));
+			noneCell.colSpan = cols;
+			none.appendChild(noneCell);
+			none.hidden = true;
+			var last = data[data.length - 1];
+			last.parentNode.insertBefore(none, last.nextSibling);
+			var timer = null;
+			function apply() {
+				var q = clean(box.value).toLowerCase(), shown = 0;
+				each(data, function (r) {
+					var hit = !q || clean(r.textContent).toLowerCase().indexOf(q) >= 0;
+					r.classList.toggle('adm-filtered', !hit);
+					if (hit) { shown++; }
+				});
+				none.hidden = shown > 0;
+			}
+			box.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 100); });
+			box.addEventListener('search', apply);
+			box.addEventListener('keydown', function (e) { if (e.key == 'Enter' || e.keyCode == 13) { e.preventDefault(); } });
+			each(['click', 'mousedown'], function (ev) { wrap.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+
+			// sort: only where no heading sorts on the server and the rows hold no fields
+			// (the order of the fields is the order in which they are sent)
+			if (!plain || !flat || head.cells.length != cols) { return; }
+			var zebra = [];
+			each(data, function (r) { zebra.push([r.getAttribute('bgcolor'), /(^| )records_list_y( |$)/.test(r.className) ? 'y' : (/(^| )records_list_x( |$)/.test(r.className) ? 'x' : '')]); });
+			var state = { col: -1, dir: 1 };
+			each(head.cells, function (cell, col) {
+				if (cell.querySelector('a, input, select, button') || !clean(cell.textContent)) { return; }
+				// a column that says the same in every row (MODIFY, STATS) has nothing to sort
+				var firstText = clean(data[0].cells[col].textContent), varies = false;
+				each(data, function (r) { if (clean(r.cells[col].textContent) != firstText) { varies = true; } });
+				if (!varies) { return; }
+				var b = make('button', 'adm-sort');
+				b.type = 'button';
+				b.setAttribute('form', 'adm-ui-none');
+				while (cell.firstChild) { b.appendChild(cell.firstChild); }
+				cell.appendChild(b);
+				if (cell.tagName != 'TH') { cell.setAttribute('role', 'columnheader'); }
+				b.addEventListener('click', function (e) {
+					e.stopPropagation();
+					state.dir = (state.col == col && state.dir == 1) ? -1 : 1;
+					state.col = col;
+					var vals = [], numeric = true;
+					each(data, function (r, k) {
+						var v = clean(r.cells[col].textContent);
+						if (v && !/^-?\d+(\.\d+)?$/.test(v)) { numeric = false; }
+						vals.push({ r: r, v: v, k: k });
+					});
+					vals.sort(function (a, c) {
+						if (!a.v || !c.v) { return a.v ? -1 : (c.v ? 1 : a.k - c.k); }
+						var d = numeric ? parseFloat(a.v) - parseFloat(c.v) : (a.v.toLowerCase() < c.v.toLowerCase() ? -1 : (a.v.toLowerCase() > c.v.toLowerCase() ? 1 : 0));
+						return d ? d * state.dir : a.k - c.k;
+					});
+					var parent = none.parentNode;
+					data = [];
+					each(vals, function (o, k) {
+						parent.insertBefore(o.r, none);
+						data.push(o.r);
+						// the stripes belong to the position, not to the record
+						if (zebra[k][0] !== null) { o.r.setAttribute('bgcolor', zebra[k][0]); }
+						if (zebra[k][1]) { o.r.className = o.r.className.replace(/records_list_[xy]/, 'records_list_' + zebra[k][1]); }
+					});
+					each(head.cells, function (c2) { c2.removeAttribute('aria-sort'); });
+					cell.setAttribute('aria-sort', state.dir == 1 ? 'ascending' : 'descending');
+				});
+			});
+		});
+	}
+
+	function start() {
+		run('menu', menu);
+		run('save row', saveRow);
+		run('confirm', confirmLinks);
+		run('notices', notices);
+		run('help', help);
+		run('lists', lists);
+	}
+	if (doc.readyState == 'loading') { doc.addEventListener('DOMContentLoaded', start); } else { start(); }
+})();

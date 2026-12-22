@@ -161,6 +161,32 @@ The custom fields form, email and customer chat pictures were taken before the t
       loaded without JavaScript errors. The wider sidebar leaves less room: the three wide
       grids scroll a little more inside the content area (called counts 110 px, system
       statuses 40 px, KHOMP 109 px).
+    - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
+      dependencies). They sit on top of the pages as upstream prints them: no form control
+      is added, moved or renamed, and with scripts off every page works as before.
+        - The top bar reads "Section > Page", and the name of the page is the `h1` (it is
+          the text upstream prints in `<title>`; `tools/admin-html.py` adds two lines that
+          capture it).
+        - Under 900 px the menu folds behind a "Menu" button.
+        - On a form taller than the window, the row of the main SUBMIT stays at the bottom
+          of the window. Only when the page fits the window: at 760 px the campaign and
+          user forms are wider than it, so there the row stays where it was.
+        - A link that deletes or removes opens a dialog first; Confirm follows the same
+          URL. The links are recognised by their address: every `ADD=6...` of `admin.php`
+          (they delete, remove, clear or log agents out; 660 and 661 are searches and are
+          left alone), an `action` with DELETE in it, and a `stage` of `DELETE`,
+          `FILEDELETE`, `PHRASEDELETE`, `DELMIX` or `REMOVE`. A delete that upstream writes
+          some other way is not caught. This is a guard against a slip of the hand, not a
+          security measure: the links are still GET requests.
+        - The result of a save also shows as a floating notice; a success closes after six
+          seconds, an error stays.
+        - The help of a field opens in a panel on the side, and the "?" icons take the
+          focus and answer to Enter and Space.
+        - Listings with two or more rows get a filter box. Headings sort the rows where
+          upstream has no sort link of its own and the rows hold no fields (the order of
+          the fields is the order in which they are sent).
+        - The home page shows its four figures as tiles, and the voicemail and QC blocks
+          as cards of their own.
     - **Look** (`admin_skin.css`, generated, scoped to `body.adm-skin`): dark sidebar with the
       selected section and sub-section marked, a light top bar, list headings and hover,
       and form rows, inputs, selects and buttons with the typeface of the agent screen. The
@@ -227,8 +253,9 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    stylesheet reads the fonts from `../agc/fonts`.
 
    Optional, for the admin pages: copy `www/vicidial/admin_header.php` and
-   `www/vicidial/admin.php` (modified) and `www/vicidial/admin_skin.css` (new) into the same
-   folder. The header and the stylesheet must go together; `admin.php` must match the
+   `www/vicidial/admin.php` (modified) and `www/vicidial/admin_skin.css` and
+   `www/vicidial/admin_ui.js` (new) into the same folder. The header, the stylesheet and the
+   script must go together (without the script the pages still work, the menu included); `admin.php` must match the
    VICIdial revision of the server (on another revision, run `tools/admin-html.py` on that
    server's own `admin.php` instead and change its footer by hand, or keep its `admin.php`:
    the version line then shows at the end of the page). The stylesheet reads the fonts from
@@ -452,6 +479,21 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   After the component pass the same 113 pages were compared again (same forms, fields and
   handlers, no JavaScript errors); a user form was saved to see the green notice and an
   empty one sent to see the red one. The other notices were not triggered one by one.
+  After the behaviours were added the 113 pages were compared with a snapshot taken just
+  before (same forms, fields, values, handlers and ids on all of them, no JavaScript
+  errors), and Enter in the first field of the campaign form sends the same button as
+  before (`ADD`, upstream's first submit). Tried by hand in Firefox, light and dark: the
+  title on five pages, the menu button at 760 px, the save row on the campaign form, the
+  dialog on a delete confirmation page (Cancel, Esc, Tab, and Confirm on a harmless test
+  link; the dialog also opens on the REMOVE of a dial status and on the 56 DELETE links
+  of the system statuses), the notices (an error, and a success after saving a user
+  through the stuck SUBMIT, gone six seconds later), the help panel with mouse and
+  keyboard, filter and sort on the users list, the home page with voicemail and QC on.
+  The save row, the help panel and the dialog were also tried in Chromium 151. With
+  scripts off, five pages show the whole menu, every row and the messages in the page.
+  Not tried: Safari, Confirm on a real delete link, the delete links of the other admin
+  files (matched by their address only), lists with many rows (the
+  test database has one to four per list), a translated system.
   The generated stylesheet was compared with the hand-written one it replaces on 30 pages
   that carry none of the new classes (reports, the real-time report, tools): sizes,
   typefaces and positions of 4,814 elements are the same; links, buttons and red text take
