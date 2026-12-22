@@ -408,6 +408,19 @@ if($short_header)
 			}
 		echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"admin_skin.css?v=".@filemtime(dirname(__FILE__).'/admin_skin.css')."\" />\n";
 		if (preg_match('/^[0-9a-fA-F]{6}$/',$SSmenu_background)) {echo "<style>nav.adm-bar {--adm-menu: #$SSmenu_background;}</style>\n";}
+		# dark mode on the reports: follows the choice made with the switch of the admin pages
+		# (localStorage "agc_theme"). The row colours of Admin > Screen Colors are the ones
+		# that are let go; a colour a report writes itself (bars, status cells) is kept.
+		# The script also mends what is left unreadable: a report may paint a cell in any
+		# colour, so after the page loads each piece of text is compared with what is behind
+		# it, and where the two are too close the text takes the ink that suits that paper.
+		echo "<script type=\"text/javascript\">(function(){var k=null;try{k=window.localStorage.getItem('agc_theme');}catch(e){}if(k!='dark'){return;}var d=document;d.documentElement.className+=' agc-dark';function L(c){var m=c.match(/[\\d.]+/g);if(!m){return null;}if(c.indexOf('oklch')>=0){var l=parseFloat(m[0]);return l>1?l/100:l;}if(m.length>3&&parseFloat(m[3])===0){return null;}return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;}function B(e){while(e&&e.nodeType==1){if(e.tagName=='CAPTION'&&e.parentNode){e=e.parentNode.parentNode;continue;}var s=window.getComputedStyle(e),l=L(s.backgroundColor);if(l!==null){return l;}if(s.backgroundImage!='none'){return 0.95;}e=e.parentNode;}return 0.08;}function fix(){if(!d.body||!d.createTreeWalker||/(^| )rt-skin( |\$)/.test(d.body.className)){return;}var w=d.createTreeWalker(d.body,4,null,false),t,e,f,b,seen=[];while((t=w.nextNode())){e=t.parentNode;if(!e||e.nodeType!=1||e.admInk||!/\\S/.test(t.nodeValue)||/^(SCRIPT|STYLE|OPTION|TEXTAREA)\$/.test(e.tagName)){continue;}e.admInk=1;seen.push(e);}for(var i=0;i<seen.length;i++){e=seen[i];if(e.closest&&e.closest('nav.adm-bar')){continue;}f=L(window.getComputedStyle(e).color);b=B(e);if(f!==null&&Math.abs(f-b)<0.3){e.style.setProperty('color',b>0.5?'#0f172a':'#e2e8f0','important');}}}if(d.addEventListener){d.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);}})();</script>\n";
+		$adm_dark_rows='';
+		foreach (array($SSstd_row1_background,$SSstd_row2_background,$SSstd_row3_background,$SSstd_row4_background,$SSstd_row5_background,$SSalt_row1_background,$SSalt_row2_background,$SSalt_row3_background,$SSframe_background) as $adm_dark_color)
+			{
+			if (preg_match('/^[0-9a-fA-F]{6}$/',$adm_dark_color)) {$adm_dark_rows.="html.agc-dark body:not(.rt-skin) [bgcolor=\"#$adm_dark_color\" i],html.agc-dark body:not(.rt-skin) [bgcolor=\"$adm_dark_color\" i],";}
+			}
+		if (strlen($adm_dark_rows) > 0) {echo "<style>".substr($adm_dark_rows,0,-1)." {background-color: transparent !important;}</style>\n";}
 		?>
 		<nav class="<?php echo $adm_bar_class ?>" aria-label="<?php echo _QXZ("ADMINISTRATION"); ?>">
 		<a class="adm-bar-logo" href="<?php echo $adm_bar_home ?>"><IMG SRC="<?php echo $adm_bar_logo; ?>" <?php echo $adm_bar_logo_size ?> BORDER=0 ALT="System logo"></a>

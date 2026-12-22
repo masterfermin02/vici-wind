@@ -99,7 +99,7 @@
 		return /delete$/.test(stage) || stage == 'delmix' || stage == 'remove';
 	}
 	function confirmLinks() {
-		var dlg = null, title, what, ok, cancel, target = null, busy = false;
+		var dlg = null, title, what, ok, cancel, target = null, busy = false, newTab = false;
 		function build() {
 			dlg = make('dialog', 'adm-confirm');
 			dlg.setAttribute('aria-labelledby', 'adm-confirm-h');
@@ -118,6 +118,9 @@
 			cancel.addEventListener('click', function () { dlg.close(); });
 			ok.addEventListener('click', function () {
 				if (busy || !target) { return; }
+				// a link opened with Ctrl, Cmd, Shift or the middle button goes to a new tab,
+				// as it would have without the dialog
+				if (newTab) { var href = target.href; dlg.close(); win.open(href, '_blank'); return; }
 				busy = true; ok.disabled = true;
 				win.location.href = target.href;
 			});
@@ -152,6 +155,7 @@
 			if (!dlg) { build(); }
 			if (dlg.open) { return; }
 			target = a; busy = false; ok.disabled = false;
+			newTab = e.type == 'auxclick' || !!(e.ctrlKey || e.metaKey || e.shiftKey);
 			what.textContent = label(a);
 			dlg.showModal();
 			cancel.focus();
@@ -298,6 +302,11 @@
 				var r = rows[i];
 				if (/(^| )adm-hid( |$)/.test(r.className)) { continue; }
 				if (r.cells.length < 2 || span(r) != cols || r.querySelector('input[type=submit], button') || r.querySelector('th')) {
+					if (data.length) { break; }
+					continue;
+				}
+				// a row of totals is not a record: it ends the list and stays in its place
+				if (/^totals?:?$/i.test(clean(r.cells[0].textContent))) {
 					if (data.length) { break; }
 					continue;
 				}

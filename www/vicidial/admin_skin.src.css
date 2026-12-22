@@ -1205,3 +1205,31 @@ body.adm-plain:not(.rt-skin) a:not([href]):not([onclick]) { color: inherit; font
 	body.adm-skin .adm-content center { max-width: 100%; }
 	body.adm-skin .adm-content:has(table.adm-form) table:not([class])[width] { width: auto !important; max-width: 100%; }
 }
+
+/* ==== dark mode on the reports (short header) and on the pages without a header ====
+   The theme variables are already swapped by html.agc-dark, so the page, the controls
+   and the buttons follow. What is left is the colour upstream writes on the element:
+   the plain light backgrounds are let go and the text takes the colour of the page. A
+   saturated colour (a bar of a graph, a status cell) is kept with its own text. */
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is([bgcolor="white" i], [bgcolor="#FFFFFF" i], [bgcolor="FFFFFF" i], [bgcolor="#E6E6E6" i], [bgcolor="#D9E6FE" i], [bgcolor="#9BB9FB" i], [bgcolor="#B9CBFD" i], [bgcolor="#EFEFEF" i], [bgcolor="#F0F5FE" i]) {
+	background-color: transparent !important;
+}
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is([bgcolor="#CCCCCC" i], [bgcolor="#CCFFFF" i], [bgcolor="#99FFCC" i]) {
+	background-color: rgb(148 163 184 / 0.13) !important;
+}
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is(font[color="black" i], font[color="#000000" i], font[color="#000" i], font[style*="color:black" i], font[style*="color: black" i]) {
+	color: inherit !important;
+}
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) img[src$="help.png"] { filter: invert(1); }
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is(input[type="text"], input[type="password"], input[type="number"], input:not([type]), select, textarea) {
+	background: var(--tw-color-white);
+	color: var(--tw-color-slate-900);
+}
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) select option { background: var(--tw-color-white); color: var(--tw-color-slate-900); }
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is(input[type="submit"], input[type="button"], button) { color: var(--tw-color-white) !important; }
+html.agc-dark body:not(.rt-skin) :is(font, td, span)[class^="data_records"] { color: inherit !important; }
+/* the graph panels of the reports keep their light paper: text and links inside go back
+   to the dark ink */
+html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph),
+html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph) :is(td, th, font, b, span, div) { color: #0f172a; }
+html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph) a { color: #075985 !important; }

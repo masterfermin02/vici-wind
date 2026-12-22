@@ -185,6 +185,9 @@ The custom fields form, email and customer chat pictures were taken before the t
         - Listings with two or more rows get a filter box. Headings sort the rows where
           upstream has no sort link of its own and the rows hold no fields (the order of
           the fields is the order in which they are sent).
+        - A delete link opened with Ctrl, Cmd, Shift or the middle button asks first and
+          then opens in a new tab, as it would have without the dialog. A row of totals
+          is left out of the filter and the sort (not yet seen on a real list).
         - The home page shows its four figures as tiles, and the voicemail and QC blocks
           as cards of their own.
         - A form with titled parts gets an index of them above it; a click goes to the
@@ -223,6 +226,15 @@ The custom fields form, email and customer chat pictures were taken before the t
       report file is edited: the rules hang on the bar that `admin_header.php` prints
       (`body:has(nav.adm-bar)`). The real-time report keeps its own stylesheet and only
       takes the bar.
+    - **Dark mode on the reports:** the pages with the short header follow the choice
+      made with the switch of the admin pages (they have no switch of their own; the
+      real-time report keeps its own look). The page, the controls and the buttons take
+      the dark palette, and the row colours of Admin > Screen Colors are let go. A colour
+      a report writes itself (a bar, a status cell, the paper of a graph) stays, and a
+      short script in the header then compares each piece of text with what is behind
+      it and, where the two are too close, gives the text the ink that suits. This runs
+      once the page has loaded, so content a report loads later is not mended. Checked
+      on 86 report pages as they open and on five with data; the others were not opened.
     - **Pages without a header** (`tools/admin-plain.py`): eleven pages print their own
       `<BODY>` and never load `admin_header.php` (the help page, the phone stats, the voice
       lab, the closer page, the caller ID call page and six old stand-alone reports). The
