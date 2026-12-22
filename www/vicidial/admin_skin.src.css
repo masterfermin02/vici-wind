@@ -668,3 +668,176 @@ body.adm-skin .adm-content td a > font.sub_sub_head_links { color: var(--adm-tab
 }
 .adm-msg-ok { @apply tw:border-emerald-300 tw:bg-emerald-50 tw:text-emerald-900; }
 .adm-msg-err { @apply tw:border-red-300 tw:bg-red-50 tw:text-red-800; }
+
+
+/* ==== redesign: a console. Dark sidebar tinted with the menu colour of the
+   screen colours setting, a white sticky top bar that names the open section,
+   pages on a quiet canvas, forms read left to right (label, then field).
+   These rules come last and replace the first look where they overlap. ==== */
+body.adm-skin {
+	--adm-side: color-mix(in oklab, var(--adm-menu) 26%, #020617);
+	--adm-accent: color-mix(in oklab, var(--adm-menu) 45%, #38bdf8);
+	--adm-page: #f4f6f9;
+}
+body.adm-skin .adm-shell { grid-template-columns: 232px minmax(0, 1fr); }
+
+/* ---- sidebar ---- */
+body.adm-skin .adm-side { background: var(--adm-side); @apply tw:px-3 tw:pt-4 tw:pb-6; }
+body.adm-skin .adm-logo { @apply tw:mx-1 tw:mb-4 tw:text-left; }
+body.adm-skin .adm-logo img { @apply tw:w-[132px] tw:rounded-md tw:px-2 tw:py-1.5; }
+body.adm-skin .adm-side-title { @apply tw:hidden; }
+body.adm-skin .adm-menu .horiz_line,
+body.adm-skin .adm-menu .horiz_line_grey { @apply tw:hidden; }
+body.adm-skin .adm-menu .adm-item { @apply tw:my-0.5; }
+body.adm-skin .adm-menu .head_style,
+body.adm-skin .adm-menu .head_style_selected {
+	@apply tw:rounded-lg tw:px-3 tw:py-2 tw:text-[13.5px] tw:font-medium;
+	color: rgba(226, 232, 240, 0.82);
+}
+body.adm-skin .adm-menu .head_style img,
+body.adm-skin .adm-menu .head_style_selected img { @apply tw:mr-2.5 tw:opacity-70; }
+body.adm-skin .adm-menu .head_style:hover { background: rgba(255, 255, 255, 0.07) !important; color: #fff; }
+body.adm-skin .adm-menu .head_style_selected,
+body.adm-skin .adm-menu .head_style_selected:hover {
+	background: rgba(255, 255, 255, 0.1) !important;
+	box-shadow: inset 3px 0 0 var(--adm-accent);
+	color: #fff;
+	@apply tw:font-semibold;
+}
+/* the black icon of the open section becomes white on the dark bar */
+body.adm-skin .adm-menu .head_style_selected img { filter: brightness(0) invert(1); opacity: 1; }
+/* sub-sections hang from a rail */
+body.adm-skin .adm-menu li.subhead_style,
+body.adm-skin .adm-menu li.subhead_style_selected,
+body.adm-skin .adm-menu li:not([class]) {
+	@apply tw:my-0 tw:ml-[22px] tw:rounded-none tw:text-[13px];
+	border-left: 1px solid rgba(255, 255, 255, 0.14);
+	color: rgba(203, 213, 225, 0.78);
+}
+body.adm-skin .adm-menu li.subhead_style > span,
+body.adm-skin .adm-menu li.subhead_style_selected > span,
+body.adm-skin .adm-menu li:not([class]) > span { @apply tw:rounded-none tw:py-[5px] tw:pr-2 tw:pl-3.5; }
+body.adm-skin .adm-menu li.subhead_style:hover,
+body.adm-skin .adm-menu li:not([class]):hover { background: transparent !important; color: #fff; }
+body.adm-skin .adm-menu li.subhead_style_selected,
+body.adm-skin .adm-menu li:has(> span.subhead_style_selected),
+body.adm-skin .adm-menu li:has(> span.adminmenu_style_selected) {
+	background: transparent !important;
+	box-shadow: none;
+	border-left: 2px solid var(--adm-accent);
+	color: #fff;
+	@apply tw:font-semibold;
+}
+
+/* ---- top bar ---- */
+body.adm-skin .adm-top { @apply tw:sticky tw:top-0 tw:z-30 tw:border-slate-200 tw:bg-white/95; backdrop-filter: blur(6px); }
+body.adm-skin .adm-topbar { @apply tw:items-center tw:gap-x-5 tw:px-7 tw:py-3 tw:text-[13px] tw:text-slate-500; }
+body.adm-skin .adm-crumb { @apply tw:mr-auto tw:text-[17px] tw:font-semibold tw:tracking-tight tw:text-slate-900; }
+body.adm-skin .adm-topbar a { @apply tw:font-medium tw:text-slate-600; }
+body.adm-skin .adm-topbar a:hover { @apply tw:text-sky-700; }
+/* the links of a section: a row of quiet buttons; upstream separates them with bars */
+body.adm-skin .adm-sub {
+	@apply tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:border-slate-200 tw:bg-slate-50 tw:px-7 tw:py-2 tw:text-[0px];
+}
+body.adm-skin .adm-sub a {
+	@apply tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1 tw:text-[12.5px] tw:font-medium tw:text-slate-700 tw:no-underline;
+}
+body.adm-skin .adm-sub a:hover { @apply tw:border-sky-700 tw:text-sky-800 tw:no-underline; }
+
+/* ---- page ---- */
+body.adm-skin .adm-content { @apply tw:px-7 tw:pt-6 tw:pb-10; }
+body.adm-skin .adm-foot { @apply tw:border-slate-200 tw:px-7; }
+body.adm-skin .adm-content a { @apply tw:underline-offset-2; }
+/* title: the icon in a tinted square, the text large */
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) {
+	@apply tw:mr-2.5 tw:box-content tw:h-[18px] tw:w-[18px] tw:rounded-lg tw:bg-slate-200 tw:p-[7px] tw:opacity-100;
+}
+body.adm-skin .adm-content font:has(> :is(.adm-title-icon, img[width="42"][height="42"])):not(:has(.adm-msg-ok, .adm-msg-err)),
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font:not(:has(.adm-msg-ok, .adm-msg-err)) {
+	@apply tw:text-[20px] tw:font-semibold;
+	letter-spacing: 0;
+}
+
+/* ---- adm-form: label on the left, field on the right ---- */
+body.adm-skin .adm-content table.adm-form,
+body.adm-skin .adm-content table.adm-list { @apply tw:mt-3 tw:rounded-xl tw:border-slate-200 tw:shadow-sm; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:border-slate-100 tw:px-5 tw:py-2.5; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[align="right" i]:first-child {
+	@apply tw:w-[34%] tw:text-left tw:text-[13px] tw:font-medium tw:text-slate-700;
+}
+body.adm-skin .adm-content table.adm-form > tbody > tr:has(> td:nth-child(6)) > td { @apply tw:px-[3px] tw:py-0.5; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[colspan]:has(> .adm-btn) { @apply tw:bg-slate-50! tw:py-3.5; }
+
+/* ---- fields and buttons ---- */
+.adm-input,
+body.adm-skin .adm-content input[type="text"],
+body.adm-skin .adm-content input[type="password"],
+body.adm-skin .adm-content input[type="number"],
+body.adm-skin .adm-content input:not([type]),
+body.adm-skin .adm-content select,
+body.adm-skin .adm-content textarea { @apply tw:rounded-lg tw:px-2.5 tw:py-[6px] tw:shadow-xs; }
+.adm-input:focus,
+body.adm-skin .adm-content input[type="text"]:focus,
+body.adm-skin .adm-content input[type="password"]:focus,
+body.adm-skin .adm-content input:not([type]):focus,
+body.adm-skin .adm-content select:focus,
+body.adm-skin .adm-content textarea:focus { @apply tw:outline-[3px] tw:outline-sky-500/30; }
+.adm-btn,
+body.adm-skin .adm-content input[type="submit"],
+body.adm-skin .adm-content input[type="button"],
+body.adm-skin .adm-content button { @apply tw:rounded-lg tw:px-4 tw:py-[7px] tw:tracking-wide tw:shadow-xs; }
+/* grids keep small controls */
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td select,
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="text"] { @apply tw:rounded tw:px-[3px] tw:py-0.5 tw:shadow-none; }
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] { @apply tw:rounded tw:px-1.5 tw:py-[3px]; }
+
+/* ---- adm-list: light heading row, rows that light up ---- */
+body.adm-skin .adm-content tr[bgcolor="black" i] > td,
+body.adm-skin .adm-content tr[bgcolor="black" i] > th,
+body.adm-skin .adm-content td[bgcolor="black" i] {
+	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:bg-slate-100! tw:px-3 tw:py-2.5 tw:text-[11.5px] tw:font-semibold tw:tracking-wide tw:text-slate-600;
+}
+body.adm-skin .adm-content tr[bgcolor="black" i] font,
+body.adm-skin .adm-content tr[bgcolor="black" i] a,
+body.adm-skin .adm-content td[bgcolor="black" i] font { @apply tw:text-slate-600; }
+body.adm-skin .adm-content tr[bgcolor="black" i] a { @apply tw:no-underline; }
+body.adm-skin .adm-content tr[bgcolor="black" i] a:hover font { @apply tw:text-sky-800; }
+body.adm-skin .adm-content tr.records_list_x > td,
+body.adm-skin .adm-content tr.records_list_y > td { @apply tw:px-3 tw:py-2.5; }
+body.adm-skin .adm-content tr.records_list_y { background: var(--tw-color-white) !important; }
+body.adm-skin .adm-content tr.records_list_x:hover > td,
+body.adm-skin .adm-content tr.records_list_y:hover > td { @apply tw:bg-sky-50!; }
+body.adm-skin .adm-content tr.records_list_x a,
+body.adm-skin .adm-content tr.records_list_y a { @apply tw:font-medium tw:no-underline; }
+body.adm-skin .adm-content tr.records_list_x a:hover,
+body.adm-skin .adm-content tr.records_list_y a:hover { @apply tw:underline; }
+/* dense headings stay tight */
+body.adm-skin .adm-content tr[bgcolor="black" i] > td:has(font[size="1"]):nth-child(n+10),
+body.adm-skin .adm-content tr[bgcolor="black" i]:has(> :nth-child(10)) > * { @apply tw:px-[3px] tw:py-1; }
+
+/* ---- link lists (the reports page) ---- */
+body.adm-skin .adm-content ul { @apply tw:my-2 tw:list-none tw:pl-0; }
+body.adm-skin .adm-content ul > li { @apply tw:py-[3px]; }
+body.adm-skin .adm-content ul > li a { @apply tw:no-underline; }
+body.adm-skin .adm-content ul > li a,
+body.adm-skin .adm-content ul > li a font { @apply tw:font-normal tw:text-sky-800; }
+body.adm-skin .adm-content ul > li a:hover { @apply tw:underline; }
+
+/* ---- the bar of the reports takes the colour of the sidebar ---- */
+nav.adm-bar { background: color-mix(in oklab, var(--adm-menu, #015b91) 26%, #020617); }
+
+@media (max-width: 900px) {
+	body.adm-skin .adm-shell { grid-template-columns: minmax(0, 1fr); }
+	body.adm-skin .adm-side { @apply tw:px-2.5 tw:py-2; }
+	body.adm-skin .adm-logo { @apply tw:mb-1.5; }
+	body.adm-skin .adm-menu li.subhead_style,
+	body.adm-skin .adm-menu li.subhead_style_selected,
+	body.adm-skin .adm-menu li:not([class]) { @apply tw:ml-0; border-left: 0; }
+	body.adm-skin .adm-menu li.subhead_style_selected,
+	body.adm-skin .adm-menu li:has(> span.subhead_style_selected),
+	body.adm-skin .adm-menu li:has(> span.adminmenu_style_selected) { border-left: 0; box-shadow: inset 0 -2px 0 var(--adm-accent); }
+	body.adm-skin .adm-top { @apply tw:static; }
+	body.adm-skin .adm-topbar, body.adm-skin .adm-sub { @apply tw:px-3; }
+	body.adm-skin .adm-content { @apply tw:px-3 tw:pt-4; }
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:px-3; }
+}

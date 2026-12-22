@@ -2850,7 +2850,11 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 </span>
 
 <header class="adm-top">
-<div class="adm-topbar"><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<?php echo $PHP_AUTH_USER ?>)
+<div class="adm-topbar"><?php
+# name of the open section, shown at the start of the top bar
+$adm_crumbs = array('reports' => 'Reports', 'users' => 'Users', 'campaigns' => 'Campaigns', 'lists' => 'Lists', 'scripts' => 'Scripts', 'filters' => 'Filters', 'ingroups' => 'Inbound', 'usergroups' => 'User Groups', 'remoteagent' => 'Remote Agents', 'admin' => 'Admin', 'qc' => 'Quality Control');
+if ( (isset($hh)) and (isset($adm_crumbs[$hh])) ) {echo '<strong class="adm-crumb">'._QXZ($adm_crumbs[$hh]).'</strong>';}
+?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<?php echo $PHP_AUTH_USER ?>)
 
 <?php
 if ($SSenable_languages == '1')

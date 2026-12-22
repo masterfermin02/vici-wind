@@ -150,6 +150,17 @@ The custom fields form, email and customer chat pictures were taken before the t
       of a save (a green or red notice instead of loose bold text). The sections of a
       campaign (Basic, Detail, Statuses ...) are tabs with the open one underlined. Text
       fields and selects are matched by type (`adm-input`), with no class in the markup.
+    - **Redesign** (last section of `admin_skin.src.css`): the sidebar is near black, tinted
+      with the menu colour of Admin > Screen Colors, with the open section marked by an
+      accent bar and its sub-sections on a rail; a white top bar stays in view and names
+      the open section (`admin_header.php` prints it); the links of a section are a row of
+      buttons; forms read label on the left and field on the right; listings have a light
+      heading row; the reports page is a plain list of links; the bar of the reports takes
+      the colour of the sidebar. Checked by eye at 1280 px on the campaign form and list,
+      the reports page and system statuses, and at 760 px on the campaign form; 17 pages
+      loaded without JavaScript errors. The wider sidebar leaves less room: the three wide
+      grids scroll a little more inside the content area (called counts 110 px, system
+      statuses 40 px, KHOMP 109 px).
     - **Look** (`admin_skin.css`, generated, scoped to `body.adm-skin`): dark sidebar with the
       selected section and sub-section marked, a light top bar, list headings and hover,
       and form rows, inputs, selects and buttons with the typeface of the agent screen. The
