@@ -410,7 +410,7 @@
 			// a row laid out as display: contents (the tiles of the home page) cannot take focus
 			if (win.getComputedStyle && win.getComputedStyle(r).display == 'contents') { return; }
 			r.tabIndex = 0;
-			r.setAttribute('role', 'link');
+			r.className += ' adm-rowkey';
 			r.addEventListener('keydown', function (e) {
 				if (e.target !== r || (e.key != 'Enter' && e.keyCode != 13)) { return; }
 				e.preventDefault();
