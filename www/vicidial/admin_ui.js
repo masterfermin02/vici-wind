@@ -402,7 +402,7 @@
 				var c = r.cells[0], t = clean(c.textContent).replace(/:$/, '');
 				if (c.querySelector('input, select, textarea, img, table, a') || !c.querySelector('font[color="white" i] b')) { return; }
 				if (t.length < 3 || t.length > 90) { return; }
-				r.className += (r.className ? ' ' : '') + 'adm-section';
+				if (!/(^|\s)adm-section(\s|$)/.test(r.className)) { r.className += (r.className ? ' ' : '') + 'adm-section'; }
 				found.push([r, t]);
 			});
 			if (found.length < 3) { return; }

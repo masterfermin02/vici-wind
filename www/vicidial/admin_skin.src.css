@@ -1193,3 +1193,15 @@ body.adm-skin .adm-content button.adm-sections-item:focus-visible { outline: 2px
 /* pages without a header (body.adm-plain): an anchor that only names a place in the
    page (the help page is made of them) is text, not a link */
 body.adm-plain:not(.rt-skin) a:not([href]):not([onclick]) { color: inherit; font-weight: inherit; text-decoration: none; }
+
+/* narrow: a list under a form (the lists of a campaign) scrolls on its own instead of
+   widening the page; needs :has(), without it the page scrolls sideways as before */
+@media (max-width: 760px) {
+	body.adm-skin .adm-content:has(table.adm-form) table.adm-list {
+		display: block;
+		max-width: calc(100vw - 2.5rem);
+		overflow-x: auto;
+	}
+	body.adm-skin .adm-content center { max-width: 100%; }
+	body.adm-skin .adm-content:has(table.adm-form) table:not([class])[width] { width: auto !important; max-width: 100%; }
+}

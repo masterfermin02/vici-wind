@@ -187,11 +187,18 @@ The custom fields form, email and customer chat pictures were taken before the t
           the fields is the order in which they are sent).
         - The home page shows its four figures as tiles, and the voicemail and QC blocks
           as cards of their own.
-        - A form with titled parts (the user form) gets an index of them above it.
+        - A form with titled parts gets an index of them above it; a click goes to the
+          part. The user form has its seven parts from upstream. The three longest
+          forms (campaign detail `ADD=31`, in-group `ADD=3111` and system settings
+          `ADD=311111111111111`) had none: `tools/admin-html.py` adds 58 heading rows to
+          them (18, 18 and 22), in the markup upstream uses for the user form, so they
+          also show without JavaScript. The headings are new English strings inside
+          `_QXZ()`; a translated system shows them in English until they are added to
+          its language. The basic campaign view and the email and chat in-groups have
+          no headings.
     - **Narrow windows and pop-ups** (CSS only): under 760 px a form row puts the label
-      over the field, so the user, in-group and system settings forms fit the window
-      (the campaign form still scrolls sideways there, because of the table of its lists
-      under the form); the choosers (audio, music on hold, voicemail, colours) open in
+      over the field, so the user, campaign, in-group and system settings forms fit the
+      window (the table of lists under the campaign form scrolls on its own); the choosers (audio, music on hold, voicemail, colours) open in
       the middle of the window, above the top bar, instead of at the height of the click;
       in dark mode the rows that upstream colours to mean something (after-hours, codecs,
       QueueMetrics, default labels) keep a tint. These were looked at in Firefox on the

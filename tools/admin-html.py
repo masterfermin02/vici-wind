@@ -32,6 +32,8 @@ Usage: python3 tools/admin-html.py [--check]   (--check only reports)
 
 6. Home page (ADD=999990): class adm-kpis on the table of the four figures, adm-kpi-icon
    on their icons, and the two padding rows of the summary become a new table each.
+7. Named sections in the campaign detail, in-group and system settings forms: a
+   heading row before the first field of each part (see SECTIONS below).
 """
 import re
 import sys
@@ -184,6 +186,106 @@ def pad(m):
     return m.group(1) + 'echo "</TABLE>\\n<TABLE class=\\"adm-form adm-card\\" width=$section_width cellspacing=2>\\n";  # adm: card'
 PAD = re.compile(r"(\t+)echo \"<tr>\";\n\t+echo \"<td align='left' colspan='4'>&nbsp;</td>\";  # Padding\n\t+echo \"</tr>\";")
 new = PAD.sub(pad, new)
+
+# 7. Named sections in the three longest forms (campaign detail ADD=31, in-group
+#    ADD=3111, system settings ADD=311111111111111). A heading row, in the markup
+#    upstream uses for the sections of the user form, goes before the row of the field
+#    named here. Each field must be found exactly once inside the block of its page,
+#    or the script stops. "up" moves the heading above the line with that text, when
+#    the field itself sits inside a condition that the rest of its section does not.
+SECTIONS = {
+    '31': [
+        ('allow_closers', 'Inbound, email and chat', None),
+        ('Dial Status', 'Lists and hopper', '$o=0;'),
+        ('dial_method', 'Dialing', None),
+        ('campaign_cid', 'Caller ID', None),
+        ('campaign_rec_exten', 'Recording', None),
+        ('per_call_notes', 'Notes, lead search and script', None),
+        ('Answering Machine Message', 'Answering machines', None),
+        ('xferconf_a_dtmf', 'Transfers and 3-way calls', None),
+        ('timer_action', 'Timer action', None),
+        ('scheduled_callbacks', 'Scheduled callbacks', None),
+        ('drop_call_seconds', 'Drops and hangup', 'if ($SSoutbound_autodial_active > 0)'),
+        ('disable_dispo_screen', 'Dispositions, wrap-up and time limits', None),
+        ('use_internal_dnc', 'Do not call and pauses', None),
+        ('campaign_stats_refresh', 'Agent screen', None),
+        ('manual_dial_override', 'Manual dialing', None),
+        ('crm_popup_login', 'URLs and monitoring', None),
+        ('custom_one', 'Custom fields', None),
+        ('max_inbound_calls', 'Inbound and transfer groups', "if ($campaign_allow_inbound == 'Y')"),
+    ],
+    '3111': [
+        ('next_agent_call', 'Agent selection and script', None),
+        ('xferconf_a_dtmf', 'Transfer presets and timer', None),
+        ('drop_call_seconds', 'Drops', None),
+        ('Call Time', 'After hours', None),
+        ('no_agent_no_queue', 'No agents', None),
+        ('areacode_filter', 'Filters and call limits', None),
+        ('welcome_message_filename', 'Prompts and music on hold', None),
+        ('wait_time_option', 'Wait time options', None),
+        ('hold_time_option', 'Hold time options', None),
+        ('icbq_expiration_hours', 'Callback queue', None),
+        ('closing_time_action', 'Closing time', None),
+        ('agent_search_list', 'Agent alerts', None),
+        ('default_xfer_group', 'Transfers', None),
+        ('ingroup_recording_override', 'Recording', None),
+        ('answer_sec_pct_rt_stat_one', 'Stats and URLs', None),
+        ('uniqueid_status_display', 'Lead data', None),
+        ('inbound_survey', 'Survey', None),
+        ('custom_one', 'Custom fields', None),
+    ],
+    '311111111111111': [
+        ('use_non_latin', 'Languages and system', None),
+        ('admin_modify_refresh', 'Admin screens', None),
+        ('timeclock_end_of_day', 'Time and date formats', None),
+        ('vdc_agent_api_active', 'Agent screen', None),
+        ('sounds_central_control_active', 'Sounds and web paths', None),
+        ('auto_dial_limit', 'Dialing', None),
+        ('user_territories_active', 'Features', None),
+        ('inbound_answer_config', 'Inbound and call limits', None),
+        ('custom_fields_enabled', 'Lists', None),
+        ('allow_web_debug', 'Logging and monitoring', None),
+        ('allow_ip_lists', 'Access', None),
+        ('allow_emails', 'Email, chat and push events', None),
+        ('log_recording_access', 'Recording', None),
+        ('require_password_length', 'Passwords and phones', None),
+        ('enable_auto_reports', 'Reports', None),
+        ('label_hide_field_logs', 'Field labels', None),
+        ('Admin Screen Colors', 'Screen colors', None),
+        ('qc_features_active', 'Quality control', None),
+        ('default_codecs', 'Webphone and codecs', None),
+        ('noanswer_log', 'Logs and storage', None),
+        ('enable_queuemetrics_logging', 'QueueMetrics', None),
+        ('enable_vtiger_integration', 'Vtiger', None),
+    ],
+}
+stats['sections'] = 0
+lines = new.split('\n')
+for add, rules in SECTIONS.items():
+    starts = [i for i, l in enumerate(lines) if i > 20000 and re.match(r'if \(\$ADD==%s\)\s*$' % add, l)]
+    if len(starts) != 1:
+        sys.exit('sections: the block of ADD=%s was found %d times' % (add, len(starts)))
+    for key, title, up in rules:
+        mark = '# adm: section %s %s' % (add, key.replace(' ', '_'))
+        if any(mark in l for l in lines):
+            continue
+        a = starts[0]
+        b = next(i for i in range(a + 1, len(lines)) if re.match(r'if \(\$ADD==\d+\)', lines[i]))
+        rx = re.compile(r'<label for=%s>' % key if re.match(r'^[a-z_0-9]+$', key) else r'_QXZ\("%s"\)' % re.escape(key))
+        hits = [i for i in range(a, b) if rx.search(lines[i]) and '<tr' in lines[i].lower()]
+        if len(hits) != 1:
+            sys.exit('sections: %s in ADD=%s matches %d rows' % (key, add, len(hits)))
+        i = hits[0]
+        if up:
+            while i > a and lines[i].strip() != up:
+                i -= 1
+            if i == a or hits[0] - i > 12:
+                sys.exit('sections: no line "%s" right above %s in ADD=%s' % (up, key, add))
+        tabs = lines[i][:len(lines[i]) - len(lines[i].lstrip('\t'))]
+        lines.insert(i, tabs + 'echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("%s")."</B></td></tr>\\n";  %s' % (title, mark))
+        stats['sections'] += 1
+new = '\n'.join(lines)
+
 print(stats, 'changed' if new != src else 'no change')
 if not check and new != src:
     open(PATH, 'w', encoding='latin-1', newline='').write(new)

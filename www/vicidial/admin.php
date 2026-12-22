@@ -29238,6 +29238,7 @@ if ($ADD==31)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=web_form_address_three>"._QXZ("Web Form Three").": </label></td><td align=left><input type=text name=web_form_address_three id=web_form_address_three size=70 maxlength=9999 value=\"$web_form_address_three\">$NWB#campaigns-web_form_address$NWE</td></tr>\n";
 			}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=web_form_target>"._QXZ("Web Form Target").": </label></td><td align=left><input type=text name=web_form_target id=web_form_target size=25 maxlength=255 value=\"$web_form_target\">$NWB#campaigns-web_form_target$NWE</td></tr>\n";
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Inbound, email and chat")."</B></td></tr>\n";  # adm: section 31 allow_closers
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=allow_closers>"._QXZ("Allow Closers").": </label></td><td align=left><select size=1 name=allow_closers id=allow_closers><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$allow_closers' SELECTED>"._QXZ("$allow_closers")."</option></select>$NWB#campaigns-allow_closers$NWE</td></tr>\n";
 		if ($SSallow_emails > 0) 
 			{
@@ -29259,6 +29260,7 @@ if ($ADD==31)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_allow_inbound>"._QXZ("Allow Inbound and Blended").": </label></td><td align=left><select size=1 name=campaign_allow_inbound id=campaign_allow_inbound><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$campaign_allow_inbound' SELECTED>"._QXZ("$campaign_allow_inbound")."</option></select>$NWB#campaigns-campaign_allow_inbound$NWE</td></tr>\n";
 
+			echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Lists and hopper")."</B></td></tr>\n";  # adm: section 31 Dial_Status
 			$o=0;
 			while ($Ds_to_print > $o) 
 				{
@@ -29780,6 +29782,7 @@ if ($ADD==31)
 			if ($SSallow_shared_dial > 0)
 				{$shared_options="<option value='SHARED_RATIO'>"._QXZ("SHARED_RATIO")."</option><option value='SHARED_ADAPT_HARD_LIMIT'>"._QXZ("SHARED_ADAPT_HARD_LIMIT")."</option><option value='SHARED_ADAPT_TAPERED'>"._QXZ("SHARED_ADAPT_TAPERED")."</option><option value='SHARED_ADAPT_AVERAGE'>"._QXZ("SHARED_ADAPT_AVERAGE")."</option><option value='SHARED_ADAPT_PERCENTMAX'>"._QXZ("SHARED_ADAPT_PERCENTMAX")."</option>";}
 
+			echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Dialing")."</B></td></tr>\n";  # adm: section 31 dial_method
 			echo "<tr bgcolor=#$SSalt_row1_background><td align=right><label for=dial_method>"._QXZ("Dial Method").": </label></td><td align=left><select size=1 name=dial_method id=dial_method><option value='MANUAL'>"._QXZ("MANUAL")."</option><option value='RATIO'>"._QXZ("RATIO")."</option><option value='ADAPT_HARD_LIMIT'>"._QXZ("ADAPT_HARD_LIMIT")."</option><option value='ADAPT_TAPERED'>"._QXZ("ADAPT_TAPERED")."</option><option value='ADAPT_AVERAGE'>"._QXZ("ADAPT_AVERAGE")."</option><option value='ADAPT_PERCENTMAX'>"._QXZ("ADAPT_PERCENTMAX")."</option><option value='INBOUND_MAN'>"._QXZ("INBOUND_MAN")."</option>$shared_options<option value='$dial_method' SELECTED>"._QXZ("$dial_method")."</option></select>$NWB#campaigns-dial_method$NWE</td></tr>\n";
 
 			echo "<tr bgcolor=#$SSalt_row1_background><td align=right><label for=auto_dial_level>"._QXZ("Auto Dial Level").": </label></td><td align=left><select size=1 name=auto_dial_level id=auto_dial_level><option selected>$auto_dial_level</option><option>0</option>\n";
@@ -30113,6 +30116,7 @@ if ($ADD==31)
 				$DID_edit_link_END='</a>';
 				}
 			}
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Caller ID")."</B></td></tr>\n";  # adm: section 31 campaign_cid
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=campaign_cid>$DID_edit_link_BEGIN"._QXZ("Campaign CallerID")."$DID_edit_link_END: </label></td><td align=left><input type=text name=campaign_cid id=campaign_cid size=20 maxlength=20 value=\"$campaign_cid\">$NWB#campaigns-campaign_cid$NWE\n";
 		$stmt="SELECT count(*) from vicidial_lists where campaign_id='$campaign_id' and campaign_cid_override != '' and active='Y' $LOGallowed_campaignsSQL;";
 		$rslt=mysql_to_mysqli($stmt, $link);
@@ -30209,6 +30213,7 @@ if ($ADD==31)
 			{
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=campaign_vdad_exten value=\"$campaign_vdad_exten\"></td></tr>";
 			}
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Recording")."</B></td></tr>\n";  # adm: section 31 campaign_rec_exten
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=campaign_rec_exten>"._QXZ("Campaign Rec exten").": </label></td><td align=left><input type=text name=campaign_rec_exten id=campaign_rec_exten size=10 maxlength=10 value=\"$campaign_rec_exten\">$NWB#campaigns-campaign_rec_exten$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=campaign_recording>"._QXZ("Campaign Recording").": </label></td><td align=left><select size=1 name=campaign_recording id=campaign_recording><option value='NEVER'>"._QXZ("NEVER")."</option><option value='ONDEMAND'>"._QXZ("ONDEMAND")."</option><option value='ALLCALLS'>"._QXZ("ALLCALLS")."</option><option value='ALLFORCE'>"._QXZ("ALLFORCE")."</option><option value='$campaign_recording' SELECTED>"._QXZ("$campaign_recording")."</option></select>$NWB#campaigns-campaign_recording$NWE</td></tr>\n";
@@ -30265,6 +30270,7 @@ if ($ADD==31)
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Notes, lead search and script")."</B></td></tr>\n";  # adm: section 31 per_call_notes
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=per_call_notes>"._QXZ("Call Notes Per Call").": </label></td><td align=left><select size=1 name=per_call_notes id=per_call_notes><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$per_call_notes' SELECTED>"._QXZ("$per_call_notes")."</option></select>$NWB#campaigns-per_call_notes$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=force_per_call_notes>"._QXZ("Per Call Notes Required").": </label></td><td align=left><select size=1 name=force_per_call_notes id=force_per_call_notes><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='5_CHARACTERS'>"._QXZ("5_CHARACTERS")."</option><option value='15_CHARACTERS'>"._QXZ("15_CHARACTERS")."</option><option value='30_CHARACTERS'>"._QXZ("30_CHARACTERS")."</option><option value='100_CHARACTERS'>"._QXZ("100_CHARACTERS")."</option><option value='$force_per_call_notes' SELECTED>"._QXZ("$force_per_call_notes")."</option></select>$NWB#campaigns-force_per_call_notes$NWE</td></tr>\n";
@@ -30373,6 +30379,7 @@ if ($ADD==31)
 		echo "<option value='SALES_AND_CALLBACKS'>"._QXZ("SALES_AND_CALLBACKS")."</option>";
 		echo "</select> $NWB#campaigns-show_confetti$NWE</td></tr>";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Answering machines")."</B></td></tr>\n";  # adm: section 31 Answering_Machine_Message
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right>"._QXZ("Answering Machine Message").": </td><td><input type=text size=50 maxlength=100 name=am_message_exten id=am_message_exten value=\"$am_message_exten\"> <a href=\"javascript:launch_chooser('am_message_exten','date');\">"._QXZ("audio chooser")."</a>  $NWB#campaigns-am_message_exten$NWE\n";
 		$stmt="SELECT count(*) from vicidial_lists where campaign_id='$campaign_id' and am_message_exten_override != '' and active='Y' $LOGallowed_campaignsSQL;";
 		$rslt=mysql_to_mysqli($stmt, $link);
@@ -30546,6 +30553,7 @@ if ($ADD==31)
 		echo "</select>$NWB#campaigns-leave_vm_no_dispo$NWE\n";
 		echo "</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Transfers and 3-way calls")."</B></td></tr>\n";  # adm: section 31 xferconf_a_dtmf
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=xferconf_a_dtmf>"._QXZ("Transfer-Conf DTMF")." 1: </label></td><td align=left><input type=text name=xferconf_a_dtmf id=xferconf_a_dtmf size=20 maxlength=50 value=\"$xferconf_a_dtmf\">$NWB#campaigns-xferconf_a_dtmf$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=xferconf_a_number>"._QXZ("Transfer-Conf Number")." 1: </label></td><td align=left><input type=text name=xferconf_a_number id=xferconf_a_number size=20 maxlength=50 value=\"$xferconf_a_number\">$NWB#campaigns-xferconf_a_dtmf$NWE</td></tr>\n";
@@ -30672,6 +30680,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ivr_park_call_agi>"._QXZ("Park Call IVR AGI").": </label></td><td align=left><input type=text name=ivr_park_call_agi id=ivr_park_call_agi size=70 maxlength=1000 value=\"$ivr_park_call_agi\">$NWB#campaigns-ivr_park_call_agi$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Timer action")."</B></td></tr>\n";  # adm: section 31 timer_action
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=timer_action>"._QXZ("Timer Action").": </label></td><td align=left><select size=1 name=timer_action id=timer_action><option value='NONE' selected>"._QXZ("NONE")."</option><option value='D1_DIAL'>"._QXZ("D1_DIAL")."</option><option value='D2_DIAL'>"._QXZ("D2_DIAL")."</option><option value='D3_DIAL'>"._QXZ("D3_DIAL")."</option><option value='D4_DIAL'>"._QXZ("D4_DIAL")."</option><option value='D5_DIAL'>"._QXZ("D5_DIAL")."</option><option value='D1_DIAL_QUIET'>"._QXZ("D1_DIAL_QUIET")."</option><option value='D2_DIAL_QUIET'>"._QXZ("D2_DIAL_QUIET")."</option><option value='D3_DIAL_QUIET'>"._QXZ("D3_DIAL_QUIET")."</option><option value='D4_DIAL_QUIET'>"._QXZ("D4_DIAL_QUIET")."</option><option value='D5_DIAL_QUIET'>"._QXZ("D5_DIAL_QUIET")."</option><option value='MESSAGE_ONLY'>"._QXZ("MESSAGE_ONLY")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option>$eswHTML<option value='HANGUP'>"._QXZ("HANGUP")."</option><option value='CALLMENU'>"._QXZ("CALLMENU")."</option><option value='EXTENSION'>"._QXZ("EXTENSION")."</option><option value='IN_GROUP'>"._QXZ("IN_GROUP")."</option><option value='$timer_action' selected>"._QXZ("$timer_action")."</option></select>$NWB#campaigns-timer_action$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=timer_action_message>"._QXZ("Timer Action Message").": </label></td><td align=left><input type=text name=timer_action_message id=timer_action_message size=50 maxlength=255 value=\"$timer_action_message\">$NWB#campaigns-timer_action_message$NWE</td></tr>\n";
@@ -30680,6 +30689,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=timer_action_destination>"._QXZ("Timer Action Destination").": </label></td><td align=left><input type=text name=timer_action_destination id=timer_action_destination size=25 maxlength=30 value=\"$timer_action_destination\">$NWB#campaigns-timer_action_destination$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Scheduled callbacks")."</B></td></tr>\n";  # adm: section 31 scheduled_callbacks
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=scheduled_callbacks>"._QXZ("Scheduled Callbacks").": </label></td><td align=left><select size=1 name=scheduled_callbacks id=scheduled_callbacks><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$scheduled_callbacks' SELECTED>"._QXZ("$scheduled_callbacks")."</option></select>$NWB#campaigns-scheduled_callbacks$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=scheduled_callbacks_alert>"._QXZ("Scheduled Callbacks Alert").": </label></td><td align=left><select size=1 name=scheduled_callbacks_alert id=scheduled_callbacks_alert><option value='NONE'>"._QXZ("NONE")."</option><option value='BLINK'>"._QXZ("BLINK")."</option><option value='RED'>"._QXZ("RED")."</option><option value='BLINK_RED'>"._QXZ("BLINK_RED")."</option><option value='BLINK_DEFER'>"._QXZ("BLINK_DEFER")."</option><option value='RED_DEFER'>"._QXZ("RED_DEFER")."</option><option value='BLINK_RED_DEFER'>"._QXZ("BLINK_RED_DEFER")."</option><option value='$scheduled_callbacks_alert' SELECTED>"._QXZ("$scheduled_callbacks_alert")."</option></select>$NWB#campaigns-scheduled_callbacks_alert$NWE</td></tr>\n";
@@ -30764,6 +30774,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=scheduled_callbacks_auto_reschedule>"._QXZ("Scheduled Callbacks Auto Reschedule").": </label></td><td align=left><select size=1 name=scheduled_callbacks_auto_reschedule id=scheduled_callbacks_auto_reschedule><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='DAY_1'>"._QXZ("DAY_1")."</option><option value='DAY_2'>"._QXZ("DAY_2")."</option><option value='DAY_3'>"._QXZ("DAY_3")."</option><option value='DAY_4'>"._QXZ("DAY_4")."</option><option value='DAY_5'>"._QXZ("DAY_5")."</option><option value='DAY_6'>"._QXZ("DAY_6")."</option><option value='WEEK_1'>"._QXZ("WEEK_1")."</option><option value='WEEK_2'>"._QXZ("WEEK_2")."</option><option value='WEEK_3'>"._QXZ("WEEK_3")."</option><option value='MONTH_1'>"._QXZ("MONTH_1")."</option><option value='MONTH_2'>"._QXZ("MONTH_2")."</option><option value='MONTH_3'>"._QXZ("MONTH_3")."</option><option value='MONTH_4'>"._QXZ("MONTH_4")."</option><option value='MONTH_5'>"._QXZ("MONTH_5")."</option><option value='MONTH_6'>"._QXZ("MONTH_6")."</option><option value='$scheduled_callbacks_auto_reschedule' SELECTED>"._QXZ("$scheduled_callbacks_auto_reschedule")."</option></select>$NWB#campaigns-scheduled_callbacks_auto_reschedule$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Drops and hangup")."</B></td></tr>\n";  # adm: section 31 drop_call_seconds
 		if ($SSoutbound_autodial_active > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=drop_call_seconds>"._QXZ("Drop Call Seconds").": </label></td><td align=left><input type=text name=drop_call_seconds id=drop_call_seconds size=5 maxlength=2 value=\"$drop_call_seconds\">$NWB#campaigns-drop_call_seconds$NWE</td></tr>\n";
@@ -30839,6 +30850,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=hangup_again_link>"._QXZ("Show Hangup Again Link").": </label></td><td align=left><select size=1 name=hangup_again_link id=hangup_again_link><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$hangup_again_link' SELECTED>"._QXZ("$hangup_again_link")."</option></select>$NWB#campaigns-hangup_again_link$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Dispositions, wrap-up and time limits")."</B></td></tr>\n";  # adm: section 31 disable_dispo_screen
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=disable_dispo_screen>"._QXZ("Disable Dispo Screen").": </label></td><td align=left><select size=1 name=disable_dispo_screen id=disable_dispo_screen><option value='DISPO_ENABLED'>"._QXZ("DISPO_ENABLED")."</option><option value='DISPO_DISABLED'>"._QXZ("DISPO_DISABLED")."</option><option value='DISPO_SELECT_DISABLED'>"._QXZ("DISPO_SELECT_DISABLED")."</option><option value='$disable_dispo_screen' SELECTED>"._QXZ("$disable_dispo_screen")."</option></select>$NWB#campaigns-disable_dispo_screen$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=disable_dispo_status>"._QXZ("Disable Dispo Status").": </label></td><td align=left><input type=text name=disable_dispo_status id=disable_dispo_status size=7 maxlength=6 value=\"$disable_dispo_status\">$NWB#campaigns-disable_dispo_status$NWE</td></tr>\n";
@@ -31000,6 +31012,7 @@ if ($ADD==31)
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=sip_event_logging_campaigns value='$sip_event_logging_campaigns'></td></tr>\n";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Do not call and pauses")."</B></td></tr>\n";  # adm: section 31 use_internal_dnc
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=use_internal_dnc>"._QXZ("Use Internal DNC List").": </label></td><td align=left><select size=1 name=use_internal_dnc id=use_internal_dnc><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='AREACODE'>"._QXZ("AREACODE")."</option><option value='$use_internal_dnc' SELECTED>"._QXZ("$use_internal_dnc")."</option></select>$NWB#campaigns-use_internal_dnc$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=use_campaign_dnc>"._QXZ("Use Campaign DNC List").": </label></td><td align=left><select size=1 name=use_campaign_dnc id=use_campaign_dnc><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='AREACODE'>"._QXZ("AREACODE")."</option><option value='$use_campaign_dnc' SELECTED>"._QXZ("$use_campaign_dnc")."</option></select>$NWB#campaigns-use_campaign_dnc$NWE</td></tr>\n";
@@ -31014,6 +31027,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=auto_pause_precall_code>"._QXZ("Auto Pause Pre-Call Code").": </label></td><td align=left><input type=text name=auto_pause_precall_code id=auto_pause_precall_code size=7 maxlength=6 value=\"$auto_pause_precall_code\">$NWB#campaigns-auto_pause_precall_code$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Agent screen")."</B></td></tr>\n";  # adm: section 31 campaign_stats_refresh
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_stats_refresh>"._QXZ("Campaign Stats Refresh").": </label></td><td align=left><select size=1 name=campaign_stats_refresh id=campaign_stats_refresh><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$campaign_stats_refresh' SELECTED>"._QXZ("$campaign_stats_refresh")."</option></select>$NWB#campaigns-campaign_stats_refresh$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=realtime_agent_time_stats>"._QXZ("Real-Time Agent Time Stats").": </label></td><td align=left><select size=1 name=realtime_agent_time_stats id=realtime_agent_time_stats><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='WAIT_CUST_ACW'>"._QXZ("WAIT_CUST_ACW")."</option><option value='WAIT_CUST_ACW_PAUSE'>"._QXZ("WAIT_CUST_ACW_PAUSE")."</option><option value='CALLS_WAIT_CUST_ACW_PAUSE'>"._QXZ("CALLS_WAIT_CUST_ACW_PAUSE")."</option><option value='$realtime_agent_time_stats' SELECTED>"._QXZ("$realtime_agent_time_stats")."</option></select>$NWB#campaigns-realtime_agent_time_stats$NWE</td></tr>\n";
@@ -31161,6 +31175,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=pause_after_next_call>"._QXZ("Agent Pause After Next Call Link").": </label></td><td align=left><select size=1 name=pause_after_next_call id=pause_after_next_call><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$pause_after_next_call' SELECTED>"._QXZ("$pause_after_next_call")."</option></select>$NWB#campaigns-pause_after_next_call$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Manual dialing")."</B></td></tr>\n";  # adm: section 31 manual_dial_override
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=manual_dial_override>"._QXZ("Manual Dial Override").": </label></td><td align=left><select size=1 name=manual_dial_override id=manual_dial_override><option value='NONE'>"._QXZ("NONE")."</option><option value='ALLOW_ALL'>"._QXZ("ALLOW_ALL")."</option><option value='DISABLE_ALL'>"._QXZ("DISABLE_ALL")."</option><option value='$manual_dial_override' SELECTED>"._QXZ("$manual_dial_override")."</option></select>$NWB#campaigns-manual_dial_override$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=manual_dial_override_field>"._QXZ("Manual Dial Override Field").": </label></td><td align=left><select size=1 name=manual_dial_override_field id=manual_dial_override_field><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$manual_dial_override_field' SELECTED>"._QXZ("$manual_dial_override_field")."</option></select>$NWB#campaigns-manual_dial_override_field$NWE</td></tr>\n";
@@ -31411,6 +31426,7 @@ if ($ADD==31)
 			echo "<input type=hidden name=pllb_grouping_limit value=\"$pllb_grouping_limit\">\n";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("URLs and monitoring")."</B></td></tr>\n";  # adm: section 31 crm_popup_login
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=crm_popup_login>"._QXZ("CRM Popup Login").": </label></td><td align=left><select size=1 name=crm_popup_login id=crm_popup_login><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$crm_popup_login' SELECTED>"._QXZ("$crm_popup_login")."</option></select>$NWB#campaigns-crm_popup_login$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=crm_login_address>"._QXZ("CRM Popup Address").": </label></td><td align=left><input type=text name=crm_login_address id=crm_login_address size=70 maxlength=5000 value=\"$crm_login_address\">$NWB#campaigns-crm_login_address$NWE</td></tr>\n";
@@ -31487,6 +31503,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=blind_monitor_filename>"._QXZ("Blind Monitor Filename").": </label></td><td align=left><input type=text name=blind_monitor_filename id=blind_monitor_filename size=40 maxlength=100 value=\"$blind_monitor_filename\"> <a href=\"javascript:launch_chooser('blind_monitor_filename','date');\">"._QXZ("audio chooser")."</a> $NWB#campaigns-blind_monitor_filename$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Custom fields")."</B></td></tr>\n";  # adm: section 31 custom_one
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_one>"._QXZ("Custom 1").": </label></td><td align=left><input type=text name=custom_one id=custom_one size=40 maxlength=2000 value=\"$custom_one\"> $NWB#campaigns-custom_fields$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_two>"._QXZ("Custom 2").": </label></td><td align=left><input type=text name=custom_two id=custom_two size=40 maxlength=2000 value=\"$custom_two\"> $NWB#campaigns-custom_fields$NWE</td></tr>\n";
@@ -31507,6 +31524,7 @@ if ($ADD==31)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_ten>"._QXZ("Custom 10").": </label></td><td align=left><input type=text name=custom_ten id=custom_ten size=40 maxlength=2000 value=\"$custom_ten\"> $NWB#campaigns-custom_fields$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Inbound and transfer groups")."</B></td></tr>\n";  # adm: section 31 max_inbound_calls
 		if ($campaign_allow_inbound == 'Y')
 			{
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=max_inbound_calls>"._QXZ("Max Inbound Calls").": </label></td><td align=left><input type=text name=max_inbound_calls id=max_inbound_calls size=5 maxlength=4 value=\"$max_inbound_calls\"> $NWB#campaigns-max_inbound_calls$NWE<input type=hidden name=max_inbound_calls_old value=\"$max_inbound_calls\"></td></tr>\n";
@@ -36602,6 +36620,7 @@ if ($ADD==3111)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=web_form_address_three>"._QXZ("Web Form Three").": </label></td><td align=left><input type=text name=web_form_address_three id=web_form_address_three size=70 maxlength=9999 value=\"$web_form_address_three\">$NWB#inbound_groups-web_form_address$NWE</td></tr>\n";
 			}
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Agent selection and script")."</B></td></tr>\n";  # adm: section 3111 next_agent_call
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=next_agent_call>"._QXZ("Next Agent Call").": </label></td><td align=left><select size=1 name=next_agent_call id=next_agent_call><option value='random'>"._QXZ("random")."</option><option value='oldest_call_start'>"._QXZ("oldest_call_start")."</option><option value='oldest_call_finish'>"._QXZ("oldest_call_finish")."</option><option value='oldest_inbound_call_start'>"._QXZ("oldest_inbound_call_start")."</option><option value='oldest_inbound_call_finish'>"._QXZ("oldest_inbound_call_finish")."</option><option value='oldest_inbound_filtered_call_start'>"._QXZ("oldest_inbound_filtered_call_start")."</option><option value='oldest_inbound_filtered_call_finish'>"._QXZ("oldest_inbound_filtered_call_finish")."</option><option value='overall_user_level'>"._QXZ("overall_user_level")."</option><option value='inbound_group_rank'>"._QXZ("inbound_group_rank")."</option><option value='campaign_rank'>"._QXZ("campaign_rank")."</option><option value='ingroup_grade_random'>"._QXZ("ingroup_grade_random")."</option><option value='campaign_grade_random'>"._QXZ("campaign_grade_random")."</option><option value='fewest_calls'>"._QXZ("fewest_calls")."</option><option value='fewest_calls_campaign'>"._QXZ("fewest_calls_campaign")."</option><option value='longest_wait_time'>"._QXZ("longest_wait_time")."</option><option value='ring_all'>"._QXZ("ring_all")."</option><option value='overall_user_level_wait_time'>"._QXZ("overall_user_level_wait_time")."</option><option value='campaign_rank_wait_time'>"._QXZ("campaign_rank_wait_time")."</option><option value='fewest_calls_campaign_wait_time'>"._QXZ("fewest_calls_campaign_wait_time")."</option><option value='inbound_group_rank_wait_time'>"._QXZ("inbound_group_rank_wait_time")."</option><option value='fewest_calls_wait_time'>"._QXZ("fewest_calls_wait_time")."</option><option value='$next_agent_call' SELECTED>"._QXZ("$next_agent_call")."</option></select>$NWB#inbound_groups-next_agent_call$NWE</td></tr>\n";
 
 		if ( ($SSagent_search_method == 1) or ($SSagent_search_method == 2) )
@@ -36760,6 +36779,7 @@ if ($ADD==3111)
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='START'></td></tr>";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Transfer presets and timer")."</B></td></tr>\n";  # adm: section 3111 xferconf_a_dtmf
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=xferconf_a_dtmf>"._QXZ("Transfer-Conf DTMF")." 1: </label></td><td align=left><input type=text name=xferconf_a_dtmf id=xferconf_a_dtmf size=20 maxlength=50 value=\"$xferconf_a_dtmf\">$NWB#inbound_groups-xferconf_a_dtmf$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=xferconf_a_number>"._QXZ("Transfer-Conf Number")." 1: </label></td><td align=left><input type=text name=xferconf_a_number id=xferconf_a_number size=20 maxlength=50 value=\"$xferconf_a_number\">$NWB#inbound_groups-xferconf_a_dtmf$NWE</td></tr>\n";
@@ -36782,6 +36802,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=timer_action_destination>"._QXZ("Timer Action Destination").": </label></td><td align=left><input type=text name=timer_action_destination id=timer_action_destination size=25 maxlength=30 value=\"$timer_action_destination\">$NWB#inbound_groups-timer_action_destination$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Drops")."</B></td></tr>\n";  # adm: section 3111 drop_call_seconds
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=drop_call_seconds>"._QXZ("Drop Call Seconds").": </label></td><td align=left><input type=text name=drop_call_seconds id=drop_call_seconds size=5 maxlength=4 value=\"$drop_call_seconds\">$NWB#inbound_groups-drop_call_seconds$NWE</td></tr>\n";
 
 		##### get container listings for dynamic WEEKDAY_TIMERANGE_SECONDS container pulldown menu
@@ -36827,6 +36848,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#99FFCC><td align=right><a href=\"$PHP_SELF?ADD=3511&menu_id=$drop_callmenu\">"._QXZ("Drop Call Menu").":</a></td><td align=left><select size=1 name=drop_callmenu id=drop_callmenu>$call_menu_list<option SELECTED>$drop_callmenu</option></select>$NWB#inbound_groups-drop_callmenu$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("After hours")."</B></td></tr>\n";  # adm: section 3111 Call_Time
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=311111111&call_time_id=$call_time_id\">"._QXZ("Call Time").": </a></td><td align=left><select size=1 name=call_time_id>\n";
 		echo "$call_times_list";
 		echo "<option selected value=\"$call_time_id\">$call_time_id".(isset($call_timename_list["$call_time_id"]) ? " - $call_timename_list[$call_time_id]" : "")."</option>\n";
@@ -36867,6 +36889,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#CCFFFF><td align=right><a href=\"$PHP_SELF?ADD=3511&menu_id=$after_hours_callmenu\">"._QXZ("After Hours Call Menu").":</a></td><td align=left><select size=1 name=after_hours_callmenu id=after_hours_callmenu>$call_menu_list<option SELECTED>$after_hours_callmenu</option></select>$NWB#inbound_groups-after_hours_callmenu$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("No agents")."</B></td></tr>\n";  # adm: section 3111 no_agent_no_queue
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=no_agent_no_queue>"._QXZ("No Agents No Queueing").": </label></td><td align=left><select size=1 name=no_agent_no_queue id=no_agent_no_queue><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='NO_PAUSED'>"._QXZ("NO_PAUSED")."</option><option value='NO_READY'>"._QXZ("NO_READY")."</option><option value='$no_agent_no_queue' SELECTED>"._QXZ("$no_agent_no_queue")."</option></select>$NWB#inbound_groups-no_agent_no_queue$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=no_agent_action>"._QXZ("No Agent No Queue Action").": </label></td><td align=left><select size=1 name=no_agent_action id=no_agent_action onChange=\"dynamic_call_action('no_agent_action','$no_agent_action','$no_agent_action_value','600');\"><option value='CALLMENU'>"._QXZ("CALLMENU")."</option><option value='INGROUP'>"._QXZ("INGROUP")."</option><option value='DID'>"._QXZ("DID")."</option><option value='MESSAGE'>"._QXZ("MESSAGE")."</option><option value='EXTENSION'>"._QXZ("EXTENSION")."</option><option value='VOICEMAIL'>"._QXZ("VOICEMAIL")."</option><option value='VMAIL_NO_INST'>"._QXZ("VMAIL_NO_INST")."</option><option value='$no_agent_action' SELECTED>"._QXZ("$no_agent_action")."</option></select>$NWB#inbound_groups-no_agent_no_queue$NWE\n";
@@ -36982,6 +37005,7 @@ if ($ADD==3111)
 		$row=mysqli_fetch_row($rslt);
 		$vaf_count =	$row[0];
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Filters and call limits")."</B></td></tr>\n";  # adm: section 3111 areacode_filter
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=areacode_filter>"._QXZ("Areacode Filter").": </label></td><td align=left><select size=1 name=areacode_filter id=areacode_filter><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='ALLOW_ONLY'>"._QXZ("ALLOW_ONLY")."</option><option value='DROP_ONLY'>"._QXZ("DROP_ONLY")."</option><option value='$areacode_filter' SELECTED>"._QXZ("$areacode_filter")."</option></select>$NWB#inbound_groups-areacode_filter$NWE &nbsp; <a href=\"$PHP_SELF?ADD=3211&group_id=$group_id\">"._QXZ("areacode filter list").": $vaf_count</a></td></tr>\n";
 
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=areacode_filter_seconds>"._QXZ("Areacode Filter Seconds").": </label></td><td align=left><input type=text name=areacode_filter_seconds id=areacode_filter_seconds size=6 maxlength=5 value=\"$areacode_filter_seconds\"> $NWB#inbound_groups-areacode_filter_seconds$NWE</td></tr>\n";
@@ -37064,6 +37088,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=max_calls_action>"._QXZ("Max Calls Action").": </label></td><td align=left><select size=1 name=max_calls_action id=max_calls_action><option value='DROP'>"._QXZ("DROP")."</option><option value='AFTERHOURS'>"._QXZ("AFTERHOURS")."</option><option value='NO_AGENT_NO_QUEUE'>"._QXZ("NO_AGENT_NO_QUEUE")."</option><option value='AREACODE_FILTER'>"._QXZ("AREACODE_FILTER")."</option><option value='$max_calls_action' SELECTED>"._QXZ("$max_calls_action")."</option></select>$NWB#inbound_groups-max_calls_action$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Prompts and music on hold")."</B></td></tr>\n";  # adm: section 3111 welcome_message_filename
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=welcome_message_filename>"._QXZ("Welcome Message Filename").": </label></td><td align=left><input type=text name=welcome_message_filename id=welcome_message_filename size=50 maxlength=255 value=\"$welcome_message_filename\"> <a href=\"javascript:launch_chooser('welcome_message_filename','date');\">"._QXZ("audio chooser")."</a> $NWB#inbound_groups-welcome_message_filename$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=play_welcome_message>"._QXZ("Play Welcome Message").": </label></td><td align=left><select size=1 name=play_welcome_message id=play_welcome_message><option value='ALWAYS'>"._QXZ("ALWAYS")."</option><option value='NEVER'>"._QXZ("NEVER")."</option><option value='IF_WAIT_ONLY'>"._QXZ("IF_WAIT_ONLY")."</option><option value='YES_UNLESS_NODELAY'>"._QXZ("YES_UNLESS_NODELAY")."</option><option value='$play_welcome_message' SELECTED>"._QXZ("$play_welcome_message")."</option></select>$NWB#inbound_groups-play_welcome_message$NWE</td></tr>\n";
@@ -37107,6 +37132,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=eht_minimum_prompt_seconds>"._QXZ("Estimated Hold Time Minimum Prompt Seconds").": </label></td><td align=left><input type=text name=eht_minimum_prompt_seconds id=eht_minimum_prompt_seconds size=5 maxlength=5 value=\"$eht_minimum_prompt_seconds\">$NWB#inbound_groups-eht_minimum_prompt_seconds$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Wait time options")."</B></td></tr>\n";  # adm: section 3111 wait_time_option
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=wait_time_option>"._QXZ("Wait Time Option").": </label></td><td align=left><select size=1 name=wait_time_option id=wait_time_option><option value='NONE'>"._QXZ("NONE")."</option><option value='PRESS_STAY'>"._QXZ("PRESS_STAY")."</option><option value='PRESS_VMAIL'>"._QXZ("PRESS_VMAIL")."</option><option value='PRESS_VMAIL_NO_INST'>"._QXZ("PRESS_VMAIL_NO_INST")."</option><option value='PRESS_EXTEN'>"._QXZ("PRESS_EXTEN")."</option><option value='PRESS_CALLMENU'>"._QXZ("PRESS_CALLMENU")."</option><option value='PRESS_CID_CALLBACK'>"._QXZ("PRESS_CID_CALLBACK")."</option><option value='PRESS_INGROUP'>"._QXZ("PRESS_INGROUP")."</option><option value='PRESS_CALLBACK_QUEUE'>"._QXZ("PRESS_CALLBACK_QUEUE")."</option><option value='$wait_time_option' SELECTED>"._QXZ("$wait_time_option")."</option></select>$NWB#inbound_groups-wait_time_option$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=wait_time_second_option>"._QXZ("Wait Time Second Option").": </label></td><td align=left><select size=1 name=wait_time_second_option id=wait_time_second_option><option value='NONE'>"._QXZ("NONE")."</option><option value='PRESS_STAY'>"._QXZ("PRESS_STAY")."</option><option value='PRESS_VMAIL'>"._QXZ("PRESS_VMAIL")."</option><option value='PRESS_VMAIL_NO_INST'>"._QXZ("PRESS_VMAIL_NO_INST")."</option><option value='PRESS_EXTEN'>"._QXZ("PRESS_EXTEN")."</option><option value='PRESS_CALLMENU'>"._QXZ("PRESS_CALLMENU")."</option><option value='PRESS_CID_CALLBACK'>"._QXZ("PRESS_CID_CALLBACK")."</option><option value='PRESS_INGROUP'>"._QXZ("PRESS_INGROUP")."</option><option value='PRESS_CALLBACK_QUEUE'>"._QXZ("PRESS_CALLBACK_QUEUE")."</option><option value='$wait_time_second_option' SELECTED>"._QXZ("$wait_time_second_option")."</option></select>$NWB#inbound_groups-wait_time_second_option$NWE</td></tr>\n";
@@ -37141,6 +37167,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=wait_hold_option_priority>"._QXZ("Wait Hold Option Priority").": </label></td><td align=left><select size=1 name=wait_hold_option_priority id=wait_hold_option_priority><option value='WAIT'>"._QXZ("WAIT")."</option><option value='BOTH'>"._QXZ("BOTH")."</option><option value='$wait_hold_option_priority' SELECTED>"._QXZ("$wait_hold_option_priority")."</option></select>$NWB#inbound_groups-wait_hold_option_priority$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Hold time options")."</B></td></tr>\n";  # adm: section 3111 hold_time_option
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=hold_time_option>"._QXZ("Estimated Hold Time Option").": </label></td><td align=left><select size=1 name=hold_time_option id=hold_time_option><option value='NONE'>"._QXZ("NONE")."</option><option value='EXTENSION'>"._QXZ("EXTENSION")."</option><option value='CALL_MENU'>"._QXZ("CALL_MENU")."</option><option value='VOICEMAIL'>"._QXZ("VOICEMAIL")."</option><option value='VMAIL_NO_INST'>"._QXZ("VMAIL_NO_INST")."</option><option value='IN_GROUP'>"._QXZ("IN_GROUP")."</option><option value='CALLERID_CALLBACK'>"._QXZ("CALLERID_CALLBACK")."</option><option value='DROP_ACTION'>"._QXZ("DROP_ACTION")."</option><option value='PRESS_STAY'>"._QXZ("PRESS_STAY")."</option><option value='PRESS_VMAIL'>"._QXZ("PRESS_VMAIL")."</option><option value='PRESS_VMAIL_NO_INST'>"._QXZ("PRESS_VMAIL_NO_INST")."</option><option value='PRESS_EXTEN'>"._QXZ("PRESS_EXTEN")."</option><option value='PRESS_CALLMENU'>"._QXZ("PRESS_CALLMENU")."</option><option value='PRESS_CID_CALLBACK'>"._QXZ("PRESS_CID_CALLBACK")."</option><option value='PRESS_INGROUP'>"._QXZ("PRESS_INGROUP")."</option><option value='PRESS_CALLBACK_QUEUE'>"._QXZ("PRESS_CALLBACK_QUEUE")."</option><option value='$hold_time_option' SELECTED>"._QXZ("$hold_time_option")."</option></select>$NWB#inbound_groups-hold_time_option$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=hold_time_second_option>"._QXZ("Hold Time Second Option").": </label></td><td align=left><select size=1 name=hold_time_second_option id=hold_time_second_option><option value='NONE'>"._QXZ("NONE")."</option><option value='PRESS_STAY'>"._QXZ("PRESS_STAY")."</option><option value='PRESS_VMAIL'>"._QXZ("PRESS_VMAIL")."</option><option value='PRESS_VMAIL_NO_INST'>"._QXZ("PRESS_VMAIL_NO_INST")."</option><option value='PRESS_EXTEN'>"._QXZ("PRESS_EXTEN")."</option><option value='PRESS_CALLMENU'>"._QXZ("PRESS_CALLMENU")."</option><option value='PRESS_CID_CALLBACK'>"._QXZ("PRESS_CID_CALLBACK")."</option><option value='PRESS_INGROUP'>"._QXZ("PRESS_INGROUP")."</option><option value='PRESS_CALLBACK_QUEUE'>"._QXZ("PRESS_CALLBACK_QUEUE")."</option><option value='$hold_time_second_option' SELECTED>"._QXZ("$hold_time_second_option")."</option></select>$NWB#inbound_groups-hold_time_second_option$NWE</td></tr>\n";
@@ -37175,6 +37202,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=hold_time_option_callback_list_id>"._QXZ("Hold Time Option Callback List ID").": </label></td><td align=left><input type=text name=hold_time_option_callback_list_id id=hold_time_option_callback_list_id size=19 maxlength=19 value=\"$hold_time_option_callback_list_id\">$NWB#inbound_groups-hold_time_option_callback_list_id$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Callback queue")."</B></td></tr>\n";  # adm: section 3111 icbq_expiration_hours
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=icbq_expiration_hours>"._QXZ("Callback Queue Expire Hours").": </label></td><td align=left><input type=text name=icbq_expiration_hours id=icbq_expiration_hours size=6 maxlength=6 value=\"$icbq_expiration_hours\"> $NWB#inbound_groups-icbq_expiration_hours$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=311111111&call_time_id=$icbq_call_time_id\">"._QXZ("Callback Queue Call Time").": </a></td><td align=left><select size=1 name=icbq_call_time_id>\n";
@@ -37235,6 +37263,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=cid_cb_error_filename>"._QXZ("CID Callback Number Error Filename").": </label></td><td align=left><input type=text name=cid_cb_error_filename id=cid_cb_error_filename size=50 maxlength=255 value=\"$cid_cb_error_filename\"> <a href=\"javascript:launch_chooser('cid_cb_error_filename','date');\">"._QXZ("audio chooser")."</a> $NWB#inbound_groups-cid_cb_error_filename$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Closing time")."</B></td></tr>\n";  # adm: section 3111 closing_time_action
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=closing_time_action>"._QXZ("Closing Time Action").": </label></td><td align=left><select size=1 name=closing_time_action id=closing_time_action>
 		<option value='DISABLED'>"._QXZ("DISABLED")."</option>
 		<option value='PRESS_VMAIL'>"._QXZ("PRESS_VMAIL")."</option>
@@ -37275,6 +37304,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=closing_time_option_callback_list_id>"._QXZ("Closing Time Option Callback List ID").": </label></td><td align=left><input type=text name=closing_time_option_callback_list_id id=closing_time_option_callback_list_id size=19 maxlength=19 value=\"$closing_time_option_callback_list_id\">$NWB#inbound_groups-closing_time_option_callback_list_id$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Agent alerts")."</B></td></tr>\n";  # adm: section 3111 agent_search_list
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=agent_search_list>"._QXZ("Agent Screen Search List Restrict").": </label></td><td align=left><input type=text name=agent_search_list id=agent_search_list size=20 maxlength=15 value=\"$agent_search_list\"> $NWB#inbound_groups-agent_search_list$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=agent_alert_exten>"._QXZ("Agent Alert Filename").": </label></td><td align=left><input type=text name=agent_alert_exten id=agent_alert_exten size=40 maxlength=100 value=\"$agent_alert_exten\"> <a href=\"javascript:launch_chooser('agent_alert_exten','date');\">"._QXZ("audio chooser")."</a> $NWB#inbound_groups-agent_alert_exten$NWE</td></tr>\n";
@@ -37390,6 +37420,7 @@ if ($ADD==3111)
 
 
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Transfers")."</B></td></tr>\n";  # adm: section 3111 default_xfer_group
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=default_xfer_group>"._QXZ("Default Transfer Group").": </label></td><td align=left><select size=1 name=default_xfer_group id=default_xfer_group>";
 		echo "$Xgroups_menu";
 		echo "</select>$NWB#inbound_groups-default_xfer_group$NWE</td></tr>\n";
@@ -37445,6 +37476,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=no_delay_call_route>"._QXZ("No Delay Call Route").": </label></td><td align=left><select size=1 name=no_delay_call_route id=no_delay_call_route><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$no_delay_call_route' SELECTED>"._QXZ("$no_delay_call_route")."</option></select>$NWB#inbound_groups-no_delay_call_route$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Recording")."</B></td></tr>\n";  # adm: section 3111 ingroup_recording_override
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ingroup_recording_override>"._QXZ("In-Group Recording Override").": </label></td><td align=left><select size=1 name=ingroup_recording_override id=ingroup_recording_override><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='NEVER'>"._QXZ("NEVER")."</option><option value='ONDEMAND'>"._QXZ("ONDEMAND")."</option><option value='ALLCALLS'>"._QXZ("ALLCALLS")."</option><option value='ALLFORCE'>"._QXZ("ALLFORCE")."</option><option value='$ingroup_recording_override' SELECTED>"._QXZ("$ingroup_recording_override")."</option></select>$NWB#inbound_groups-ingroup_recording_override$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ingroup_rec_filename>"._QXZ("In-Group Recording Filename").": </label></td><td align=left><input type=text name=ingroup_rec_filename id=ingroup_rec_filename size=50 maxlength=50 value=\"$ingroup_rec_filename\">$NWB#inbound_groups-ingroup_rec_filename$NWE</td></tr>\n";
@@ -37488,6 +37520,7 @@ if ($ADD==3111)
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Stats and URLs")."</B></td></tr>\n";  # adm: section 3111 answer_sec_pct_rt_stat_one
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=answer_sec_pct_rt_stat_one>"._QXZ("Stats Percent of Calls Answered Within X seconds")." 1: </label></td><td align=left><input type=text name=answer_sec_pct_rt_stat_one id=answer_sec_pct_rt_stat_one size=5 maxlength=5 value=\"$answer_sec_pct_rt_stat_one\">$NWB#inbound_groups-answer_sec_pct_rt_stat_one$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=answer_sec_pct_rt_stat_two>"._QXZ("Stats Percent of Calls Answered Within X seconds")." 2: </label></td><td align=left><input type=text name=answer_sec_pct_rt_stat_two id=answer_sec_pct_rt_stat_two size=5 maxlength=5 value=\"$answer_sec_pct_rt_stat_two\">$NWB#inbound_groups-answer_sec_pct_rt_stat_one$NWE</td></tr>\n";
@@ -37580,6 +37613,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension_appended_cidname>"._QXZ("Extension Append CID").": </label></td><td align=left><select size=1 name=extension_appended_cidname id=extension_appended_cidname><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='Y_USER'>"._QXZ("Y_USER")."</option><option value='Y_WITH_CAMPAIGN'>"._QXZ("Y_WITH_CAMPAIGN")."</option><option value='Y_USER_WITH_CAMPAIGN'>"._QXZ("Y_USER_WITH_CAMPAIGN")."</option><option value='$extension_appended_cidname' SELECTED>"._QXZ("$extension_appended_cidname")."</option></select>$NWB#inbound_groups-extension_appended_cidname$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Lead data")."</B></td></tr>\n";  # adm: section 3111 uniqueid_status_display
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=uniqueid_status_display>"._QXZ("Uniqueid Status Display").": </label></td><td align=left><select size=1 name=uniqueid_status_display id=uniqueid_status_display><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='ENABLED_PREFIX'>"._QXZ("ENABLED_PREFIX")."</option><option value='ENABLED_PRESERVE'>"._QXZ("ENABLED_PRESERVE")."</option><option value='$uniqueid_status_display' SELECTED>"._QXZ("$uniqueid_status_display")."</option></select>$NWB#inbound_groups-uniqueid_status_display$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=uniqueid_status_prefix>"._QXZ("Uniqueid Status Prefix").": </label></td><td align=left><input type=text name=uniqueid_status_prefix id=uniqueid_status_prefix size=10 maxlength=50 value=\"$uniqueid_status_prefix\">$NWB#inbound_groups-uniqueid_status_prefix$NWE</td></tr>\n";
@@ -37627,6 +37661,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=populate_lead_comments>"._QXZ("Populate Lead Comments").": </label></td><td align=left><input type=text name=populate_lead_comments id=populate_lead_comments size=22 maxlength=40 value=\"$populate_lead_comments\"> $NWB#inbound_groups-populate_lead_comments$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Survey")."</B></td></tr>\n";  # adm: section 3111 inbound_survey
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=inbound_survey>"._QXZ("After Call Survey").": </label></td><td align=left><select size=1 name=inbound_survey id=inbound_survey><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='$inbound_survey' SELECTED>"._QXZ("$inbound_survey")."</option></select>$NWB#inbound_groups-inbound_survey$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=inbound_survey_filename>"._QXZ("After Call Survey Accept Filename").": </label></td><td align=left><input type=text name=inbound_survey_filename id=inbound_survey_filename size=50 maxlength=255 value=\"$inbound_survey_filename\"> <a href=\"javascript:launch_chooser('inbound_survey_filename','date');\">"._QXZ("audio chooser")."</a> $NWB#inbound_groups-inbound_survey_filename$NWE</td></tr>\n";
@@ -37637,6 +37672,7 @@ if ($ADD==3111)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><a href=\"$PHP_SELF?ADD=3511&menu_id=$inbound_survey_callmenu\">"._QXZ("After Call End Call Menu").":</a></td><td align=left><select size=1 name=inbound_survey_callmenu id=inbound_survey_callmenu>$call_menu_list<option SELECTED>$inbound_survey_callmenu</option></select>$NWB#inbound_groups-inbound_survey_callmenu$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Custom fields")."</B></td></tr>\n";  # adm: section 3111 custom_one
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_one>"._QXZ("Custom 1").": </label></td><td align=left><input type=text name=custom_one id=custom_one size=40 maxlength=2000 value=\"$custom_one\"> $NWB#inbound_groups-custom_fields$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_two>"._QXZ("Custom 2").": </label></td><td align=left><input type=text name=custom_two id=custom_two size=40 maxlength=2000 value=\"$custom_two\"> $NWB#inbound_groups-custom_fields$NWE</td></tr>\n";
@@ -47144,6 +47180,7 @@ if ($ADD==311111111111111)
 		if ($vicidial_phone_codes_count < 1000) {$pcblinkB='<b><font color=red><blink>'; $pcblinkE='</blink></font></b>';}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=999988\">"._QXZ("Phone Codes")."</a>: </td><td align=left> $pcblinkB$vicidial_phone_codes_count - $vicidial_postal_codes_count - $vicidial_postal_codes_cities_count - $vicidial_nanpa_prefix_codes_count$pcblinkE - $nanpa_prefix_exchanges_master_count - $nanpa_prefix_exchanges_fast_count - $nanpa_wired_to_wireless_count - $nanpa_wireless_to_wired_count</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Today System Stats").": </td><td align=left> $ALLtotal_calls - $ALLmax_inbound - $ALLmax_outbound - $ALLchannels_count - $ALLcalls_count - $ALLagent_count</td></tr>\n";
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Languages and system")."</B></td></tr>\n";  # adm: section 311111111111111 use_non_latin
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=use_non_latin>"._QXZ("Use Non-Latin")."(UTF-8): </label></td><td align=left><select size=1 name=use_non_latin id=use_non_latin><option>1</option><option>0</option><option selected>$use_non_latin</option></select>$NWB#settings-use_non_latin$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=enable_languages>"._QXZ("Enable Languages").": </label></td><td align=left><select size=1 name=enable_languages id=enable_languages><option>1</option><option>0</option><option selected>$enable_languages</option></select>$NWB#settings-enable_languages$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=language_method>"._QXZ("Language Method").": </label></td><td align=left><select size=1 name=language_method id=language_method><option>"._QXZ("DISABLED")."</option><option>"._QXZ("MYSQL")."</option><option value=\"$language_method\" SELECTED>"._QXZ("$language_method")."</option></select>$NWB#settings-language_method$NWE</td></tr>\n";
@@ -47187,6 +47224,7 @@ if ($ADD==311111111111111)
 		echo "<option selected value=\"$allowed_sip_stacks\">"._QXZ("$allowed_sip_stacks")."</option>\n";
 		echo "</select>$NWB#settings-allowed_sip_stacks$NWE</td></tr>\n";
 	#	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=allow_sipsak_messages>"._QXZ("Allow SIPSAK Messages").": </label></td><td align=left><select size=1 name=allow_sipsak_messages id=allow_sipsak_messages><option>1</option><option>0</option><option selected>$allow_sipsak_messages</option></select>$NWB#settings-allow_sipsak_messages$NWE</td></tr>\n";
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Admin screens")."</B></td></tr>\n";  # adm: section 311111111111111 admin_modify_refresh
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=admin_modify_refresh>"._QXZ("Admin Modify Auto-Refresh").": </label></td><td align=left><input type=text name=admin_modify_refresh id=admin_modify_refresh size=6 maxlength=5 value=\"$admin_modify_refresh\">$NWB#settings-admin_modify_refresh$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=nocache_admin>"._QXZ("Admin No-Cache").": </label></td><td align=left><select size=1 name=nocache_admin id=nocache_admin><option>1</option><option>0</option><option selected>$nocache_admin</option></select>$NWB#settings-nocache_admin$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=admin_row_click>"._QXZ("Admin Row Click").": </label></td><td align=left><select size=1 name=admin_row_click id=admin_row_click><option>1</option><option>0</option><option selected>$admin_row_click</option></select>$NWB#settings-admin_row_click$NWE</td></tr>\n";
@@ -47194,6 +47232,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_admin_redirect>"._QXZ("Admin User Redirect").": </label></td><td align=left><select size=1 name=user_admin_redirect id=user_admin_redirect><option>1</option><option>0</option><option selected>$user_admin_redirect</option></select>$NWB#settings-user_admin_redirect$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=enable_agc_xfer_log>"._QXZ("Enable Agent Transfer Logfile").": </label></td><td align=left><select size=1 name=enable_agc_xfer_log id=enable_agc_xfer_log><option>1</option><option>0</option><option selected>$enable_agc_xfer_log</option></select>$NWB#settings-enable_agc_xfer_log$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=enable_agc_dispo_log>"._QXZ("Enable Agent Disposition Logfile").": </label></td><td align=left><select size=1 name=enable_agc_dispo_log id=enable_agc_dispo_log><option>1</option><option>0</option><option selected>$enable_agc_dispo_log</option></select>$NWB#settings-enable_agc_dispo_log$NWE</td></tr>\n";
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Time and date formats")."</B></td></tr>\n";  # adm: section 311111111111111 timeclock_end_of_day
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=timeclock_end_of_day>"._QXZ("Timeclock End Of Day").": </label></td><td align=left><input type=text name=timeclock_end_of_day id=timeclock_end_of_day size=5 maxlength=4 value=\"$timeclock_end_of_day\">$NWB#settings-timeclock_end_of_day$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=default_local_gmt>"._QXZ("Default Local GMT").": </label></td><td align=left><select size=1 name=default_local_gmt id=default_local_gmt><option>12.75</option><option>12.00</option><option>11.00</option><option>10.00</option><option>9.50</option><option>9.00</option><option>8.00</option><option>7.00</option><option>6.50</option><option>6.00</option><option>5.75</option><option>5.50</option><option>5.00</option><option>4.50</option><option>4.00</option><option>3.50</option><option>3.00</option><option>2.00</option><option>1.00</option><option>0.00</option><option>-1.00</option><option>-2.00</option><option>-3.00</option><option>-3.50</option><option>-4.00</option><option>-5.00</option><option>-6.00</option><option>-7.00</option><option>-8.00</option><option>-9.00</option><option>-10.00</option><option>-11.00</option><option>-12.00</option><option selected>$default_local_gmt</option></select> ("._QXZ("Do NOT Adjust for DST").")$NWB#settings-default_local_gmt$NWE</td></tr>\n";
@@ -47251,6 +47290,7 @@ if ($ADD==311111111111111)
 		echo "<option>FR_SPAC 00 00 00 00 00</option>\n";
 		echo "<option selected value=\"$vdc_header_phone_format\">$vdc_header_phone_format</option>\n";
 		echo "</select>$NWB#settings-vdc_header_phone_format$NWE</td></tr>\n";
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Agent screen")."</B></td></tr>\n";  # adm: section 311111111111111 vdc_agent_api_active
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=vdc_agent_api_active>"._QXZ("Agent API Active").": </label></td><td align=left><select size=1 name=vdc_agent_api_active id=vdc_agent_api_active><option>1</option><option>0</option><option selected>$vdc_agent_api_active</option></select>$NWB#settings-vdc_agent_api_active$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=agent_notifications>"._QXZ("Allow Agent API Notifications").": </label></td><td align=left><select size=1 name=agent_notifications id=agent_notifications><option>1</option><option>0</option><option selected>$agent_notifications</option></select>$NWB#settings-agent_notifications$NWE</td></tr>\n";
@@ -47302,6 +47342,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=callback_time_24hour>"._QXZ("Callback Time 24 Hours").": </label></td><td align=left><select size=1 name=callback_time_24hour id=callback_time_24hour><option>1</option><option>0</option><option selected>$callback_time_24hour</option></select>$NWB#settings-callback_time_24hour$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=anyone_callback_inactive_lists>"._QXZ("Anyone Callback Inactive Lists").": </label></td><td align=left><select size=1 name=anyone_callback_inactive_lists id=anyone_callback_inactive_lists><option>default</option><option value='NO_ADD_TO_HOPPER'>"._QXZ("NO_ADD_TO_HOPPER")."</option><option value='KEEP_IN_HOPPER'>"._QXZ("KEEP_IN_HOPPER")."</option><option selected value='$anyone_callback_inactive_lists'>"._QXZ("$anyone_callback_inactive_lists")."</option></select>$NWB#settings-anyone_callback_inactive_lists$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Sounds and web paths")."</B></td></tr>\n";  # adm: section 311111111111111 sounds_central_control_active
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=sounds_central_control_active>"._QXZ("Central Sound Control Active").": </label></td><td align=left><select size=1 name=sounds_central_control_active id=sounds_central_control_active><option>1</option><option>0</option><option selected>$sounds_central_control_active</option></select>$NWB#settings-sounds_central_control_active$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=sounds_web_server>"._QXZ("Sounds Web Server").": </label></td><td align=left><input type=text name=sounds_web_server id=sounds_web_server size=30 maxlength=50 value=\"$sounds_web_server\">$NWB#settings-sounds_web_server$NWE</td></tr>\n";
 
@@ -47350,6 +47391,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=allow_voicemail_greeting>"._QXZ("Allow Voicemail Greeting Chooser").": </label></td><td align=left><select size=1 name=allow_voicemail_greeting id=allow_voicemail_greeting><option>1</option><option>0</option><option selected>$allow_voicemail_greeting</option></select>$NWB#settings-allow_voicemail_greeting$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Dialing")."</B></td></tr>\n";  # adm: section 311111111111111 auto_dial_limit
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=auto_dial_limit>"._QXZ("Auto Dial Limit").": </label></td><td align=left><select size=1 name=auto_dial_limit id=auto_dial_limit><option selected>$auto_dial_limit</option>\n";
 		$adl=1;
 		while($adl < 1000)
@@ -47524,6 +47566,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=default_phone_code>"._QXZ("Default Phone Code").": </label></td><td align=left><input type=text name=default_phone_code id=default_phone_code size=8 maxlength=8 value=\"$default_phone_code\">$NWB#settings-default_phone_code$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Features")."</B></td></tr>\n";  # adm: section 311111111111111 user_territories_active
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_territories_active>"._QXZ("User Territories Active").": </label></td><td align=left><select size=1 name=user_territories_active id=user_territories_active><option>1</option><option>0</option><option selected>$user_territories_active</option></select>$NWB#settings-user_territories_active$NWE</td></tr>\n";
 
 		##### get container entry for USER_LOCATIONS_SYSTEM for pulldown menu
@@ -47610,6 +47653,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=3311&did_id=did_system_filter\">"._QXZ("DID System Filter")."</a>: </td><td align=left><select size=1 name=did_system_filter><option>1</option><option>0</option><option selected>$did_system_filter</option></select>$NWB#settings-did_system_filter$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Inbound and call limits")."</B></td></tr>\n";  # adm: section 311111111111111 inbound_answer_config
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=inbound_answer_config>"._QXZ("Inbound Answer Configuration").": </label></td><td align=left><select size=1 name=inbound_answer_config id=inbound_answer_config><option>1</option><option>0</option><option selected>$inbound_answer_config</option></select>$NWB#settings-inbound_answer_config$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=inbound_credits>"._QXZ("Inbound Calls Credits").": </label></td><td align=left><select size=1 name=inbound_credits id=inbound_credits><option>1</option><option>0</option><option selected>$inbound_credits</option></select>$NWB#settings-inbound_credits$NWE</td></tr>\n";
@@ -47628,6 +47672,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=demographic_quotas>"._QXZ("Demographic Quotas").": </label></td><td align=left><select size=1 name=demographic_quotas id=demographic_quotas><option>1</option><option>0</option><option selected>$demographic_quotas_system</option></select>$NWB#settings-demographic_quotas$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Lists")."</B></td></tr>\n";  # adm: section 311111111111111 custom_fields_enabled
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=custom_fields_enabled>"._QXZ("Enable Custom List Fields").": </label></td><td align=left><select size=1 name=custom_fields_enabled id=custom_fields_enabled><option>1</option><option>0</option><option selected>$custom_fields_enabled</option></select>$NWB#settings-custom_fields_enabled$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=expanded_list_stats>"._QXZ("Enable Expanded List Stats").": </label></td><td align=left><select size=1 name=expanded_list_stats id=expanded_list_stats><option>1</option><option>0</option><option selected>$expanded_list_stats</option></select>$NWB#settings-expanded_list_stats$NWE</td></tr>\n";
@@ -47650,6 +47695,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=source_id_display>"._QXZ("Admin Lead Source ID Display").": </label></td><td align=left><select size=1 name=source_id_display id=source_id_display><option>0</option><option>1</option><option selected>$source_id_display</option></select>$NWB#settings-source_id_display$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Logging and monitoring")."</B></td></tr>\n";  # adm: section 311111111111111 allow_web_debug
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=allow_web_debug>"._QXZ("Allow Web DB Debug").": </label></td><td align=left><select size=1 name=allow_web_debug id=allow_web_debug><option>0</option><option>1</option><option selected>$allow_web_debug</option></select>$NWB#settings-allow_web_debug$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=agent_debug_logging>"._QXZ("Agent Screen Debug Logging").": </label></td><td align=left><input type=text name=agent_debug_logging id=agent_debug_logging size=20 maxlength=20 value=\"$agent_debug_logging\">$NWB#settings-agent_debug_logging$NWE</td></tr>\n";
@@ -47702,6 +47748,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alt_ivr_logging>"._QXZ("Call Menu Alt DTMF Logging").": </label></td><td align=left><select size=1 name=alt_ivr_logging id=alt_ivr_logging><option>1</option><option>0</option><option selected>$alt_ivr_logging</option></select>$NWB#settings-alt_ivr_logging$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Access")."</B></td></tr>\n";  # adm: section 311111111111111 allow_ip_lists
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=allow_ip_lists>"._QXZ("Allow IP Lists").": </label></td><td align=left><select size=1 name=allow_ip_lists id=allow_ip_lists><option>1</option><option>0</option><option selected>$allow_ip_lists</option></select>$NWB#settings-allow_ip_lists$NWE</td></tr>\n";
 
 		##### get ip lists listing for dynamic pulldown 
@@ -47739,6 +47786,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=admin_list_counts>"._QXZ("Admin List Counts Link").": </label></td><td align=left><select size=1 name=admin_list_counts id=admin_list_counts><option>1</option><option>0</option><option selected>$admin_list_counts</option></select>$NWB#settings-admin_list_counts$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Email, chat and push events")."</B></td></tr>\n";  # adm: section 311111111111111 allow_emails
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=allow_emails>"._QXZ("Allow Emails").": </label></td><td align=left><select size=1 name=allow_emails id=allow_emails><option>1</option><option>0</option><option selected>$allow_emails</option></select>$NWB#settings-allow_emails$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=allow_chats>"._QXZ("Allow Chats").": </label></td><td align=left><select size=1 name=allow_chats id=allow_chats><option>1</option><option>0</option><option selected>$allow_chats</option></select>$NWB#settings-allow_chats$NWE</td></tr>\n";
@@ -47751,6 +47799,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=agent_push_url>"._QXZ("Agent Push URL").": </label></td><td align=left><input type=text name=agent_push_url id=agent_push_url size=50 maxlength=1000 value=\"$agent_push_url\">$NWB#settings-agent_push_url$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Recording")."</B></td></tr>\n";  # adm: section 311111111111111 log_recording_access
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=log_recording_access>"._QXZ("Log Recording Access").": </label></td><td align=left><select size=1 name=log_recording_access id=log_recording_access><option>1</option><option>0</option><option selected>$log_recording_access</option></select>$NWB#settings-log_recording_access$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=recording_buttons>"._QXZ("Recording Buttons Type").": </label></td><td align=left><select size=1 name=recording_buttons id=recording_buttons>
@@ -47784,6 +47833,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("First Login Trigger").": </td><td align=left><input type=hidden name=first_login_trigger value=\"$first_login_trigger\"> "._QXZ("$first_login_trigger")." &nbsp; $NWB#settings-first_login_trigger$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Passwords and phones")."</B></td></tr>\n";  # adm: section 311111111111111 require_password_length
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=require_password_length>"._QXZ("User Password Minimum Length").": </label></td><td align=left><select size=1 name=require_password_length id=require_password_length><option>0</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>60</option><option>70</option><option selected>$require_password_length</option></select>$NWB#settings-require_password_length$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=two_factor_auth_hours><img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication Admin\" width=12 height=12> "._QXZ("Two-Factor Admin Auth Hours").": </label></td><td align=left><input type=text name=two_factor_auth_hours id=two_factor_auth_hours size=5 maxlength=4 value=\"$two_factor_auth_hours\">$NWB#settings-two_factor_auth_hours$NWE</td></tr>\n";
@@ -47826,6 +47876,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=reg_passZ>"._QXZ("Default Server Password").": </label></td><td align=left style=\"display:table-cell; vertical-align:middle;\" NOWRAP><input type=text id=reg_passZ name=default_server_password size=40 maxlength=100 value=\"$default_server_password\" onkeyup=\"return pwdChanged('reg_passZ','reg_pass_imgZ','pass_lengthZ','$SSrequire_password_length');\">$NWB#settings-default_server_password$NWE &nbsp; &nbsp; <font size=1>"._QXZ("Strength").":</font> <IMG id=reg_pass_imgZ src='images/pixel.gif' style=\"vertical-align:middle;\" onLoad=\"return pwdChanged('reg_passZ','reg_pass_imgZ','pass_lengthZ','$SSrequire_password_length');\"> &nbsp; <font size=1> "._QXZ("Length").": <span id=pass_lengthZ name=pass_lengthZ>0</span></font></td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Reports")."</B></td></tr>\n";  # adm: section 311111111111111 enable_auto_reports
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=enable_auto_reports>"._QXZ("Enable Automated Reports").": </label></td><td align=left><select size=1 name=enable_auto_reports id=enable_auto_reports><option>1</option><option>0</option><option selected>$enable_auto_reports</option></select>$NWB#settings-enable_auto_reports$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_default_format>"._QXZ("Report Default Format").": </label></td><td align=left><select size=1 name=report_default_format id=report_default_format><option value=
@@ -47892,6 +47943,7 @@ if ($ADD==311111111111111)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Custom Dialplan Entry").": </td><td align=left>Disabled <input type=hidden name=custom_dialplan_entry value=\"\">$NWB#settings-custom_dialplan_entry$NWE</td></tr>\n";
 			}
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Field labels")."</B></td></tr>\n";  # adm: section 311111111111111 label_hide_field_logs
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=label_hide_field_logs>"._QXZ("Hide Label in Call Logs").": </label></td><td align=left><select size=1 name=label_hide_field_logs id=label_hide_field_logs><option value='N'>"._QXZ("N")."</option><option value='Y'>"._QXZ("Y")."</option><option value='$label_hide_field_logs' SELECTED>"._QXZ("$label_hide_field_logs")."</option></select>$NWB#settings-label_hide_field_logs$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#CCCCCC><td align=right><label for=label_title>"._QXZ("Label Title").": </label></td><td align=left><input type=text name=label_title id=label_title size=20 maxlength=60 value=\"$label_title\">$NWB#settings-default_field_labels$NWE</td></tr>\n";
@@ -47962,6 +48014,7 @@ if ($ADD==311111111111111)
 
 		echo "<tr bgcolor=#CCCCCC><td align=right><label for=label_entry_list_id>"._QXZ("Label Entry List ID").": </label></td><td align=left><input type=text name=label_entry_list_id id=label_entry_list_id size=20 maxlength=60 value=\"$label_entry_list_id\">$NWB#settings-default_field_labels$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Screen colors")."</B></td></tr>\n";  # adm: section 311111111111111 Admin_Screen_Colors
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a name=\"screen_colors\"><a href=\"$PHP_SELF?ADD=382111111111&colors_id=$admin_screen_colors\"><font color=black>"._QXZ("Admin Screen Colors")."</font></a>: </td><td align=left><select size=1 name=admin_screen_colors><option value=\"default\">"._QXZ("default")."</option>\n";
 		$stmt="SELECT colors_id,colors_name from vicidial_screen_colors where active='Y' $LOGadmin_viewable_groupsSQL order by colors_id;";
 		$rslt=mysql_to_mysqli($stmt, $link);
@@ -48007,11 +48060,13 @@ if ($ADD==311111111111111)
 		echo "$colors_list";
 		echo "<option SELECTED value='$agent_chat_screen_colors'>"._QXZ("$agent_chat_screen_colors")."</option></select>$NWB#settings-agent_chat_screen_colors$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Quality control")."</B></td></tr>\n";  # adm: section 311111111111111 qc_features_active
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=qc_features_active>"._QXZ("QC Features Active").": </label></td><td align=left><select size=1 name=qc_features_active id=qc_features_active><option>1</option><option>0</option><option selected>$qc_features_active</option></select>$NWB#settings-qc_features_active$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=qc_claim_limit>"._QXZ("QC Claim Limit").": </label></td><td align=left><input type='text' size='2' maxlength='3' name=qc_claim_limit id=qc_claim_limit value='$qc_claim_limit'>$NWB#settings-qc_claim_limit$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=qc_expire_days>"._QXZ("QC Expire Days").": </label></td><td align=left><input type='text' size='2' maxlength='3' name=qc_expire_days id=qc_expire_days value='$qc_expire_days'>$NWB#settings-qc_expire_days$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("QC Last Pull Time").": </td><td align=left> $qc_last_pull_time</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Webphone and codecs")."</B></td></tr>\n";  # adm: section 311111111111111 default_codecs
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=default_codecs>"._QXZ("Default Codecs").": </label></td><td align=left><input type=text name=default_codecs id=default_codecs size=40 maxlength=100 value=\"$default_codecs\">$NWB#settings-default_codecs$NWE</td></tr>\n";
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=default_webphone>"._QXZ("Default Webphone").": </label></td><td align=left><select size=1 name=default_webphone id=default_webphone><option>1</option><option>0</option><option selected>$default_webphone</option></select>$NWB#settings-default_webphone$NWE</td></tr>\n";
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=default_external_server_ip>"._QXZ("Default External Server IP").": </label></td><td align=left><select size=1 name=default_external_server_ip id=default_external_server_ip><option>1</option><option>0</option><option selected>$default_external_server_ip</option></select>$NWB#settings-default_external_server_ip$NWE</td></tr>\n";
@@ -48021,6 +48076,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=webrtc_ping_url>"._QXZ("WebRTC Ping URL").": </label></td><td align=left><input type=text name=webrtc_ping_url id=webrtc_ping_url size=50 maxlength=255 value=\"$webrtc_ping_url\">$NWB#settings-webrtc_ping_url$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=webrtc_ping_auth_token>"._QXZ("WebRTC Ping Auth Token").": </label></td><td align=left><input type=text name=webrtc_ping_auth_token id=webrtc_ping_auth_token size=50 maxlength=255 value=\"$webrtc_ping_auth_token\">$NWB#settings-webrtc_ping_auth_token$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Logs and storage")."</B></td></tr>\n";  # adm: section 311111111111111 noanswer_log
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=noanswer_log>"._QXZ("No-Answer Log").": </label></td><td align=left><select size=1 name=noanswer_log id=noanswer_log><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$noanswer_log' selected>"._QXZ("$noanswer_log")."</option></select>$NWB#settings-noanswer_log$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_agent_log>"._QXZ("DID Agent Log").": </label></td><td align=left><select size=1 name=did_agent_log id=did_agent_log><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$did_agent_log' selected>"._QXZ("$did_agent_log")."</option></select>$NWB#settings-did_agent_log$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alt_log_server_ip>"._QXZ("Alt-Log DB Server").": </label></td><td align=left><input type=text name=alt_log_server_ip id=alt_log_server_ip size=18 maxlength=50 value=\"$alt_log_server_ip\">$NWB#settings-alt_log_server_ip$NWE</td></tr>\n";
@@ -48048,6 +48104,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=coldstorage_pass>"._QXZ("Cold-Storage DB Password").": </label></td><td align=left><input type=text name=coldstorage_pass id=coldstorage_pass size=18 maxlength=50 value=\"$coldstorage_pass\">$NWB#settings-coldstorage_pass$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=coldstorage_port>"._QXZ("Cold-Storage DB Port").": </label></td><td align=left><input type=text name=coldstorage_port id=coldstorage_port size=18 maxlength=50 value=\"$coldstorage_port\">$NWB#settings-coldstorage_port$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("QueueMetrics")."</B></td></tr>\n";  # adm: section 311111111111111 enable_queuemetrics_logging
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=enable_queuemetrics_logging>"._QXZ("Enable QueueMetrics Logging").": </label></td><td align=left><select size=1 name=enable_queuemetrics_logging id=enable_queuemetrics_logging><option>1</option><option>0</option><option selected>$enable_queuemetrics_logging</option></select>$NWB#settings-enable_queuemetrics_logging$NWE</td></tr>\n";
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=queuemetrics_server_ip>"._QXZ("QueueMetrics Server IP").": </label></td><td align=left><input type=text name=queuemetrics_server_ip id=queuemetrics_server_ip size=18 maxlength=15 value=\"$queuemetrics_server_ip\">$NWB#settings-queuemetrics_server_ip$NWE</td></tr>\n";
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=queuemetrics_dbname>"._QXZ("QueueMetrics DB Name").": </label></td><td align=left><input type=text name=queuemetrics_dbname id=queuemetrics_dbname size=18 maxlength=50 value=\"$queuemetrics_dbname\">$NWB#settings-queuemetrics_dbname$NWE</td></tr>\n";
@@ -48081,6 +48138,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=queuemetrics_socket>"._QXZ("QueueMetrics Socket Send").": </label></td><td align=left><select size=1 name=queuemetrics_socket id=queuemetrics_socket><option value='NONE'>"._QXZ("NONE")."</option><option value='CONNECT_COMPLETE'>"._QXZ("CONNECT_COMPLETE")."</option><option selected value='$queuemetrics_socket'>"._QXZ("$queuemetrics_socket")."</option></select>$NWB#settings-queuemetrics_socket$NWE</td></tr>\n";
 		echo "<tr bgcolor=#99FFCC><td align=right><label for=queuemetrics_socket_url>"._QXZ("QueueMetrics Socket Send URL").": </label></td><td align=left><input type=text name=queuemetrics_socket_url id=queuemetrics_socket_url size=60 maxlength=2000 value=\"$queuemetrics_socket_url\">$NWB#settings-queuemetrics_socket_url$NWE</td></tr>\n";
 
+		echo "<tr class=adm-section bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("Vtiger")."</B></td></tr>\n";  # adm: section 311111111111111 enable_vtiger_integration
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=enable_vtiger_integration>"._QXZ("Enable Vtiger Integration").": </label></td><td align=left><select size=1 name=enable_vtiger_integration id=enable_vtiger_integration><option>1</option><option>0</option><option selected>$enable_vtiger_integration</option></select>$NWB#settings-enable_vtiger_integration$NWE\n";
 		echo " &nbsp; <a href=\"./vtiger_user.php\" target=\"_blank\">"._QXZ("Click here to Synchronize users with Vtiger")."</a>\n";
 		echo "</td></tr>\n";
