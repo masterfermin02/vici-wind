@@ -2209,7 +2209,9 @@ $row=mysqli_fetch_row($rslt);
 $campaign_allow_inbound = $row[0];
 
 echo "<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=utf-8\">\n";
-echo "<TITLE>"._QXZ("$report_name").": $group</TITLE></HEAD><BODY BGCOLOR=WHITE marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>\n";
+# visual layer of the report (Tailwind skin project): only styles, see realtime_skin.css
+echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"realtime_skin.css?v=".@filemtime(dirname(__FILE__).'/realtime_skin.css')."\" />\n";
+echo "<TITLE>"._QXZ("$report_name").": $group</TITLE></HEAD><BODY BGCOLOR=WHITE marginheight=0 marginwidth=0 leftmargin=0 topmargin=0 class=\"rt-skin\">\n";
 
 if (preg_match("/LIMITED/",$report_display_type))
 	{

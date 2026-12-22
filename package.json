@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tailwind CSS build for the VICIdial agent screen (www/agc)",
   "scripts": {
-    "build:css": "tailwindcss -i www/agc/css/tailwind.src.css -o www/agc/css/tailwind.css --minify",
+    "build:css": "tailwindcss -i www/agc/css/tailwind.src.css -o www/agc/css/tailwind.css --minify && node tools/agc-css-fallback.js",
     "watch:css": "tailwindcss -i www/agc/css/tailwind.src.css -o www/agc/css/tailwind.css --watch"
   },
   "devDependencies": {

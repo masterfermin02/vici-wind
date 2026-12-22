@@ -428,6 +428,7 @@ if ( ($lead_id>0) or ($email_row_id>0) )
 	<head>
 	<title><?php echo _QXZ("AGENT email frame"); ?></title>
 	<link rel="stylesheet" type="text/css" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>" />
+	<?php require_once("agc_ui.php"); echo agc_theme_head(); ?>
 	</head>
 	<script language="Javascript">
 	function ParseFileName() 

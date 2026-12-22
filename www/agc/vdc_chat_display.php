@@ -259,6 +259,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 
 <link rel="stylesheet" type="text/css" href="css/simpletree.css" />
 <link rel="stylesheet" type="text/css" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>" />
+<?php echo agc_theme_head(); ?>
 
 <script language="Javascript">
 var clickMute=<?php echo $clickmute; ?>;

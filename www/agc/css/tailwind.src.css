@@ -16,6 +16,99 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(tw);
 @import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+/* dark mode and accent colour: they only swap the theme variables */
+@import "./tailwind.theme.css";
+
+/*
+ * Typeface: IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1, see
+ * ../fonts/LICENSE-IBM-Plex.txt). The files are served from www/agc/fonts so
+ * the agent screen asks nothing from other sites; if they are missing the
+ * screen falls back to the system font.
+ */
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-ext-400-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-ext-500-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-ext-700-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@theme {
+	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
 
 /* Only scan the agent screen for class names. */
 @source "../vicidial.php";
@@ -326,7 +419,7 @@
 	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="hideDiv('SysteMDisablEBoX')"],
 	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="PauseCodeSelect_submit('',"] {
 		@apply tw:border-slate-400 tw:text-slate-800 tw:hover:text-slate-900;
-		background-color: #fff !important;
+		background-color: var(--tw-color-white) !important;
 	}
 	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="DispoSelectContent_create('','ReSET'"]:hover,
 	.agc-modal a:not(td[bgcolor="#99FF99"] a)[onclick^="WeBForMDispoSelect_submit("]:hover,
@@ -435,7 +528,7 @@
 	@keyframes agc-blink {
 		to {
 			background-color: var(--tw-color-red-600);
-			color: #fff;
+			color: var(--tw-color-white);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
@@ -1040,7 +1133,7 @@
 	}
 	.agc-app {
 		@apply tw:m-0 tw:grid tw:min-h-screen tw:font-sans;
-		grid-template-columns: 184px minmax(0, 1fr);
+		grid-template-columns: var(--agc-controls-w, 184px) minmax(0, 1fr);
 		grid-template-rows: auto auto minmax(430px, 1fr) repeat(8, auto);
 	}
 	.agc-app > #Header,
@@ -1813,7 +1906,7 @@
 
 	/* call status: a dark band across the screen */
 	.agc-app .agc-main-status {
-		@apply tw:box-border tw:flex tw:h-12 tw:min-h-0 tw:items-center tw:gap-2 tw:overflow-hidden tw:bg-slate-900 tw:py-0 tw:pr-24 tw:pl-4 tw:text-white;
+		@apply tw:box-border tw:flex tw:h-12 tw:min-h-0 tw:items-center tw:gap-2 tw:overflow-hidden tw:bg-slate-900 tw:py-0 tw:pr-40 tw:pl-4 tw:text-white;
 	}
 	.agc-app .agc-main-status > span:not(#post_phone_time_diff_span) {
 		@apply tw:flex tw:min-w-0 tw:items-center tw:gap-3 tw:text-white;
@@ -1856,7 +1949,8 @@
 	.agc-app > #EmailPanel,
 	.agc-app > #CustomerChatPanel,
 	.agc-app > #InternalChatPanel {
-		@apply tw:mt-[60px];
+		/* --agc-bar-h: height of the call controls bar, set by agc_bar_height() */
+		margin-top: calc(60px + var(--agc-bar-h, 0px));
 	}
 	.agc-app > #MainCommit,
 	.agc-app > #ScriptRefresH,
@@ -1875,7 +1969,7 @@
 
 	/* with the state descriptions banner everything sits 24px lower */
 	.agc-app:has(> #BannerPanel > table) > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
-		@apply tw:mt-[84px];
+		margin-top: calc(84px + var(--agc-bar-h, 0px));
 	}
 	.agc-app:has(> #BannerPanel > table) > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) {
 		@apply tw:mt-[39px];
@@ -1973,12 +2067,13 @@
 	   (not while the agents view or the side web phone take the right edge) */
 	@media (min-width: 1280px) {
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) {
-			grid-template-columns: 184px minmax(0, 1fr) 372px;
+			grid-template-columns: var(--agc-controls-w, 184px) minmax(0, 1fr) 372px;
 		}
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain {
 			grid-area: 3 / 3 / 4 / 4;
 			align-self: start;
-			@apply tw:mt-[60px] tw:mr-3;
+			margin-top: calc(60px + var(--agc-bar-h, 0px));
+			@apply tw:mr-3;
 		}
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) > #MainPanel {
 			grid-column: 1 / -1;
@@ -2094,5 +2189,188 @@
 		.agc-app .agc-main-data {
 			@apply tw:pr-2;
 		}
+	}
+}
+
+/*
+ * Theme: light/dark switch and the parts of dark mode that the variable swap
+ * of tailwind.theme.css cannot do by itself.
+ */
+@layer components {
+	/* light/dark switch in the header: a pill like LOGOUT, with a half-filled disc */
+	.agc-theme-toggle::before {
+		content: "";
+		@apply tw:inline-block tw:h-[12px] tw:w-[12px] tw:rounded-full tw:border tw:border-solid tw:border-slate-700 tw:align-[-2px];
+		background: linear-gradient(90deg, var(--tw-color-slate-700) 50%, transparent 50%);
+	}
+
+	/* bands that are dark in both modes: the mirror would turn them light */
+	html.agc-dark .agc-app .agc-main-status {
+		background-color: #1e293b !important;
+		color: #fff !important;
+	}
+	html.agc-dark .agc-app #MainStatuSSpan {
+		color: #fff !important;
+	}
+}
+
+@layer components {
+	/* dark mode: colours that the legacy markup and css/style.css hard-code */
+	html.agc-dark body {
+		background-color: var(--tw-color-slate-100) !important;
+		color: var(--tw-color-slate-900);
+	}
+	html.agc-dark .agc-app #MainTable,
+	html.agc-dark .agc-app .agc-main-controls span[id] {
+		background-color: transparent !important;
+	}
+	html.agc-dark .queue_text {
+		color: var(--tw-color-slate-700) !important;
+	}
+	html.agc-dark .agc-app #TransferMain span[id] {
+		background-color: transparent !important;
+	}
+	/* legacy panels coloured with bgcolor attributes (comments, presets, notes) */
+	html.agc-dark .agc-app table[bgcolor]:not(.agc-modal),
+	html.agc-dark .agc-app td[bgcolor]:not([bgcolor="#99FF99"]) {
+		background-color: var(--tw-color-white) !important;
+	}
+	html.agc-dark .agc-app tr[bgcolor] {
+		background-color: var(--tw-color-slate-200) !important;
+	}
+}
+
+/*
+ * Status band: name of the customer on screen and time on the call
+ * (filled once a second by agc_call_head_refresh() in vicidial.php).
+ */
+@layer components {
+	.agc-app .agc-main-status > span.agc-call-head {
+		@apply tw:ml-auto tw:max-w-[55%] tw:shrink-0 tw:gap-3;
+	}
+	.agc-app .agc-main-status > .agc-call-head > .agc-call-name {
+		@apply tw:min-w-0 tw:overflow-hidden tw:font-sans tw:text-[16px] tw:font-semibold tw:text-ellipsis tw:whitespace-nowrap;
+		color: #fff;
+	}
+	.agc-app .agc-main-status > .agc-call-head > .agc-call-timer {
+		@apply tw:shrink-0 tw:rounded tw:bg-emerald-600 tw:px-2 tw:py-0.5 tw:font-mono tw:text-[15px] tw:leading-[20px] tw:font-bold tw:text-white tw:tabular-nums;
+	}
+	.agc-app .agc-main-status > .agc-call-head > span:empty {
+		@apply tw:hidden;
+	}
+	@media (max-width: 640px) {
+		.agc-app .agc-main-status > .agc-call-head > .agc-call-name {
+			@apply tw:hidden;
+		}
+	}
+}
+
+/*
+ * Call controls as one bar. From 641px wide the controls leave their left
+ * column and become a bar under the status band, so the customer form and
+ * the tab panels get the whole width. The bar wraps, so its height changes:
+ * agc_bar_height() in vicidial.php measures it into --agc-bar-h, which the
+ * tab panels and the transfer side panel add to their top margin.
+ * Narrower windows keep the left column.
+ */
+@layer components {
+	@media (min-width: 641px) {
+		.agc-app {
+			--agc-controls-w: 0px;
+		}
+		.agc-app .agc-main-body {
+			@apply tw:flex-col tw:items-stretch;
+		}
+		.agc-app .agc-main-controls {
+			@apply tw:flex tw:w-auto tw:flex-wrap tw:items-center tw:gap-x-2 tw:gap-y-1.5 tw:border-0 tw:border-b tw:border-solid tw:border-slate-300 tw:bg-white tw:px-4 tw:py-2 tw:text-left;
+		}
+		.agc-app .agc-main-controls > br,
+		.agc-app .agc-main-controls br,
+		.agc-app .agc-main-controls > span:empty,
+		.agc-app .agc-main-controls > [id^="SpacerSpan"],
+		.agc-app .agc-main-controls > [style*="visibility: hidden"],
+		.agc-app .agc-main-controls > [style*="visibility:hidden"] {
+			display: none !important;
+		}
+		/* the legacy colour behind each button would show as a fringe */
+		.agc-app .agc-main-controls > span[id],
+		.agc-app .agc-main-controls #SendDTMF {
+			background-color: transparent !important;
+		}
+		.agc-app .agc-main-controls #SendDTMF {
+			@apply tw:inline-flex tw:items-center tw:gap-1.5;
+		}
+		.agc-app .agc-main-data {
+			width: auto !important;
+		}
+		.agc-app .agc-main-controls > span,
+		.agc-app .agc-main-controls > div,
+		.agc-app .agc-main-controls .agc-check {
+			@apply tw:inline-flex tw:items-center tw:gap-1.5 tw:whitespace-nowrap;
+		}
+		.agc-app .agc-main-controls .agc-btn:not(.agc-btn-vol):not(.agc-btn-mute) {
+			width: auto !important;
+			@apply tw:m-0 tw:px-3.5;
+		}
+		.agc-app .agc-main-controls > #HangupControl {
+			@apply tw:m-0 tw:w-auto;
+		}
+		.agc-app .agc-main-controls > .agc-rec-info {
+			@apply tw:gap-2 tw:font-normal tw:text-slate-600;
+		}
+		.agc-app .agc-main-controls > .agc-rec-info > div {
+			@apply tw:inline-flex tw:items-center tw:gap-2;
+		}
+		.agc-app .agc-main-controls input.agc-input {
+			@apply tw:w-[72px];
+		}
+		/* hot keys switch: bottom left corner of the main panel */
+		.agc-app > #hotkeysdisplay {
+			grid-area: 3 / 2 / 4 / 3;
+			@apply tw:mb-3 tw:ml-4 tw:self-end tw:justify-self-start;
+		}
+		.agc-app .agc-main-data {
+			@apply tw:pb-14 tw:pl-4;
+		}
+		/* a tab panel in front leaves the hot keys switch its corner */
+		.agc-app > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
+			@apply tw:mb-14;
+		}
+	}
+}
+
+@layer components {
+	/* dark mode: links drawn on the status band, which stays dark */
+	html.agc-dark .agc-app > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) a {
+		border-color: #64748b !important;
+		color: #e2e8f0 !important;
+	}
+}
+
+@layer components {
+	/* read by screen readers only (the call announcements) */
+	.agc-sr-only {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	/* a dialog card takes the focus when it opens: no ring around the whole box */
+	.agc-app > [role="dialog"]:focus {
+		outline: none;
+	}
+}
+
+@layer components {
+	/* upstream keeps an "inert" checkbox behind the screen to park the keyboard
+	   focus on: it stays focusable but is not drawn (dark mode made it visible) */
+	#NothingBox2 {
+		opacity: 0 !important;
+		pointer-events: none;
 	}
 }

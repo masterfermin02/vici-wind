@@ -1,0 +1,161 @@
+/*
+ * Visual layer of the real-time report (realtime_report.php), part of the
+ * Tailwind skin of the agent screen. Plain CSS: the admin pages are outside
+ * the Tailwind build. It only restyles: the report markup, its javascript,
+ * the text tables inside <pre> and the status colours of the agent rows
+ * (waiting, on call, paused, dead call...) are left exactly as they are.
+ * The typeface is the one of the agent screen, served from ../agc/fonts.
+ */
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+}
+
+body.rt-skin {
+	--rt-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+	--rt-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+	--rt-ink: #0f172a;
+	--rt-muted: #475569;
+	--rt-line: #cbd5e1;
+	--rt-accent: #0369a1;
+	background-color: #f1f5f9;
+	color: var(--rt-ink);
+	font-family: var(--rt-sans);
+}
+
+/* admin menu bar: the whole width of the window */
+body.rt-skin > table:first-of-type {
+	width: 100%;
+}
+
+/* title, option links and view switches */
+body.rt-skin #REALTIMEform {
+	display: block;
+	padding: 10px 16px 16px;
+	font-family: var(--rt-sans);
+	line-height: 1.5;
+}
+body.rt-skin #REALTIMEform font {
+	font-family: var(--rt-sans);
+}
+/* the title keeps its size: the "display options" link is placed right after it in pixels */
+body.rt-skin #REALTIMEform > font.top_head_key {
+	font-weight: 700;
+}
+body.rt-skin #REALTIMEform a {
+	color: var(--rt-accent);
+}
+body.rt-skin #REALTIMEform > a {
+	display: inline-block;
+	margin: 3px 2px;
+	padding: 3px 10px;
+	border: 1px solid var(--rt-line);
+	border-radius: 6px;
+	background-color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+body.rt-skin #REALTIMEform > a:hover,
+body.rt-skin #REALTIMEform > a:focus-visible {
+	border-color: var(--rt-accent);
+	background-color: #e0f2fe;
+}
+body.rt-skin #REALTIMEform > a font {
+	font-size: 12px;
+	color: inherit;
+}
+body.rt-skin #REALTIMEform a:focus-visible {
+	outline: 2px solid var(--rt-accent);
+	outline-offset: 2px;
+}
+
+/* campaign settings: a card of label / value pairs */
+body.rt-skin #realtime_content {
+	display: block;
+	font-family: var(--rt-sans);
+	font-size: 15px;
+	color: var(--rt-ink);
+}
+body.rt-skin #realtime_content > table {
+	margin: 4px 0 14px;
+	padding: 10px 14px;
+	border: 1px solid var(--rt-line);
+	border-radius: 8px;
+	background-color: #fff;
+}
+body.rt-skin #realtime_content > table td {
+	padding: 2px 0;
+}
+body.rt-skin #realtime_content .top_settings_key {
+	color: var(--rt-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+body.rt-skin #realtime_content .top_settings_val {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* the big counters: agents logged in, in calls, waiting, paused... */
+body.rt-skin #realtime_content > b > font[face="courier"] {
+	display: inline-block;
+	min-width: 1.4em;
+	margin-left: 4px;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background-color: var(--rt-ink);
+	color: #fff;
+	font-family: var(--rt-mono);
+	font-size: 26px;
+	line-height: 1.25;
+	text-align: center;
+}
+
+/* the text tables: a white sheet that scrolls sideways in narrow windows */
+body.rt-skin #realtime_content pre {
+	margin: 14px 0 0;
+	padding: 12px 14px;
+	overflow-x: auto;
+	border: 1px solid var(--rt-line);
+	border-radius: 8px;
+	background-color: #fff;
+	color: var(--rt-ink);
+	font-family: var(--rt-mono);
+}
+body.rt-skin #realtime_content pre font {
+	font-family: var(--rt-mono);
+}

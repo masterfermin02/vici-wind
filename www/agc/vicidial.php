@@ -1153,7 +1153,11 @@ if (file_exists('options.php'))
 	require('options.php');
 	}
 
+### shared helpers of the Tailwind skin: agc_btn(), agc_theme_head()...
+require_once("agc_ui.php");
+
 ##### BEGIN Define colors and logo #####
+$agc_accent='';
 $SSmenu_background='015B91';
 $SSframe_background='D9E6FE';
 $SSstd_row1_background='9BB9FB';
@@ -1189,6 +1193,8 @@ if ($agent_screen_colors != 'default')
 		$SSalt_row2_background =	$row[8];
 		$SSalt_row3_background =	$row[9];
 		$SSweb_logo =				$row[10];
+		# the skin takes its accent colour from the menu colour of the chosen screen colours
+		$agc_accent = agc_accent($SSmenu_background);
 		}
 	}
 $Mhead_color =	$SSstd_row5_background;
@@ -1293,7 +1299,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 <link rel="stylesheet" type="text/css" href="css/style.css" />
 <link rel="stylesheet" type="text/css" href="css/tailwind.css?v='.@filemtime('css/tailwind.css').'" />
 <link rel="stylesheet" type="text/css" href="css/custom.css" />
-<script language="JavaScript" src="calendar_db.js"></script>
+'.agc_theme_head($agc_accent).'<script language="JavaScript" src="calendar_db.js"></script>
 <script language="JavaScript">window.A_TCALSIDX = window.A_TCALSIDX || []; // calendar_db.js reads this on every scroll, and the page can scroll now</script>
 <script language="JavaScript" src="confetti.php"></script>';
 if ($SSagent_screen_timer == 'setWTTimeout')
@@ -23257,8 +23263,72 @@ function phone_number_format(formatphone) {
 		?>
 
 		}
+	// Status band of the skin: name of the customer on screen and time on the call.
+	// Called once a second by all_refresh(): the agent screen fills the name fields
+	// from javascript, which fires no event, and already counts the call seconds.
+	var agc_call_head_last = '';
+	var agc_live_call_last = 0;
+	function agc_call_head_refresh()
+		{
+		var name_span = document.getElementById("agc_call_name");
+		var timer_span = document.getElementById("agc_call_timer");
+		if ( (!name_span) || (!timer_span) ) {return false;}
+		var head_name = '';
+		var head_timer = '';
+		var form = document.vicidial_form;
+		if ( (form.lead_id) && (form.lead_id.value.length > 0) )
+			{
+			// a name field that the campaign hides is not shown here either
+			if ( (form.first_name) && (form.first_name.type != 'hidden') ) {head_name = form.first_name.value;}
+			if ( (form.last_name) && (form.last_name.type != 'hidden') ) {head_name = head_name + ' ' + form.last_name.value;}
+			head_name = head_name.replace(/^\s+|\s+$/g,'');
+			}
+		if (VD_live_customer_call==1)
+			{
+			var head_min = Math.floor(VD_live_call_secondS / 60);
+			var head_sec = VD_live_call_secondS % 60;
+			if (head_sec < 10) {head_sec = '0' + head_sec;}
+			head_timer = head_min + ':' + head_sec;
+			}
+		if (VD_live_customer_call != agc_live_call_last)
+			{
+			if (VD_live_customer_call==1) {agc_announce("<?php echo _QXZ("Call connected"); ?>" + ((head_name.length > 0) ? ': ' + head_name : ''));}
+			else if (agc_live_call_last==1) {agc_announce("<?php echo _QXZ("Call ended"); ?>");}
+			agc_live_call_last = VD_live_customer_call;
+			}
+		if (agc_call_head_last != head_name + '|' + head_timer)
+			{
+			agc_call_head_last = head_name + '|' + head_timer;
+			name_span.textContent = head_name;
+			timer_span.textContent = head_timer;
+			}
+		return true;
+		}
+
+	// Call controls bar of the skin: its height goes into the CSS variable
+	// --agc-bar-h (0 while the controls are a column, in narrow windows) so the
+	// tab panels and the transfer side panel start under it.
+	var agc_bar_height_last = -1;
+	function agc_bar_height()
+		{
+		var bar_form = document.getElementById("vicidial_form");
+		var bar = (bar_form) ? bar_form.querySelector(".agc-main-controls") : null;
+		if (!bar) {return false;}
+		var bar_px = 0;
+		if ( (window.matchMedia) && (window.matchMedia("(min-width: 641px)").matches) ) {bar_px = bar.offsetHeight;}
+		if (bar_px != agc_bar_height_last)
+			{
+			agc_bar_height_last = bar_px;
+			bar_form.style.setProperty("--agc-bar-h", bar_px + "px");
+			}
+		return true;
+		}
+	if (window.addEventListener) {window.addEventListener("resize", agc_bar_height, false);}
+
 	function all_refresh()
 		{
+		agc_call_head_refresh();
+		agc_bar_height();
 		UnixTime++;
 		epoch_sec++;
 		check_n++;
@@ -23521,12 +23591,122 @@ function phone_number_format(formatphone) {
 		}
 
 	// functions to hide and show different DIVs
+	// ---- Accessibility of the skin ----
+	// The full-screen boxes (disposition, pause codes, manual dial...) are drawn
+	// as dialog cards: when showDiv() opens one it is marked as a dialog, takes
+	// the keyboard focus and keeps the Tab key inside; hideDiv() gives the focus
+	// back. Only the Tab key is handled, so the hot keys and every other key work
+	// as before. The focus goes to the box, never into a field, so a key typed
+	// right after the box opens is not written into an input.
+	var agc_dialogs_open = new Array();
+	var agc_dialog_return = null;
+	function agc_dialog_card(box)
+		{
+		if ( (!box) || (box.id == 'WelcomeBoxA') ) {return null;}
+		for (var i = 0; i < box.children.length; i++)
+			{
+			if ( (box.children[i].tagName == 'TABLE') && (/(^| )agc-modal( |$)/.test(box.children[i].className)) ) {return box.children[i];}
+			}
+		return null;
+		}
+	function agc_dialog_top()
+		{
+		while (agc_dialogs_open.length > 0)
+			{
+			var top_box = document.getElementById(agc_dialogs_open[agc_dialogs_open.length - 1]);
+			if ( (top_box) && (top_box.style.visibility == 'visible') ) {return top_box;}
+			agc_dialogs_open.pop();
+			}
+		return null;
+		}
+	function agc_dialog_focusables(box)
+		{
+		var found = box.querySelectorAll('a[href], button, input, select, textarea');
+		var usable = new Array();
+		for (var i = 0; i < found.length; i++)
+			{
+			if ( (found[i].disabled) || (found[i].type == 'hidden') || (found[i].offsetWidth < 1) ) {continue;}
+			if (window.getComputedStyle(found[i]).visibility != 'visible') {continue;}
+			usable.push(found[i]);
+			}
+		return usable;
+		}
+	function agc_dialog_opened(divvar)
+		{
+		var box = document.getElementById(divvar);
+		if (!agc_dialog_card(box)) {return false;}
+		if (!box.getAttribute('role'))
+			{
+			box.setAttribute('role','dialog');
+			box.setAttribute('aria-modal','true');
+			box.setAttribute('tabindex','-1');
+			}
+		var box_title = box.querySelector('.sd_text');
+		if ( (box_title) && (box_title.textContent.replace(/\s+/g,'').length > 0) ) {box.setAttribute('aria-label', box_title.textContent.replace(/\s+/g,' '));}
+		if (!agc_dialog_top()) {agc_dialog_return = document.activeElement;}
+		agc_dialogs_open.push(divvar);
+		try {box.focus({preventScroll:true});} catch(e) {}
+		return true;
+		}
+	function agc_dialog_closed(divvar)
+		{
+		var was_open = 0;
+		for (var i = agc_dialogs_open.length - 1; i >= 0; i--)
+			{
+			if (agc_dialogs_open[i] == divvar) {agc_dialogs_open.splice(i,1);   was_open++;}
+			}
+		if (was_open < 1) {return false;}
+		var box = document.getElementById(divvar);
+		var next_box = agc_dialog_top();
+		if ( (box) && (box.contains(document.activeElement)) )
+			{
+			try
+				{
+				if (next_box) {next_box.focus({preventScroll:true});}
+				else if ( (agc_dialog_return) && (agc_dialog_return.focus) && (document.body.contains(agc_dialog_return)) && ( (hot_keys_active != 1) || (!/^(INPUT|TEXTAREA|SELECT)$/.test(agc_dialog_return.tagName)) ) ) {agc_dialog_return.focus({preventScroll:true});}
+				else {document.activeElement.blur();}
+				}
+			catch(e) {}
+			}
+		if (!next_box) {agc_dialog_return = null;}
+		return true;
+		}
+	function agc_dialog_tab(e)
+		{
+		if ( (e.key != 'Tab') && (e.keyCode != 9) ) {return true;}
+		var box = agc_dialog_top();
+		if (!box) {return true;}
+		var usable = agc_dialog_focusables(box);
+		if (usable.length < 1) {e.preventDefault();   return false;}
+		var first = usable[0];
+		var last = usable[usable.length - 1];
+		var current = document.activeElement;
+		if (!box.contains(current)) {e.preventDefault();   first.focus();   return false;}
+		if ( (e.shiftKey) && ( (current == first) || (current == box) ) ) {e.preventDefault();   last.focus();   return false;}
+		if ( (!e.shiftKey) && (current == last) ) {e.preventDefault();   first.focus();   return false;}
+		return true;
+		}
+	if (document.addEventListener) {document.addEventListener('keydown', agc_dialog_tab, false);}
+
+	// A screen reader is told when a call arrives: the text goes into a hidden
+	// live region, once per call (the status line itself changes every second).
+	function agc_announce(message)
+		{
+		var live = document.getElementById("agc_live_region");
+		if (!live) {return false;}
+		live.textContent = '';
+		setTimeout(function() {live.textContent = message;}, 50);
+		return true;
+		}
+
 	function showDiv(divvar) 
 		{
 		if (document.getElementById(divvar))
 			{
 			divref = document.getElementById(divvar).style;
+			var agc_was_visible = (divref.visibility == 'visible');
 			divref.visibility = 'visible';
+			if (!agc_was_visible) {agc_dialog_opened(divvar);}
 			}
 		}
 	function hideDiv(divvar)
@@ -23535,6 +23715,7 @@ function phone_number_format(formatphone) {
 			{
 			divref = document.getElementById(divvar).style;
 			divref.visibility = 'hidden';
+			agc_dialog_closed(divvar);
 			if (divvar == 'InternalChatPanel') // Clear the manager chat panel to prevent incoming messages from immediately being marked as read
 				{
 				if (check_n > 3)
@@ -24202,10 +24383,13 @@ $zi=2;
     <div class="tw:shrink-0 tw:whitespace-nowrap tw:pl-2 tw:font-semibold tw:tracking-wide">
 	<?php if ($territoryCT > 0) {echo "<a href=\"#\" onclick=\"OpeNTerritorYSelectioN();return false;\" class=\"tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline\">"._QXZ("TERRITORIES")."</a> &nbsp; &nbsp; \n";} ?>
 	<?php if ($INgrpCT > 0) {echo "<a href=\"#\" onclick=\"OpeNGrouPSelectioN();return false;\" class=\"tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline\">"._QXZ("GROUPS")."</a> &nbsp; &nbsp; \n";} ?>
+	<?php	echo "<a href=\"#\" onclick=\"return agc_theme_toggle();\" class=\"agc-theme-toggle\" role=\"button\" title=\""._QXZ("Light or dark screen")."\" aria-label=\""._QXZ("Light or dark screen")."\"></a> &nbsp; \n"; ?>
 	<?php	echo "<a href=\"#\" onclick=\"NormalLogout();return false;needToConfirmExit = false;\" class=\"tw:text-rose-600 tw:no-underline tw:hover:text-rose-800 tw:hover:underline\">"._QXZ("LOGOUT")."</a>\n"; ?>
     </div>
     </div>
 </span>
+
+<div id="agc_live_region" class="agc-sr-only" role="status" aria-live="assertive" aria-atomic="true"></div>
 
 <!-- ZZZZZZZZZZZZ  tabs -->
 <span style="position:absolute;left:0px;top:13px;z-index:<?php $zi++; echo $zi ?>;" id="Tabs">
@@ -24259,6 +24443,7 @@ $zi=2;
 	?>	
 	<span id="post_phone_time_diff_span" class="tw:font-bold tw:text-[red]"><span id="post_phone_time_diff_span_contents"></span></span>
     <span class="tw:font-sans tw:text-[13px] tw:text-slate-900"> <span class="tw:text-[11px] tw:font-semibold tw:uppercase tw:tracking-wide tw:text-slate-600"><?php echo _QXZ("STATUS:"); ?></span> <span id="MainStatuSSpan" class="tw:rounded-sm tw:font-semibold"></span><span id=timer_alt_display></span><span id=manual_auto_next_display></span></span>
+    <span class="agc-call-head"><span id="agc_call_name" class="agc-call-name"></span><span id="agc_call_timer" class="agc-call-timer" title="<?php echo _QXZ("Time on this call"); ?>"></span></span>
 	<?php
 	if ($state_descriptions_banner > 0)
         {echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\"  alt=\"banner spacer\" /><br />\n";}
@@ -24279,11 +24464,11 @@ $zi=2;
     <span id="DiaLDiaLAltPhonE"><label class="agc-check"> <input type="checkbox" name="DiaLAltPhonE" size="1" value="0" <?php echo $alt_phone_selected ?>/><?php echo _QXZ(" ALT PHONE DIAL"); ?><br /></label></span>
     <span class="skb_text"><span id="NexTCalLPausE"> <a href="#" onclick="next_call_pause_click();return false;"><?php echo _QXZ("Next Call Pause"); ?></a> <br /></span></span>
 
-    <?php echo _QXZ("RECORDING FILE:"); ?><br />
+    <span class="agc-rec-info"><?php echo _QXZ("RECORDING FILE:"); ?><br />
     <div class="tw:text-left">
     <span class="body_tiny" id="RecorDingFilename"></span><br />
     <?php echo _QXZ("RECORD ID:"); ?> <span class="body_small" id="RecorDID"></span><br />
-    </div>
+    </div></span>
 	<!-- <a href=\"#\" onclick=\"conf_send_recording('MonitorConf','" + head_conf + "','','','');return false;\">Record</a> -->
     <span style="background-color: <?php echo $MAIN_COLOR ?>" id="RecorDControl"><a href="#" onclick="conf_send_recording('MonitorConf',session_id,'','','','YES');return false;"><?php echo agc_btn("$start_recording_GIF","Start Recording"); ?></a></span><br />
     <span style="background-color: <?php echo $MAIN_COLOR ?>" id="RecorDMute"></span>

@@ -5,8 +5,9 @@ The [VICIdial](https://www.vicidial.org/) agent screen with a new visual layer b
 
 - **Base:** VICIdial SVN trunk, revision 4073 (`svn://svn.eflo.net/agc_2-X/trunk`),
   agent screen version 2.14-733c, build 261213-2305.
-- **Scope:** only the agent interface (`www/agc`). The rest of the tree is the original VICIdial,
-  unchanged.
+- **Scope:** the agent interface (`www/agc`), plus one stylesheet for the real-time report
+  (`www/vicidial/realtime_report.php` gains one `<link>` and one class). The rest of the tree
+  is the original VICIdial, unchanged.
 - **License:** AGPLv2, the same as VICIdial (see `docs/LICENSE.txt`).
 
 The first commit of the repository is the original VICIdial and the following ones are the
@@ -44,6 +45,13 @@ The same agent screen in a 400 px wide window:
 
 <img src="docs/screenshots/agent-screen-narrow.png" alt="Agent screen in a narrow window" width="320" />
 
+| Dark mode | Real-time report |
+| --- | --- |
+| ![Agent screen in dark mode](docs/screenshots/agent-screen-dark.png) | ![Real-time report](docs/screenshots/realtime-report.png) |
+
+The custom fields form, email and customer chat pictures were taken before the third pass
+(they still show the call controls as a left column and the system typeface).
+
 ## What changes
 
 - Buttons, state indicators (live call, chat), volume and MUTE are CSS instead of GIF images.
@@ -75,10 +83,40 @@ The same agent screen in a 400 px wide window:
   customer form with each label above a 36 px field on a 12 column grid that packs more fields
   per row when there is room, 36 px call buttons, and the transfer panel as a side column next
   to the form in windows 1280 px wide or more (it opens under the form in narrower windows or
-  while the agents view is open). The parts of the mock-up that need new JavaScript (a call
-  timer, the customer name as a headline, call controls as one bar) and its web font are not
-  included.
-  Call buttons are 30 px tall and customer fields use 13 px type at every size.
+  while the agents view is open).
+- Third pass, the rest of the mock-up and what goes with it:
+  - **Call timer and customer name** in the status band (the name is hidden under 641 px). They are filled once a second by
+    `agc_call_head_refresh()` from the counter VICIdial already keeps (`VD_live_call_secondS`)
+    and from the first and last name fields; a name field hidden by the campaign is not shown.
+  - **Call controls as one bar** under the status band, from 641 px wide; narrower windows keep
+    the left column. The bar wraps, so `agc_bar_height()` measures it into the CSS variable
+    `--agc-bar-h`, which the tab panels and the transfer side panel add to their top margin.
+  - **Typeface:** IBM Plex Sans and IBM Plex Mono (SIL Open Font License), served from
+    `www/agc/fonts`. Nothing is requested from other sites.
+  - **Dark mode:** a switch in the header, next to LOGOUT. The choice is kept in the browser
+    (`localStorage`), starts as light, and also applies to the login pages, the tab frames and
+    the chat window. Every colour of the skin is a theme variable, so dark mode only swaps
+    them (`css/tailwind.theme.css`, generated): the neutral scale becomes a dark ramp and each
+    colour scale is mirrored.
+  - **Accent colour:** when the system setting "Agent Screen Colors" points to a screen
+    colours entry, its menu background becomes the accent of the skin (tabs, links, primary
+    and transfer buttons), darkened if needed until white text on it reaches 4.5:1. With
+    `default` nothing changes.
+  - **Accessibility:** a full-screen box is marked `role="dialog"` when it opens, takes the
+    focus, keeps the Tab key inside and gives the focus back when it closes (only Tab is
+    handled, hot keys are untouched); a hidden live region announces "Call connected" and
+    "Call ended" to screen readers; the volume arrows have a text label.
+  - **Browsers without `:has()`** (Firefox before 121, which includes ESR 115): the rules the
+    screen cannot work without are copied at build time with a class in place of `:has()`
+    (`tools/agc-css-fallback.js`), and a small script keeps those classes up to date. The
+    denser customer form, the transfer side panel and the login submit cell fall back to
+    their simpler layout there.
+  - **Other pages:** `timeclock.php` and `phone_only.php` use the login card.
+  - **Real-time report** (`www/vicidial/realtime_report.php`): a stylesheet of its own
+    (`realtime_skin.css`) with the same typeface, the view switches as buttons, the campaign
+    settings and the text tables as cards, and the counters as tiles. Its markup, its
+    JavaScript, the text tables and the status colours of the agent rows are not changed.
+    The rest of the admin interface is not touched.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -111,11 +149,17 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    | `agc_agent_manager_chat_interface.php` | modified |
    | `vdc_email_display.php` | modified |
    | `vdc_script_display.php` | modified |
+   | `timeclock.php` | modified |
+   | `phone_only.php` | modified |
    | `agc_ui.php` | **new, required** |
    | `css/tailwind.css` | **new, required** |
+   | `fonts/` (11 files) | new; without it the screen uses the system font |
 
-   `agc_ui.php` is loaded by `vicidial.php` and `vdc_chat_display.php`; if it is missing, both
-   fail.
+   `agc_ui.php` is loaded by every modified page; if it is missing, they fail.
+
+   Optional, for the real-time report: copy `www/vicidial/realtime_report.php` (modified) and
+   `www/vicidial/realtime_skin.css` (new) into the admin folder (usually `vicidial/`). The
+   stylesheet reads the fonts from `../agc/fonts`.
 3. Open the agent screen as usual (`/agc/vicidial.php`). The CSS link carries the file's
    modification time, so the browser picks up the new version without clearing the cache.
 
@@ -134,6 +178,12 @@ npm run watch:css   # recompiles on save
 ```
 
 Edit `www/agc/css/tailwind.src.css`, never `tailwind.css` (it is generated).
+
+`build:css` runs two steps: Tailwind, then `tools/agc-css-fallback.js`, which appends the
+rules for browsers without `:has()`. `watch:css` only runs the first, so run `build:css`
+before committing. `node tools/agc-css-fallback.js --list` prints the `:has()` selectors that
+have no fallback. `css/tailwind.theme.css` (dark palette and accent scale) is imported by
+`tailwind.src.css`; its colour lists are generated by mirroring Tailwind's palette.
 
 ### Conventions
 
@@ -155,6 +205,9 @@ Edit `www/agc/css/tailwind.src.css`, never `tailwind.css` (it is generated).
   of the GIF it replaces (`vdc_LB_dialnextnumber.gif`, `vdc_XB_blindtransfer.gif`...) and derives
   the label, colour and size from it. It only uses single quotes, so it can be inserted inside
   JavaScript strings. To add or change a button, edit the `$buttons` array.
+- `agc_theme_head($accent)` and `agc_accent($hex)` in `agc_ui.php`: the `<script>` every page
+  of the skin prints in its `<head>` (dark mode class, accent colour, `agc_theme_toggle()`,
+  and the class mirror for browsers without `:has()`).
 - `agc_state(name, state)` in the JavaScript of `vicidial.php`: switches the header indicators
   (`livecall`, `InternalChatImg`, `CustomerChatImg`).
 - `agc_cust_field()` / `agc_cust_cells()` in `vicidial.php`: generate the customer form fields,
@@ -178,6 +231,10 @@ The buttons used to be GIFs translated by file name; now they are texts that go 
 `_QXZ()`. Without a translation they show in English, and a long text is cut at the button's
 fixed width. The `agc_btn()` labels reach `_QXZ()` through a variable, so a tool that looks for
 literal `_QXZ("...")` calls will not find them: they have to be added by hand.
+
+The texts added by the skin are literal `_QXZ()` calls: "CUSTOMER" (tab), "Light or dark
+screen", "Time on this call", "Call connected", "Call ended", and the empty-state texts of the
+tab frames.
 
 ## Testing locally without Asterisk
 
@@ -242,6 +299,27 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   1280x800 the version line at the very bottom is below the fold. Not rendered again: the bar
   web phone, the form with hidden fields, single-line comments or without call notes, and the
   read-only lead fields row.
+- The third pass was rendered at 1440, 1280, 1100, 760 and 420 px while dialing, in light and
+  dark mode: no JavaScript errors, no horizontal scroll, and the contrast check (every text
+  against its background, under 3.5:1) finds nothing in dark mode on the main screen or in
+  the 38 boxes opened one by one. Also rendered: the script tab and the transfer panel with
+  the controls bar, an accent colour (a green screen colours entry in the test database), the
+  timeclock and phone-only logins, and the real-time report with one paused agent.
+  - The call timer and the "Call connected" / "Call ended" announcements were triggered by
+    setting `VD_live_customer_call` by hand: there is no Asterisk, so no call connects. They
+    were not heard with a screen reader; only the text of the live region was checked.
+  - The focus handling was checked on the disposition box (focus moves in, Tab stays inside,
+    focus returns to the field it came from; with hot keys active it is not put back into a
+    text field, so a hot key is not typed into the form). The other boxes share the code but were not
+    stepped through one by one.
+  - The `:has()` fallback was rendered in a current Firefox with every `:has()` rule disabled
+    and the fallback block forced on (main screen, disposition box, script tab, transfer
+    panel). It was not run in a real Firefox ESR 115.
+  - Dark mode does not restyle campaign scripts or web forms (their HTML is written by the
+    administrator), the real-time report, or the web phone.
+  - Not rendered in the third pass: the form, email and chat tabs with content, the agents
+    view, the bar web phone, the state descriptions banner with the controls bar, and the
+    real-time report with calls waiting or agents on calls.
 - Not rendered with the new layout: the `LEFT_EDGE` script frame option, a second script tab,
   and a connected call (the test setup has no Asterisk).
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
@@ -255,10 +333,10 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   written by the administrator, so only its container and default type were changed.
 - Click targets still under 24 px: the D1-D5 links, LEAD SEARCH, commit / refresh, and the
   links in the dock.
-- The new page colour, the login page background and the box action buttons use `:has()` and
-  `:not()` with a complex selector. Browsers without them fall back to the previous look.
-  The second design pass also uses `:has()` for the highlighted tab and the side transfer
-  panel, and a container query (`@container`) for the denser customer form.
+- The stylesheet needs a browser with cascade layers, `color-mix()` and `oklch()` colours
+  (Firefox 113, Chrome 111, Safari 16.2); Tailwind v4 itself is aimed at Firefox 128, Chrome
+  111 and Safari 16.4. `:has()` is covered by the fallback described above; the container
+  query of the denser customer form needs Firefox 110.
 - Left untouched on purpose:
   - The pixel geometry computed in PHP and the `showDiv` / `hideDiv` logic: the grid is applied
     from the stylesheet, so the upstream file keeps merging cleanly.

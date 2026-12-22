@@ -32,6 +32,7 @@ $sh="managerchats";
 
 require("dbconnect_mysqli.php");
 require("functions.php");
+require_once("agc_ui.php");
 
 if (isset($_GET["DB"]))							{$DB=$_GET["DB"];}
 	elseif (isset($_POST["DB"]))				{$DB=$_POST["DB"];}
@@ -229,6 +230,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>
 <link rel="stylesheet" href="css/vicidial_stylesheet.css">
 <link rel="stylesheet" href="css/simpletree.css">
 <link rel="stylesheet" href="css/tailwind.css?v=<?php echo @filemtime('css/tailwind.css'); ?>">
+<?php echo agc_theme_head(); ?>
 <script language="JavaScript">
 
 // ################################################################################

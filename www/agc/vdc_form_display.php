@@ -984,6 +984,8 @@ if ($SUBMIT_only < 1)
 	echo "	<link rel=\"stylesheet\" href=\"calendar.css\">\n";
 	echo "	<link rel=\"stylesheet\" href=\"./css/vicidial_stylesheet.css\">\n";
 	echo "	<link rel=\"stylesheet\" href=\"./css/tailwind.css?v=".@filemtime('css/tailwind.css')."\">\n";
+	require_once("agc_ui.php");
+	echo agc_theme_head();
 	echo "	<script language=\"Javascript\">\n";
 	echo "  var orig_URL = '$vdcURL';\n";
 	echo "	var ajax_timeout=0;\n";

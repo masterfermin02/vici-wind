@@ -241,13 +241,17 @@ if (strlen($static_agent_url) > 5)
 header ("Content-type: text/html; charset=utf-8");
 header ("Cache-Control: no-cache, must-revalidate");  // HTTP/1.1
 header ("Pragma: no-cache");                          // HTTP/1.0
+# dark mode and accent colour of the Tailwind skin
+require_once("agc_ui.php");
 echo '<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
+<link rel="stylesheet" type="text/css" href="css/tailwind.css?v='.@filemtime('css/tailwind.css').'" />
 <link rel="stylesheet" type="text/css" href="css/custom.css" />
+'.agc_theme_head().'
 ';
 echo "<!-- VERSION: $version     BUILD: $build -->\n";
 echo "<!-- BROWSER: $BROWSER_WIDTH x $BROWSER_HEIGHT     $JS_browser_width x $JS_browser_height -->\n";
@@ -279,7 +283,7 @@ if ($relogin == 'YES')
     echo "</tr></table>\n";
     echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\">\n";
     echo "<input type=\"hidden\" name=\"DB\" id=\"DB\" value=\"$DB\" />\n";
-    echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+    echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
     echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
     echo "<td align=\"center\" valign=\"middle\"> "._QXZ("Phone-Only Login")." </td>";
     echo "</tr>\n";
@@ -316,7 +320,7 @@ if ($user_login_first == 1)
 		echo "</tr></table>\n";
 		echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\">\n";
 		echo "<input type=\"hidden\" name=\"DB\" id=\"DB\" value=\"$DB\" />\n";
-		echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+		echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
 		echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
 		echo "<td align=\"center\" valign=\"middle\"> "._QXZ("Phone-Only Login")." </td>";
 		echo "</tr>\n";
@@ -357,7 +361,7 @@ if ($user_login_first == 1)
 				echo "</tr></table>\n";
 				echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\">\n";
 				echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
-				echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+				echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
 				echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
 				echo "<td align=\"center\" valign=\"middle\"> Phone-Only Login </td>";
 				echo "</tr>\n";
@@ -390,7 +394,7 @@ if ( (strlen($phone_login) < 1) or (strlen($phone_pass) < 1) )
 	echo "</tr></table>\n";
 	echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\">\n";
 	echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
-	echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+	echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
 	echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
 	echo "<td align=\"center\" valign=\"middle\"> Phone-Only Login </td>";
 	echo "</tr>\n";
@@ -490,7 +494,7 @@ else
         echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
         echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
         echo "<center><br /><b>$VDdisplayMESSAGE</b><br /><br />";
-        echo "<table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+        echo "<table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
         echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
         echo "<td align=\"center\" valign=\"middle\"> Phone-Only Login </td>";
         echo "</tr>\n";
@@ -579,7 +583,7 @@ else
         echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\">\n";
         echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
         echo "<input type=\"hidden\" name=\"VD_pass\" value=\"$VD_pass\" />\n";
-        echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$MAIN_COLOR\"><tr bgcolor=\"white\">";
+        echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#D9E6FE\" class=\"agc-login\"><tr bgcolor=\"white\">";
         echo "<td align=\"left\" valign=\"bottom\"><img src=\"./images/"._QXZ("vdc_tab_vicidial.gif")."\" border=\"0\" alt=\"VICIdial\" /></td>";
         echo "<td align=\"center\" valign=\"middle\"> Phone-Only Login Error</td>";
         echo "</tr>\n";
