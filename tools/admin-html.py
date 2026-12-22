@@ -20,6 +20,12 @@ a new upstream revision and it converts only what is not converted yet.
      them out of the layout; the fields are still submitted.
 
 Usage: python3 tools/admin-html.py [--check]   (--check only reports)
+
+4. Component classes, styled in www/vicidial/admin_skin.src.css: adm-form on the
+   form tables and adm-list on the listing tables (told apart by the cellspacing
+   upstream gives them), adm-btn on the submit buttons, adm-title-icon on the icon
+   that opens a page title, adm-msg-ok on the bold line that reports a saved change
+   and a span.adm-msg-err around the line that reports a refused one.
 """
 import re
 import sys
@@ -38,7 +44,8 @@ ROW = re.compile(
 existing_ids = set(re.findall(r'\bid=' + Q + r'([A-Za-z_][A-Za-z0-9_]*)', src, flags=re.I))
 js_ids = set(re.findall(r'getElementById\(\\?[\'"]([A-Za-z_][A-Za-z0-9_]*)', src))
 
-stats = {'labels': 0, 'skip_id': 0, 'skip_link': 0, 'skip_type': 0, 'skip_used': 0, 'th_rows': 0, 'hid_rows': 0}   # th_rows counts lines
+stats = {'labels': 0, 'skip_id': 0, 'skip_link': 0, 'skip_type': 0, 'skip_used': 0, 'th_rows': 0, 'hid_rows': 0,
+         'forms': 0, 'lists': 0, 'btns': 0, 'titles': 0, 'msg_ok': 0, 'msg_err': 0}   # th_rows counts lines
 
 def fix_row(m):
     lab, ctl, name = m.group('lab'), m.group('ctl'), m.group('name')
@@ -83,11 +90,47 @@ def fix_hid(m):
     stats['hid_rows'] += 1
     return '<tr class=adm-hid' + m.group('a') + '>' + m.group('b')
 
+# 4. component classes (styled in www/vicidial/admin_skin.src.css). Every rule only
+#    matches markup that has no class yet, so a second run changes nothing.
+FORM_T = re.compile(r'<TABLE width=\$?\w+ cellspacing=[235](?: cellpadding=[02])?>', re.I)
+LIST_T = re.compile(r'<TABLE width=\$?\w+ cellspacing=0 cellpadding=1>', re.I)
+BTN = re.compile(r'<input (?![^>]*\bclass=)(?=[^>]*\btype=submit\b)', re.I)
+TITLE = re.compile(r'<img (?![^>]*\bclass=)(?=[^>]*\bwidth=42 height=42)', re.I)
+WORDS = r'(?:ADDED|MODIFIED|DELETED|COPIED|RESET|CLEARED|UPDATED|REMOVED|CHANGED)'
+MSG_OK = re.compile(r'(echo "<br>)<B>((?:"\._QXZ\(")?[^"\n<]*\b' + WORDS + r'\b)')
+MSG_ERR = re.compile(r'^(\s*(?:[^"\n]*\{)?\s*echo "<br>)((?:"\._QXZ\(")?[^"<\n]*\bNOT ' + WORDS + r'\b.*?)((?:<br>)?\\n";\}?\s*)$')
+def klass(rx, name, key, line):
+    def f(m):
+        stats[key] += 1
+        return m.group(0)[:m.group(0).index(' ')] + ' class=' + name + m.group(0)[m.group(0).index(' '):]
+    return rx.sub(f, line)
+def components(line):
+    low = line.lower()
+    if '<table width=' in low:
+        line = klass(FORM_T, 'adm-form', 'forms', line)
+        line = klass(LIST_T, 'adm-list', 'lists', line)
+    if 'type=submit' in low:
+        line = klass(BTN, 'adm-btn', 'btns', line)
+    if 'width=42 height=42' in low:
+        line = klass(TITLE, 'adm-title-icon', 'titles', line)
+    if 'echo "<br>' in line:
+        m = MSG_ERR.match(line)
+        if m and '<' not in m.group(2).replace('<br>', ''):
+            stats['msg_err'] += 1
+            line = m.group(1) + '<span class=adm-msg-err>' + m.group(2) + '</span>' + m.group(3)
+        elif ' NOT ' not in line and '</B>' in line.upper():
+            n = MSG_OK.search(line)
+            if n:
+                stats['msg_ok'] += 1
+                line = line[:n.start()] + n.group(1) + '<B class=adm-msg-ok>' + n.group(2) + line[n.end():]
+    return line
+
 out = []
 in_head = False
 for line in lines:
     if '<td align=right>' in line:
         line = ROW.sub(fix_row, line)
+    line = components(line)
     if 'type=hidden' in line.lower() and '<tr' in line.lower():
         line = HID.sub(fix_hid, line)
     if in_head:

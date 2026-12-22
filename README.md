@@ -140,7 +140,17 @@ The custom fields form, email and customer chat pictures were taken before the t
       `admin.php`. It skips a row when the label holds a link (93), when the id is already
       used elsewhere in the file (39) and for a few input types (8). The `<font>` tags,
       `bgcolor` attributes and layout tables inside the page bodies are still there.
-    - **Look** (`admin_skin.css`, plain CSS scoped to `body.adm-skin`): dark sidebar with the
+    - **Components** (`admin_skin.src.css`, built with Tailwind like the agent screen): the
+      admin stylesheet is compiled from a Tailwind source with the same `tw:` prefix, theme
+      colours and typeface as the agent screen, and its rules are named components.
+      `tools/admin-html.py` puts the classes on upstream's markup: `adm-form` on 165 form
+      tables (one card, one ruled row per field, label in a quieter colour), `adm-list` on
+      66 listing tables, `adm-btn` on the 154 submit buttons, `adm-title-icon` on 141 page
+      titles, and `adm-msg-ok` / `adm-msg-err` on 103 and 350 lines that report the result
+      of a save (a green or red notice instead of loose bold text). The sections of a
+      campaign (Basic, Detail, Statuses ...) are tabs with the open one underlined. Text
+      fields and selects are matched by type (`adm-input`), with no class in the markup.
+    - **Look** (`admin_skin.css`, generated, scoped to `body.adm-skin`): dark sidebar with the
       selected section and sub-section marked, a light top bar, list headings and hover,
       and form rows, inputs, selects and buttons with the typeface of the agent screen. The
       menu colour and the row colours still come from Admin > Screen Colors:
@@ -215,7 +225,8 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
 3. Open the agent screen as usual (`/agc/vicidial.php`). The CSS link carries the file's
    modification time, so the browser picks up the new version without clearing the cache.
 
-Node is not needed on the server: `css/tailwind.css` is already compiled.
+Node is not needed on the server: `css/tailwind.css` and `admin_skin.css` are already
+compiled (the `.src.css` files are not needed there).
 
 To roll back, restore the backup from step 1.
 
@@ -225,13 +236,18 @@ Requires Node.js 18 or later.
 
 ```sh
 npm install
-npm run build:css   # compiles www/agc/css/tailwind.src.css -> www/agc/css/tailwind.css
+npm run build:css   # both stylesheets: build:agent and build:admin
+npm run build:agent # www/agc/css/tailwind.src.css -> www/agc/css/tailwind.css
+npm run build:admin # www/vicidial/admin_skin.src.css -> www/vicidial/admin_skin.css
 npm run watch:css   # recompiles on save
 ```
 
-Edit `www/agc/css/tailwind.src.css`, never `tailwind.css` (it is generated).
+Edit `www/agc/css/tailwind.src.css` and `www/vicidial/admin_skin.src.css`, never
+`tailwind.css` or `admin_skin.css` (they are generated). The admin rules are written with
+`@apply` outside any `@layer`, because upstream's own stylesheet is unlayered and would win
+over layered rules; the list of `adm-*` components is at the top of the source file.
 
-`build:css` runs two steps: Tailwind, then `tools/agc-css-fallback.js`, which appends the
+`build:agent` runs two steps: Tailwind, then `tools/agc-css-fallback.js`, which appends the
 rules for browsers without `:has()`. `watch:css` only runs the first, so run `build:css`
 before committing. `node tools/agc-css-fallback.js --list` prints the `:has()` selectors that
 have no fallback. `css/tailwind.theme.css` (dark palette and accent scale) is imported by
@@ -420,8 +436,15 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   version footer. No JavaScript errors. Saving the campaign, user and list forms unchanged
   leaves the same database rows as saving them with the original files. The help pop-up
   opens. At 1280 px the page never scrolls sideways; three wide tables scroll inside the
-  content area (called counts of a list 78 px, system statuses 56 px, KHOMP 1 px). At
+  content area (called counts of a list 78 px, system statuses 7 px, KHOMP 1 px). At
   760 px the fixed-width form tables scroll inside the content area (180 to 260 px).
+  After the component pass the same 113 pages were compared again (same forms, fields and
+  handlers, no JavaScript errors); a user form was saved to see the green notice and an
+  empty one sent to see the red one. The other notices were not triggered one by one.
+  The generated stylesheet was compared with the hand-written one it replaces on 30 pages
+  that carry none of the new classes (reports, the real-time report, tools): sizes,
+  typefaces and positions of 4,814 elements are the same; links, buttons and red text take
+  Tailwind's sky and red, a few units away from the former hex values.
   Reports: 88 of the 95 short-header pages were loaded before and after (the 7 that update
   or load data were left out); forms and links are the same, the visible text differs by
   one space (the bar), the two JavaScript errors found (`AST_latency_gaps_report.php`,

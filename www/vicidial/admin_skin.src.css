@@ -1,0 +1,670 @@
+/*
+ * Tailwind CSS source of the admin stylesheet (www/vicidial/admin_skin.css).
+ *
+ * DO NOT EDIT admin_skin.css by hand: it is generated from this file.
+ *   npm install          (once, from the project root)
+ *   npm run build:css
+ *
+ * Same set-up as the agent screen (www/agc/css/tailwind.src.css): Tailwind's
+ * theme and utilities with the "tw:" prefix, no Preflight (the pages are
+ * upstream's tables in quirks mode and a reset would restyle them). The
+ * colours are the Tailwind theme variables (--tw-color-*), so the two screens
+ * share one palette.
+ *
+ * The rules are NOT inside @layer: upstream's own stylesheet
+ * (vicidial_stylesheet.php) is unlayered and would win over layered rules.
+ *
+ * Components (adm-*). admin_header.php prints the shell; the classes inside
+ * the page are put on upstream's markup by tools/admin-html.py:
+ *   adm-shell / adm-side / adm-menu / adm-main / adm-top / adm-content / adm-foot
+ *                    the page frame (grid: menu on the left, page on the right)
+ *   adm-bar          the bar on top of the reports (short header)
+ *   adm-btn          buttons (every submit of admin.php; other buttons by type)
+ *   adm-input        text fields, selects and textareas (matched by type)
+ *   adm-form         a form table: one card, one field per row
+ *   adm-list         a listing table: dark heading row, rows that light up
+ *   adm-title-icon   the icon that opens a page title
+ *   adm-tabs         the strip of sections of a campaign (matched by content)
+ *   adm-msg-ok / adm-msg-err   the result of saving a form
+ *   adm-hid          a row that only carries hidden fields
+ *
+ * The pages have no doctype (quirks mode): type is set on the cells, not
+ * inherited from body. The row colours come from the screen colours setting,
+ * so the rules that match them are generated in admin_header.php and only the
+ * variables are defined here.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+@theme {
+	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+}
+
+
+body.adm-skin {
+	--adm-menu: #015b91;
+	--adm-page: var(--tw-color-slate-100);
+	--adm-row-a: var(--tw-color-white);
+	--adm-row-b: var(--tw-color-slate-50);
+	--adm-row-c: #eef2f7;
+	--adm-ok-a: var(--tw-color-green-100);
+	--adm-ok-b: var(--tw-color-green-200);
+	--adm-ok-c: var(--tw-color-green-50);
+	--adm-ink: var(--tw-color-slate-900);
+	--adm-muted: var(--tw-color-slate-600);
+	--adm-line: var(--tw-color-slate-300);
+	--adm-link: var(--tw-color-sky-700);
+	margin: 0;
+	background: var(--adm-page);
+	color: var(--adm-ink);
+}
+body.adm-skin,
+body.adm-skin table,
+body.adm-skin td,
+body.adm-skin th,
+body.adm-skin font,
+body.adm-skin input,
+body.adm-skin select,
+body.adm-skin textarea,
+body.adm-skin button {
+	@apply tw:font-sans;
+}
+body.adm-skin td,
+body.adm-skin th {
+	font-size: 13px;
+	line-height: 1.45;
+}
+body.adm-skin font[size="1"] { font-size: 11px; }
+body.adm-skin font[size="2"] { font-size: 13px; }
+body.adm-skin font[size="3"] { font-size: 15px; }
+body.adm-skin font[size="4"] { font-size: 18px; }
+
+/* ---- shell: a grid, the menu on the left and the page on the right ---- */
+body.adm-skin .adm-shell {
+	display: grid;
+	grid-template-columns: 216px minmax(0, 1fr);
+	min-height: 100vh;
+	text-align: left;
+}
+body.adm-skin .adm-skip {
+	position: absolute;
+	left: -9999px;
+	top: 8px;
+	z-index: 50;
+	padding: 8px 14px;
+	border-radius: 6px;
+	background: #fff;
+	color: var(--adm-link);
+	font-size: 13px;
+	font-weight: 600;
+}
+body.adm-skin .adm-skip:focus { left: 8px; }
+body.adm-skin .adm-side {
+	padding: 14px 10px 18px;
+	background: var(--adm-menu);
+	font-size: 14px;
+}
+body.adm-skin .adm-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--adm-page);
+}
+
+/* ---- sidebar ---- */
+body.adm-skin .adm-logo { display: block; margin: 0 auto 10px; text-align: center; }
+body.adm-skin .adm-logo img {
+	box-sizing: border-box;
+	width: 170px;
+	max-width: 100%;
+	height: auto;
+	padding: 4px 6px;
+	border: 0;
+	border-radius: 8px;
+	background: #fff;
+}
+body.adm-skin .adm-side-title {
+	padding: 0 8px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: rgba(255, 255, 255, 0.72);
+}
+body.adm-skin .adm-menu { margin: 0; padding: 0; list-style: none; }
+body.adm-skin .adm-menu li { margin: 0; padding: 0; }
+body.adm-skin .adm-menu li > span { display: block; }
+body.adm-skin .adm-menu a { text-decoration: none; color: inherit; }
+body.adm-skin .adm-menu .horiz_line,
+body.adm-skin .adm-menu .horiz_line_grey {
+	height: 0;
+	margin: 4px 4px;
+	border: 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	background: transparent;
+}
+body.adm-skin .adm-menu .horiz_line_grey { margin: 2px 4px 2px 32px; }
+/* a section: the row is li.adm-item, the span inside carries head_style(_selected) */
+body.adm-skin .adm-menu .adm-item { margin: 1px 0; cursor: pointer; }
+body.adm-skin .adm-menu .head_style,
+body.adm-skin .adm-menu .head_style_selected {
+	padding: 7px 10px;
+	border-radius: 7px;
+	background: transparent;
+	color: #fff;
+	font-size: 14px;
+}
+body.adm-skin .adm-menu .head_style:hover { background: rgba(255, 255, 255, 0.12) !important; }
+body.adm-skin .adm-menu .head_style_selected,
+body.adm-skin .adm-menu .head_style_selected:hover {
+	background: #fff !important;
+	color: var(--tw-color-slate-900);
+	font-weight: 600;
+}
+body.adm-skin .adm-menu .head_style a,
+body.adm-skin .adm-menu .head_style_selected a { display: block; }
+body.adm-skin .adm-menu .head_style img,
+body.adm-skin .adm-menu .head_style_selected img {
+	margin-right: 6px;
+	vertical-align: -2px;
+}
+/* a sub-section: upstream puts the class on the row, on the cell, or on both */
+body.adm-skin .adm-menu li.subhead_style,
+body.adm-skin .adm-menu li.subhead_style_selected,
+body.adm-skin .adm-menu li:not([class]) {
+	margin: 1px 0;
+	border-radius: 6px;
+	background: transparent !important;
+	color: rgba(255, 255, 255, 0.86);
+	font-size: 13px;
+	cursor: pointer;
+}
+body.adm-skin .adm-menu li > span.subhead_style,
+body.adm-skin .adm-menu li > span.subhead_style_selected,
+body.adm-skin .adm-menu li > span.adminmenu_style_selected { background: transparent !important; }
+body.adm-skin .adm-menu li.subhead_style > span,
+body.adm-skin .adm-menu li.subhead_style_selected > span,
+body.adm-skin .adm-menu li:not([class]) > span { padding: 4px 10px 4px 32px; border-radius: 6px; }
+body.adm-skin .adm-menu li.subhead_style:hover,
+body.adm-skin .adm-menu li:not([class]):hover { background: rgba(255, 255, 255, 0.12) !important; }
+body.adm-skin .adm-menu li.subhead_style_selected,
+body.adm-skin .adm-menu li:has(> span.subhead_style_selected),
+body.adm-skin .adm-menu li:has(> span.adminmenu_style_selected) {
+	background: rgba(255, 255, 255, 0.2) !important;
+	box-shadow: inset 3px 0 0 #fff;
+	color: #fff;
+	font-weight: 600;
+}
+/* the Admin sub-menu carries small black icons: white on the dark sidebar */
+body.adm-skin .adm-menu li:not(.adm-item) img {
+	margin-right: 4px;
+	vertical-align: -2px;
+	filter: brightness(0) invert(1);
+	opacity: 0.85;
+}
+
+/* ---- top bar and the section links under it ---- */
+body.adm-skin .adm-top { background: #fff; border-bottom: 1px solid var(--adm-line); }
+body.adm-skin .adm-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 16px;
+	padding: 9px 18px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--adm-muted);
+}
+body.adm-skin .adm-topbar a { color: var(--adm-muted); text-decoration: none; }
+body.adm-skin .adm-topbar a:hover { color: var(--adm-link); }
+body.adm-skin .adm-topbar .adm-alert {
+	margin-left: 16px;
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: #fee2e2;
+	color: var(--tw-color-red-700);
+	font-weight: 600;
+}
+body.adm-skin .adm-sub {
+	padding: 8px 18px;
+	border-top: 1px solid var(--adm-line);
+	font-size: 13px;
+	color: var(--adm-line);
+}
+body.adm-skin .adm-sub:not(:has(a)) { display: none; }
+body.adm-skin .adm-sub a {
+	font-weight: 600;
+	color: var(--adm-link);
+	text-decoration: none;
+}
+body.adm-skin .adm-sub a:hover { text-decoration: underline; }
+body.adm-skin .adm-content {
+	display: block;
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 18px 20px 28px;
+	overflow-x: auto;
+	font-size: 13px;
+}
+body.adm-skin .adm-foot {
+	padding: 10px 20px 14px;
+	border-top: 1px solid var(--adm-line);
+	font-size: 11px;
+	line-height: 1.5;
+	color: var(--adm-muted);
+}
+body.adm-skin .adm-foot span { margin-right: 14px; }
+body.adm-skin .adm-foot a { color: var(--adm-muted); }
+
+/* ---- content ---- */
+body.adm-skin .adm-content a { color: var(--adm-link); }
+body.adm-skin .adm-content a:hover { color: var(--tw-color-sky-800); }
+body.adm-skin .adm-content td { padding: 3px 8px; }
+body.adm-skin .adm-content table table td { border-bottom: 1px solid var(--tw-color-slate-200); }
+body.adm-skin .adm-content table table table td { border-bottom: 0; }
+/* list headings: upstream draws them as black rows with white text */
+body.adm-skin .adm-content tr[bgcolor="black" i] > td,
+body.adm-skin .adm-content tr[bgcolor="black" i] > th,
+body.adm-skin .adm-content td[bgcolor="black" i] {
+	padding: 7px 8px;
+	border-bottom: 0;
+	background: var(--tw-color-slate-800) !important;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+body.adm-skin .adm-content tr[bgcolor="black" i] font { font-size: 11px; }
+body.adm-skin .adm-content tr.records_list_x { background: var(--adm-row-a) !important; }
+body.adm-skin .adm-content tr.records_list_y { background: var(--adm-row-b) !important; }
+body.adm-skin .adm-content tr.records_list_x > td,
+body.adm-skin .adm-content tr.records_list_y > td { padding: 6px 8px; cursor: pointer; }
+body.adm-skin .adm-content tr.records_list_x:hover > td,
+body.adm-skin .adm-content tr.records_list_y:hover > td { background: var(--tw-color-sky-100) !important; }
+
+/* ---- adm-input: text fields, selects, textareas ---- */
+.adm-input,
+body.adm-skin .adm-content input[type="text"],
+body.adm-skin .adm-content input[type="password"],
+body.adm-skin .adm-content input[type="number"],
+body.adm-skin .adm-content input:not([type]),
+body.adm-skin .adm-content select,
+body.adm-skin .adm-content textarea {
+	@apply tw:box-border tw:max-w-full tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-2 tw:py-1 tw:text-[13px] tw:leading-[1.4] tw:text-slate-900;
+}
+body.adm-skin .adm-content select { padding-right: 4px; }
+.adm-input:focus,
+body.adm-skin .adm-content input[type="text"]:focus,
+body.adm-skin .adm-content input[type="password"]:focus,
+body.adm-skin .adm-content input:not([type]):focus,
+body.adm-skin .adm-content select:focus,
+body.adm-skin .adm-content textarea:focus {
+	@apply tw:border-sky-700 tw:outline-2 tw:outline-offset-0 tw:outline-sky-700/25;
+}
+/* ---- adm-btn: every submit of admin.php carries the class; upstream sets the
+   colour in a style attribute, hence the important flags ---- */
+.adm-btn,
+body.adm-skin .adm-content input[type="submit"],
+body.adm-skin .adm-content input[type="button"],
+body.adm-skin .adm-content button {
+	@apply tw:cursor-pointer tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700! tw:px-3.5 tw:py-1.5 tw:font-sans tw:text-[13px] tw:font-semibold tw:text-white!;
+}
+.adm-btn:hover,
+body.adm-skin .adm-content input[type="submit"]:hover,
+body.adm-skin .adm-content input[type="button"]:hover,
+body.adm-skin .adm-content button:hover { @apply tw:bg-sky-800!; }
+.adm-btn:active { @apply tw:bg-sky-900!; }
+body.adm-skin .adm-content a:focus-visible,
+body.adm-skin .adm-side a:focus-visible,
+body.adm-skin .adm-content input[type="submit"]:focus-visible {
+	outline: 2px solid var(--tw-color-sky-500);
+	outline-offset: 2px;
+}
+
+/* ---- narrow windows: the menu goes on top and its entries wrap ---- */
+@media (max-width: 900px) {
+	body.adm-skin .adm-shell { grid-template-columns: minmax(0, 1fr); }
+	body.adm-skin .adm-side { padding: 8px 10px; }
+	body.adm-skin .adm-logo { display: inline-block; margin: 0 10px 6px 0; vertical-align: middle; }
+	body.adm-skin .adm-logo img { width: 120px; }
+	body.adm-skin .adm-side-title { display: inline-block; padding: 0; vertical-align: middle; }
+	body.adm-skin .adm-menu { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; }
+	body.adm-skin .adm-menu .horiz_line,
+	body.adm-skin .adm-menu .horiz_line_grey { display: none; }
+	body.adm-skin .adm-menu .head_style,
+	body.adm-skin .adm-menu .head_style_selected { padding: 5px 9px; font-size: 13px; }
+	body.adm-skin .adm-menu li.subhead_style > span,
+	body.adm-skin .adm-menu li.subhead_style_selected > span,
+	body.adm-skin .adm-menu li:not([class]) > span { padding: 3px 8px; }
+	body.adm-skin .adm-content { padding: 12px 10px 20px; }
+}
+
+/* dense tables (called counts with 50 columns, system statuses) use size-1 text:
+   keep their cells tight so they stay as narrow as they were */
+body.adm-skin .adm-content td:has(> font[size="1"]),
+body.adm-skin .adm-content td:has(> b > font[size="1"]),
+body.adm-skin .adm-content th:has(> font[size="1"]),
+body.adm-skin .adm-content th:has(> b > font[size="1"]),
+body.adm-skin .adm-content tr[bgcolor="black" i] > td:has(font[size="1"]),
+body.adm-skin .adm-content tr[bgcolor="black" i] > th:has(font[size="1"]) {
+	padding: 2px 2px;
+	letter-spacing: 0;
+}
+/* pure red and grey fail contrast on the light rows */
+body.adm-skin .adm-content font[color="red" i],
+body.adm-skin .adm-content font[color="#FF0000" i] { color: var(--tw-color-red-700); }
+body.adm-skin .adm-content font[color="grey" i],
+body.adm-skin .adm-content font[color="gray" i] { color: var(--tw-color-slate-500); }
+/* any row with ten or more cells is a dense grid: tight cells, smaller controls */
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td,
+body.adm-skin .adm-content tr:has(> th:nth-child(10)) > th { padding: 2px 3px; letter-spacing: 0; }
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td select,
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="text"] {
+	padding: 2px 3px;
+	font-size: 11px;
+	border-radius: 4px;
+}
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] { padding: 3px 6px; font-size: 11px; }
+
+/* labels are real <label for> elements: clicking one focuses its field */
+body.adm-skin .adm-content label[for] { cursor: pointer; }
+
+/* ---- long pages: the menu stays in view and scrolls on its own ---- */
+@media (min-width: 901px) {
+	body.adm-skin .adm-side {
+		position: sticky;
+		top: 0;
+		align-self: start;
+		box-sizing: border-box;
+		height: 100vh;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+	}
+}
+
+/* ---- adm-title-icon: upstream prints a 42px black icon and the title as loose
+   text in a font tag; other pages have the same icon without the class ---- */
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) {
+	width: 26px;
+	height: 26px;
+	margin-right: 4px;
+	vertical-align: middle;
+	opacity: 0.8;
+}
+/* (not when that font tag holds the answer of a save instead of a title) */
+body.adm-skin .adm-content font:has(> :is(.adm-title-icon, img[width="42"][height="42"])):not(:has(.adm-msg-ok, .adm-msg-err)),
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font:not(:has(.adm-msg-ok, .adm-msg-err)) {
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--adm-ink);
+}
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font > br:first-child { display: none; }
+body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font > a { font-size: 13px; font-weight: 400; }
+body.adm-skin .adm-content font:has(> :is(.adm-title-icon, img[width="42"][height="42"])) > a { font-size: 13px; font-weight: 400; }
+
+/* help icons sit on the line of their field, quieter than the field */
+body.adm-skin img[src$="help.png"],
+body:has(nav.adm-bar) img[src$="help.png"] {
+	width: 16px;
+	height: 16px;
+	margin: 0 2px 0 5px;
+	vertical-align: middle;
+	opacity: 0.55;
+	cursor: pointer;
+}
+body.adm-skin img[src$="help.png"]:hover,
+body:has(nav.adm-bar) img[src$="help.png"]:hover { opacity: 1; }
+
+/* rows that only carry hidden fields, and empty separator rows, drew thin stripes */
+body.adm-skin .adm-content tr.adm-hid { display: none; }
+body.adm-skin .adm-content tr > td[colspan]:only-child:empty { padding: 0; height: 10px; background: var(--adm-page) !important; border: 0; }
+
+/* ==== reports: pages with the short header (nav.adm-bar) ====
+ * They print their own <head> and <body>, so there is no body class: the rules
+ * hang on the bar that admin_header.php prints. The real-time report has its
+ * own stylesheet and only takes the bar. */
+nav.adm-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	padding: 6px 16px;
+	background: var(--adm-menu, #015b91);
+	@apply tw:font-sans;
+	text-align: left;
+}
+nav.adm-bar.adm-bar-logo-only { background: #fff; border-bottom: 1px solid var(--tw-color-slate-300); }
+nav.adm-bar .adm-bar-logo img { display: block; padding: 3px 5px; border-radius: 5px; background: #fff; }
+nav.adm-bar .adm-bar-menu { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; list-style: none; }
+nav.adm-bar .adm-bar-menu a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	white-space: nowrap;
+}
+nav.adm-bar .adm-bar-menu a:hover { background: rgba(255, 255, 255, 0.16); }
+nav.adm-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+body:has(nav.adm-bar):not(.rt-skin) {
+	--adm-ink: var(--tw-color-slate-900);
+	--adm-line: var(--tw-color-slate-300);
+	--adm-link: var(--tw-color-sky-700);
+	margin: 0;
+	padding: 0 18px 28px;
+	background: var(--tw-color-slate-100);
+	color: var(--adm-ink);
+	@apply tw:font-sans;
+	font-size: 14px;
+	line-height: 1.45;
+}
+body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar { margin: 0 -18px 14px; }
+/* some pages put the bar in a positioned span */
+body:has(> span > nav.adm-bar):not(.rt-skin) { padding: 0; }
+body:has(> span > nav.adm-bar):not(.rt-skin) > span:has(> nav.adm-bar) { box-sizing: border-box; min-width: 100%; }
+/* ...with the whole page inside it: the span takes the page padding */
+body:not(.rt-skin) > span:not(#admin_header):has(> nav.adm-bar) { padding: 0 18px 28px; }
+/* ...or with the report in other layers placed 30px from the top: a bar of that height */
+body:not(.rt-skin) > span#admin_header > nav.adm-bar { margin: 0; padding: 0 12px; height: 28px; flex-wrap: nowrap; overflow: hidden; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo img { width: 58px; height: 18px; padding: 1px 4px; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu a { padding: 3px 8px; font-size: 12px; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo { flex: none; }
+body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3px"] { margin-left: 12px; margin-top: 8px; }
+body:has(nav.adm-bar):not(.rt-skin) table[bgcolor] { border-radius: 8px; }
+body:has(nav.adm-bar):not(.rt-skin) table,
+body:has(nav.adm-bar):not(.rt-skin) td,
+body:has(nav.adm-bar):not(.rt-skin) th,
+body:has(nav.adm-bar):not(.rt-skin) font,
+body:has(nav.adm-bar):not(.rt-skin) input,
+body:has(nav.adm-bar):not(.rt-skin) select,
+body:has(nav.adm-bar):not(.rt-skin) textarea,
+body:has(nav.adm-bar):not(.rt-skin) button {
+	@apply tw:font-sans;
+}
+/* sizes: only a default for cells (zero specificity, so the classes of
+ * vicidial_stylesheet.php win) and the font size attributes */
+:where(body:has(nav.adm-bar):not(.rt-skin)) :where(td, th) { font-size: 14px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="1"] { font-size: 11px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="2"] { font-size: 13px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="3"] { font-size: 15px; }
+/* text reports are drawn with spaces: everything inside pre stays in one monospace
+ * family; the sizes follow the font tags, as upstream */
+body:has(nav.adm-bar):not(.rt-skin) pre,
+body:has(nav.adm-bar):not(.rt-skin) pre *,
+body:has(nav.adm-bar):not(.rt-skin) pre font,
+body:has(nav.adm-bar):not(.rt-skin) tt {
+	@apply tw:font-mono;
+}
+body:has(nav.adm-bar):not(.rt-skin) pre { font-size: 12.5px; line-height: 1.5; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="1"] { font-size: 10.5px; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="2"] { font-size: 12px; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="3"] { font-size: 13px; }
+body:has(nav.adm-bar):not(.rt-skin) pre table,
+body:has(nav.adm-bar):not(.rt-skin) pre td,
+body:has(nav.adm-bar):not(.rt-skin) pre th,
+body:has(nav.adm-bar):not(.rt-skin) pre td font,
+body:has(nav.adm-bar):not(.rt-skin) pre input,
+body:has(nav.adm-bar):not(.rt-skin) pre select {
+	@apply tw:font-sans;
+}
+body:has(nav.adm-bar):not(.rt-skin) a { color: var(--adm-link); }
+body:has(nav.adm-bar):not(.rt-skin) a:hover { color: var(--tw-color-sky-800); }
+body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar a { color: #fff; }
+body:has(nav.adm-bar):not(.rt-skin) input[type="text"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="password"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="number"],
+body:has(nav.adm-bar):not(.rt-skin) input:not([type]),
+body:has(nav.adm-bar):not(.rt-skin) select,
+body:has(nav.adm-bar):not(.rt-skin) textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 4px 8px;
+	border: 1px solid var(--adm-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--adm-ink);
+	font-size: 13px;
+	line-height: 1.4;
+}
+body:has(nav.adm-bar):not(.rt-skin) select[multiple] { padding: 4px; }
+body:has(nav.adm-bar):not(.rt-skin) input[type="text"]:focus,
+body:has(nav.adm-bar):not(.rt-skin) select:focus,
+body:has(nav.adm-bar):not(.rt-skin) textarea:focus {
+	border-color: var(--adm-link);
+	outline: 2px solid rgba(3, 105, 161, 0.25);
+	outline-offset: 0;
+}
+body:has(nav.adm-bar):not(.rt-skin) input[type="submit"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="button"],
+body:has(nav.adm-bar):not(.rt-skin) button {
+	padding: 6px 14px;
+	border: 1px solid var(--tw-color-sky-800);
+	border-radius: 6px;
+	background: var(--adm-link) !important;
+	color: #fff !important;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+body:has(nav.adm-bar):not(.rt-skin) input[type="submit"]:hover,
+body:has(nav.adm-bar):not(.rt-skin) input[type="button"]:hover,
+body:has(nav.adm-bar):not(.rt-skin) button:hover { background: var(--tw-color-sky-800) !important; }
+body:has(nav.adm-bar):not(.rt-skin) :focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
+
+
+/* ==== components put on upstream's markup by tools/admin-html.py ==== */
+
+/* ---- adm-form: a form table drawn as one card. Upstream separates the rows
+   with cellspacing; here they are joined and ruled. The row colours still come
+   from the screen colours setting (the bgcolor of each row). ---- */
+body.adm-skin .adm-content table.adm-form {
+	border-spacing: 0;
+	@apply tw:overflow-hidden tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white;
+}
+body.adm-skin .adm-content table.adm-form > tbody > tr > td {
+	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:px-3 tw:py-1.5;
+}
+body.adm-skin .adm-content table.adm-form > tbody > tr:last-child > td { @apply tw:border-b-0; }
+/* the label of a field: first cell, set to the right by upstream */
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[align="right" i]:first-child {
+	@apply tw:font-medium tw:text-slate-600;
+}
+/* the row with the button of the form */
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[colspan]:has(> .adm-btn) { @apply tw:py-3; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[colspan]:only-child:empty { @apply tw:h-2 tw:p-0; }
+
+/* upstream gives the tables a width in pixels: in a narrow window they shrink
+   to the page, and a long field shrinks with its cell */
+body.adm-skin .adm-content table.adm-form,
+body.adm-skin .adm-content table.adm-list { @apply tw:max-w-full; }
+@media (max-width: 900px) {
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > input[type="text"],
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > select,
+	body.adm-skin .adm-content table.adm-form > tbody > tr > td > textarea { max-width: min(100%, 52vw); }
+}
+
+/* a form table that is really a grid (six cells or more in a row) keeps tight cells */
+body.adm-skin .adm-content table.adm-form > tbody > tr:has(> td:nth-child(6)) > td { @apply tw:px-[3px] tw:py-0.5; }
+
+/* ---- adm-list: a listing table as one card ---- */
+body.adm-skin .adm-content table.adm-list {
+	border-spacing: 0;
+	@apply tw:overflow-hidden tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-white;
+}
+body.adm-skin .adm-content table.adm-list > tbody > tr > td,
+body.adm-skin .adm-content table.adm-list > tbody > tr > th { @apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200; }
+body.adm-skin .adm-content table.adm-list > tbody > tr:last-child > td { @apply tw:border-b-0; }
+
+/* ---- adm-tabs: the sections of a campaign (Basic, Detail, Statuses ...).
+   Upstream draws a grey strip and marks the open section with a darker bgcolor
+   on its cell (the row has a bgcolor too, so the cell is told by being a td). ---- */
+body.adm-skin .adm-content table:has(> tbody > tr > td font.sub_sub_head_links) {
+	border-spacing: 0;
+	@apply tw:mb-3 tw:w-auto tw:border-0 tw:border-b tw:border-solid tw:border-slate-300;
+}
+body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links),
+body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) > td {
+	@apply tw:border-0 tw:bg-transparent! tw:p-0;
+}
+body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) > td > font { font-size: 0; }
+body.adm-skin .adm-content td a:has(> font.sub_sub_head_links) {
+	@apply tw:-mb-px tw:block tw:border-0 tw:border-b-2 tw:border-solid tw:border-transparent tw:px-3 tw:py-2 tw:whitespace-nowrap;
+}
+body.adm-skin .adm-content font.sub_sub_head_links { @apply tw:font-sans tw:text-[13px] tw:font-medium tw:text-slate-600; }
+body.adm-skin .adm-content td a:has(> font.sub_sub_head_links):hover font { @apply tw:text-sky-800; }
+/* the open section: admin_header.php sets these variables on the cell that
+   carries upstream's "selected" colour */
+body.adm-skin .adm-content td a:has(> font.sub_sub_head_links) { border-bottom-color: var(--adm-tab-line, transparent); }
+body.adm-skin .adm-content td a > font.sub_sub_head_links { color: var(--adm-tab-ink, var(--tw-color-slate-600)); font-weight: var(--adm-tab-weight, 500); }
+
+/* ---- adm-msg: what a save answered ---- */
+.adm-msg-ok,
+.adm-msg-err {
+	@apply tw:my-1 tw:inline-block tw:rounded-md tw:border tw:border-solid tw:px-3 tw:py-1.5 tw:font-sans tw:text-[13px] tw:font-semibold;
+}
+.adm-msg-ok { @apply tw:border-emerald-300 tw:bg-emerald-50 tw:text-emerald-900; }
+.adm-msg-err { @apply tw:border-red-300 tw:bg-red-50 tw:text-red-800; }

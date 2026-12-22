@@ -10154,13 +10154,13 @@ if ($ADD=="1")
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW USER")."<form action=$PHP_SELF method=POST name=userform id=userform>\n";
 		echo "<input type=hidden name=ADD value=2>\n";
 		echo "<input type=hidden name=DB value=$DB>\n";
 		echo "<input type=hidden name=user_toggle id=user_toggle value=0>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("User Number").": </td><td align=left>"._QXZ("Auto-Generated")." <input type=hidden name=user id=user value=\"99999\">$NWB#users-user$NWE</td></tr>\n";
@@ -10219,12 +10219,12 @@ if ($ADD=="1A")
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("COPY USER")."<form action=$PHP_SELF method=POST name=userform id=userform>\n";
 		echo "<input type=hidden name=ADD value=2A>\n";
 		echo "<input type=hidden name=user_toggle id=user_toggle value=0>\n";
-		echo "<center><TABLE width=800 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=800 cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("New User Number").": </td><td align=left>"._QXZ("Auto-Generated")." <input type=hidden name=user id=user value=\"99999\">$NWB#users-user$NWE</td></tr>\n";
@@ -10287,12 +10287,12 @@ if ($ADD==11)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW CAMPAIGN")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=21>\n";
 		echo "<input type=hidden name=park_ext value=''>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Campaign ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#campaigns-campaign_id$NWE</td></tr>\n";
@@ -10405,7 +10405,7 @@ if ($ADD==11)
 		if ($SSallow_chats > 0)
 			{$achHTML .= "<option value='CHAT'>"._QXZ("CHAT")."</option>";}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=get_call_launch>"._QXZ("Get Call Launch").": </label></td><td align=left><select size=1 name=get_call_launch id=get_call_launch><option selected value='NONE'>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option>$eswHTML$cfwHTML$aemHTML$achHTML</select>$NWB#campaigns-get_call_launch$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -10435,12 +10435,12 @@ if ($ADD==12)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("COPY A CAMPAIGN")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=20>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Campaign ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#campaigns-campaign_id$NWE</td></tr>\n";
@@ -10468,7 +10468,7 @@ if ($ADD==12)
 		echo "$campaigns_list";
 		echo "</select>$NWB#campaigns-campaign_id$NWE</td></tr>\n";
 		
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2>"._QXZ("NOTE: Copying a campaign will copy all settings from the master campaign you select, but it will not copy a campaign-specific DNC list if there was one on the selected master campaign.")."</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
@@ -10499,11 +10499,11 @@ if ($ADD==111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW LIST")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=211>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("List ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#lists-list_id$NWE</td></tr>\n";
@@ -10532,7 +10532,7 @@ if ($ADD==111)
 		echo "<option SELECTED>$campaign_id</option>\n";
 		echo "</select>$NWB#lists-campaign_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=active>"._QXZ("Active").": </label></td><td align=left><select size=1 name=active id=active><option value='Y'>"._QXZ("Y")."</option><option value=\"N\" SELECTED>"._QXZ("N")."</option></select>$NWB#lists-active$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -10584,7 +10584,7 @@ if ($ADD==121)
 		$i=0;
 		if ($vdl_ct > 0)
 			{
-			echo "<center><TABLE width=400 cellspacing=0 cellpadding=1>\n";
+			echo "<center><TABLE class=adm-list width=400 cellspacing=0 cellpadding=1>\n";
 			echo "<tr bgcolor=black>";
 			echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CAMPAIGN")."</B></th>";
 			echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("ACTION")."</B></th>";
@@ -10643,7 +10643,7 @@ if ($ADD==121)
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] < 1)
 						{
-						echo "<br>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p]\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p]</span>\n";
 						$DNCnotdeleted++;
 						}
 					else
@@ -10651,7 +10651,7 @@ if ($ADD==121)
 						$stmt="DELETE FROM vicidial_dnc where phone_number='$PN[$p]';";
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("DNC DELETED").": $PN[$p]</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("DNC DELETED").": $PN[$p]</B>\n";
 						$DNCdeleted++;
 
 						### LOG INSERTION Admin Log Table ###
@@ -10697,7 +10697,7 @@ if ($ADD==121)
 						$row=mysqli_fetch_row($rslt);
 						if ($row[0] < 1)
 							{
-							echo "<br>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p] $temp_campaign_id\n";
+							echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p] $temp_campaign_id</span>\n";
 							$DNCnotdeleted++;
 							$numberDNCnotdeleted++;
 							}
@@ -10708,7 +10708,7 @@ if ($ADD==121)
 							$affected_rows = mysqli_affected_rows($link);
 							$multi_stmts .= "$stmt|";
 
-							echo "<br><B>"._QXZ("DNC DELETED").": $affected_rows - $PN[$p] $temp_campaign_id</B>\n";
+							echo "<br><B class=adm-msg-ok>"._QXZ("DNC DELETED").": $affected_rows - $PN[$p] $temp_campaign_id</B>\n";
 							$DNCdeleted = ($DNCdeleted + $affected_rows);
 							$numberDNCdeleted = ($numberDNCdeleted + $affected_rows);
 
@@ -10736,7 +10736,7 @@ if ($ADD==121)
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] < 1)
 						{
-						echo "<br>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p] $campaign_id\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT DELETED - This phone number is not in the Do Not Call List").": $PN[$p] $campaign_id</span>\n";
 						$DNCnotdeleted++;
 						}
 					else
@@ -10744,7 +10744,7 @@ if ($ADD==121)
 						$stmt="DELETE FROM vicidial_campaign_dnc where phone_number='$PN[$p]' and campaign_id='$campaign_id';";
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("DNC DELETED").": $PN[$p] $campaign_id</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("DNC DELETED").": $PN[$p] $campaign_id</B>\n";
 						$DNCdeleted++;
 
 						### LOG INSERTION Admin Log Table ###
@@ -10771,7 +10771,7 @@ if ($ADD==121)
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
 						{
-						echo "<br>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p]\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p]</span>\n";
 						$DNCnotadded++;
 						}
 					else
@@ -10779,7 +10779,7 @@ if ($ADD==121)
 						$stmt="INSERT INTO vicidial_dnc (phone_number) values('$PN[$p]');";
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("DNC ADDED").": $PN[$p]</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("DNC ADDED").": $PN[$p]</B>\n";
 						$DNCadded++;
 
 						### LOG INSERTION Admin Log Table ###
@@ -10825,7 +10825,7 @@ if ($ADD==121)
 						$row=mysqli_fetch_row($rslt);
 						if ($row[0] > 0)
 							{
-							echo "<br>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p] $temp_campaign_id\n";
+							echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p] $temp_campaign_id</span>\n";
 							$DNCnotadded++;
 							$numberDNCnotadded++;
 							}
@@ -10836,7 +10836,7 @@ if ($ADD==121)
 							$affected_rows = mysqli_affected_rows($link);
 							$multi_stmts .= "$stmt|";
 
-							echo "<br><B>"._QXZ("DNC ADDED").": $affected_rows - $PN[$p] $temp_campaign_id</B>\n";
+							echo "<br><B class=adm-msg-ok>"._QXZ("DNC ADDED").": $affected_rows - $PN[$p] $temp_campaign_id</B>\n";
 							$DNCadded = ($DNCadded + $affected_rows);
 							$numberDNCadded = ($numberDNCadded + $affected_rows);
 
@@ -10864,7 +10864,7 @@ if ($ADD==121)
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
 						{
-						echo "<br>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p] $campaign_id\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("DNC NOT ADDED - This phone number is already in the Do Not Call List").": $PN[$p] $campaign_id</span>\n";
 						$DNCnotadded++;
 						}
 					else
@@ -10872,7 +10872,7 @@ if ($ADD==121)
 						$stmt="INSERT INTO vicidial_campaign_dnc (phone_number,campaign_id) values('$PN[$p]','$campaign_id');";
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("DNC ADDED").": $PN[$p] $campaign_id</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("DNC ADDED").": $PN[$p] $campaign_id</B>\n";
 						$DNCadded++;
 
 						### LOG INSERTION Admin Log Table ###
@@ -10895,14 +10895,14 @@ if ($ADD==121)
 		if ( ($DNCadded > 0) or ($DNCnotadded > 0) )
 			{
 			echo "<br>\n";
-			echo "<br><B>"._QXZ("TOTAL NUMBERS ADDED TO DNC LIST").": $DNCadded</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("TOTAL NUMBERS ADDED TO DNC LIST").": $DNCadded</B>\n";
 			echo "<br><B>"._QXZ("TOTAL NUMBERS NOT ADDED TO DNC LIST").": $DNCnotadded</B>\n";
 			echo "<br>\n";
 			}
 		if ( ($DNCdeleted > 0) or ($DNCnotdeleted > 0) )
 			{
 			echo "<br>\n";
-			echo "<br><B>"._QXZ("TOTAL NUMBERS DELETED FROM DNC LIST").": $DNCdeleted</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("TOTAL NUMBERS DELETED FROM DNC LIST").": $DNCdeleted</B>\n";
 			echo "<br><B>"._QXZ("TOTAL NUMBERS NOT DELETED FROM DNC LIST").": $DNCnotdeleted</B>\n";
 			echo "<br>\n";
 			}
@@ -10916,7 +10916,7 @@ if ($ADD==121)
 	else
 		{echo "<br>"._QXZ("ADD NUMBERS TO THE DNC LIST")."<form action=$PHP_SELF method=POST>\n";}
 	echo "<input type=hidden name=ADD value=121>\n";
-	echo "<center><TABLE width=850 cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=850 cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_id>"._QXZ("List").": </label></td><td align=left><select size=1 name=campaign_id id=campaign_id>\n";
 	echo "$campaigns_list";
 	echo "</select></td></tr>\n";
@@ -10925,14 +10925,14 @@ if ($ADD==121)
 		{
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Add or Delete").": </td><td align=left><select size=1 name=stage><option value='add' SELECTED>"._QXZ("add")."</option><option value='delete'>"._QXZ("delete")."</option></select></td></tr>\n";
 		}
-	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 	echo "</FORM></TABLE></center>\n";
 
 	echo "<br>"._QXZ("DNC LOG SEARCH")."<BR><form action=$PHP_SELF method=POST>\n";
 	echo "<input type=hidden name=ADD value=121>\n";
-	echo "<center><TABLE width=400 cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=400 cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=phone>"._QXZ("Phone Number").": </label></td><td align=left><input type=text name=phone id=phone size=12 maxlength=18></td></tr>\n";
-	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SEARCH")."'></td></tr>\n";
+	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SEARCH")."'></td></tr>\n";
 	echo "</FORM></TABLE></center>\n";
 
 	if ( ($LOGuser_level >= 9) and ( (preg_match("/Download List/",$LOGallowed_reports)) or (preg_match("/ALL REPORTS/",$LOGallowed_reports)) ) )
@@ -10941,7 +10941,7 @@ if ($ADD==121)
 		echo "<input type=hidden name=download_type value=dnc>\n";
 		echo "<select size=1 name=group_id>\n";
 		echo "$campaigns_list";
-		echo "</select><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM>\n";
+		echo "</select><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM>\n";
 		}
 	}
 
@@ -10965,11 +10965,11 @@ if ($ADD==131)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW DROP LIST")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=231>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Drop List ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#drop_lists-dl_id$NWE</td></tr>\n";
@@ -10979,7 +10979,7 @@ if ($ADD==131)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=dl_id>"._QXZ("Drop List ID").": </label></td><td align=left><input type=text name=dl_id id=dl_id size=20 maxlength=30> $NWB#drop_lists-dl_id$NWE</td></tr>\n";
 			}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=dl_name>"._QXZ("Drop List Name").": </label></td><td align=left><input type=text name=dl_name id=dl_name size=30 maxlength=100>$NWB#drop_lists-dl_name$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11034,13 +11034,13 @@ if ($ADD==171)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] < 1)
-					{echo "<br>"._QXZ("FILTER PHONE GROUP NUMBER NOT DELETED - This phone number is not in the Filter Phone Group List").": $PN[$p] $filter_phone_group_id\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("FILTER PHONE GROUP NUMBER NOT DELETED - This phone number is not in the Filter Phone Group List").": $PN[$p] $filter_phone_group_id</span>\n";}
 				else
 					{
 					$stmt="DELETE FROM vicidial_filter_phone_numbers where phone_number='$PN[$p]' and filter_phone_group_id='$filter_phone_group_id';";
 					$rslt=mysql_to_mysqli($stmt, $link);
 
-					echo "<br><B>"._QXZ("FILTER PHONE GROUP NUMBER DELETED").": $PN[$p] $filter_phone_group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("FILTER PHONE GROUP NUMBER DELETED").": $PN[$p] $filter_phone_group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|";
@@ -11057,13 +11057,13 @@ if ($ADD==171)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("FILTER PHONE GROUP NUMBER NOT ADDED - This phone number is already in the Filter Phone Group List").": $PN[$p] $filter_phone_group_id\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("FILTER PHONE GROUP NUMBER NOT ADDED - This phone number is already in the Filter Phone Group List").": $PN[$p] $filter_phone_group_id</span>\n";}
 				else
 					{
 					$stmt="INSERT INTO vicidial_filter_phone_numbers (phone_number,filter_phone_group_id) values('$PN[$p]','$filter_phone_group_id');";
 					$rslt=mysql_to_mysqli($stmt, $link);
 
-					echo "<br><B>"._QXZ("FILTER PHONE GROUP NUMBER ADDED").": $PN[$p] $filter_phone_group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("FILTER PHONE GROUP NUMBER ADDED").": $PN[$p] $filter_phone_group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|";
@@ -11083,7 +11083,7 @@ if ($ADD==171)
 	else
 		{echo "<br>"._QXZ("ADD NUMBERS TO THE FILTER PHONE GROUP LIST")."<form action=$PHP_SELF method=POST>\n";}
 	echo "<input type=hidden name=ADD value=171>\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_id>"._QXZ("Filter Phone Group").": </label></td><td align=left><select size=1 name=filter_phone_group_id id=filter_phone_group_id>\n";
 	echo "$vfpg_list";
 	echo "</select></td></tr>\n";
@@ -11092,7 +11092,7 @@ if ($ADD==171)
 		{
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Add or Delete").": </td><td align=left><select size=1 name=stage><option SELECTED value='add'>"._QXZ("add")."</option><option value='delete'>"._QXZ("delete")."</option></select></td></tr>\n";
 		}
-	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 	echo "</FORM></TABLE></center>\n";
 
 	if ( ($LOGuser_level >= 9) and ( (preg_match("/Download List/",$LOGallowed_reports)) or (preg_match("/ALL REPORTS/",$LOGallowed_reports)) ) )
@@ -11101,7 +11101,7 @@ if ($ADD==171)
 		echo "<input type=hidden name=download_type value=fpgn>\n";
 		echo "<select size=1 name=group_id>\n";
 		echo "$vfpg_list";
-		echo "</select><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM>\n";
+		echo "</select><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM>\n";
 		}
 
 	}
@@ -11227,10 +11227,10 @@ if ($ADD==3211)
 			echo "<input type=hidden name=ADD value=3211>\n";
 			echo "<input type=hidden name=group_id value=\"$group_id\">\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
-			echo "<center><TABLE width=500 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("In-Group").": </td><td align=left><b>$group_id</b> - <a href=\"$PHP_SELF?ADD=3111&group_id=$group_id\">modify</a></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=areacode_list>"._QXZ("Areacodes").": <BR><BR> ("._QXZ("one areacode per line only").")<BR>$NWB#internal_list-dnc$NWE</label></td><td align=left><TEXTAREA name=areacode_list id=areacode_list ROWS=20 COLS=7>$vaf_textarea</TEXTAREA></td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</FORM></TABLE></center>\n";
 			}
 		else
@@ -11266,11 +11266,11 @@ if ($ADD==1111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_inbound.png\" alt=\"Inbound\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_inbound.png\" alt=\"Inbound\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW INBOUND GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11326,7 +11326,7 @@ if ($ADD==1111)
 */
 		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='PHONE'></td></tr>\n";
 #			}
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11358,9 +11358,9 @@ if ($ADD==1811)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("ADD A NEW EMAIL GROUP")."<form action=$PHP_SELF method=GET>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("ADD A NEW EMAIL GROUP")."<form action=$PHP_SELF method=GET>\n";
 		echo "<input type=hidden name=ADD value=2811>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11406,7 +11406,7 @@ if ($ADD==1811)
 
 		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='EMAIL'></td></tr>\n";
 		
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11438,9 +11438,9 @@ if ($ADD==18111)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("ADD A NEW CHAT GROUP")."<form action=$PHP_SELF method=GET>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("ADD A NEW CHAT GROUP")."<form action=$PHP_SELF method=GET>\n";
 		echo "<input type=hidden name=ADD value=28111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left>"._QXZ("Auto-Generated")."$NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11487,7 +11487,7 @@ if ($ADD==18111)
 
 		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='CHAT'></td></tr>\n";
 		
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11517,11 +11517,11 @@ if ($ADD==1211)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_inbound.png\" alt=\"Inbound\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_inbound.png\" alt=\"Inbound\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("COPY INBOUND GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2011>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11549,7 +11549,7 @@ if ($ADD==1211)
 		echo "$groups_list";
 		echo "</select>$NWB#inbound_groups-group_id$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11581,9 +11581,9 @@ if ($ADD==1911)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("COPY EMAIL GROUP")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("COPY EMAIL GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2911>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Email Group ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11611,7 +11611,7 @@ if ($ADD==1911)
 		echo "$groups_list";
 		echo "</select>$NWB#inbound_groups-group_id$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11643,9 +11643,9 @@ if ($ADD==19111)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("COPY CHAT GROUP")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("COPY CHAT GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=29111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Chat Group ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#inbound_groups-group_id$NWE</td></tr>\n";
@@ -11673,7 +11673,7 @@ if ($ADD==19111)
 		echo "$groups_list";
 		echo "</select>$NWB#inbound_groups-group_id$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11694,16 +11694,16 @@ if ($ADD==1311)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_cidgroups.png\" alt=\"DIDs\" width=42 height=42> "._QXZ("ADD A NEW DID")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_cidgroups.png\" alt=\"DIDs\" width=42 height=42> "._QXZ("ADD A NEW DID")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2311>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_pattern>"._QXZ("DID Extension").": </label></td><td align=left><input type=text name=did_pattern id=did_pattern size=20 maxlength=50> ("._QXZ("no spaces or dashes").")$NWB#inbound_dids-did_pattern$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_description>"._QXZ("DID Description").": </label></td><td align=left><input type=text name=did_description id=did_description size=40 maxlength=50>$NWB#inbound_dids-did_description$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
 		echo "$UUgroups_list";
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#inbound_dids-user_group$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11724,9 +11724,9 @@ if ($ADD==1411)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_cidgroups.png\" alt=\"DIDs\" width=42 height=42> "._QXZ("COPY DID")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_cidgroups.png\" alt=\"DIDs\" width=42 height=42> "._QXZ("COPY DID")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2411>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_pattern>"._QXZ("DID Extension").": </label></td><td align=left><input type=text name=did_pattern id=did_pattern size=20 maxlength=50> ("._QXZ("no spaces or dashes").")$NWB#inbound_dids-did_pattern$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_description>"._QXZ("DID Description").": </label></td><td align=left><input type=text name=did_description id=did_description size=40 maxlength=50>$NWB#inbound_dids-did_description$NWE</td></tr>\n";
 
@@ -11747,7 +11747,7 @@ if ($ADD==1411)
 		echo "$dids_list";
 		echo "</select>$NWB#inbound_dids-did_pattern$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11779,9 +11779,9 @@ if ($ADD==1511)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("ADD A NEW CALL MENU")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("ADD A NEW CALL MENU")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2511>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Menu ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#call_menu-menu_id$NWE</td></tr>\n";
@@ -11795,7 +11795,7 @@ if ($ADD==1511)
 		echo "$UUgroups_list";
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#call_menu-user_group$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11827,9 +11827,9 @@ if ($ADD==1611)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("COPY CALL MENU")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("COPY CALL MENU")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2611>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Menu ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#call_menu-menu_id$NWE</td></tr>\n";
@@ -11857,7 +11857,7 @@ if ($ADD==1611)
 		echo "$menus_list";
 		echo "</select>$NWB#call_menu-menu_id$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11878,9 +11878,9 @@ if ($ADD==1711)
 		echo "<TABLE><TR><TD>\n";
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
-		echo "<img src=\"images/icon_filterphonegroup.png\" alt=\"Filter Phone Groups\" width=42 height=42> "._QXZ("Add Filter Phone Group")."<form action=$PHP_SELF method=POST>\n";
+		echo "<img class=adm-title-icon src=\"images/icon_filterphonegroup.png\" alt=\"Filter Phone Groups\" width=42 height=42> "._QXZ("Add Filter Phone Group")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2711>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_id>"._QXZ("Filter Phone Group ID").": </label></td><td align=left><input type=text name=filter_phone_group_id id=filter_phone_group_id size=20 maxlength=20> ("._QXZ("no spaces or special characters").")$NWB#filter_phone_groups-filter_phone_group_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_name>"._QXZ("Filter Phone Group Name").": </label></td><td align=left><input type=text name=filter_phone_group_name id=filter_phone_group_name size=40 maxlength=40>$NWB#filter_phone_groups-filter_phone_group_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_description>"._QXZ("Filter Phone Group Description").": </label></td><td align=left><input type=text name=filter_phone_group_description id=filter_phone_group_description size=60 maxlength=100>$NWB#filter_phone_groups-filter_phone_group_description$NWE</td></tr>\n";
@@ -11888,7 +11888,7 @@ if ($ADD==1711)
 		echo "$UUgroups_list";
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#filter_phone_groups-user_group$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11907,11 +11907,11 @@ if ($ADD==11111)
 	if ( ($LOGmodify_remoteagents==1) and ($x_ra_carrier < 1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_remoteagents.png\" alt=\"Remote Agents\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_remoteagents.png\" alt=\"Remote Agents\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW REMOTE AGENTS")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=21111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_start>"._QXZ("User ID Start").": </label></td><td align=left><input type=text name=user_start id=user_start size=9 maxlength=9> ("._QXZ("numbers only, incremented, must be an existing vicidial user").")$NWB#remote_agents-user_start$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=number_of_lines>"._QXZ("Number of Lines").": </label></td><td align=left><input type=text name=number_of_lines id=number_of_lines size=3 maxlength=3> ("._QXZ("numbers only").")$NWB#remote_agents-number_of_lines$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
@@ -11925,7 +11925,7 @@ if ($ADD==11111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Inbound Groups").": </td><td align=left>\n";
 		echo "$groups_list";
 		echo "$NWB#remote_agents-closer_campaigns$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		echo _QXZ("NOTE: It can take up to 30 seconds for changes submitted on this screen to go live")."\n";
 		}
@@ -11949,7 +11949,7 @@ if ($ADD==12111)
 
 		echo "<br>"._QXZ("Add Extension Group Entry")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=22111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension_group_id>"._QXZ("Extension Group").": </label></td><td align=left><input type=text name=extension_group_id id=extension_group_id size=20 maxlength=20> ("._QXZ("no spaces").")$NWB#extension_groups-extension_group_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Extension").": </label></td><td align=left><input type=text name=extension id=extension size=18 maxlength=18> ("._QXZ("numbers only").")$NWB#extension_groups-extension$NWE</td></tr>\n";
 
@@ -11965,7 +11965,7 @@ if ($ADD==12111)
 			}
 		echo "</select> $NWB#extension_groups-rank$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_groups>"._QXZ("Campaigns Groups").": </label></td><td align=left><input type=text name=campaign_groups id=campaign_groups size=50 maxlength=255> ("._QXZ("pipe-delimited list").")$NWB#extension_groups-campaign_groups$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -11995,11 +11995,11 @@ if ($ADD==111111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_usergroups.png\" alt=\"User Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_usergroups.png\" alt=\"User Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW USERS GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=211111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#user_groups-user_group$NWE</td></tr>\n";
@@ -12009,7 +12009,7 @@ if ($ADD==111111)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Group").": </label></td><td align=left><input type=text name=user_group id=user_group size=15 maxlength=20> ("._QXZ("no spaces or punctuation").")$NWB#user_groups-user_group$NWE</td></tr>\n";
 			}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_name>"._QXZ("Description").": </label></td><td align=left><input type=text name=group_name id=group_name size=40 maxlength=40> ("._QXZ("description of group").")$NWB#user_groups-group_name$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12039,12 +12039,12 @@ if ($ADD==1111111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_scripts.png\" alt=\"Scripts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_scripts.png\" alt=\"Scripts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW SCRIPT")."<form name=scriptForm action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Script ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#scripts-script_id$NWE</td></tr>\n";
@@ -12143,7 +12143,7 @@ if ($ADD==1111111)
 		echo "<input type=\"button\" name=\"insertField\" value=\""._QXZ("Insert")."\" onClick=\"scriptInsertField();\"><BR>";
 		# END Insert Field
 		echo "<TEXTAREA NAME=script_text ROWS=20 COLS=50 value=\"\"></TEXTAREA> $NWB#scripts-script_text$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12173,11 +12173,11 @@ if ($ADD==11111111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_filters.png\" alt=\"Filters\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_filters.png\" alt=\"Filters\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW FILTER")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=21111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Filter ID").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#lead_filters-lead_filter_id$NWE</td></tr>\n";
@@ -12193,7 +12193,7 @@ if ($ADD==11111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#lead_filters-user_group$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=lead_filter_sql>"._QXZ("Filter SQL").": </label></td><td align=left><TEXTAREA NAME=lead_filter_sql ROWS=20 COLS=50 value=\"\"></TEXTAREA> $NWB#lead_filters-lead_filter_sql$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12212,11 +12212,11 @@ if ($ADD==111111111)
 	if ($LOGmodify_call_times==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_calltimes.png\" alt=\"Call Times\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" alt=\"Call Times\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW CALL TIME")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=211111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_id>"._QXZ("Call Time ID").": </label></td><td align=left><input type=text name=call_time_id id=call_time_id size=12 maxlength=10> ("._QXZ("no spaces or punctuation").")$NWB#call_times-call_time_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_name>"._QXZ("Call Time Name").": </label></td><td align=left><input type=text name=call_time_name id=call_time_name size=30 maxlength=30> ("._QXZ("short description of the call time").")$NWB#call_times-call_time_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_comments>"._QXZ("Call Time Comments").": </label></td><td align=left><input type=text name=call_time_comments id=call_time_comments size=50 maxlength=255> $NWB#call_times-call_time_comments$NWE</td></tr>\n";
@@ -12226,7 +12226,7 @@ if ($ADD==111111111)
 		echo "</select>$NWB#call_times-user_group$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2>"._QXZ("Day and time options will appear once you have created the Call Time Definition")."</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12245,11 +12245,11 @@ if ($ADD==1111111111)
 	if ($LOGmodify_call_times==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_calltimes.png\" alt=\"State Call Times\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" alt=\"State Call Times\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW STATE CALL TIME")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_id>"._QXZ("State Call Time ID").": </label></td><td align=left><input type=text name=call_time_id id=call_time_id size=12 maxlength=10> ("._QXZ("no spaces or punctuation").")$NWB#call_times-call_time_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=state_call_time_state>"._QXZ("State Call Time State").": </label></td><td align=left><input type=text name=state_call_time_state id=state_call_time_state size=4 maxlength=2> ("._QXZ("no spaces or punctuation").")$NWB#call_times-state_call_time_state$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_name>"._QXZ("State Call Time Name").": </label></td><td align=left><input type=text name=call_time_name id=call_time_name size=30 maxlength=30> ("._QXZ("short description of the call time").")$NWB#call_times-call_time_name$NWE</td></tr>\n";
@@ -12260,7 +12260,7 @@ if ($ADD==1111111111)
 		echo "</select>$NWB#call_times-user_group$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2>"._QXZ("Day and time options will appear once you have created the Call Time Definition")."</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12279,11 +12279,11 @@ if ($ADD==1211111111)
 	if ($LOGmodify_call_times==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_calltimes.png\" alt=\"Holidays\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" alt=\"Holidays\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW STATE CALL TIME")."<form action=$PHP_SELF method=POST name=vicidial_report id=vicidial_report>\n";
 		echo "<input type=hidden name=ADD value=2211111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_id>"._QXZ("Holiday ID").": </label></td><td align=left><input type=text name=holiday_id id=holiday_id size=20 maxlength=30> ("._QXZ("no spaces or punctuation").")$NWB#call_times-holiday_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_name>"._QXZ("Holiday Name").": </label></td><td align=left><input type=text name=holiday_name id=holiday_name size=50 maxlength=100> ("._QXZ("short description of the holiday").")$NWB#call_times-holiday_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_comments>"._QXZ("Holiday Comments").": </label></td><td align=left><input type=text name=holiday_comments id=holiday_comments size=50 maxlength=255> $NWB#call_times-holiday_comments$NWE</td></tr>\n";
@@ -12306,7 +12306,7 @@ if ($ADD==1211111111)
 		echo "</select>$NWB#call_times-user_group$NWE</td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2>"._QXZ("Day and time options will appear once you have created the Holiday Definition")."</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12325,11 +12325,11 @@ if ($ADD==131111111)
 	if ( ($LOGmodify_call_times==1) or ($LOGmodify_shifts==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_shifts.png\" alt=\"Shifts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_shifts.png\" alt=\"Shifts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW SHIFT")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=231111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=shift_id>"._QXZ("Shift ID").": </label></td><td align=left><input type=text name=shift_id id=shift_id size=22 maxlength=20> ("._QXZ("no spaces or punctuation").")$NWB#shifts-shift_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=shift_name>"._QXZ("Shift Name").": </label></td><td align=left><input type=text name=shift_name id=shift_name size=50 maxlength=50> ("._QXZ("short description of the shift").")$NWB#shifts-shift_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -12350,7 +12350,7 @@ if ($ADD==131111111)
 		echo "<input type=\"checkbox\" name=\"shift_weekdays[]\" value=\"6\">Saturday<BR>\n";
 		echo "</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_option>"._QXZ("Report Option").": </label></td><td align=left><select size=1 name=report_option id=report_option><option value='Y'>"._QXZ("Y")."</option><option value=\"N\" SELECTED>"._QXZ("N")."</option></select>$NWB#shifts-report_option$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12380,7 +12380,7 @@ if ($ADD==11111111111)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW PHONE")."<form action=$PHP_SELF method=POST>\n";
 
@@ -12417,9 +12417,9 @@ if ($ADD==11111111111)
 			}
 
 		echo "<input type=hidden name=ADD value=21111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		if ($voi_count > 0)
 			{
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Phone Extension").": </td><td align=left>"._QXZ("Auto-Generated")." $NWB#phones-extension$NWE</td></tr>\n";
@@ -12502,7 +12502,7 @@ if ($ADD==11111111111)
 			$SSdefault_local_gmt=$dps["local_gmt"];
 			}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=local_gmt>"._QXZ("Local GMT").": </label></td><td align=left><select size=1 name=local_gmt id=local_gmt><option>12.75</option><option>12.00</option><option>11.00</option><option>10.00</option><option>9.50</option><option>9.00</option><option>8.00</option><option>7.00</option><option>6.50</option><option>6.00</option><option>5.75</option><option>5.50</option><option>5.00</option><option>4.50</option><option>4.00</option><option>3.50</option><option>3.00</option><option>2.00</option><option>1.00</option><option>0.00</option><option>-1.00</option><option>-2.00</option><option>-3.00</option><option>-3.50</option><option>-4.00</option><option>-5.00</option><option>-6.00</option><option>-7.00</option><option>-8.00</option><option>-9.00</option><option>-10.00</option><option>-11.00</option><option>-12.00</option><option SELECTED>$SSdefault_local_gmt</option></select> ("._QXZ("Do NOT Adjust for DST").")$NWB#phones-local_gmt$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12533,7 +12533,7 @@ if ($ADD==21222222222)
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] < 1)
 			{
-			echo "<br>"._QXZ("PHONE NOT COPIED - Your selected Source Phone does not exist")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - Your selected Source Phone does not exist")."</span>\n";
 			}
 		 else
 			{
@@ -12542,33 +12542,33 @@ if ($ADD==21222222222)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("PHONE NOT COPIED - there is already a phone in the system with this extension/server")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - there is already a phone in the system with this extension/server")."</span>\n";}
 			else
 				{
 				$stmt="SELECT count(*) from phones where login='$new_login';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("PHONE NOT COPIED - there is already a Phone in the system with this login")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - there is already a Phone in the system with this login")."</span>\n";}
 				else
 					{
 					$stmt="SELECT count(*) from phones_alias where alias_id='$new_login';";
 					$rslt=mysql_to_mysqli($stmt, $link);
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
-						{echo "<br>"._QXZ("PHONE NOT COPIED - there is already a Phone alias in the system with this login")."\n";}
+						{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - there is already a Phone alias in the system with this login")."</span>\n";}
 					else
 						{
 						$stmt="SELECT count(*) from vicidial_voicemail where voicemail_id='$new_voicemail_id';";
 						$rslt=mysql_to_mysqli($stmt, $link);
 						$row=mysqli_fetch_row($rslt);
 						if ($row[0] > 0)
-							{echo "<br>"._QXZ("PHONE NOT COPIED - there is already a Voicemail ID in the system with this ID")."\n";}
+							{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - there is already a Voicemail ID in the system with this ID")."</span>\n";}
 						else
 							{
 							if ( (strlen($new_extension) < 1) or (strlen($new_server_ip) < 7) or (strlen($new_dialplan_number) < 1) or (strlen($new_voicemail_id) < 1) or (strlen($new_login) < 1)  or (strlen($new_pass) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($new_conf_secret)) ))
 								{
-								echo "<br>"._QXZ("PHONE NOT COPIED - Please go back and look at the data you entered")."\n";
+								echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT COPIED - Please go back and look at the data you entered")."</span>\n";
 								echo "<br>"._QXZ("The following fields must have data").": extension, server_ip, dialplan_number, voicemail_id, login, pass\n";
 								if ($SSrequire_password_length > 0)
 									{
@@ -12582,7 +12582,7 @@ if ($ADD==21222222222)
 								$affected_rows = mysqli_affected_rows($link);
 								if ($affected_rows>0)
 									{
-									echo "<br><B>"._QXZ("PHONE COPIED").": $new_extension, $new_server_ip - <a href='admin.php?ADD=31111111111&extension=$new_extension&server_ip=$new_server_ip'>VIEW HERE</a></B>.  <BR><BR>Please allow up to 1 minute for the server dialplan to update with the new phone.\n";
+									echo "<br><B class=adm-msg-ok>"._QXZ("PHONE COPIED").": $new_extension, $new_server_ip - <a href='admin.php?ADD=31111111111&extension=$new_extension&server_ip=$new_server_ip'>VIEW HERE</a></B>.  <BR><BR>Please allow up to 1 minute for the server dialplan to update with the new phone.\n";
 
 									$upd_stmt="UPDATE servers set rebuild_conf_files='Y' where server_ip='$new_server_ip';";
 									$upd_rslt=mysql_to_mysqli($upd_stmt, $link);
@@ -12631,12 +12631,12 @@ if ($ADD==12222222222)
 		##### END ID override optional section #####
 
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo ""._QXZ("COPY A PHONE")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=21222222222>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		/*
 		if ($voi_count > 0)
 			{
@@ -12681,7 +12681,7 @@ if ($ADD==12222222222)
 		echo "$phones_list";
 		echo "</select>$NWB#campaigns-campaign_id$NWE</td></tr>\n";
 		
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2>"._QXZ("NOTE: Copying a phone will copy all the settings from the selected source phone, except for the settings entered above.")."</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
@@ -12700,13 +12700,13 @@ if ($ADD==12111111111)
 	if ( ($LOGast_admin_access==1) or ($LOGmodify_phones==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW PHONE ALIAS")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=22111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alias_id>"._QXZ("Alias ID").": </label></td><td align=left><input type=text name=alias_id id=alias_id size=20 maxlength=20 value=\"\">$NWB#phones-alias_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alias_name>"._QXZ("Alias Name").": </label></td><td align=left><input type=text name=alias_name id=alias_name size=30 maxlength=50> $NWB#phones-alias_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -12715,7 +12715,7 @@ if ($ADD==12111111111)
 		echo "</select>$NWB#phones-user_group$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=logins_list>"._QXZ("Phone Logins List").": </label></td><td align=left><input type=text name=logins_list id=logins_list size=50 maxlength=255> ("._QXZ("comma separated").")$NWB#phones-logins_list$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12734,13 +12734,13 @@ if ($ADD==13111111111)
 	if ( ($LOGast_admin_access==1) or ($LOGmodify_phones==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_phones.png\" alt=\"Phones\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW GROUP ALIAS")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=23111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_alias_id>"._QXZ("Group Alias ID").": </label></td><td align=left><input type=text name=group_alias_id id=group_alias_id size=30 maxlength=30 value=\"\">$NWB#phones-group_alias_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_alias_name>"._QXZ("Group Alias Name").": </label></td><td align=left><input type=text name=group_alias_name id=group_alias_name size=30 maxlength=50> $NWB#phones-group_alias_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=caller_id_number>"._QXZ("CallerID Number").": </label></td><td align=left><input type=text name=caller_id_number id=caller_id_number size=20 maxlength=20> $NWB#phones-caller_id_number$NWE</td></tr>\n";
@@ -12751,7 +12751,7 @@ if ($ADD==13111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#phones-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12770,11 +12770,11 @@ if ($ADD==111111111111)
 	if ($LOGmodify_servers==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_servers.png\" alt=\"Servers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_servers.png\" alt=\"Servers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW SERVER")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=211111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_id>"._QXZ("Server ID").": </label></td><td align=left><input type=text name=server_id id=server_id size=10 maxlength=10>$NWB#servers-server_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_description>"._QXZ("Server Description").": </label></td><td align=left><input type=text name=server_description id=server_description size=30 maxlength=255>$NWB#servers-server_description$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP Address").": </label></td><td align=left><input type=text name=server_ip id=server_ip size=20 maxlength=15>$NWB#servers-server_ip$NWE</td></tr>\n";
@@ -12784,7 +12784,7 @@ if ($ADD==111111111111)
 		echo "$UUgroups_list";
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#servers-user_group$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12803,11 +12803,11 @@ if ($ADD==131111111111)
 	if ($LOGmodify_servers==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_templates.png\" alt=\"Templates\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_templates.png\" alt=\"Templates\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW CONF TEMPLATE")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=231111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=template_id>"._QXZ("Template ID").": </label></td><td align=left><input type=text name=template_id id=template_id size=15 maxlength=15>$NWB#conf_templates-template_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=template_name>"._QXZ("Template Name").": </label></td><td align=left><input type=text name=template_name id=template_name size=40 maxlength=50>$NWB#conf_templates-template_name$NWE</td></tr>\n";
@@ -12816,7 +12816,7 @@ if ($ADD==131111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#conf_templates-user_group$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=template_contents>"._QXZ("Template Contents").": </label></td><td align=left><TEXTAREA NAME=template_contents ROWS=12 COLS=70></TEXTAREA> $NWB#conf_templates-template_contents$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12835,11 +12835,11 @@ if ($ADD==141111111111)
 	if ( ( ($LOGmodify_servers==1) or ($LOGmodify_carriers==1) ) and ($x_ra_carrier < 1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_carriers.png\" alt=\"Carriers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_carriers.png\" alt=\"Carriers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW CARRIER")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=241111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_id>"._QXZ("Carrier ID").": </label></td><td align=left><input type=text name=carrier_id id=carrier_id size=15 maxlength=15>$NWB#server_carriers-carrier_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_name>"._QXZ("Carrier Name").": </label></td><td align=left><input type=text name=carrier_name id=carrier_name size=40 maxlength=50>$NWB#server_carriers-carrier_name$NWE</td></tr>\n";
@@ -12881,7 +12881,7 @@ if ($ADD==141111111111)
 		echo "$servers_list";
 		echo "</select>$NWB#server_carriers-server_ip$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12900,12 +12900,12 @@ if ($ADD==140111111111)
 	if ( ( ($LOGmodify_servers==1) or ($LOGmodify_carriers==1) ) and ($x_ra_carrier < 1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_carriers.png\" alt=\"Carriers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_carriers.png\" alt=\"Carriers\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD COPIED CARRIER")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=240111111111>\n";
 		echo "<input type=hidden name=DB value='$DB'>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_id>"._QXZ("Carrier ID").": </label></td><td align=left><input type=text name=carrier_id id=carrier_id size=15 maxlength=15>$NWB#server_carriers-carrier_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_name>"._QXZ("Carrier Name").": </label></td><td align=left><input type=text name=carrier_name id=carrier_name size=40 maxlength=50>$NWB#server_carriers-carrier_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
@@ -12930,7 +12930,7 @@ if ($ADD==140111111111)
 		echo "$menus_list";
 		echo "</select>$NWB#server_carriers-carrier_id$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12949,11 +12949,11 @@ if ($ADD==151111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_tts==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_texttospeech.png\" alt=\"Text to Speech\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_texttospeech.png\" alt=\"Text to Speech\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW TTS ENTRY")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=251111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=tts_id>"._QXZ("TTS ID").": </label></td><td align=left><input type=text name=tts_id id=tts_id size=30 maxlength=50>$NWB#tts_prompts-tts_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=tts_name>"._QXZ("TTS Name").": </label></td><td align=left><input type=text name=tts_name id=tts_name size=50 maxlength=100>$NWB#tts_prompts-tts_name$NWE</td></tr>\n";
@@ -12963,7 +12963,7 @@ if ($ADD==151111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#tts_prompts-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -12982,11 +12982,11 @@ if ($ADD==161111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_moh==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_musiconhold.png\" alt=\"Music on Hold\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_musiconhold.png\" alt=\"Music on Hold\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW MUSIC ON HOLD ENTRY")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=261111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=moh_id>"._QXZ("Music On Hold ID").": </label></td><td align=left><input type=text name=moh_id id=moh_id size=50 maxlength=100>$NWB#music_on_hold-moh_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=moh_name>"._QXZ("Music On Hold Name").": </label></td><td align=left><input type=text name=moh_name id=moh_name size=70 maxlength=255>$NWB#music_on_hold-moh_name$NWE</td></tr>\n";
@@ -12996,7 +12996,7 @@ if ($ADD==161111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#music_on_hold-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13015,11 +13015,11 @@ if ($ADD==171111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_moh==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_voicemail.png\" alt=\"Voicemail\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_voicemail.png\" alt=\"Voicemail\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW VOICEMAIL BOX")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=271111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Voicemail ID").": </td><td align=left><input type=text name=voicemail_id size=12 maxlength=10>$NWB#voicemail-voicemail_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=pass>"._QXZ("Pass").": </label></td><td align=left><input type=text name=pass id=pass size=10 maxlength=10>$NWB#voicemail-pass$NWE</td></tr>\n";
@@ -13031,7 +13031,7 @@ if ($ADD==171111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#voicemail-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13050,11 +13050,11 @@ if ($ADD==181111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_labels==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_screenlabels.png\" alt=\"Screen Labels\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_screenlabels.png\" alt=\"Screen Labels\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW SCREEN LABEL")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=281111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=label_id>"._QXZ("Screen Label ID").": </label></td><td align=left><input type=text name=label_id id=label_id size=21 maxlength=20>$NWB#screen_labels-label_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=label_name>"._QXZ("Screen Label Name").": </label></td><td align=left><input type=text name=label_name id=label_name size=70 maxlength=100>$NWB#screen_labels-label_name$NWE</td></tr>\n";
@@ -13063,7 +13063,7 @@ if ($ADD==181111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#screen_labels-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13082,11 +13082,11 @@ if ($ADD==182111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_colors==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_screencolors.png\" alt=\"Screen Colors\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_screencolors.png\" alt=\"Screen Colors\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW SCREEN COLORS")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=282111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=colors_id>"._QXZ("Screen Colors ID").": </label></td><td align=left><input type=text name=colors_id id=colors_id size=21 maxlength=20>$NWB#screen_labels-label_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=colors_name>"._QXZ("Screen Colors Name").": </label></td><td align=left><input type=text name=colors_name id=colors_name size=70 maxlength=100>$NWB#screen_labels-label_name$NWE</td></tr>\n";
@@ -13095,7 +13095,7 @@ if ($ADD==182111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#screen_labels-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13114,11 +13114,11 @@ if ($ADD==191111111111)
 	if ( ($LOGmodify_servers==1) or ($LOGmodify_contacts==1) )
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_contacts.png\" alt=\"Contacts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_contacts.png\" alt=\"Contacts\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW CONTACT")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=291111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=first_name>"._QXZ("First Name").": </label></td><td align=left><input type=text name=first_name id=first_name size=50 maxlength=50>$NWB#contact_information$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=last_name>"._QXZ("Last Name").": </label></td><td align=left><input type=text name=last_name id=last_name size=50 maxlength=50>$NWB#contact_information$NWE</td></tr>\n";
@@ -13132,7 +13132,7 @@ if ($ADD==191111111111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=job_title>"._QXZ("Job Title").": </label></td><td align=left><input type=text name=job_title id=job_title size=50 maxlength=100>$NWB#contact_information$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=location>"._QXZ("Location").": </label></td><td align=left><input type=text name=location id=location size=50 maxlength=100>$NWB#contact_information$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13151,11 +13151,11 @@ if ($ADD==192111111111)
 	if ($LOGmodify_servers==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_settingscontainer.png\" alt=\"Settings Container\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_settingscontainer.png\" alt=\"Settings Container\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW SETTINGS CONTAINER")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=292111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=container_id>"._QXZ("Container ID").": </label></td><td align=left><input type=text name=container_id id=container_id size=40 maxlength=40>$NWB#settings_containers-container_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=container_notes>"._QXZ("Container Notes").": </label></td><td align=left><input type=text name=container_notes id=container_notes size=50 maxlength=255>$NWB#settings_containers-container_notes$NWE</td></tr>\n";
@@ -13196,7 +13196,7 @@ if ($ADD==192111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#settings_containers-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13215,11 +13215,11 @@ if ($ADD==193111111111)
 	if ($LOGmodify_statuses==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_statusgroups.png\" alt=\"Status Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_statusgroups.png\" alt=\"Status Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW STATUSES GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=293111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=status_group_id>"._QXZ("Status Group ID").": </label></td><td align=left><input type=text name=status_group_id id=status_group_id size=20 maxlength=20>$NWB#status_groups$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=status_group_notes>"._QXZ("Status Group Notes").": </label></td><td align=left><input type=text name=status_group_notes id=status_group_notes size=50 maxlength=255>$NWB#status_groups$NWE</td></tr>\n";
@@ -13228,7 +13228,7 @@ if ($ADD==193111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#status_groups$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13247,11 +13247,11 @@ if ($ADD==194111111111)
 	if ($LOGmodify_auto_reports==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_autoreports.png\" alt=\"Automated Reports\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_autoreports.png\" alt=\"Automated Reports\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW AUTOMATED REPORT")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=294111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_id>"._QXZ("Report ID").": </label></td><td align=left><input type=text name=report_id id=report_id size=30 maxlength=30>$NWB#auto_reports-report_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_name>"._QXZ("Report Name").": </label></td><td align=left><input type=text name=report_name id=report_name size=70 maxlength=100>$NWB#auto_reports-report_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -13259,7 +13259,7 @@ if ($ADD==194111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#auto_reports-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13278,11 +13278,11 @@ if ($ADD==195111111111)
 	if ($LOGmodify_ip_lists==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_iplists.png\" alt=\"IP Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_iplists.png\" alt=\"IP Lists\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW IP LIST")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=295111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ip_list_id>"._QXZ("IP List ID").": </label></td><td align=left><input type=text name=ip_list_id id=ip_list_id size=30 maxlength=30>$NWB#ip_lists-ip_list_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ip_list_name>"._QXZ("IP List Name").": </label></td><td align=left><input type=text name=ip_list_name id=ip_list_name size=70 maxlength=100>$NWB#ip_lists-ip_list_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -13290,7 +13290,7 @@ if ($ADD==195111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#ip_lists-user_group$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13309,11 +13309,11 @@ if ($ADD==196111111111)
 	if ($LOGmodify_statuses==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_cidgroups.png\" alt=\"CID Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_cidgroups.png\" alt=\"CID Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW CID GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=296111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=cid_group_id>"._QXZ("CID Group ID").": </label></td><td align=left><input type=text name=cid_group_id id=cid_group_id size=20 maxlength=20>$NWB#cid_groups$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=cid_group_notes>"._QXZ("CID Group Notes").": </label></td><td align=left><input type=text name=cid_group_notes id=cid_group_notes size=50 maxlength=255>$NWB#cid_groups$NWE</td></tr>\n";
@@ -13327,7 +13327,7 @@ if ($ADD==196111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#cid_groups$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13346,11 +13346,11 @@ if ($ADD==197111111111)
 	if ($LOGmodify_statuses==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_vm_messages.png\" alt=\"VM Message Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_vm_messages.png\" alt=\"VM Message Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW VM MESSAGE GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=297111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=leave_vm_message_group_id>"._QXZ("VM Message Group ID").": </label></td><td align=left><input type=text name=leave_vm_message_group_id id=leave_vm_message_group_id size=40 maxlength=40>$NWB#vm_message_groups$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=leave_vm_message_group_notes>"._QXZ("VM Message Group Notes").": </label></td><td align=left><input type=text name=leave_vm_message_group_notes id=leave_vm_message_group_notes size=50 maxlength=255>$NWB#vm_message_groups$NWE</td></tr>\n";
@@ -13363,7 +13363,7 @@ if ($ADD==197111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#vm_message_groups$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13382,11 +13382,11 @@ if ($ADD==198111111111)
 	if ($LOGmodify_statuses==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_queuegroups.png\" alt=\"Queue Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_queuegroups.png\" alt=\"Queue Groups\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD NEW QUEUE GROUP")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=298111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=queue_group>"._QXZ("Queue Group ID").": </label></td><td align=left><input type=text name=queue_group id=queue_group size=20 maxlength=20>$NWB#queue_groups$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=queue_group_name>"._QXZ("Queue Group Name").": </label></td><td align=left><input type=text name=queue_group_name id=queue_group_name size=40 maxlength=40>$NWB#queue_groups$NWE</td></tr>\n";
@@ -13399,7 +13399,7 @@ if ($ADD==198111111111)
 		echo "<option SELECTED value=\"---ALL---\">"._QXZ("All Admin User Groups")."</option>\n";
 		echo "</select>$NWB#queue_groups$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13418,16 +13418,16 @@ if ($ADD==1111111111111)
 	if ($LOGast_admin_access==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_conferences.png\" alt=\"Conferences\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" alt=\"Conferences\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW CONFERENCE")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=2111111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("Conference Number").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=8 maxlength=7> ("._QXZ("digits only").")$NWB#conferences-conf_exten$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
 		echo "$servers_list";
 		echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13446,16 +13446,16 @@ if ($ADD==11111111111111)
 	if ($LOGast_admin_access==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_conferences.png\" alt=\"Conferences\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" alt=\"Conferences\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW AGENT CONFERENCE")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=21111111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("Conference Number").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=8 maxlength=7> ("._QXZ("digits only").")$NWB#conferences-conf_exten$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
 		echo "$servers_list";
 		echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13474,16 +13474,16 @@ if ($ADD==12111111111111)
 	if ($LOGast_admin_access==1)
 		{
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_conferences.png\" alt=\"ConfBridges\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" alt=\"ConfBridges\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>"._QXZ("ADD A NEW AGENT CONFBRIDGE")."<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=22111111111111>\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("ConfBridge Number").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=8 maxlength=7> ("._QXZ("digits only").")$NWB#conferences-conf_exten$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
 		echo "$servers_list";
 		echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		}
 	else
@@ -13529,12 +13529,12 @@ if ($ADD=="2")
 			}
 		##### END ID override optional section #####
 
-		echo "<img src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 		$stmt="SELECT count(*) from vicidial_users where user='$user';";
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("USER NOT ADDED - there is already a user in the system with this user number")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("USER NOT ADDED - there is already a user in the system with this user number")."</span>\n";}
 		else
 			{
 			if (preg_match('/AUTOGENERA/',$user))
@@ -13543,7 +13543,7 @@ if ($ADD=="2")
 				}
 			if ( (strlen($user) < 2) or (strlen($pass) < 2) or (strlen($full_name) < 2) or (strlen($user_group) < 2) or (preg_match('/---ALL---/',$user_group)) or ( (mb_strlen($user,'utf-8') > 20) and (!preg_match('/AUTOGENERA/',$user)) ) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($pass)) ) )
 				{
-				echo "<br>"._QXZ("USER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("USER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("user id must be between 2 and 20 characters long")."\n";
 				if ($SSrequire_password_length > 0)
 					{
@@ -13604,7 +13604,7 @@ if ($ADD=="2")
 					$pass='';
 					}
 
-				echo "<br><B>"._QXZ("USER ADDED").": $user</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("USER ADDED").": $user</B>\n";
 
 				$stmt="INSERT INTO vicidial_users (user,pass,full_name,user_level,user_group,phone_login,phone_pass,pass_hash) values('$user','$pass','$full_name','$user_level','$user_group','$phone_login','$phone_pass','$pass_hash');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -13853,17 +13853,17 @@ if ($ADD=="2A")
 			}
 		##### END ID override optional section #####
 
-		echo "<img src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 		$stmt="SELECT count(*) from vicidial_users where user='$user';";
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("USER NOT ADDED - there is already a user in the system with this user number")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("USER NOT ADDED - there is already a user in the system with this user number")."</span>\n";}
 		else
 			{
 			if ( (strlen($user) < 2) or (strlen($pass) < 2) or (strlen($full_name) < 2) or (mb_strlen($user,'utf-8') > 20) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($pass)) ) )
 				{
-				echo "<br>"._QXZ("USER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("USER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("user id must be between 2 and 20 characters long")."\n";
 				if ($SSrequire_password_length > 0)
 					{
@@ -14142,7 +14142,7 @@ if ($ADD=="2A")
 					}
 				### END vtiger integration
 
-				echo "<br><B>"._QXZ("USER COPIED").": $user "._QXZ("copied from")." $source_user_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("USER COPIED").": $user "._QXZ("copied from")." $source_user_id</B>\n";
 				echo "<br><br>\n";
 				echo "<a href=\"$PHP_SELF?ADD=3&user=$user\">"._QXZ("Click here to go to the user record")."</a>\n";
 				echo "<br><br>\n";
@@ -14179,37 +14179,37 @@ if ($ADD==21)
 			}
 		##### END ID override optional section #####
 
-		echo "<img src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 		$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$campaign_id';";
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_inbound_groups where group_id='$campaign_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already an inbound group in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already an inbound group in the system with this ID")."</span>\n";}
 			else
 				{
 				$stmt="SELECT count(*) from vicidial_status_groups where status_group_id='$campaign_id';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already a status group in the system with this ID")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already a status group in the system with this ID")."</span>\n";}
 				else
 					{
 					if ( (strlen($campaign_id) < 2) or (mb_strlen($campaign_id,'utf-8') > 8) or (strlen($campaign_name) < 6)  or (mb_strlen($campaign_name,'utf-8') > 40) )
 						{
-						echo "<br>"._QXZ("CAMPAIGN NOT ADDED - Please go back and look at the data you entered")."\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 						echo "<br>"._QXZ("campaign ID must be between 2 and 8 characters in length")."\n";
 						echo "<br>"._QXZ("campaign name must be between 6 and 40 characters in length")."\n";
 						}
 					else
 						{
-						echo "<br><B>"._QXZ("CAMPAIGN ADDED").": $campaign_id</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN ADDED").": $campaign_id</B>\n";
 
 						# if admin user's user group does not have -ALL-CAMPAIGNS- then add this new campaign to their user group's allowable campaigns
 						if ( (!preg_match('/\-ALL/i', $LOGallowed_campaigns)) )
@@ -14277,37 +14277,37 @@ if ($ADD==20)
 			}
 		##### END ID override optional section #####
 
-		echo "<img src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 		$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$campaign_id';";
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_inbound_groups where group_id='$campaign_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already an inbound group in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already an inbound group in the system with this ID")."</span>\n";}
 			else
 				{
 				$stmt="SELECT count(*) from vicidial_status_groups where status_group_id='$campaign_id';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("CAMPAIGN NOT ADDED - there is already a status group in the system with this ID")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - there is already a status group in the system with this ID")."</span>\n";}
 				else
 					{
 					if ( (strlen($campaign_id) < 2) or (mb_strlen($campaign_id,'utf-8') > 8) or  (strlen($campaign_name) < 6) or (strlen($source_campaign_id) < 2) or (mb_strlen($source_campaign_id,'utf-8') > 8) )
 						{
-						echo "<br>"._QXZ("CAMPAIGN NOT ADDED - Please go back and look at the data you entered")."\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 						echo "<br>"._QXZ("campaign ID must be between 2 and 8 characters in length")."\n";
 						echo "<br>"._QXZ("source campaign ID must be between 2 and 8 characters in length")."\n";
 						}
 					else
 						{
-						echo "<br><B>"._QXZ("CAMPAIGN COPIED").": $campaign_id "._QXZ("copied from")." $source_campaign_id</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN COPIED").": $campaign_id "._QXZ("copied from")." $source_campaign_id</B>\n";
 
 						# if admin user's user group does not have -ALL-CAMPAIGNS- then add this new campaign to their user group's allowable campaigns
 						if ( (!preg_match('/\-ALL/i', $LOGallowed_campaigns)) )
@@ -14413,25 +14413,25 @@ if ($ADD==22)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN STATUS NOT ADDED - there is already a campaign-status in the system with this name")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN STATUS NOT ADDED - there is already a campaign-status in the system with this name")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_statuses where status='$status_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CAMPAIGN STATUS NOT ADDED - there is already a global-status in the system with this name")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN STATUS NOT ADDED - there is already a global-status in the system with this name")."</span>\n";}
 			else
 				{
 				if ( (strlen($campaign_id) < 2) or (strlen($status_id) < 1) or (strlen($status_name) < 2) )
 					{
-					echo "<br>"._QXZ("CAMPAIGN STATUS NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN STATUS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("status must be between 1 and 8 characters in length")."\n";
 					echo "<br>"._QXZ("status name must be between 2 and 30 characters in length")."\n";
 					}
 				else
 					{
-					echo "<br><B>"._QXZ("CAMPAIGN STATUS ADDED").": $campaign_id - $status_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN STATUS ADDED").": $campaign_id - $status_id</B>\n";
 
 					$stmt="INSERT INTO vicidial_campaign_statuses (status,status_name,selectable,campaign_id,human_answered,category,sale,dnc,customer_contact,not_interested,unworkable,scheduled_callback,completed,min_sec,max_sec,answering_machine) values('$status_id','$status_name','$selectable','$campaign_id','$human_answered','$category','$sale','$dnc','$customer_contact','$not_interested','$unworkable','$scheduled_callbacks','$completed','$min_sec','$max_sec','$answering_machine');";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -14475,18 +14475,18 @@ if ($ADD==23)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN HOT KEY NOT ADDED - there is already a campaign-hotkey in the system with this hotkey")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN HOT KEY NOT ADDED - there is already a campaign-hotkey in the system with this hotkey")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) or (strlen($hotkey) < 1) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN HOT KEY NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN HOT KEY NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("hotkey must be a single character between 1 and 9")." \n";
 				echo "<br>"._QXZ("status must be between 1 and 8 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN HOT KEY ADDED").": $campaign_id - $status - $hotkey</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN HOT KEY ADDED").": $campaign_id - $status - $hotkey</B>\n";
 
 				$stmt="INSERT INTO vicidial_campaign_hotkeys(status,hotkey,status_name,selectable,campaign_id) values('$status','$hotkey','$status_name','$selectable','$campaign_id');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -14526,19 +14526,19 @@ if ($ADD==25)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN LEAD RECYCLE NOT ADDED - there is already a lead-recycle for this campaign with this status")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN LEAD RECYCLE NOT ADDED - there is already a lead-recycle for this campaign with this status")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) or ($attempt_delay < 120) or ($attempt_delay >= 43200) or ($attempt_maximum < 1) or ($attempt_maximum > 10) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN LEAD RECYCLE NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN LEAD RECYCLE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				echo "<br>"._QXZ("attempt delay must be at least 120 seconds and less than 43200 seconds or 12 hours")."\n";
 				echo "<br>"._QXZ("maximum attempts must be from 1 to 10")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN LEAD RECYCLE ADDED").": $campaign_id - $status - $attempt_delay</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN LEAD RECYCLE ADDED").": $campaign_id - $status - $attempt_delay</B>\n";
 
 				$stmt="INSERT INTO vicidial_lead_recycle(campaign_id,status,attempt_delay,attempt_maximum,active) values('$campaign_id','$status','$attempt_delay','$attempt_maximum','$active');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -14578,17 +14578,17 @@ if ($ADD==26)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("AUTO ALT DIAL STATUS NOT ADDED - there is already an entry for this campaign with this status")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AUTO ALT DIAL STATUS NOT ADDED - there is already an entry for this campaign with this status")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 				{
-				echo "<br>"._QXZ("AUTO ALT DIAL STATUS NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AUTO ALT DIAL STATUS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("AUTO ALT DIAL STATUS ADDED").": $campaign_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("AUTO ALT DIAL STATUS ADDED").": $campaign_id - $status</B>\n";
 
 				$stmt="SELECT auto_alt_dial_statuses from vicidial_campaigns where campaign_id='$campaign_id';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -14630,18 +14630,18 @@ if ($ADD==27)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("AGENT PAUSE CODE NOT ADDED - there is already an entry for this campaign with this  pause code")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AGENT PAUSE CODE NOT ADDED - there is already an entry for this campaign with this  pause code")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($pause_code) < 1) or (mb_strlen($pause_code,'utf-8') > 6) or (strlen($pause_code_name) < 2) )
 				{
-				echo "<br>"._QXZ("AGENT PAUSE CODE NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AGENT PAUSE CODE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("pause code must be between 1 and 6 characters in length")."\n";
 				echo "<br>"._QXZ("pause code name must be between 2 and 30 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("AGENT PAUSE CODE ADDED").": $campaign_id - $pause_code - $pause_code_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("AGENT PAUSE CODE ADDED").": $campaign_id - $pause_code - $pause_code_name</B>\n";
 
 				if (strlen($time_limit) < 1) {$time_limit='65000';}
 				$stmt="INSERT INTO vicidial_pause_codes(campaign_id,pause_code,pause_code_name,billable,time_limit,require_mgr_approval) values('$campaign_id','$pause_code','$pause_code_name','$billable','$time_limit','$require_mgr_approval');";
@@ -14682,17 +14682,17 @@ if ($ADD==28)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CAMPAIGN DIAL STATUS NOT ADDED - there is already an entry for this campaign with this status")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN DIAL STATUS NOT ADDED - there is already an entry for this campaign with this status")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN DIAL STATUS NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN DIAL STATUS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN DIAL STATUS ADDED").": $campaign_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN DIAL STATUS ADDED").": $campaign_id - $status</B>\n";
 
 				$stmt="SELECT dial_statuses from vicidial_campaigns where campaign_id='$campaign_id';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -14734,18 +14734,18 @@ if ($ADD==201)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("PRESET NOT ADDED - there is already an entry for this campaign with this preset")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PRESET NOT ADDED - there is already an entry for this campaign with this preset")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($preset_name) < 1) or (strlen($preset_number) < 1) )
 				{
-				echo "<br>"._QXZ("PRESET NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("PRESET NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("preset name must be between 1 and 40 characters in length")."\n";
 				echo "<br>"._QXZ("preset number must be between 2 and 50 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("PRESET ADDED").": $campaign_id - $preset_name - $preset_number</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("PRESET ADDED").": $campaign_id - $preset_name - $preset_number</B>\n";
 
 				$stmt="INSERT INTO vicidial_xfer_presets(campaign_id,preset_name,preset_number,preset_dtmf,preset_hide_number) values('$campaign_id','$preset_name','$preset_number','$preset_dtmf','$preset_hide_number');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -14789,16 +14789,16 @@ if ($ADD==202)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("AREACODE CID NOT ADDED - there is already an entry for this campaign with this CID")."<br>\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("AREACODE CID NOT ADDED - there is already an entry for this campaign with this CID")."</span><br>\n";}
 			else
 				{
 				if ( (strlen($campaign_id) < 2) or (strlen($areacode) < 2) or (strlen($outbound_cid) < 6) )
 					{
-					echo "<br>"._QXZ("AREACODE CID NOT ADDED - Please go back and look at the data you entered")."<br>\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("AREACODE CID NOT ADDED - Please go back and look at the data you entered")."</span><br>\n";
 					}
 				else
 					{
-					echo "<br><B>"._QXZ("AREACODE CID ADDED").": $campaign_id - $areacode - $outbound_cid</B><br>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("AREACODE CID ADDED").": $campaign_id - $areacode - $outbound_cid</B><br>\n";
 
 					$stmt="INSERT INTO vicidial_campaign_cid_areacodes(campaign_id,areacode,outbound_cid,cid_description) values('$campaign_id','$areacode','$outbound_cid','$cid_description');";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -14822,16 +14822,16 @@ if ($ADD==202)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] < 1)
-				{echo "<br>"._QXZ("AREACODE CID NOT DELETED - this entry does not exist")."<br>\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("AREACODE CID NOT DELETED - this entry does not exist")."</span><br>\n";}
 			else
 				{
 				if ( (strlen($campaign_id) < 2) or (strlen($areacode) < 2) or (strlen($outbound_cid) < 6) )
 					{
-					echo "<br>"._QXZ("AREACODE CID NOT DELETED - Please go back and look at the data you entered")."<br>\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("AREACODE CID NOT DELETED - Please go back and look at the data you entered")."</span><br>\n";
 					}
 				else
 					{
-					echo "<br><B>"._QXZ("AREACODE CID DELETED").": $campaign_id - $areacode - $outbound_cid</B><br>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("AREACODE CID DELETED").": $campaign_id - $areacode - $outbound_cid</B><br>\n";
 
 					$stmt="DELETE FROM vicidial_campaign_cid_areacodes WHERE campaign_id='$campaign_id' and areacode='$areacode' and outbound_cid='$outbound_cid';";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -14961,19 +14961,19 @@ if ($ADD==211)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("LIST NOT ADDED - there is already a list in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT ADDED - there is already a list in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($list_name) < 2)  or ($list_id < 100) or (strlen($list_id) > 19) )
 				{
-				echo "<br>"._QXZ("LIST NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("List ID must be between 2 and 8 characters in length")."\n";
 				echo "<br>"._QXZ("List name must be at least 2 characters in length")."\n";
 				echo "<br>"._QXZ("List ID must be greater than 100")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("LIST ADDED").": $list_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LIST ADDED").": $list_id</B>\n";
 
 				$stmt="INSERT INTO vicidial_lists (list_id,list_name,campaign_id,active,list_description,list_changedate) values('$list_id','$list_name','$campaign_id','$active','$list_description','$SQLdate');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -15022,18 +15022,18 @@ if ($ADD==231)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("DROP LIST NOT ADDED - there is already a drop list in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST NOT ADDED - there is already a drop list in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($dl_id) < 2) or (strlen($dl_name) < 2) )
 				{
-				echo "<br>"._QXZ("DROP LIST NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Drop List ID must be between 2 and 30 characters in length")."\n";
 				echo "<br>"._QXZ("Drop List name must be at least 2 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("DROP LIST ADDED").": $list_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("DROP LIST ADDED").": $list_id</B>\n";
 
 				$stmt="INSERT INTO vicidial_drop_lists (dl_id,dl_name) values('$dl_id','$dl_name');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -15084,19 +15084,19 @@ if ($ADD==2111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2)  or (strlen($group_color) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15117,7 +15117,7 @@ if ($ADD==2111)
 					$stmtB="INSERT INTO vicidial_campaign_stats_debug (campaign_id) values('$group_id');";
 					$rslt=mysql_to_mysqli($stmtB, $link);
 
-					echo "<br><B>"._QXZ("GROUP ADDED").": $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("GROUP ADDED").": $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|";
@@ -15165,19 +15165,19 @@ if ( ($ADD==2811) and ($SSallow_emails>0) )
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("EMAIL GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("EMAIL GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("EMAIL GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("EMAIL GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2)  or (strlen($group_color) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15198,7 +15198,7 @@ if ( ($ADD==2811) and ($SSallow_emails>0) )
 					$stmtB="INSERT INTO vicidial_campaign_stats_debug (campaign_id) values('$group_id');";
 					$rslt=mysql_to_mysqli($stmtB, $link);
 
-					echo "<br><B>"._QXZ("EMAIL GROUP ADDED").": $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("EMAIL GROUP ADDED").": $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|";
@@ -15246,19 +15246,19 @@ if ( ($ADD==28111) and ($SSallow_chats>0) )
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CHAT GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CHAT GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CHAT GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CHAT GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2)  or (strlen($group_color) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15279,7 +15279,7 @@ if ( ($ADD==28111) and ($SSallow_chats>0) )
 					$stmtB="INSERT INTO vicidial_campaign_stats_debug (campaign_id) values('$group_id');";
 					$rslt=mysql_to_mysqli($stmtB, $link);
 
-					echo "<br><B>CHAT GROUP ADDED: $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>CHAT GROUP ADDED: $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|";
@@ -15327,19 +15327,19 @@ if ($ADD==2011)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15379,7 +15379,7 @@ if ($ADD==2011)
 					$rslt=mysql_to_mysqli($stmtE, $link);
 					$affected_rowsE = mysqli_affected_rows($link);
 
-					echo "<br><B>"._QXZ("INBOUND GROUP ADDED").": $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("INBOUND GROUP ADDED").": $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|$stmtC|$stmtD|$stmtE|";
@@ -15427,19 +15427,19 @@ if ( ($ADD==2911) and ($SSallow_emails>0) )
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("EMAIL GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("EMAIL GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("EMAIL GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("EMAIL GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("EMAIL GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("EMAIL GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Email group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Email group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15479,7 +15479,7 @@ if ( ($ADD==2911) and ($SSallow_emails>0) )
 					$rslt=mysql_to_mysqli($stmtE, $link);
 					$affected_rowsE = mysqli_affected_rows($link);
 
-					echo "<br><B>"._QXZ("EMAIL GROUP ADDED").": $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("EMAIL GROUP ADDED").": $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|$stmtC|$stmtD|$stmtE|";
@@ -15527,19 +15527,19 @@ if ( ($ADD==29111) and ($SSallow_chats>0) )
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CHAT GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CHAT GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CHAT GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CHAT GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_id) < 2) or (strlen($group_name) < 2) or (mb_strlen($group_id,'utf-8') > 20) or (preg_match('/\s/i',$group_id)) or (preg_match('/\-/i',$group_id)) or (preg_match("/\+/i",$group_id)) )
 					{
-					echo "<br>"._QXZ("CHAT GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CHAT GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Chat group ID must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					echo "<br>"._QXZ("Chat group name and group color must be at least 2 characters in length")."\n";
 					}
@@ -15579,7 +15579,7 @@ if ( ($ADD==29111) and ($SSallow_chats>0) )
 					$rslt=mysql_to_mysqli($stmtE, $link);
 					$affected_rowsE = mysqli_affected_rows($link);
 
-					echo "<br><B>CHAT GROUP ADDED: $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>CHAT GROUP ADDED: $group_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA|$stmtB|$stmtC|$stmtD|$stmtE|";
@@ -15612,19 +15612,19 @@ if ($ADD==2311)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("DID NOT ADDED - there is already a DID in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("DID NOT ADDED - there is already a DID in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_inbound_dids where did_pattern='$did_pattern';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("DID NOT ADDED - there is already a DID in the system with this extension")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("DID NOT ADDED - there is already a DID in the system with this extension")."</span>\n";}
 			else
 				{ #  or (preg_match("/\+/i",$did_pattern))
 				if ( (strlen($did_pattern) < 2) or (preg_match('/\s/i',$did_pattern)) or (preg_match('/\-/i',$did_pattern)) )
 					{
-					echo "<br>"._QXZ("DID NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("DID NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("DID Extension must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 					}
 				else
@@ -15637,7 +15637,7 @@ if ($ADD==2311)
 					$row=mysqli_fetch_row($rslt);
 					$did_id = $row[0];
 
-					echo "<br><B>"._QXZ("DID ADDED").": $did_pattern $did_description    - $did_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("DID ADDED").": $did_pattern $did_description    - $did_id</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmtA|";
@@ -15670,12 +15670,12 @@ if ($ADD==2411)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("DID NOT ADDED - there is already a DID in the system with this extension")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("DID NOT ADDED - there is already a DID in the system with this extension")."</span>\n";}
 		else
 			{
 			if ( (strlen($source_did) < 1) or (strlen($did_pattern) < 1) or (preg_match('/\s/i',$source_did)) or (preg_match('/\s/i',$did_pattern)) or (preg_match("/\+/i",$source_did)) )
 				{
-				echo "<br>"._QXZ("DID NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("DID NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("DID Extension must be between 2 and 20 characters in length and contain no")." ' -+'.\n";
 				}
 			else
@@ -15688,7 +15688,7 @@ if ($ADD==2411)
 				$row=mysqli_fetch_row($rslt);
 				$did_id = $row[0];
 
-				echo "<br><B>"._QXZ("DID ADDED").": $did_pattern     - $did_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("DID ADDED").": $did_pattern     - $did_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmtA|";
@@ -15735,14 +15735,14 @@ if ($ADD==2511)
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
 			{
-			echo "<br>"._QXZ("CALL MENU NOT ADDED - there is already a CALL MENU in the system with this ID")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - there is already a CALL MENU in the system with this ID")."</span>\n";
 			$ADD=1500;
 			}
 		else
 			{
 			if ( (preg_match("/^vicidial$/i",$menu_id)) or (preg_match("/^vicidial-auto$/i",$menu_id)) or (preg_match("/^general$/i",$menu_id)) or (preg_match("/^globals$/i",$menu_id)) or (preg_match("/^default$/i",$menu_id)) or (preg_match("/^trunkinbound$/i",$menu_id)) or (preg_match("/^loopback-no-log$/i",$menu_id)) or (preg_match("/^monitor_exit$/i",$menu_id)) or (preg_match("/^monitor$/i",$menu_id)) )
 				{
-				echo "<br>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Call Menu ID cannot use reserved words").": vicidial, vicidial-auto, general, globals, default, trunkinbound, loopback-no-log, monitor_exit, monitor\n";
 				$ADD=1500;
 				}
@@ -15750,7 +15750,7 @@ if ($ADD==2511)
 				{
 				if ( (strlen($menu_id) < 2) or (preg_match('/\s/i',$menu_id)) )
 					{
-					echo "<br>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Call Menu ID must be between 2 and 50 characters in length and contain no").".\n";
 					$ADD=1500;
 					}
@@ -15759,7 +15759,7 @@ if ($ADD==2511)
 					$stmt="INSERT INTO vicidial_call_menu (menu_id,menu_name,user_group) values('$menu_id','$menu_name','$user_group');";
 					$rslt=mysql_to_mysqli($stmt, $link);
 
-					echo "<br><B>"._QXZ("CALL MENU ADDED").": $menu_id $menu_name</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("CALL MENU ADDED").": $menu_id $menu_name</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|";
@@ -15808,14 +15808,14 @@ if ($ADD==2611)
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
 			{
-			echo "<br>"._QXZ("CALL MENU NOT ADDED - there is already a CALL MENU in the system with this ID")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - there is already a CALL MENU in the system with this ID")."</span>\n";
 			$ADD=1500;
 			}
 		else
 			{
 			if ( (preg_match("/^vicidial$/i",$menu_id)) or (preg_match("/^vicidial-auto$/i",$menu_id)) or (preg_match("/^general$/i",$menu_id)) or (preg_match("/^globals$/i",$menu_id)) or (preg_match("/^default$/i",$menu_id)) or (preg_match("/^trunkinbound$/i",$menu_id)) or (preg_match("/^loopback-no-log$/i",$menu_id)) or (preg_match("/^monitor_exit$/i",$menu_id)) or (preg_match("/^monitor$/i",$menu_id)) )
 				{
-				echo "<br>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Call Menu ID cannot use reserved words").": vicidial, vicidial-auto, general, globals, default, trunkinbound, loopback-no-log, monitor_exit, monitor\n";
 				$ADD=1500;
 				}
@@ -15823,7 +15823,7 @@ if ($ADD==2611)
 				{
 				if ( (strlen($menu_id) < 2) or (preg_match('/\s/i',$menu_id)) or  (strlen($source_menu) < 2) or (preg_match('/\s/i',$source_menu)) )
 					{
-					echo "<br>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("Call Menu ID must be between 2 and 50 characters in length and contain no")." ' '.\n";
 					$ADD=1500;
 					}
@@ -15835,7 +15835,7 @@ if ($ADD==2611)
 					$stmtA="INSERT INTO vicidial_call_menu_options (menu_id,option_value,option_description,option_route,option_route_value,option_route_value_context) SELECT \"$menu_id\",option_value,option_description,option_route,option_route_value,option_route_value_context from vicidial_call_menu_options where menu_id='$source_menu';";
 					$rslt=mysql_to_mysqli($stmtA, $link);
 
-					echo "<br><B>"._QXZ("CALL MENU ADDED").": $menu_id     - $menu_name</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("CALL MENU ADDED").": $menu_id     - $menu_name</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|$stmtA";
@@ -15869,12 +15869,12 @@ if ($ADD==2711)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("PHONE FILTER GROUP NOT ADDED - there is already a PHONE FILTER GROUP in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PHONE FILTER GROUP NOT ADDED - there is already a PHONE FILTER GROUP in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($filter_phone_group_id) < 2) or (mb_strlen($filter_phone_group_id,'utf-8') > 20) or (preg_match('/\s/i',$filter_phone_group_id)) )
 				{
-				echo "<br>"._QXZ("PHONE FILTER GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("PHONE FILTER GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Phone Filter Group ID must be between 2 and 20 characters in length and contain no")." ' '.\n";
 				}
 			else
@@ -15882,7 +15882,7 @@ if ($ADD==2711)
 				$stmt="INSERT INTO vicidial_filter_phone_groups (filter_phone_group_id,filter_phone_group_name,filter_phone_group_description,user_group) values('$filter_phone_group_id','$filter_phone_group_name','$filter_phone_group_description','$user_group');";
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("PHONE FILTER GROUP ADDED").": $filter_phone_group_id $filter_phone_group_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("PHONE FILTER GROUP ADDED").": $filter_phone_group_id $filter_phone_group_name</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -15914,7 +15914,7 @@ if ($ADD==21111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("REMOTE AGENTS NOT ADDED - there is already a remote agents entry starting with this user ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT ADDED - there is already a remote agents entry starting with this user ID")."</span>\n";}
 		else
 			{
 			### check for a valid user that will be associated with this account
@@ -15922,7 +15922,7 @@ if ($ADD==21111)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] < 1)
-				{echo "<br>"._QXZ("REMOTE AGENTS NOT ADDED - you must use a valid user as the user_start for remote agents")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT ADDED - you must use a valid user as the user_start for remote agents")."</span>\n";}
 			else
 				{
 				### check for closest remote agents to this account to ensure no overlapping
@@ -15931,12 +15931,12 @@ if ($ADD==21111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("REMOTE AGENTS NOT ADDED - your number of lines overlaps with another remote agent")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT ADDED - your number of lines overlaps with another remote agent")."</span>\n";}
 				else
 					{
 					if ( (strlen($server_ip) < 2) or (strlen($user_start) < 2)  or (strlen($campaign_id) < 2) or (strlen($conf_exten) < 2) )
 						{
-						echo "<br>"._QXZ("REMOTE AGENTS NOT ADDED - Please go back and look at the data you entered")."\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 						echo "<br>"._QXZ("User ID start and external extension must be at least 2 characters in length")."\n";
 						}
 					else
@@ -15944,7 +15944,7 @@ if ($ADD==21111)
 						$stmt="INSERT INTO vicidial_remote_agents (user_start,number_of_lines,server_ip,conf_exten,status,campaign_id,closer_campaigns) values('$user_start','$number_of_lines','$server_ip','$conf_exten','$status','$campaign_id','$groups_value');";
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("REMOTE AGENTS ADDED").": $user_start</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("REMOTE AGENTS ADDED").": $user_start</B>\n";
 
 						### LOG INSERTION Admin Log Table ###
 						$SQL_log = "$stmt|";
@@ -15978,12 +15978,12 @@ if ($ADD==22111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("EXTENSION GROUP ENTRY NOT ADDED - there is already an extension group entry with these values")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("EXTENSION GROUP ENTRY NOT ADDED - there is already an extension group entry with these values")."</span>\n";}
 		else
 			{
 			if ( (strlen($extension_group_id) < 2) or (strlen($extension) < 2)  or (strlen($rank) < 1) )
 				{
-				echo "<br>"._QXZ("EXTENSION GROUP ENTRY NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("EXTENSION GROUP ENTRY NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("extension group id and extension and rank must be at least 2 characters in length")."\n";
 				}
 			else
@@ -15996,7 +15996,7 @@ if ($ADD==22111)
 				$row=mysqli_fetch_row($rslt);
 				$extension_id = $row[0];
 
-				echo "<br><B>"._QXZ("EXTENSION GROUP ENTRY ADDED").": $extension_id - $extension_group_id - $extension</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("EXTENSION GROUP ENTRY ADDED").": $extension_id - $extension_group_id - $extension</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmtA|";
@@ -16042,12 +16042,12 @@ if ($ADD==211111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("USER GROUP NOT ADDED - there is already a user group entry with this name")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("USER GROUP NOT ADDED - there is already a user group entry with this name")."</span>\n";}
 		else
 			{
 			if ( (strlen($user_group) < 2) or (strlen($group_name) < 2) )
 				{
-				echo "<br>"._QXZ("USER GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("USER GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Group name and description must be at least 2 characters in length")."\n";
 				}
 			else
@@ -16079,7 +16079,7 @@ if ($ADD==211111)
 				$stmt="INSERT INTO vicidial_user_groups(user_group,group_name,allowed_campaigns,admin_viewable_groups,allowed_queue_groups) values('$user_group','$group_name','$allowed_campaign_insert_SQL','$allowed_user_group_insert_SQL','-ALL-GROUPS-');";
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("USER GROUP ADDED").": $user_group</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("USER GROUP ADDED").": $user_group</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16207,12 +16207,12 @@ if ($ADD==2111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SCRIPT NOT ADDED - there is already a script entry with this name")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SCRIPT NOT ADDED - there is already a script entry with this name")."</span>\n";}
 		else
 			{
 			if ( (strlen($script_id) < 2) or (strlen($script_name) < 2) or (strlen($script_text) < 2) )
 				{
-				echo "<br>"._QXZ("SCRIPT NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SCRIPT NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Script name, description and text must be at least 2 characters in length")."\n";
 				}
 			else
@@ -16226,7 +16226,7 @@ if ($ADD==2111111)
 				$stmt="INSERT INTO vicidial_scripts(script_id, script_name, script_comments, script_text, active, user_group, script_color) values('$script_id','$script_name','$script_comments','" . mysqli_real_escape_string($link, $script_text) . "','$active','$user_group','');";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($DB > 0) {echo "|$stmt|";}
-				echo "<br><B>"._QXZ("SCRIPT ADDED").": $script_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SCRIPT ADDED").": $script_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16272,12 +16272,12 @@ if ($ADD==21111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("FILTER NOT ADDED - there is already a filter entry with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("FILTER NOT ADDED - there is already a filter entry with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($lead_filter_id) < 2) or (strlen($lead_filter_name) < 2) or (strlen($lead_filter_sql) < 2) )
 				{
-				echo "<br>"._QXZ("FILTER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("FILTER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Filter ID, name and SQL must be at least 2 characters in length")."\n";
 				}
 			else
@@ -16286,7 +16286,7 @@ if ($ADD==21111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 
 				if ($DB > 0) {echo "|$stmt|";}
-				echo "<br><B>"._QXZ("FILTER ADDED").": $lead_filter_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("FILTER ADDED").": $lead_filter_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16318,12 +16318,12 @@ if ($ADD==211111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CALL TIME DEFINITION NOT ADDED - there is already a call time entry with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CALL TIME DEFINITION NOT ADDED - there is already a call time entry with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($call_time_id) < 2) or (strlen($call_time_name) < 2) or ($call_time_id == 'campaign') )
 				{
-				echo "<br>"._QXZ("CALL TIME DEFINITION NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CALL TIME DEFINITION NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Call Time ID and name must be at least 2 characters in length")."\n";
 				}
 			else
@@ -16332,7 +16332,7 @@ if ($ADD==211111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($DB > 0) {echo "|$stmt|";}
 
-				echo "<br><B>"._QXZ("CALL TIME ADDED").": $call_time_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CALL TIME ADDED").": $call_time_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16364,12 +16364,12 @@ if ($ADD==2111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("STATE CALL TIME DEFINITION NOT ADDED - there is already a call time entry with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("STATE CALL TIME DEFINITION NOT ADDED - there is already a call time entry with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($call_time_id) < 2) or (strlen($call_time_name) < 2) or (strlen($state_call_time_state) < 2) )
 				{
-				echo "<br>"._QXZ("STATE CALL TIME DEFINITION NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("STATE CALL TIME DEFINITION NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("State Call Time ID, name and state must be at least 2 characters in length")."\n";
 				}
 			else
@@ -16378,7 +16378,7 @@ if ($ADD==2111111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($DB > 0) {echo "|$stmt|";}
 
-				echo "<br><B>"._QXZ("STATE CALL TIME ADDED").": $call_time_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATE CALL TIME ADDED").": $call_time_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16410,12 +16410,12 @@ if ($ADD==2211111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("HOLIDAY DEFINITION NOT ADDED - there is already a holiday entry with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("HOLIDAY DEFINITION NOT ADDED - there is already a holiday entry with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($holiday_id) < 2) or (strlen($holiday_name) < 2) or (strlen($holiday_date) < 10) )
 				{
-				echo "<br>"._QXZ("HOLIDAY DEFINITION NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("HOLIDAY DEFINITION NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Holiday ID, name and date must be populated")."\n";
 				}
 			else
@@ -16424,7 +16424,7 @@ if ($ADD==2211111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($DB > 0) {echo "|$stmt|";}
 
-				echo "<br><B>"._QXZ("HOLIDAY ADDED").": $holiday_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("HOLIDAY ADDED").": $holiday_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16470,15 +16470,15 @@ if ($ADD==231111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SHIFT DEFINITION NOT ADDED - there is already a shift entry with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SHIFT DEFINITION NOT ADDED - there is already a shift entry with this ID")."</span>\n";}
 		else if (!isset($shift_weekdays) || !is_array($shift_weekdays))
-			{echo "<br>"._QXZ("SHIFT DEFINITION NOT ADDED - you have to select at least one weekday")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SHIFT DEFINITION NOT ADDED - you have to select at least one weekday")."</span>\n";}
 		else
 			{
 			$shift_length_test = preg_replace('/:/i', '',$shift_length);
 			if ( (strlen($shift_id) < 2) or (strlen($shift_name) < 2) or (strlen($shift_start_time) < 4) or (strlen($shift_start_time) > 4) or (strlen($shift_length) < 5) or (strlen($shift_length) > 5) or ($shift_start_time > 2359) or ($shift_length_test > 2400) )
 				{
-				echo "<br>"._QXZ("SHIFT DEFINITION NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SHIFT DEFINITION NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("Shift ID and name must be at least 2 characters in length")."\n";
 				echo "<br>"._QXZ("Shift Start Time must be 4 digits in length and be a valid time")."\n";
 				echo "<br>"._QXZ("Shift Length must be 5 characters in length and be 24 hours or less")."\n";
@@ -16499,7 +16499,7 @@ if ($ADD==231111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($DB > 0) {echo "|$stmt|";}
 
-				echo "<br><B>"._QXZ("SHIFT ADDED").": $shift_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SHIFT ADDED").": $shift_id</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -16546,33 +16546,33 @@ if ($ADD==21111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("PHONE NOT ADDED - there is already a Phone in the system with this extension/server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT ADDED - there is already a Phone in the system with this extension/server")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from phones where login='$login';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("PHONE NOT ADDED - there is already a Phone in the system with this login")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT ADDED - there is already a Phone in the system with this login")."</span>\n";}
 			else
 				{
 				$stmt="SELECT count(*) from phones_alias where alias_id='$login';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("PHONE NOT ADDED - there is already a Phone alias in the system with this login")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT ADDED - there is already a Phone alias in the system with this login")."</span>\n";}
 				else
 					{
 					$stmt="SELECT count(*) from vicidial_voicemail where voicemail_id='$voicemail_id';";
 					$rslt=mysql_to_mysqli($stmt, $link);
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
-						{echo "<br>"._QXZ("PHONE NOT ADDED - there is already a Voicemail ID in the system with this ID")."\n";}
+						{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT ADDED - there is already a Voicemail ID in the system with this ID")."</span>\n";}
 					else
 						{
 						if ( (strlen($extension) < 1) or (strlen($server_ip) < 7) or (strlen($dialplan_number) < 1) or (strlen($voicemail_id) < 1) or (strlen($login) < 1)  or (strlen($pass) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($conf_secret)) ))
 							{
-							echo "<br>"._QXZ("PHONE NOT ADDED - Please go back and look at the data you entered")."\n";
+							echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 							echo "<br>"._QXZ("The following fields must have data").": extension, server_ip, dialplan_number, voicemail_id, login, pass\n";
 							if ($SSrequire_password_length > 0)
 								{
@@ -16699,19 +16699,19 @@ if ($ADD==22111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("PHONE ALIAS NOT ADDED - there is already a Phone Alias in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT ADDED - there is already a Phone Alias in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from phones where login='$alias_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("PHONE ALIAS NOT ADDED - there is already a Phone Login in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT ADDED - there is already a Phone Login in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($alias_id) < 1) or (strlen($alias_name) < 2) )
 					{
-					echo "<br>"._QXZ("PHONE ALIAS NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<BR><BR><BR><a href='admin.php?ADD=12111111111'>"._QXZ("Back to phone alias entry page")."</a>";
 					}
 				else
@@ -16752,16 +16752,16 @@ if ($ADD==23111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("GROUP ALIAS NOT ADDED - there is already a Phone Alias in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT ADDED - there is already a Phone Alias in the system with this ID")."</span>\n";}
 		else
 			{
 			if (preg_match("/AGENT_PHONE|CUSTOMER|CAMPAIGN|NONE/",$group_alias_id))
-				{echo "<br>"._QXZ("GROUP ALIAS NOT ADDED - you cannot use reserved words in group aliases")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT ADDED - you cannot use reserved words in group aliases")."</span>\n";}
 			else
 				{
 				if ( (strlen($group_alias_id) < 1) or (strlen($group_alias_name) < 2) )
 					{
-					echo "<br>"._QXZ("GROUP ALIAS NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<BR><BR><BR><a href='admin.php?ADD=13111111111'>"._QXZ("Back to group alias entry page")."</a>";
 					}
 				else
@@ -16802,12 +16802,12 @@ if ($ADD==211111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SERVER NOT ADDED - there is already a server in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT ADDED - there is already a server in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($server_id) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("SERVER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -16858,7 +16858,7 @@ if ($ADD==221111111111)
 		
 		if ($SUMvicidial_trunks > $MAXvicidial_trunks)
 			{
-			echo "<br>"._QXZ("SERVER TRUNK RECORD NOT ADDED - the number of trunks is too high").": $SUMvicidial_trunks / $MAXvicidial_trunks\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT ADDED - the number of trunks is too high").": $SUMvicidial_trunks / $MAXvicidial_trunks</span>\n";
 			}
 		else
 			{
@@ -16866,19 +16866,19 @@ if ($ADD==221111111111)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("SERVER TRUNK RECORD NOT ADDED - there is already a server-trunk record for this campaign")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT ADDED - there is already a server-trunk record for this campaign")."</span>\n";}
 			else
 				{
 				if ( (strlen($campaign_id) < 2) or (strlen($server_ip) < 7) or (strlen($dedicated_trunks) < 1) or (strlen($trunk_restriction) < 1) )
 					{
-					echo "<br>"._QXZ("SERVER TRUNK RECORD NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("campaign must be between 3 and 8 characters in length")."\n";
 					echo "<br>"._QXZ("server_ip delay must be at least 7 characters")."\n";
 					echo "<br>"._QXZ("trunks must be a digit from 0 to 9999")."\n";
 					}
 				else
 					{
-					echo "<br><B>"._QXZ("SERVER TRUNK RECORD ADDED").": $campaign_id - $server_ip - $dedicated_trunks - $trunk_restriction</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("SERVER TRUNK RECORD ADDED").": $campaign_id - $server_ip - $dedicated_trunks - $trunk_restriction</B>\n";
 
 					$stmt="INSERT INTO vicidial_server_trunks(server_ip,campaign_id,dedicated_trunks,trunk_restriction) values('$server_ip','$campaign_id','$dedicated_trunks','$trunk_restriction');";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -16914,12 +16914,12 @@ if ($ADD==231111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CONF TEMPLATE NOT ADDED - there is already a template in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONF TEMPLATE NOT ADDED - there is already a template in the system with this ID")."</span>\n";}
 		else
 			{
 			if (strlen($template_id) < 2)
 				{
-				echo "<br>"._QXZ("CONF TEMPLATE NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CONF TEMPLATE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<BR><BR><BR><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -16959,12 +16959,12 @@ if ($ADD==241111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CARRIER NOT ADDED - there is already a carrier in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT ADDED - there is already a carrier in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($carrier_id) < 2) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("CARRIER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<BR><BR><BR><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -17007,12 +17007,12 @@ if ($ADD==240111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CARRIER NOT ADDED - there is already a carrier in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT ADDED - there is already a carrier in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($carrier_id) < 2) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("CARRIER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<BR><BR><BR><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -17059,11 +17059,11 @@ if ($ADD==251111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("TTS ENTRY NOT ADDED - there is already a tts entry in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("TTS ENTRY NOT ADDED - there is already a tts entry in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($tts_id) < 2) or (strlen($tts_name) < 3) )
-				{echo "<br>"._QXZ("TTS ENTRY NOT ADDED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("TTS ENTRY NOT ADDED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				echo "<br>"._QXZ("TTS ENTRY ADDED")."\n";
@@ -17101,12 +17101,12 @@ if ($ADD==261111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT ADDED - there is already a moh entry in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("MUSIC ON HOLD ENTRY NOT ADDED - there is already a moh entry in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($moh_id) < 2) or (strlen($moh_name) < 3) or ($moh_id=='sounds') or ($moh_id=='agi-bin') or ($moh_id=='astdb') or ($moh_id=='keys') )
 				{
-				echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("MUSIC ON HOLD ENTRY NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -17146,19 +17146,19 @@ if ($ADD==271111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("VOICEMAIL BOX NOT ADDED - there is already a voicemail box in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT ADDED - there is already a voicemail box in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from phones where voicemail_id='$voicemail_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("VOICEMAIL BOX NOT ADDED - there is already a phone in the system with this voicemail ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT ADDED - there is already a phone in the system with this voicemail ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($voicemail_id) < 2) or (strlen($pass) < 2) or (strlen($fullname) < 3) )
 					{
-					echo "<br>"._QXZ("VOICEMAIL BOX NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 					}
 				else
@@ -17207,12 +17207,12 @@ if ($ADD==281111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SCREEN LABEL NOT ADDED - there is already a label in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SCREEN LABEL NOT ADDED - there is already a label in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($label_id) < 2) or (strlen($label_name) < 2) )
 				{
-				echo "<br>"._QXZ("SCREEN LABEL NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SCREEN LABEL NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -17252,12 +17252,12 @@ if ($ADD==282111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SCREEN COLORS NOT ADDED - there is already a colors entry in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SCREEN COLORS NOT ADDED - there is already a colors entry in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($colors_id) < 2) or (strlen($colors_name) < 2) )
 				{
-				echo "<br>"._QXZ("SCREEN COLORS NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SCREEN COLORS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -17307,11 +17307,11 @@ if ($ADD==291111111111)
 		$rslt=mysql_to_mysqli($stmt, $linkALT);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CONTACT NOT ADDED - there is already a contact in the system with this name and number")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONTACT NOT ADDED - there is already a contact in the system with this name and number")."</span>\n";}
 		else
 			{
 			if (strlen($last_name) < 2)
-				{echo "<br>"._QXZ("CONTACT NOT ADDED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CONTACT NOT ADDED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				echo "<br>"._QXZ("CONTACT ADDED")."\n";
@@ -17350,12 +17350,12 @@ if ($ADD==292111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SETTINGS CONTAINER NOT ADDED - there is already a container in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SETTINGS CONTAINER NOT ADDED - there is already a container in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($container_id) < 2) or (strlen($container_notes) < 2) )
 				{
-				echo "<br>"._QXZ("SETTINGS CONTAINER NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SETTINGS CONTAINER NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -17395,20 +17395,20 @@ if ($ADD==293111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("STATUS GROUP NOT ADDED - there is already a group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT ADDED - there is already a group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$status_group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("STATUS GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 
 				if ( (strlen($status_group_id) < 2) or (strlen($status_group_notes) < 2) )
 					{
-					echo "<br>"._QXZ("STATUS GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 					}
 				else
@@ -17449,11 +17449,11 @@ if ($ADD==294111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("AUTOMATED REPORT NOT ADDED - there is already a report in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AUTOMATED REPORT NOT ADDED - there is already a report in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($report_id) < 2) or (strlen($report_name) < 2) )
-				{echo "<br>"._QXZ("AUTOMATED REPORT NOT ADDED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("AUTOMATED REPORT NOT ADDED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				echo "<br>"._QXZ("AUTOMATED REPORT ADDED")."\n";
@@ -17491,11 +17491,11 @@ if ($ADD==295111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("IP LIST NOT ADDED - there is already a list in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("IP LIST NOT ADDED - there is already a list in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($ip_list_id) < 2) or (strlen($ip_list_name) < 2) )
-				{echo "<br>"._QXZ("IP LIST NOT ADDED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("IP LIST NOT ADDED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				echo "<br>"._QXZ("IP LIST ADDED")."\n";
@@ -17534,19 +17534,19 @@ if ($ADD==296111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CID GROUP NOT ADDED - there is already a CID group in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT ADDED - there is already a CID group in the system with this ID")."</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_campaigns where campaign_id='$cid_group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("CID GROUP NOT ADDED - there is already a campaign in the system with this ID")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT ADDED - there is already a campaign in the system with this ID")."</span>\n";}
 			else
 				{
 				if ( (strlen($cid_group_id) < 2) or (strlen($cid_group_notes) < 2) or (strlen($cid_group_type) < 2) )
 					{
-					echo "<br>"._QXZ("CID GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 					}
 				else
@@ -17587,12 +17587,12 @@ if ($ADD==297111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("VM MESSAGE GROUP NOT ADDED - there is already a VM MESSAGE GROUP in the system with this ID")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("VM MESSAGE GROUP NOT ADDED - there is already a VM MESSAGE GROUP in the system with this ID")."</span>\n";}
 		else
 			{
 			if ( (strlen($leave_vm_message_group_id) < 2) or (strlen($leave_vm_message_group_notes) < 2) or (strlen($active) < 1) )
 				{
-				echo "<br>"._QXZ("VM MESSAGE GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("VM MESSAGE GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -17634,14 +17634,14 @@ if ($ADD==298111111111)
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
 			{
-			echo "<br>"._QXZ("QUEUE GROUP NOT ADDED - there is already a QUEUE GROUP in the system with this ID")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("QUEUE GROUP NOT ADDED - there is already a QUEUE GROUP in the system with this ID")."</span>\n";
 			$ADD=198111111111;
 			}
 		else
 			{
 			if ( (strlen($queue_group) < 2) or (strlen($queue_group_name) < 5) or (strlen($active) < 1) )
 				{
-				echo "<br>"._QXZ("QUEUE GROUP NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("QUEUE GROUP NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<BR><BR><BR><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				$ADD=198111111111;
 				}
@@ -17682,11 +17682,11 @@ if ($ADD==2111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("CONFERENCE NOT ADDED - there is already a conference in the system with this ID and server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT ADDED - there is already a conference in the system with this ID and server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
-				{echo "<br>"._QXZ("CONFERENCE NOT ADDED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT ADDED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				echo "<br>"._QXZ("CONFERENCE ADDED")."\n";
@@ -17724,12 +17724,12 @@ if ($ADD==21111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("AGENT CONFERENCE NOT ADDED - there is already an agent conference in the system with this ID and server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT ADDED - there is already an agent conference in the system with this ID and server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("AGENT CONFERENCE NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -17769,12 +17769,12 @@ if ($ADD==22111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("AGENT CONFBRIDGE NOT ADDED - there is already an agent conference in the system with this ID and server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT ADDED - there is already an agent conference in the system with this ID and server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("AGENT CONFBRIDGE NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -17814,25 +17814,25 @@ if ($ADD==221111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("SYSTEM STATUS NOT ADDED - there is already a campaign-status in the system with this name").": $row[0]\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM STATUS NOT ADDED - there is already a campaign-status in the system with this name").": $row[0]</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from vicidial_statuses where status='$status_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("SYSTEM STATUS NOT ADDED - there is already a global-status in the system with this name")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM STATUS NOT ADDED - there is already a global-status in the system with this name")."</span>\n";}
 			else
 				{
 				if ( (strlen($status_id) < 1) or (strlen($status_name) < 2) )
 					{
-					echo "<br>"._QXZ("SYSTEM STATUS NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM STATUS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("status must be between 1 and 8 characters in length")."\n";
 					echo "<br>"._QXZ("status name must be between 2 and 30 characters in length")."\n";
 					}
 				else
 					{
-					echo "<br><B>"._QXZ("SYSTEM STATUS ADDED").": $status_name - $status_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("SYSTEM STATUS ADDED").": $status_name - $status_id</B>\n";
 
 					$stmt="INSERT INTO vicidial_statuses (status,status_name,selectable,human_answered,category,sale,dnc,customer_contact,not_interested,unworkable,scheduled_callback,completed,min_sec,max_sec,answering_machine) values('$status_id','$status_name','$selectable','$human_answered','$category','$sale','$dnc','$customer_contact','$not_interested','$unworkable','$scheduled_callbacks','$completed','$min_sec','$max_sec','$answering_machine');";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -17868,18 +17868,18 @@ if ($ADD==231111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] > 0)
-			{echo "<br>"._QXZ("STATUS CATEGORY NOT ADDED - there is already a status category in the system with this ID").": $row[0]\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("STATUS CATEGORY NOT ADDED - there is already a status category in the system with this ID").": $row[0]</span>\n";}
 		else
 			{
 			if ( (strlen($vsc_id) < 2) or (mb_strlen($vsc_id,'utf-8') > 20) or (strlen($vsc_name) < 2) )
 				{
-				echo "<br>"._QXZ("STATUS CATEGORY NOT ADDED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("STATUS CATEGORY NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("ID must be between 2 and 20 characters in length")."\n";
 				echo "<br>"._QXZ("name name must be between 2 and 50 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("STATUS CATEGORY ADDED").": $vsc_id - $vsc_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATUS CATEGORY ADDED").": $vsc_id - $vsc_name</B>\n";
 
 				$stmt="SELECT count(*) from vicidial_status_categories where tovdad_display='Y' and vsc_id NOT IN('$vsc_id');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -17932,7 +17932,7 @@ if ($ADD=="4A")
 
 		if ( ( (strlen($pass) < 2) and ($SSpass_hash_enabled < 1) ) or (strlen($full_name) < 2) or (strlen($user_level) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($pass)) and ($enc_pass_nochange < 1) ) )
 			{
-			echo "<br>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Password and Full Name each need to be at least 2 characters in length")."\n";
 			if ($SSrequire_password_length > 0)
 				{
@@ -18002,7 +18002,7 @@ if ($ADD=="4A")
 				if ($LOGuser_level >= 9) {$user_codeSQL = ",user_code='$user_code'";}
 				}
 
-			echo "<br><B>"._QXZ("USER MODIFIED - ADMIN").": $user</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("USER MODIFIED - ADMIN").": $user</B>\n";
 
 			$stmtA="UPDATE vicidial_users set pass='$pass',full_name='$full_name',user_level='$user_level',user_group='$user_group',phone_login='$phone_login',phone_pass='$phone_pass',delete_users='$delete_users',delete_user_groups='$delete_user_groups',delete_lists='$delete_lists',delete_campaigns='$delete_campaigns',delete_ingroups='$delete_ingroups',delete_remote_agents='$delete_remote_agents',load_leads='$load_leads',campaign_detail='$campaign_detail',ast_admin_access='$ast_admin_access',ast_delete_phones='$ast_delete_phones',delete_scripts='$delete_scripts',modify_leads='$modify_leads',hotkeys_active='$hotkeys_active',change_agent_campaign='$change_agent_campaign',agent_choose_ingroups='$agent_choose_ingroups',closer_campaigns='$groups_value',scheduled_callbacks='$scheduled_callbacks',agentonly_callbacks='$agentonly_callbacks',agentcall_manual='$agentcall_manual',vicidial_recording='$vicidial_recording',vicidial_transfers='$vicidial_transfers',delete_filters='$delete_filters',alter_agent_interface_options='$alter_agent_interface_options',closer_default_blended='$closer_default_blended',delete_call_times='$delete_call_times',modify_call_times='$modify_call_times',modify_users='$modify_users',modify_campaigns='$modify_campaigns',modify_lists='$modify_lists',modify_scripts='$modify_scripts',modify_filters='$modify_filters',modify_ingroups='$modify_ingroups',modify_usergroups='$modify_usergroups',modify_remoteagents='$modify_remoteagents',modify_servers='$modify_servers',view_reports='$view_reports',vicidial_recording_override='$vicidial_recording_override',alter_custdata_override='$alter_custdata_override',qc_enabled='$qc_enabled',qc_user_level='$qc_user_level',qc_pass='$qc_pass',qc_finish='$qc_finish',qc_commit='$qc_commit',add_timeclock_log='$add_timeclock_log',modify_timeclock_log='$modify_timeclock_log',delete_timeclock_log='$delete_timeclock_log',alter_custphone_override='$alter_custphone_override',vdc_agent_api_access='$vdc_agent_api_access',modify_inbound_dids='$modify_inbound_dids',delete_inbound_dids='$delete_inbound_dids',active='$active',download_lists='$download_lists',agent_shift_enforcement_override='$agent_shift_enforcement_override',manager_shift_enforcement_override='$manager_shift_enforcement_override',export_reports='$export_reports',delete_from_dnc='$delete_from_dnc',email='$email',territory='$territory',allow_alerts='$allow_alerts',agent_choose_territories='$agent_choose_territories',custom_one='$custom_one',custom_two='$custom_two',custom_three='$custom_three',custom_four='$custom_four',custom_five='$custom_five',voicemail_id='$voicemail_id',agent_call_log_view_override='$agent_call_log_view_override',callcard_admin='$callcard_admin',agent_choose_blended='$agent_choose_blended',realtime_block_user_info='$realtime_block_user_info',custom_fields_modify='$custom_fields_modify',force_change_password='$force_change_password',agent_lead_search_override='$agent_lead_search',modify_shifts='$modify_shifts',modify_phones='$modify_phones',modify_carriers='$modify_carriers',modify_labels='$modify_labels',modify_statuses='$modify_statuses',modify_voicemail='$modify_voicemail',modify_audiostore='$modify_audiostore',modify_moh='$modify_moh',modify_tts='$modify_tts',preset_contact_search='$preset_contact_search',modify_contacts='$modify_contacts',modify_same_user_level='$modify_same_user_level',admin_hide_lead_data='$admin_hide_lead_data',admin_hide_phone_data='$admin_hide_phone_data',agentcall_email='$agentcall_email',agentcall_chat='$agentcall_chat',modify_email_accounts='$modify_email_accounts',failed_login_count=0,alter_admin_interface_options='$alter_admin_interface_options',max_inbound_calls='$max_inbound_calls',modify_custom_dialplans='$modify_custom_dialplans',wrapup_seconds_override='$wrapup_seconds_override',modify_languages='$modify_languages',selected_language='$selected_language',user_choose_language='$user_choose_language',ignore_group_on_search='$ignore_group_on_search',api_list_restrict='$api_list_restrict',api_allowed_functions='$api_allowed_functions',lead_filter_id='$lead_filter_id',admin_cf_show_hidden='$admin_cf_show_hidden',user_hide_realtime='$user_hide_realtime',access_recordings='$access_recordings',modify_colors='$modify_colors',user_nickname='$user_nickname',user_new_lead_limit='$user_new_lead_limit',api_only_user='$api_only_user',modify_auto_reports='$modify_auto_reports',modify_ip_lists='$modify_ip_lists',ignore_ip_list='$ignore_ip_list',ready_max_logout='$ready_max_logout',export_gdpr_leads='$export_gdpr_leads',pause_code_approval='$pause_code_approval',max_hopper_calls='$max_hopper_calls',max_hopper_calls_hour='$max_hopper_calls_hour',mute_recordings='$mute_recordings_users',hide_call_log_info='$hide_call_log_info_users',next_dial_my_callbacks='$next_dial_my_callbacks',user_admin_redirect_url='" . mysqli_real_escape_string($link, $user_admin_redirect_url) . "',max_inbound_filter_enabled='$max_inbound_filter_enabled',max_inbound_filter_statuses='$max_inbound_filter_statuses',max_inbound_filter_ingroups='$max_inbound_filter_ingroups',max_inbound_filter_min_sec='$max_inbound_filter_min_sec',status_group_id='$status_group_id',mobile_number='$mobile_number',two_factor_override='$two_factor_override',manual_dial_filter='$manual_dial_filter',user_location='$user_location',download_invalid_files='$download_invalid_files',user_group_two='$user_group_two',modify_dial_prefix='$modify_dial_prefix',inbound_credits='$inbound_credits',hci_enabled='$hci_enabled',manual_dial_lead_id='$manual_dial_lead_id',modify_settings_containers='$modify_settings_containers' $user_codeSQL $pass_hashSQL where user='$user' $LOGadmin_viewable_groupsSQL;";
 			$rslt=mysql_to_mysqli($stmtA, $link);
@@ -18345,7 +18345,7 @@ if ($ADD=="4B")
 
 		if ( ( (strlen($pass) < 2) and ($SSpass_hash_enabled < 1) ) or (strlen($full_name) < 2) or (strlen($user_level) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($pass)) and ($enc_pass_nochange < 1) ) )
 			{
-			echo "<br>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Password and Full Name each need to be at least 2 characters in length")."\n";
 			if ($SSrequire_password_length > 0)
 				{
@@ -18405,7 +18405,7 @@ if ($ADD=="4B")
 				if ($LOGuser_level >= 9) {$user_codeSQL = ",user_code='$user_code'";}
 				}
 
-			echo "<br><B>"._QXZ("USER MODIFIED - ADMIN").": $user</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("USER MODIFIED - ADMIN").": $user</B>\n";
 
 			$stmt="UPDATE vicidial_users set pass='$pass',full_name='$full_name',user_level='$user_level',user_group='$user_group',phone_login='$phone_login',phone_pass='$phone_pass',hotkeys_active='$hotkeys_active',agent_choose_ingroups='$agent_choose_ingroups',closer_campaigns='$groups_value',scheduled_callbacks='$scheduled_callbacks',agentonly_callbacks='$agentonly_callbacks',agentcall_manual='$agentcall_manual',vicidial_recording='$vicidial_recording',vicidial_transfers='$vicidial_transfers',closer_default_blended='$closer_default_blended',vicidial_recording_override='$vicidial_recording_override',alter_custdata_override='$alter_custdata_override',qc_enabled='$qc_enabled',qc_user_level='$qc_user_level',qc_pass='$qc_pass',qc_finish='$qc_finish',qc_commit='$qc_commit',alter_custphone_override='$alter_custphone_override',active='$active',agent_shift_enforcement_override='$agent_shift_enforcement_override',email='$email',territory='$territory',allow_alerts='$allow_alerts',agent_choose_territories='$agent_choose_territories',custom_one='$custom_one',custom_two='$custom_two',custom_three='$custom_three',custom_four='$custom_four',custom_five='$custom_five',voicemail_id='$voicemail_id',agent_call_log_view_override='$agent_call_log_view_override',agent_choose_blended='$agent_choose_blended',agent_lead_search_override='$agent_lead_search',preset_contact_search='$preset_contact_search',max_inbound_calls='$max_inbound_calls',wrapup_seconds_override='$wrapup_seconds_override',lead_filter_id='$lead_filter_id',user_hide_realtime='$user_hide_realtime',user_nickname='$user_nickname',user_new_lead_limit='$user_new_lead_limit',ready_max_logout='$ready_max_logout',failed_login_count=0,max_hopper_calls='$max_hopper_calls',max_hopper_calls_hour='$max_hopper_calls_hour',hide_call_log_info='$hide_call_log_info_users',next_dial_my_callbacks='$next_dial_my_callbacks',max_inbound_filter_enabled='$max_inbound_filter_enabled',max_inbound_filter_statuses='$max_inbound_filter_statuses',max_inbound_filter_ingroups='$max_inbound_filter_ingroups',max_inbound_filter_min_sec='$max_inbound_filter_min_sec',status_group_id='$status_group_id',mobile_number='$mobile_number',user_location='$user_location',user_group_two='$user_group_two',hci_enabled='$hci_enabled' $user_codeSQL $pass_hashSQL where user='$user' $LOGadmin_viewable_groupsSQL;";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -18749,7 +18749,7 @@ if ($ADD==4)
 
 		if ( ( (strlen($pass) < 2) and ($SSpass_hash_enabled < 1) ) or (strlen($full_name) < 2) or (strlen($user_level) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($pass)) and ($enc_pass_nochange < 1) ) )
 			{
-			echo "<br>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("USER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Password and Full Name each need to be at least 2 characters in length")."\n";
 			if ($SSrequire_password_length > 0)
 				{
@@ -18779,7 +18779,7 @@ if ($ADD==4)
 				if ($LOGuser_level >= 9) {$user_codeSQL = ",user_code='$user_code'";}
 				}
 
-			echo "<br><B>"._QXZ("USER MODIFIED").": $user</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("USER MODIFIED").": $user</B>\n";
 
 			$stmt="UPDATE vicidial_users set pass='$pass',full_name='$full_name',user_level='$user_level',user_group='$user_group',phone_login='$phone_login',phone_pass='$phone_pass',active='$active',email='$email',territory='$territory',user_nickname='$user_nickname',user_new_lead_limit='$user_new_lead_limit',failed_login_count=0,mobile_number='$mobile_number',user_location='$user_location',user_group_two='$user_group_two' $user_codeSQL $pass_hashSQL where user='$user' $LOGadmin_viewable_groupsSQL;";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -19233,7 +19233,7 @@ if ($ADD==41)
 			{
 			if ( (strlen($campaign_name) < 6) or (strlen($active) < 1) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the campaign name needs to be at least 6 characters in length")."\n";
 				echo "<br>|$campaign_name|$active|\n";
 				}
@@ -19241,7 +19241,7 @@ if ($ADD==41)
 				{
 				if ($form_end != 'END')
 					{
-					echo "<br>"._QXZ("CAMPAIGN NOT MODIFIED - Please wait for the whole page to load before submitting the form")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT MODIFIED - Please wait for the whole page to load before submitting the form")."</span>\n";
 					}
 				else
 					{
@@ -19266,7 +19266,7 @@ if ($ADD==41)
 						echo "<br><B><font color='red'>"._QXZ("Parallel Full-Recording Recording Filename identical to another Recording Filename, so it has been appended ").": $parallel_rec_fr_filename</font></B>\n";
 						}
 
-					echo "<br><B>"._QXZ("CAMPAIGN MODIFIED").": $campaign_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN MODIFIED").": $campaign_id</B>\n";
 
 					if ( ($dial_method == 'MANUAL') or ($dial_method == 'INBOUND_MAN') )
 						{
@@ -19589,7 +19589,7 @@ if ($ADD==42)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN STATUS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN STATUS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("the campaign id needs to be at least 2 characters in length")."\n";
 			echo "<br>"._QXZ("the campaign status needs to be at least 1 characters in length")."\n";
 			}
@@ -19597,7 +19597,7 @@ if ($ADD==42)
 			{
 			if (preg_match('/delete/',$stage))
 				{
-				echo "<br><B>"._QXZ("CUSTOM CAMPAIGN STATUS DELETED").": $campaign_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CUSTOM CAMPAIGN STATUS DELETED").": $campaign_id - $status</B>\n";
 
 				$stmt="DELETE FROM vicidial_campaign_statuses where campaign_id='$campaign_id' and status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -19618,7 +19618,7 @@ if ($ADD==42)
 				}
 			if (preg_match('/modify/', $stage))
 				{
-				echo "<br><B>"._QXZ("CUSTOM CAMPAIGN STATUS MODIFIED").": $campaign_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CUSTOM CAMPAIGN STATUS MODIFIED").": $campaign_id - $status</B>\n";
 
 				$stmt="UPDATE vicidial_campaign_statuses SET status_name='$status_name',selectable='$selectable',human_answered='$human_answered',category='$category',sale='$sale',dnc='$dnc',customer_contact='$customer_contact',not_interested='$not_interested',unworkable='$unworkable',scheduled_callback='$scheduled_callbacks',completed='$completed',min_sec='$min_sec',max_sec='$max_sec',answering_machine='$answering_machine' where campaign_id='$campaign_id' and status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -19657,14 +19657,14 @@ if ($ADD==43)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) or (strlen($hotkey) < 1) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN HOT KEY NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN HOT KEY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("the campaign id needs to be at least 2 characters in length")."\n";
 			echo "<br>"._QXZ("the campaign status needs to be at least 1 characters in length")."\n";
 			echo "<br>"._QXZ("the campaign hotkey needs to be at least 1 characters in length")."\n";
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("CUSTOM CAMPAIGN HOT KEY DELETED").": $campaign_id - $status - $hotkey</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("CUSTOM CAMPAIGN HOT KEY DELETED").": $campaign_id - $status - $hotkey</B>\n";
 
 			$stmt="DELETE FROM vicidial_campaign_hotkeys where campaign_id='$campaign_id' and status='$status' and hotkey='$hotkey';";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -19770,12 +19770,12 @@ if ($ADD==44)
 			{
 			if ( (strlen($campaign_name) < 6) or (strlen($active) < 1) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the campaign name needs to be at least 6 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN MODIFIED").": $campaign_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN MODIFIED").": $campaign_id</B>\n";
 
 				if ( ($dial_method == 'RATIO') or ($dial_method == 'SHARED_RATIO') )
 					{
@@ -19855,14 +19855,14 @@ if ($ADD==45)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) or ($attempt_delay < 120) or ($attempt_delay >= 43200) or ($attempt_maximum < 1) or ($attempt_maximum > 10) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN LEAD RECYCLE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN LEAD RECYCLE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 			echo "<br>"._QXZ("attempt delay must be at least 120 seconds and less than 43200 seconds or 12 hours")."\n";
 			echo "<br>"._QXZ("maximum attempts must be from 1 to 10")."\n";
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("CAMPAIGN LEAD MODIFIED").": $campaign_id - $status - $attempt_delay</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN LEAD MODIFIED").": $campaign_id - $status - $attempt_delay</B>\n";
 
 			$stmt="UPDATE vicidial_lead_recycle SET attempt_delay='$attempt_delay',attempt_maximum='$attempt_maximum',active='$active' where campaign_id='$campaign_id' and status='$status';";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -19901,13 +19901,13 @@ if ($ADD==47)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($pause_code) < 1) or (mb_strlen($pause_code,'utf-8') > 6) or (strlen($pause_code_name) < 2) )
 			{
-			echo "<br>"._QXZ("AGENT PAUSE CODE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("AGENT PAUSE CODE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("pause_code must be between 1 and 6 characters in length")."\n";
 			echo "<br>"._QXZ("pause_code name must be between 2 and 30 characters in length")."\n";
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("AGENT PAUSE CODE MODIFIED").": $campaign_id - $pause_code - $pause_code_name</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("AGENT PAUSE CODE MODIFIED").": $campaign_id - $pause_code - $pause_code_name</B>\n";
 
 			if (strlen($time_limit) < 1) {$time_limit='65000';}
 			$stmt="UPDATE vicidial_pause_codes SET pause_code_name='$pause_code_name',billable='$billable',time_limit='$time_limit',require_mgr_approval='$require_mgr_approval' where campaign_id='$campaign_id' and pause_code='$pause_code';";
@@ -19946,7 +19946,7 @@ if ($ADD==48)
 
 		if (strlen($campaign_id) < 2)
 			{
-			echo "<br>"._QXZ("QC SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("QC SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			}
 		else
 			{
@@ -19975,7 +19975,7 @@ if ($ADD==48)
 			$QC_statuses = preg_replace("/\<|\>|\'|\"|\\\\|;/","",$QC_statuses);
 			$QC_lists = preg_replace("/\<|\>|\'|\"|\\\\|;/","",$QC_lists);
 
-			echo "<br><B>"._QXZ("QC SETTINGS MODIFIED").": $campaign_id</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("QC SETTINGS MODIFIED").": $campaign_id</B>\n";
 
 			$stmt="UPDATE vicidial_campaigns SET qc_enabled='$qc_enabled',qc_statuses='$QC_statuses',qc_lists='$QC_lists',qc_web_form_address='" . mysqli_real_escape_string($link, $qc_web_form_address) . "',qc_script='$qc_script',qc_get_record_launch='$qc_get_record_launch',qc_show_recording='$qc_show_recording',qc_shift_id='$qc_shift_id',qc_scorecard_id='$qc_scorecard_id',qc_statuses_id='$qc_statuses_id',campaign_changedate='$SQLdate' where campaign_id='$campaign_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -20010,11 +20010,11 @@ if ($ADD=='40A')
 
 		if (strlen($campaign_id) < 2)
 			{
-			echo "<br>"._QXZ("SURVEY SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SURVEY SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("SURVEY SETTINGS MODIFIED").": $campaign_id</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("SURVEY SETTINGS MODIFIED").": $campaign_id</B>\n";
 
 			$stmt="UPDATE vicidial_campaigns SET survey_first_audio_file='$survey_first_audio_file',survey_dtmf_digits='$survey_dtmf_digits',survey_ni_digit='$survey_ni_digit',survey_opt_in_audio_file='$survey_opt_in_audio_file',survey_ni_audio_file='$survey_ni_audio_file',survey_method='$survey_method',survey_no_response_action='$survey_no_response_action',survey_ni_status='$survey_ni_status',survey_response_digit_map='$survey_response_digit_map',survey_xfer_exten='$survey_xfer_exten',survey_camp_record_dir='$survey_camp_record_dir',voicemail_ext='$voicemail_ext',survey_third_digit='$survey_third_digit',survey_fourth_digit='$survey_fourth_digit',survey_third_audio_file='$survey_third_audio_file',survey_fourth_audio_file='$survey_fourth_audio_file',survey_third_status='$survey_third_status',survey_fourth_status='$survey_fourth_status',survey_third_exten='$survey_third_exten',survey_fourth_exten='$survey_fourth_exten',survey_menu_id='$survey_menu_id',survey_recording='$survey_recording',survey_wait_sec='$survey_wait_sec',campaign_changedate='$SQLdate' where campaign_id='$campaign_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -20071,7 +20071,7 @@ if ($ADD==49)
 
 			 if ( (strlen($campaign_id) < 2) or (strlen($vcl_id) < 1) or (strlen($list_mix_container) < 6) or (strlen($vcl_name) < 2) )
 				{
-				echo "<br>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>vcl_id "._QXZ("must be between 1 and 20 characters in length")."\n";
 				echo "<br>vcl_name "._QXZ("name must be between 2 and 30 characters in length")."\n";
 				}
@@ -20091,7 +20091,7 @@ if ($ADD==49)
 				if ($DB) {echo "|$stmt|\n";}
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
 				}
 			}
 
@@ -20102,7 +20102,7 @@ if ($ADD==49)
 
 			if ( (strlen($campaign_id) < 2) or (strlen($vcl_id) < 1) or (strlen($list_id) < 1) )
 				{
-				echo "<br>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>vcl_id "._QXZ("must be between 1 and 20 characters in length")."\n";
 				echo "<br>list_id "._QXZ("must be at least 2 characters in length")."\n";
 				}
@@ -20128,7 +20128,7 @@ if ($ADD==49)
 				if ($DB) {echo "|$stmt|\n";}
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $list_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $list_id</B>\n";
 				}
 			}
 
@@ -20139,7 +20139,7 @@ if ($ADD==49)
 
 			if ( (strlen($campaign_id) < 2) or (strlen($vcl_id) < 1) or (strlen($list_id) < 1) )
 				{
-				echo "<br>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>vcl_id "._QXZ("must be between 1 and 20 characters in length")."\n";
 				echo "<br>list_id "._QXZ("must be at least 2 characters in length")."\n";
 				}
@@ -20205,7 +20205,7 @@ if ($ADD==49)
 					if ($DB) {echo "|$stmt|\n";}
 					$rslt=mysql_to_mysqli($stmt, $link);
 
-					echo "<br><B>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $list_id - $mix_container_item</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("LIST MIX MODIFIED").": $campaign_id - $vcl_id - $list_id - $mix_container_item</B>\n";
 					}
 				}
 			}
@@ -20223,7 +20223,7 @@ if ($ADD==49)
 
 				if ( (strlen($campaign_id) < 2) or (strlen($vcl_id) < 1) or (strlen($vcl_name) < 2) )
 					{
-					echo "<br>"._QXZ("LIST MIX NOT ADDED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>vcl_id "._QXZ("must be between 1 and 20 characters in length")."\n";
 					echo "<br>vcl_name "._QXZ("must be at least 2 characters in length")."\n";
 					}
@@ -20234,7 +20234,7 @@ if ($ADD==49)
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
 						{
-						echo "<br>"._QXZ("LIST MIX NOT ADDED - There is already a list mix with this ID in the system")."\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT ADDED - There is already a list mix with this ID in the system")."</span>\n";
 						}
 					else
 						{
@@ -20252,7 +20252,7 @@ if ($ADD==49)
 						if ($DB) {echo "|$stmt|\n";}
 						$rslt=mysql_to_mysqli($stmt, $link);
 
-						echo "<br><B>"._QXZ("LIST MIX ADDED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("LIST MIX ADDED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
 						}
 					}
 				}
@@ -20265,7 +20265,7 @@ if ($ADD==49)
 
 			if ( (strlen($campaign_id) < 2) or (strlen($vcl_id) < 1) )
 				{
-				echo "<br>"._QXZ("LIST MIX NOT DELETED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST MIX NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>vcl_id "._QXZ("must be between 1 and 20 characters in length")."\n";
 				}
 			else
@@ -20284,7 +20284,7 @@ if ($ADD==49)
 				if ($DB) {echo "|$stmt|\n";}
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("LIST MIX DELETED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LIST MIX DELETED").": $campaign_id - $vcl_id - $vcl_name</B>\n";
 				}
 			}
 
@@ -20342,13 +20342,13 @@ if ($ADD==401)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($preset_name) < 1) or (strlen($preset_number) < 1) )
 			{
-			echo "<br>"._QXZ("PRESET NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("PRESET NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("preset name must be between 1 and 40 characters in length")."\n";
 			echo "<br>"._QXZ("preset number must be between 2 and 50 characters in length")."\n";
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("PRESET MODIFIED").": $campaign_id - $preset_name - $preset_number</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("PRESET MODIFIED").": $campaign_id - $preset_name - $preset_number</B>\n";
 
 			$stmt="UPDATE vicidial_xfer_presets SET preset_dtmf='$preset_dtmf',preset_number='$preset_number',preset_hide_number='$preset_hide_number' where campaign_id='$campaign_id' and preset_name='$preset_name';";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -20418,7 +20418,7 @@ if ($ADD==411)
 			{
 			if ( (strlen($list_name) < 2) or (strlen($campaign_id) < 2) )
 				{
-				echo "<br>"._QXZ("LIST NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("list name must be at least 2 characters in length")."\n";
 				}
 			else
@@ -20433,7 +20433,7 @@ if ($ADD==411)
 				if ($LOGmodify_dial_prefix > 0)
 					{$prefixSQL = ",dial_prefix='$dial_prefix'";}
 
-				echo "<br><B>"._QXZ("LIST MODIFIED").": $list_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LIST MODIFIED").": $list_id</B>\n";
 
 				# update the apinewlead_url value for the list
 				$apinewlead_url_ct=0;   $affected_rowsD=0;   $stmtD='';
@@ -20537,7 +20537,7 @@ if ($ADD==4111 || $ADD==4811 || $ADD==4911)
 
 			if ( (strlen($OLDuser_group) < 2) or (strlen($group_id) < 2) )
 				{
-				echo "<br>"._QXZ("USERS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("USERS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("group id and user group must be at least 2 characters in length")."\n";
 				}
 			else
@@ -20602,7 +20602,7 @@ if ($ADD==4111 || $ADD==4811 || $ADD==4911)
 
 			if ( (strlen($group_name) < 2) or (strlen($group_color) < 2) )
 				{
-				echo "<br>"._QXZ("GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("group name and group color must be at least 2 characters in length")."\n";
 				}
 			else
@@ -20615,7 +20615,7 @@ if ($ADD==4111 || $ADD==4811 || $ADD==4911)
 					}
 				if ($form_end != 'END')
 					{
-					echo "<br>"._QXZ("GROUP NOT MODIFIED - Please wait for the whole page to load before submitting the form")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("GROUP NOT MODIFIED - Please wait for the whole page to load before submitting the form")."</span>\n";
 					}
 				else
 					{
@@ -20787,7 +20787,7 @@ if ($ADD==4111 || $ADD==4811 || $ADD==4911)
 						echo "<br><B><font color='red'>"._QXZ("Parallel Full-Recording Recording Filename identical to another Recording Filename, so it has been appended ").": $parallel_rec_fr_filename</font></B>\n";
 						}
 
-					echo "<br><B>"._QXZ("GROUP MODIFIED ").": $group_id</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("GROUP MODIFIED ").": $group_id</B>\n";
 
 					$stmt="UPDATE vicidial_inbound_groups set group_name='$group_name', group_color='$group_color', active='$active', web_form_address='" . mysqli_real_escape_string($link, $web_form_address) . "', voicemail_ext='$voicemail_ext', next_agent_call='$next_agent_call', fronter_display='$fronter_display', ingroup_script='$script_id', get_call_launch='$get_call_launch', group_handling='$group_handling', xferconf_a_dtmf='$xferconf_a_dtmf',xferconf_a_number='$xferconf_a_number', xferconf_b_dtmf='$xferconf_b_dtmf',xferconf_b_number='$xferconf_b_number',drop_action='$drop_action_ingroups',drop_call_seconds='$drop_call_seconds',drop_exten='$drop_exten',call_time_id='$call_time_id',after_hours_action='$after_hours_action',after_hours_message_filename='$after_hours_message_filename',after_hours_exten='$after_hours_exten',after_hours_voicemail='$after_hours_voicemail',welcome_message_filename='$welcome_message_filename',moh_context='$moh_context',onhold_prompt_filename='$onhold_prompt_filename',prompt_interval='$prompt_interval',agent_alert_exten='$agent_alert_exten',agent_alert_delay='$agent_alert_delay',default_xfer_group='$default_xfer_group',queue_priority='$queue_priority',drop_inbound_group='$drop_inbound_group',ingroup_recording_override='$ingroup_recording_override',ingroup_rec_filename='$ingroup_rec_filename',afterhours_xfer_group='$afterhours_xfer_group',qc_enabled='$qc_enabled',qc_statuses='$QC_statuses',qc_shift_id='$qc_shift_id',qc_get_record_launch='$qc_get_record_launch',qc_show_recording='$qc_show_recording',qc_web_form_address='" . mysqli_real_escape_string($link, $qc_web_form_address) . "',qc_scorecard_id='$qc_scorecard_id',qc_script='$qc_script',play_place_in_line='$play_place_in_line',play_estimate_hold_time='$play_estimate_hold_time',hold_time_option='$hold_time_option',hold_time_option_seconds='$hold_time_option_seconds',hold_time_option_exten='$hold_time_option_exten',hold_time_option_voicemail='$hold_time_option_voicemail',hold_time_option_xfer_group='$hold_time_option_xfer_group',hold_time_option_callback_filename='$hold_time_option_callback_filename',hold_time_option_callback_list_id='$hold_time_option_callback_list_id',hold_recall_xfer_group='$hold_recall_xfer_group',no_delay_call_route='$no_delay_call_route',play_welcome_message='$play_welcome_message',answer_sec_pct_rt_stat_one='$answer_sec_pct_rt_stat_one',answer_sec_pct_rt_stat_two='$answer_sec_pct_rt_stat_two',default_group_alias='$default_group_alias',no_agent_no_queue='$no_agent_no_queue',no_agent_action='$no_agent_action',no_agent_action_value='$no_agent_action_value',web_form_address_two='" . mysqli_real_escape_string($link, $web_form_address_two) . "',timer_action='$timer_action',timer_action_message='$timer_action_message',timer_action_seconds='$timer_action_seconds',start_call_url='" . mysqli_real_escape_string($link, $start_call_url) . "',dispo_call_url='" . mysqli_real_escape_string($link, $dispo_call_url) . "',xferconf_c_number='$xferconf_c_number',xferconf_d_number='$xferconf_d_number',xferconf_e_number='$xferconf_e_number',ignore_list_script_override='$ignore_list_script_override',extension_appended_cidname='$extension_appended_cidname',uniqueid_status_display='$uniqueid_status_display',uniqueid_status_prefix='$uniqueid_status_prefix',hold_time_option_minimum='$hold_time_option_minimum',hold_time_option_press_filename='$hold_time_option_press_filename',hold_time_option_callmenu='$hold_time_option_callmenu',onhold_prompt_no_block='$onhold_prompt_no_block',onhold_prompt_seconds='$onhold_prompt_seconds',hold_time_option_no_block='$hold_time_option_no_block',hold_time_option_prompt_seconds='$hold_time_option_prompt_seconds',hold_time_second_option='$hold_time_second_option',hold_time_third_option='$hold_time_third_option',wait_hold_option_priority='$wait_hold_option_priority',wait_time_option='$wait_time_option',wait_time_second_option='$wait_time_second_option',wait_time_third_option='$wait_time_third_option',wait_time_option_seconds='$wait_time_option_seconds',wait_time_option_exten='$wait_time_option_exten',wait_time_option_voicemail='$wait_time_option_voicemail',wait_time_option_xfer_group='$wait_time_option_xfer_group',wait_time_option_callmenu='$wait_time_option_callmenu',wait_time_option_callback_filename='$wait_time_option_callback_filename',wait_time_option_callback_list_id='$wait_time_option_callback_list_id',wait_time_option_press_filename='$wait_time_option_press_filename',wait_time_option_no_block='$wait_time_option_no_block',wait_time_option_prompt_seconds='$wait_time_option_prompt_seconds',timer_action_destination='$timer_action_destination',calculate_estimated_hold_seconds='$calculate_estimated_hold_seconds',add_lead_url='" . mysqli_real_escape_string($link, $add_lead_url) . "',eht_minimum_prompt_filename='$eht_minimum_prompt_filename',eht_minimum_prompt_no_block='$eht_minimum_prompt_no_block',eht_minimum_prompt_seconds='$eht_minimum_prompt_seconds',on_hook_ring_time='$on_hook_ring_time',na_call_url='" . mysqli_real_escape_string($link, $na_call_url) . "',on_hook_cid='$on_hook_cid',action_xfer_cid='$action_xfer_cid',drop_callmenu='$drop_callmenu',after_hours_callmenu='$after_hours_callmenu',user_group='$user_group',max_calls_method='$max_calls_method',max_calls_count='$max_calls_count',max_calls_action='$max_calls_action',dial_ingroup_cid='$dial_ingroup_cid',web_form_address_three='" . mysqli_real_escape_string($link, $web_form_address_three) . "',populate_lead_ingroup='$populate_lead_ingroup',drop_lead_reset='$drop_lead_reset',after_hours_lead_reset='$after_hours_lead_reset',nanq_lead_reset='$nanq_lead_reset',wait_time_lead_reset='$wait_time_lead_reset',hold_time_lead_reset='$hold_time_lead_reset',status_group_id='$status_group_id',routing_initiated_recordings='$routing_initiated_recordings',on_hook_cid_number='$on_hook_cid_number',customer_chat_screen_colors='$customer_chat_screen_colors',customer_chat_survey_link='" . mysqli_real_escape_string($link, $customer_chat_survey_link) . "',customer_chat_survey_text='$customer_chat_survey_text',populate_lead_province='$populate_lead_province',areacode_filter='$areacode_filter',areacode_filter_seconds='$areacode_filter_seconds',areacode_filter_action='$areacode_filter_action',areacode_filter_action_value='$areacode_filter_action_value',populate_state_areacode='$populate_state_areacode',inbound_survey='$inbound_survey',inbound_survey_filename='$inbound_survey_filename',inbound_survey_accept_digit='$inbound_survey_accept_digit',inbound_survey_question_filename='$inbound_survey_question_filename',inbound_survey_callmenu='$inbound_survey_callmenu',icbq_expiration_hours='$icbq_expiration_hours',closing_time_action='$closing_time_action',closing_time_now_trigger='$closing_time_now_trigger',closing_time_filename='$closing_time_filename',closing_time_end_filename='$closing_time_end_filename',closing_time_lead_reset='$closing_time_lead_reset',closing_time_option_exten='$closing_time_option_exten',closing_time_option_callmenu='$closing_time_option_callmenu',closing_time_option_voicemail='$closing_time_option_voicemail',closing_time_option_xfer_group='$closing_time_option_xfer_group',closing_time_option_callback_list_id='$closing_time_option_callback_list_id',icbq_call_time_id='$icbq_call_time_id',add_lead_timezone='$add_lead_timezone',icbq_dial_filter='$icbq_dial_filter',populate_lead_source='$populate_lead_source',populate_lead_vendor='$populate_lead_vendor',park_file_name='$park_file_name',waiting_call_url_on='" . mysqli_real_escape_string($link, $waiting_call_url_on) . "',waiting_call_url_off='" . mysqli_real_escape_string($link, $waiting_call_url_off) . "',enter_ingroup_url='" . mysqli_real_escape_string($link, $enter_ingroup_url) . "',cid_cb_confirm_number='$cid_cb_confirm_number',cid_cb_invalid_filter_phone_group='$cid_cb_invalid_filter_phone_group',cid_cb_valid_length='$cid_cb_valid_length',cid_cb_valid_filename='$cid_cb_valid_filename',cid_cb_confirmed_filename='$cid_cb_confirmed_filename',cid_cb_enter_filename='$cid_cb_enter_filename',cid_cb_you_entered_filename='$cid_cb_you_entered_filename',cid_cb_press_to_confirm_filename='$cid_cb_press_to_confirm_filename',cid_cb_invalid_filename='$cid_cb_invalid_filename',cid_cb_reenter_filename='$cid_cb_reenter_filename',cid_cb_error_filename='$cid_cb_error_filename',place_in_line_caller_number_filename='$place_in_line_caller_number_filename',place_in_line_you_next_filename='$place_in_line_you_next_filename', ingroup_script_two='$ingroup_script_two',browser_alert_sound='$browser_alert_sound_ingroups',browser_alert_volume='$browser_alert_volume',answer_signal='$answer_signal_ingroups',qc_statuses_id='$qc_statuses_id',no_agent_delay='$no_agent_delay',agent_search_method='$agent_search_method',populate_lead_comments='$populate_lead_comments',drop_call_seconds_override='$drop_call_seconds_override',populate_lead_owner='$populate_lead_owner',in_queue_nanque='$in_queue_nanque',in_queue_nanque_exceptions='$in_queue_nanque_exceptions',custom_one='$custom_one',custom_two='$custom_two',custom_three='$custom_three',custom_four='$custom_four',custom_five='$custom_five',custom_six='$custom_six',custom_seven='$custom_seven',custom_eight='$custom_eight',custom_nine='$custom_nine',custom_ten='$custom_ten',second_alert_trigger='$second_alert_trigger',second_alert_trigger_seconds='$second_alert_trigger_seconds',second_alert_filename='$second_alert_filename',second_alert_delay='$second_alert_delay',second_alert_container='$second_alert_container',second_alert_only='$second_alert_only',third_alert_trigger='$third_alert_trigger',third_alert_trigger_seconds='$third_alert_trigger_seconds',third_alert_filename='$third_alert_filename',third_alert_delay='$third_alert_delay',third_alert_container='$third_alert_container',third_alert_only='$third_alert_only',agent_search_list='$agent_search_list',state_descriptions='$state_descriptions',stereo_recording='$stereo_recording',stereo_rec_filename='$stereo_rec_filename',stereo_parallel_recording='$stereo_parallel_recording',recording_dtmf_muting='$recording_dtmf_muting',stereo_recording_agent='$stereo_recording_agent',parallel_rec_co_filename='$parallel_rec_co_filename',parallel_rec_cm_filename='$parallel_rec_cm_filename',parallel_rec_fr_filename='$parallel_rec_fr_filename',xfer_talk_minimum='$xfer_talk_minimum',xfer_talk_minimum_sec='$xfer_talk_minimum_sec' where group_id='$group_id';";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -20838,7 +20838,7 @@ if ($ADD==4311)
 
 		if ( (strlen($did_id) < 1) or (strlen($did_pattern) < 1) )
 			{
-			echo "<br>"._QXZ("DID NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("DID NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>did_extension "._QXZ("must be at least 1 character in length")."\n";
 			}
 		else
@@ -20848,7 +20848,7 @@ if ($ADD==4311)
 				{
 				$did_entry_list_idSQL=",entry_list_id='$entry_list_id',filter_entry_list_id='$filter_entry_list_id'";
 				}
-			echo "<br><B>"._QXZ("DID MODIFIED").": $did_pattern</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("DID MODIFIED").": $did_pattern</B>\n";
 
 			$k=0;   $new_field_value='';
 			if (is_array($filter_phone_group_id)) {$multi_count = count($filter_phone_group_id);} else {$multi_count=0;}
@@ -20904,13 +20904,13 @@ if ($ADD==4511)
 
 		if (strlen($menu_id) < 1 || strlen($menu_prompt) < 1)
 			{
-			echo "<br>"._QXZ("CALL MENU NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			if (strlen($menu_id) < 1) {echo "<br>menu_id "._QXZ("must be at least 1 character in length")."\n";}
 			if (strlen($menu_prompt) < 1) {echo "<br>"._QXZ("Call Menu Prompt must be populated. Use sip-silence if you do not actually want to play a prompt")."\n";}
 			}
 		else
 			{
-			echo "<br><B>"._QXZ("CALL MENU MODIFIED").": $menu_id</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("CALL MENU MODIFIED").": $menu_id</B>\n";
 
 			$custom_dialplanSQL='';
 			if ($LOGmodify_custom_dialplans > 0)
@@ -21069,7 +21069,7 @@ if ($ADD==4711)
 
 		if ( (strlen($filter_phone_group_id) < 2) or (strlen($filter_phone_group_name) < 2) or (mb_strlen($filter_phone_group_name,'utf-8') > 40) )
 			{
-			echo "<br>"._QXZ("FILTER PHONE GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("FILTER PHONE GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Filter Phone Group Name and ID must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21077,7 +21077,7 @@ if ($ADD==4711)
 			$stmt="UPDATE vicidial_filter_phone_groups set filter_phone_group_name='$filter_phone_group_name', filter_phone_group_description='$filter_phone_group_description',user_group='$user_group' where filter_phone_group_id='$filter_phone_group_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("FILTER PHONE GROUP MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("FILTER PHONE GROUP MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21110,7 +21110,7 @@ if ($ADD==41111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] < 1) and ($stage != 'ORPHAN') )
-			{echo "<br>"._QXZ("REMOTE AGENTS NOT MODIFIED - you must use a valid user as the user_start for remote agents")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT MODIFIED - you must use a valid user as the user_start for remote agents")."</span>\n";}
 		else
 			{
 			if ($row[0] < 1)
@@ -21123,12 +21123,12 @@ if ($ADD==41111)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] > 0)
-				{echo "<br>"._QXZ("REMOTE AGENTS NOT MODIFIED - your number of lines overlaps with another remote agent")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT MODIFIED - your number of lines overlaps with another remote agent")."</span>\n";}
 			else
 				{
 				if ( (strlen($server_ip) < 2) or (strlen($user_start) < 2)  or (strlen($campaign_id) < 2) or (strlen($conf_exten) < 2) )
 					{
-					echo "<br>"._QXZ("REMOTE AGENTS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENTS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 					echo "<br>"._QXZ("User ID Start and External Extension must be at least 2 characters in length")."\n";
 					}
 				else
@@ -21137,7 +21137,7 @@ if ($ADD==41111)
 					$stmt="UPDATE vicidial_remote_agents set user_start='$user_start', number_of_lines='$number_of_lines', server_ip='$server_ip', conf_exten='$conf_exten', status='$status', campaign_id='$campaign_id', closer_campaigns='$groups_value',extension_group='$extension_group',on_hook_agent='$on_hook_agent',on_hook_ring_time='$on_hook_ring_time' where remote_agent_id='$remote_agent_id';";
 					$rslt=mysql_to_mysqli($stmt, $link);
 
-					echo "<br><B>"._QXZ("REMOTE AGENTS MODIFIED")."</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("REMOTE AGENTS MODIFIED")."</B>\n";
 
 					### LOG INSERTION Admin Log Table ###
 					$SQL_log = "$stmt|";
@@ -21170,7 +21170,7 @@ if ($ADD==42111)
 
 		if ( (strlen($extension_id) < 1) or (strlen($extension_group_id) < 2)  or (strlen($extension) < 2) or (strlen($rank) < 1) )
 			{
-			echo "<br>"._QXZ("EXTENSION GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("EXTENSION GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Extension group id and extension must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21178,7 +21178,7 @@ if ($ADD==42111)
 			$stmt="UPDATE vicidial_extension_groups set extension_group_id='$extension_group_id', extension='$extension', rank='$rank', campaign_groups='$campaign_groups' where extension_id='$extension_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("EXTENSION GROUP ENTRY MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("EXTENSION GROUP ENTRY MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21209,7 +21209,7 @@ if ($ADD==411111)
 
 		if ( (strlen($user_group) < 2) or (strlen($group_name) < 2) )
 			{
-			echo "<br>"._QXZ("USER GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("USER GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Group name and description must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21378,7 +21378,7 @@ if ($ADD==411111)
 				$stmt="UPDATE vicidial_user_groups set user_group='$user_group', group_name='$group_name',allowed_campaigns='$campaigns_value',qc_allowed_campaigns='$qc_campaigns_value',qc_allowed_inbound_groups='$qc_groups_value',group_shifts='$GROUP_shifts',forced_timeclock_login='$forced_timeclock_login',shift_enforcement='$shift_enforcement',agent_status_viewable_groups='$VGROUP_vgroups',agent_status_view_time='$agent_status_view_time',agent_call_log_view='$agent_call_log_view',agent_xfer_consultative='$agent_xfer_consultative',agent_xfer_dial_override='$agent_xfer_dial_override',agent_xfer_vm_transfer='$agent_xfer_vm_transfer',agent_xfer_blind_transfer='$agent_xfer_blind_transfer',agent_xfer_dial_with_customer='$agent_xfer_dial_with_customer',agent_xfer_park_customer_dial='$agent_xfer_park_customer_dial',agent_fullscreen='$agent_fullscreen',allowed_reports='$allowed_reports'$custom_rpt_SQL,webphone_url_override='" . mysqli_real_escape_string($link, $webphone_url_override) . "',webphone_systemkey_override='$webphone_systemkey_override',webphone_dialpad_override='$webphone_dialpad_override',admin_viewable_groups='$Vadmin_viewable_groups',admin_viewable_call_times='$Vadmin_viewable_call_times',agent_allowed_chat_groups='$VGROUP_chatgroups',agent_xfer_park_3way='$agent_xfer_park_3way',admin_ip_list='$admin_ip_list',agent_ip_list='$agent_ip_list',api_ip_list='$api_ip_list',webphone_layout='" . mysqli_real_escape_string($link, $webphone_layout) . "',reports_header_override='$reports_header_override',admin_home_url='" . mysqli_real_escape_string($link, $admin_home_url) . "',allowed_queue_groups='$queue_groups_value',script_id='$script_id' where user_group='$OLDuser_group';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("USER GROUP MODIFIED")."</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("USER GROUP MODIFIED")."</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -21498,7 +21498,7 @@ if ($ADD==4111111)
 
 		if ( (strlen($script_id) < 2) or (strlen($script_name) < 2) or (strlen($script_text) < 2) )
 			{
-			echo "<br>"._QXZ("SCRIPT NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SCRIPT NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Script name, description and text must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21512,7 +21512,7 @@ if ($ADD==4111111)
 			$stmt="UPDATE vicidial_scripts set script_name='$script_name', script_comments='$script_comments', script_text='" . mysqli_real_escape_string($link, $script_text) . "', active='$active',user_group='$user_group',script_color='$script_color' where script_id='$script_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("SCRIPT MODIFIED")."</B>$rjs_debug\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("SCRIPT MODIFIED")."</B>$rjs_debug\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21545,7 +21545,7 @@ if ($ADD==41111111)
 
 		if ( (strlen($lead_filter_id) < 2) or (strlen($lead_filter_name) < 2) or (strlen($lead_filter_sql) < 2) )
 			{
-			echo "<br>"._QXZ("FILTER NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("FILTER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Filter ID, name and SQL must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21553,7 +21553,7 @@ if ($ADD==41111111)
 			$stmt="UPDATE vicidial_lead_filters set lead_filter_name='$lead_filter_name', lead_filter_comments='$lead_filter_comments', lead_filter_sql='" . mysqli_real_escape_string($link, $lead_filter_sql) . "',user_group='$user_group' where lead_filter_id='$lead_filter_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("FILTER MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("FILTER MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21584,7 +21584,7 @@ if ($ADD==411111111)
 
 		if ( (strlen($call_time_id) < 2) or (strlen($call_time_name) < 2) )
 			{
-			echo "<br>"._QXZ("CALL TIME NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CALL TIME NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Call Time ID and name must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21608,7 +21608,7 @@ if ($ADD==411111111)
 			$stmt="UPDATE vicidial_call_times set call_time_name='$call_time_name', call_time_comments='$call_time_comments', ct_default_start='$ct_default_start', ct_default_stop='$ct_default_stop', ct_sunday_start='$ct_sunday_start', ct_sunday_stop='$ct_sunday_stop', ct_monday_start='$ct_monday_start', ct_monday_stop='$ct_monday_stop', ct_tuesday_start='$ct_tuesday_start', ct_tuesday_stop='$ct_tuesday_stop', ct_wednesday_start='$ct_wednesday_start', ct_wednesday_stop='$ct_wednesday_stop', ct_thursday_start='$ct_thursday_start', ct_thursday_stop='$ct_thursday_stop', ct_friday_start='$ct_friday_start', ct_friday_stop='$ct_friday_stop', ct_saturday_start='$ct_saturday_start', ct_saturday_stop='$ct_saturday_stop', default_afterhours_filename_override='$default_afterhours_filename_override', sunday_afterhours_filename_override='$sunday_afterhours_filename_override', monday_afterhours_filename_override='$monday_afterhours_filename_override', tuesday_afterhours_filename_override='$tuesday_afterhours_filename_override', wednesday_afterhours_filename_override='$wednesday_afterhours_filename_override', thursday_afterhours_filename_override='$thursday_afterhours_filename_override', friday_afterhours_filename_override='$friday_afterhours_filename_override', saturday_afterhours_filename_override='$saturday_afterhours_filename_override',user_group='$user_group' where call_time_id='$call_time_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("CALL TIME MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("CALL TIME MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21639,7 +21639,7 @@ if ($ADD==4111111111)
 
 		if ( (strlen($call_time_id) < 2) or (strlen($call_time_name) < 2) or (strlen($state_call_time_state) < 2) )
 			{
-			echo "<br>"._QXZ("STATE CALL TIME NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("STATE CALL TIME NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("State Call Time ID, name and state must be at least 2 characters in length")."\n";
 			}
 		else
@@ -21663,7 +21663,7 @@ if ($ADD==4111111111)
 			$stmt="UPDATE vicidial_state_call_times set state_call_time_name='$call_time_name', state_call_time_comments='$call_time_comments', sct_default_start='$ct_default_start', sct_default_stop='$ct_default_stop', sct_sunday_start='$ct_sunday_start', sct_sunday_stop='$ct_sunday_stop', sct_monday_start='$ct_monday_start', sct_monday_stop='$ct_monday_stop', sct_tuesday_start='$ct_tuesday_start', sct_tuesday_stop='$ct_tuesday_stop', sct_wednesday_start='$ct_wednesday_start', sct_wednesday_stop='$ct_wednesday_stop', sct_thursday_start='$ct_thursday_start', sct_thursday_stop='$ct_thursday_stop', sct_friday_start='$ct_friday_start', sct_friday_stop='$ct_friday_stop', sct_saturday_start='$ct_saturday_start', sct_saturday_stop='$ct_saturday_stop', state_call_time_state='$state_call_time_state',user_group='$user_group' where state_call_time_id='$call_time_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("STATE CALL TIME MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("STATE CALL TIME MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21694,7 +21694,7 @@ if ($ADD==4211111111)
 
 		if ( (strlen($holiday_id) < 2) or (strlen($holiday_name) < 2) or (strlen($holiday_date) < 10) )
 			{
-			echo "<br>"._QXZ("HOLIDAY NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("HOLIDAY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Holiday ID, name and date must be populated")."\n";
 			}
 		else
@@ -21704,7 +21704,7 @@ if ($ADD==4211111111)
 			$stmt="UPDATE vicidial_call_time_holidays set holiday_name='$holiday_name', holiday_comments='$holiday_comments', holiday_date='$holiday_date', holiday_status='$holiday_status', ct_default_start='$ct_default_start', ct_default_stop='$ct_default_stop',user_group='$user_group', default_afterhours_filename_override='$default_afterhours_filename_override',holiday_method='$holiday_method' where holiday_id='$holiday_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("HOLIDAY MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("HOLIDAY MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21736,7 +21736,7 @@ if ($ADD==431111111)
 		$shift_length_test = preg_replace('/:/i', '',$shift_length);
 		if ( (strlen($shift_id) < 2) or (strlen($shift_name) < 2) or (strlen($shift_start_time) < 4) or (strlen($shift_start_time) > 4) or (strlen($shift_length) < 5) or (strlen($shift_length) > 5) or ($shift_start_time > 2359) or ($shift_length_test > 2400) or (!isset($shift_weekdays)) or (!is_array($shift_weekdays)) )
 			{
-			echo "<br>"._QXZ("SHIFT DEFINITION NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SHIFT DEFINITION NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Shift ID and name must be at least 2 characters in length")."\n";
 			echo "<br>"._QXZ("Shift Start Time must be 4 digits in length and be a valid time")."\n";
 			echo "<br>"._QXZ("Shift Length must be 5 characters in length and be 24 hours or less")."\n";
@@ -21758,7 +21758,7 @@ if ($ADD==431111111)
 			$stmt="UPDATE vicidial_shifts set shift_name='$shift_name', shift_start_time='$shift_start_time', shift_length='$shift_length', shift_weekdays='$SHIFT_weekdays',report_option='$report_option',user_group='$user_group',report_rank='$report_rank' where shift_id='$shift_id';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 
-			echo "<br><B>"._QXZ("SHIFT MODIFIED")."</B>\n";
+			echo "<br><B class=adm-msg-ok>"._QXZ("SHIFT MODIFIED")."</B>\n";
 
 			### LOG INSERTION Admin Log Table ###
 			$SQL_log = "$stmt|";
@@ -21791,12 +21791,12 @@ if ($ADD==41111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] > 0) and ( ($extension != $old_extension) or ($server_ip != $old_server_ip) ) )
-			{echo "<br>"._QXZ("PHONE NOT MODIFIED - there is already a Phone in the system with this extension/server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT MODIFIED - there is already a Phone in the system with this extension/server")."</span>\n";}
 		else
 			{
 			if ( (strlen($extension) < 1) or (strlen($server_ip) < 7) or (strlen($dialplan_number) < 1) or (strlen($voicemail_id) < 1) or (strlen($login) < 1)  or (strlen($pass) < 1) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($conf_secret)) ))
 				{
-				echo "<br>"._QXZ("PHONE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				if ($SSrequire_password_length > 0)
 					{
 					echo "<br>"._QXZ("registration password must be at least $SSrequire_password_length characters long")."\n";
@@ -21808,7 +21808,7 @@ if ($ADD==41111111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("PHONE NOT MODIFIED - there is already a Voicemail ID in the system with this ID")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT MODIFIED - there is already a Voicemail ID in the system with this ID")."</span>\n";}
 				else
 					{
 					echo "<br>"._QXZ("PHONE MODIFIED").": $extension\n";
@@ -21865,7 +21865,7 @@ if ($ADD==42111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( (strlen($alias_id) < 1) or (strlen($alias_name) < 2) )
-			{echo "<br>"._QXZ("PHONE ALIAS NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			echo "<br>"._QXZ("PHONE ALIAS MODIFIED").": $alias_id\n";
@@ -21904,7 +21904,7 @@ if ($ADD==43111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( (strlen($group_alias_id) < 1) or (strlen($group_alias_name) < 2) )
-			{echo "<br>"._QXZ("GROUP ALIAS NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			echo "<br>"._QXZ("GROUP ALIAS MODIFIED").": $alias_id\n";
@@ -21943,19 +21943,19 @@ if ($ADD==411111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] > 0) and ($server_id != $old_server_id) )
-			{echo "<br>"._QXZ("SERVER NOT MODIFIED - there is already a server in the system with this")." server_id\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT MODIFIED - there is already a server in the system with this")." server_id</span>\n";}
 		else
 			{
 			$stmt="SELECT count(*) from servers where server_ip='$server_ip';";
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ( ($row[0] > 0) and ($server_ip != $old_server_ip) )
-				{echo "<br>"._QXZ("SERVER NOT MODIFIED - there is already a server in the system with this")." server_ip\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT MODIFIED - there is already a server in the system with this")." server_ip</span>\n";}
 			else
 				{
 				if ( (strlen($server_id) < 1) or (strlen($server_ip) < 7) or ( ($SSrequire_password_length > 0) and ($SSrequire_password_length > strlen($conf_secret)) ) )
 					{
-					echo "<br>"._QXZ("SERVER NOT MODIFIED - Please go back and look at the data you entered")."\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 					if ($SSrequire_password_length > 0)
 						{
 						echo "<br>"._QXZ("Conf File Secret must be at least $SSrequire_password_length characters long")."\n";
@@ -22043,13 +22043,13 @@ if ($ADD==421111111111)
 		
 		if ($SUMvicidial_trunks > $MAXvicidial_trunks)
 			{
-			echo "<br>"._QXZ("SERVER TRUNK RECORD NOT ADDED - the number of trunks is too high").": $SUMvicidial_trunks / $MAXvicidial_trunks\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT ADDED - the number of trunks is too high").": $SUMvicidial_trunks / $MAXvicidial_trunks</span>\n";
 			}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($server_ip) < 7) or (strlen($dedicated_trunks) < 1) or (strlen($trunk_restriction) < 1) )
 				{
-				echo "<br>"._QXZ("SERVER TRUNK RECORD NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("campaign must be between 3 and 8 characters in length")."\n";
 				echo "<br>server_ip "._QXZ("delay must be at least 7 characters")."\n";
 				echo "<br>"._QXZ("trunks must be a digit from 0 to 9999")."\n";
@@ -22059,7 +22059,7 @@ if ($ADD==421111111111)
 				$stmt="UPDATE vicidial_server_trunks SET dedicated_trunks='$dedicated_trunks',trunk_restriction='$trunk_restriction' where campaign_id='$campaign_id' and server_ip='$server_ip';";
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("SERVER TRUNK RECORD MODIFIED").": $campaign_id - $server_ip - $dedicated_trunks - $trunk_restriction</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SERVER TRUNK RECORD MODIFIED").": $campaign_id - $server_ip - $dedicated_trunks - $trunk_restriction</B>\n";
 
 				### LOG INSERTION Admin Log Table ###
 				$SQL_log = "$stmt|";
@@ -22091,7 +22091,7 @@ if ($ADD==431111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($template_id) < 1) or (strlen($template_name) < 1) )
-			{echo "<br>"._QXZ("CONF TEMPLATE NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONF TEMPLATE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$stmt="UPDATE vicidial_conf_templates set template_name='$template_name',template_contents='$template_contents',user_group='$user_group' where template_id='$template_id';";
@@ -22130,7 +22130,7 @@ if ($ADD==441111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($carrier_id) < 1) or (strlen($server_ip) < 7) or (strlen($protocol) < 1) )
-			{echo "<br>"._QXZ("CARRIER NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$stmt="UPDATE vicidial_server_carriers set carrier_name='$carrier_name',registration_string='$registration_string',template_id='$template_id',account_entry='" . mysqli_real_escape_string($link, $account_entry) . "',protocol='$protocol',globals_string='$globals_string',dialplan_entry='$dialplan_entry',server_ip='$server_ip',active='$active',carrier_description='$carrier_description',user_group='$user_group' where carrier_id='$carrier_id';";
@@ -22171,7 +22171,7 @@ if ($ADD==451111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($tts_id) < 2) or (strlen($tts_name) < 5) )
-			{echo "<br>"._QXZ("TTS ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("TTS ENTRY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$stmt="UPDATE vicidial_tts_prompts set tts_name='$tts_name',active='$active',tts_voice='$tts_voice',tts_text=\"$tts_text\",user_group='$user_group' where tts_id='$tts_id';";
@@ -22209,7 +22209,7 @@ if ($ADD==461111111111)
 		if ($stage == "FILEDELETE")
 			{
 			if ( (strlen($moh_id) < 2) or (strlen($filename) < 1) or ($moh_id=='sounds') or ($moh_id=='agi-bin') or ($moh_id=='astdb') or ($moh_id=='keys') )
-				{echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				$stmt="DELETE FROM vicidial_music_on_hold_files where moh_id='$moh_id' and filename='$filename';";
@@ -22232,7 +22232,7 @@ if ($ADD==461111111111)
 		else
 			{
 			if ( (strlen($moh_id) < 2) or (strlen($moh_name) < 5) or ($moh_id=='sounds') or ($moh_id=='agi-bin') or ($moh_id=='astdb') or ($moh_id=='keys') )
-				{echo "<br>MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered\n";}
+				{echo "<br><span class=adm-msg-err>MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered</span>\n";}
 			else
 				{
 				$stmt="UPDATE vicidial_music_on_hold set moh_name='$moh_name',active='$active',random='$random',user_group='$user_group' where moh_id='$moh_id';";
@@ -22313,7 +22313,7 @@ if ($ADD==497111111111)
 		if ($stage == "FILEDELETE")
 			{
 			if ( (strlen($leave_vm_message_group_id) < 2) or (strlen($audio_filename) < 1) or ($leave_vm_message_group_id=='sounds') or ($leave_vm_message_group_id=='agi-bin') or ($leave_vm_message_group_id=='astdb') or ($leave_vm_message_group_id=='keys') )
-				{echo "<br>"._QXZ("VM MESSAGE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("VM MESSAGE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 			else
 				{
 				$stmt="DELETE FROM leave_vm_message_groups_entries where leave_vm_message_group_id='$leave_vm_message_group_id' and audio_filename='$audio_filename';";
@@ -22335,7 +22335,7 @@ if ($ADD==497111111111)
 		else
 			{
 			if ( (strlen($leave_vm_message_group_id) < 2) or (strlen($leave_vm_message_group_notes) < 5) or ($leave_vm_message_group_id=='sounds') or ($leave_vm_message_group_id=='agi-bin') or ($leave_vm_message_group_id=='astdb') or ($leave_vm_message_group_id=='keys') )
-				{echo "<br>VM MESSAGE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered\n";}
+				{echo "<br><span class=adm-msg-err>VM MESSAGE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered</span>\n";}
 			else
 				{
 				$stmt="UPDATE leave_vm_message_groups set leave_vm_message_group_notes='$leave_vm_message_group_notes',active='$active',user_group='$user_group' where leave_vm_message_group_id='$leave_vm_message_group_id';";
@@ -22444,7 +22444,7 @@ if ($ADD==498111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($queue_group) < 2) or (strlen($queue_group_name) < 5) )
-			{echo "<br>QUEUE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered\n";}
+			{echo "<br><span class=adm-msg-err>QUEUE GROUP ENTRY NOT MODIFIED - Please go back and look at the data you entered</span>\n";}
 		else
 			{
 			$stmt="UPDATE vicidial_queue_groups set queue_group_name='$queue_group_name',active='$active',user_group='$user_group',included_inbound_groups='$qg_groups_value',included_campaigns='$qg_campaigns_value' where queue_group='$queue_group';";
@@ -22484,7 +22484,7 @@ if ($ADD==471111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($voicemail_id) < 2) or (strlen($fullname) < 2) )
-			{echo "<br>"._QXZ("VOICEMAIL BOX NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			if ( ($voicemail_greeting == '') and (strlen($old_voicemail_greeting) > 0) )
@@ -22533,7 +22533,7 @@ if ($ADD==481111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($label_id) < 2) or (strlen($label_name) < 2) )
-			{echo "<br>"._QXZ("SCREEN LABEL NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SCREEN LABEL NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$stmt="UPDATE vicidial_screen_labels set label_name='$label_name',active='$active',label_hide_field_logs='$label_hide_field_logs',label_title='$label_title',label_first_name='$label_first_name',label_middle_initial='$label_middle_initial',label_last_name='$label_last_name',label_address1='$label_address1',label_address2='$label_address2',label_address3='$label_address3',label_city='$label_city',label_state='$label_state',label_province='$label_province',label_postal_code='$label_postal_code',label_vendor_lead_code='$label_vendor_lead_code',label_gender='$label_gender',label_phone_number='$label_phone_number',label_phone_code='$label_phone_code',label_alt_phone='$label_alt_phone',label_security_phrase='$label_security_phrase',label_email='$label_email',label_comments='$label_comments',user_group='$user_group',label_lead_id='$label_lead_id',label_list_id='$label_list_id',label_entry_date='$label_entry_date',label_gmt_offset_now='$label_gmt_offset_now',label_source_id='$label_source_id',label_called_since_last_reset='$label_called_since_last_reset',label_status='$label_status',label_user='$label_user',label_date_of_birth='$label_date_of_birth',label_country_code='$label_country_code',label_last_local_call_time='$label_last_local_call_time',label_called_count='$label_called_count',label_rank='$label_rank',label_owner='$label_owner',label_entry_list_id='$label_entry_list_id' where label_id='$label_id';";
@@ -22569,7 +22569,7 @@ if ($ADD==482111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($colors_id) < 2) or (strlen($colors_name) < 2) )
-			{echo "<br>"._QXZ("SCREEN COLORS NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SCREEN COLORS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			if ( (strlen($menu_background) > 6) or (strlen($menu_background) < 6) )
@@ -22661,7 +22661,7 @@ if ($ADD==491111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if (strlen($contact_id) < 1)
-			{echo "<br>"._QXZ("CONTACT NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONTACT NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			if ( (preg_match("/contact_information/",$SStables_use_alt_log_db)) and (strlen($SSalt_log_server_ip)>4) and (strlen($SSalt_log_dbname)>0) )
@@ -22707,7 +22707,7 @@ if ($ADD==492111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($container_id) < 2) or (strlen($container_notes) < 2) )
-			{echo "<br>"._QXZ("SETTINGS CONTAINER NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("SETTINGS CONTAINER NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$container_entrySQL = ",container_entry='" . mysqli_real_escape_string($link, $container_entry) ."'";
@@ -22746,7 +22746,7 @@ if ($ADD==493111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if (strlen($status_group_id) < 2)
-			{echo "<br>"._QXZ("STATUS GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			if ($stage == 'add')
@@ -22762,25 +22762,25 @@ if ($ADD==493111111111)
 					$rslt=mysql_to_mysqli($stmt, $link);
 					$row=mysqli_fetch_row($rslt);
 					if ($row[0] > 0)
-						{echo "<br>"._QXZ("STATUS GROUP STATUS NOT ADDED - there is already a status in the status group with this name")."\n";}
+						{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP STATUS NOT ADDED - there is already a status in the status group with this name")."</span>\n";}
 					else
 						{
 						$stmt="SELECT count(*) from vicidial_statuses where status='$status_id';";
 						$rslt=mysql_to_mysqli($stmt, $link);
 						$row=mysqli_fetch_row($rslt);
 						if ($row[0] > 0)
-							{echo "<br>"._QXZ("STATUS GROUP STATUS NOT ADDED - there is already a global-status in the system with this name")."\n";}
+							{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP STATUS NOT ADDED - there is already a global-status in the system with this name")."</span>\n";}
 						else
 							{
 							if ( (strlen($status_group_id) < 2) or (strlen($status_id) < 1) or (strlen($status_name) < 2) )
 								{
-								echo "<br>"._QXZ("STATUS GROUP STATUS NOT ADDED - Please go back and look at the data you entered")."\n";
+								echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP STATUS NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 								echo "<br>"._QXZ("status must be between 1 and 8 characters in length")."\n";
 								echo "<br>"._QXZ("status name must be between 2 and 30 characters in length")."\n";
 								}
 							else
 								{
-								echo "<br><B>"._QXZ("STATUS GROUP STATUS ADDED").": $status_group_id - $status_id</B>\n";
+								echo "<br><B class=adm-msg-ok>"._QXZ("STATUS GROUP STATUS ADDED").": $status_group_id - $status_id</B>\n";
 
 								$stmt="INSERT INTO vicidial_campaign_statuses (status,status_name,selectable,campaign_id,human_answered,category,sale,dnc,customer_contact,not_interested,unworkable,scheduled_callback,completed,min_sec,max_sec,answering_machine) values('$status_id','$status_name','$selectable','$status_group_id','$human_answered','$category','$sale','$dnc','$customer_contact','$not_interested','$unworkable','$scheduled_callbacks','$completed','$min_sec','$max_sec','$answering_machine');";
 								$rslt=mysql_to_mysqli($stmt, $link);
@@ -22802,7 +22802,7 @@ if ($ADD==493111111111)
 				}
 			elseif ($stage == 'delete')
 				{
-				echo "<br><B>"._QXZ("STATUS GROUP STATUS DELETED").": $status_group_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATUS GROUP STATUS DELETED").": $status_group_id - $status</B>\n";
 
 				$stmt="DELETE FROM vicidial_campaign_statuses where campaign_id='$status_group_id' and status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -22820,7 +22820,7 @@ if ($ADD==493111111111)
 				}
 			elseif ($stage == 'modify')
 				{
-				echo "<br><B>"._QXZ("STATUS GROUP STATUS MODIFIED").": $status_group_id - $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATUS GROUP STATUS MODIFIED").": $status_group_id - $status</B>\n";
 
 				$stmt="UPDATE vicidial_campaign_statuses SET status_name='$status_name',selectable='$selectable',human_answered='$human_answered',category='$category',sale='$sale',dnc='$dnc',customer_contact='$customer_contact',not_interested='$not_interested',unworkable='$unworkable',scheduled_callback='$scheduled_callbacks',completed='$completed',min_sec='$min_sec',max_sec='$max_sec',answering_machine='$answering_machine' where campaign_id='$status_group_id' and status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -22839,7 +22839,7 @@ if ($ADD==493111111111)
 			else
 				{
 				if (strlen($status_group_notes) < 2)
-					{echo "<br>"._QXZ("STATUS GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 				else
 					{
 					$stmt="UPDATE vicidial_status_groups set status_group_notes='$status_group_notes',user_group='$user_group' where status_group_id='$status_group_id';";
@@ -22878,7 +22878,7 @@ if ($ADD==494111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if ( (strlen($report_id) < 2) or (strlen($report_name) < 2) )
-			{echo "<br>"._QXZ("AUTOMATED REPORT NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AUTOMATED REPORT NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			$p=0;
@@ -22926,7 +22926,7 @@ if ($ADD==496111111111)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		if (strlen($cid_group_id) < 2)
-			{echo "<br>"._QXZ("CID GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 		else
 			{
 			if ($stage == 'SKIP')
@@ -22994,17 +22994,17 @@ if ($ADD==496111111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("CID GROUP CID NOT ADDED - there is already an entry for this group with this CID")."<br>\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP CID NOT ADDED - there is already an entry for this group with this CID")."</span><br>\n";}
 				else
 					{
 					if ( (strlen($cid_group_id) < 2) or (strlen($areacode) < 2) or (strlen($outbound_cid) < 6) )
 						{
-						echo "<br>"._QXZ("CID GROUP CID NOT ADDED - Please go back and look at the data you entered")."<br>\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP CID NOT ADDED - Please go back and look at the data you entered")."</span><br>\n";
 						if ($DB) {echo "|$cid_group_id|$areacode|$outbound_cid|\n";}
 						}
 					else
 						{
-						echo "<br><B>"._QXZ("CID GROUP CID ADDED").": $cid_group_id - $areacode - $outbound_cid</B><br>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("CID GROUP CID ADDED").": $cid_group_id - $areacode - $outbound_cid</B><br>\n";
 
 						$stmt="INSERT INTO vicidial_campaign_cid_areacodes(campaign_id,areacode,outbound_cid,cid_description) values('$cid_group_id','$areacode','$outbound_cid','$cid_description');";
 						$rslt=mysql_to_mysqli($stmt, $link);
@@ -23038,16 +23038,16 @@ if ($ADD==496111111111)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ( ($row[0] < 1) or ($not_allowed_campaigns_ct > 0) )
-					{echo "<br>"._QXZ("CID GROUP CID NOT DELETED - this entry does not exist")."<br>\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP CID NOT DELETED - this entry does not exist")."</span><br>\n";}
 				else
 					{
 					if ( (strlen($cid_group_id) < 2) or (strlen($areacode) < 2) or (strlen($outbound_cid) < 6) )
 						{
-						echo "<br>"._QXZ("CID GROUP CID NOT DELETED - Please go back and look at the data you entered")."<br>\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP CID NOT DELETED - Please go back and look at the data you entered")."</span><br>\n";
 						}
 					else
 						{
-						echo "<br><B>"._QXZ("CID GROUP CID DELETED").": $cid_group_id - $areacode - $outbound_cid</B><br>\n";
+						echo "<br><B class=adm-msg-ok>"._QXZ("CID GROUP CID DELETED").": $cid_group_id - $areacode - $outbound_cid</B><br>\n";
 
 						$stmt="DELETE FROM vicidial_campaign_cid_areacodes WHERE campaign_id='$cid_group_id' and areacode='$areacode' and outbound_cid='$outbound_cid';";
 						$rslt=mysql_to_mysqli($stmt, $link);
@@ -23078,7 +23078,7 @@ if ($ADD==496111111111)
 					}
 
 				if ($not_allowed_campaigns_ct > 0)
-					{echo "<br>"._QXZ("CID GROUP CID NOT MODIFIED - this entry does not exist")."<br>\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP CID NOT MODIFIED - this entry does not exist")."</span><br>\n";}
 				else
 					{
 					$stmt="SELECT areacode,outbound_cid,active,cid_description,call_count_today from vicidial_campaign_cid_areacodes where campaign_id='$cid_group_id' order by areacode,outbound_cid";
@@ -23158,7 +23158,7 @@ if ($ADD==496111111111)
 			else
 				{
 				if (strlen($cid_group_notes) < 2)
-					{echo "<br>"._QXZ("CID GROUP NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";}
 				else
 					{
 					$stmt="UPDATE vicidial_cid_groups set cid_group_notes='$cid_group_notes',user_group='$user_group',cid_auto_rotate_minutes='$cid_auto_rotate_minutes',cid_auto_rotate_minimum='$cid_auto_rotate_minimum' where cid_group_id='$cid_group_id';";
@@ -23199,12 +23199,12 @@ if ($ADD==4111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] > 0) and ( ($conf_exten != $old_conf_exten) or ($server_ip != $old_server_ip) ) )
-			{echo "<br>"._QXZ("CONFERENCE NOT MODIFIED - there is already a Conference in the system with this extension-server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT MODIFIED - there is already a Conference in the system with this extension-server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("CONFERENCE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				}
 			else
 				{
@@ -23245,12 +23245,12 @@ if ($ADD==41111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] > 0) and ( ($conf_exten != $old_conf_exten) or ($server_ip != $old_server_ip) ) )
-			{echo "<br>"._QXZ("AGENT CONFERENCE NOT MODIFIED - there is already a Conference in the system with this extension-server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT MODIFIED - there is already a Conference in the system with this extension-server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("AGENT CONFERENCE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>\n";
 				}
 			else
@@ -23292,12 +23292,12 @@ if ($ADD==42111111111111)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] > 0) and ( ($conf_exten != $old_conf_exten) or ($server_ip != $old_server_ip) ) )
-			{echo "<br>"._QXZ("AGENT CONFBRIDGE NOT MODIFIED - there is already a Conference in the system with this extension-server")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT MODIFIED - there is already a Conference in the system with this extension-server")."</span>\n";}
 		else
 			{
 			if ( (strlen($conf_exten) < 1) or (strlen($server_ip) < 7) )
 				{
-				echo "<br>"._QXZ("AGENT CONFBRIDGE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br><br><br><a href='javascript:history.back()'>"._QXZ("Go back")."</a>";
 				}
 			else
@@ -23337,7 +23337,7 @@ if ($ADD==411111111111111)
 
 		if ( ($SSrequire_password_length > 0) and ( ($SSrequire_password_length > strlen($default_phone_registration_password)) or ( ($SSrequire_password_length > strlen($default_phone_login_password)) or ( ($SSrequire_password_length > strlen($default_server_password)) ) ) ) )
 			{
-			echo "<br>"._QXZ("SYSTEM SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM SETTINGS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("The default passwords must be at least $SSrequire_password_length characters long")."\n";
 			}
 		else
@@ -23477,13 +23477,13 @@ if ($ADD==421111111111111)
 			{
 			if ( (strlen($status) < 1) or (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$status)) )
 				{
-				echo "<br>"._QXZ("SYSTEM STATUS NOT DELETED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM STATUS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the system status cannot be a reserved status").": B,NA,DNC,NA,DROP,INCALL,QUEUE,NEW\n";
 				echo "<br>"._QXZ("the system status needs to be at least 1 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("SYSTEM STATUS DELETED").": $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SYSTEM STATUS DELETED").": $status</B>\n";
 
 				$stmt="DELETE FROM vicidial_statuses where status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23504,13 +23504,13 @@ if ($ADD==421111111111111)
 			{
 			if ( (strlen($status) < 1) or (strlen($status_name) < 2) )
 				{
-				echo "<br>"._QXZ("SYSTEM STATUS NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("SYSTEM STATUS NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the system status needs to be at least 1 characters in length")."\n";
 				echo "<br>"._QXZ("the system status name needs to be at least 1 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("SYSTEM STATUS MODIFIED").": $status</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SYSTEM STATUS MODIFIED").": $status</B>\n";
 
 				$stmt="UPDATE vicidial_statuses SET status_name='$status_name',selectable='$selectable',human_answered='$human_answered',category='$category',sale='$sale',dnc='$dnc',customer_contact='$customer_contact',not_interested='$not_interested',unworkable='$unworkable',scheduled_callback='$scheduled_callbacks',completed='$completed',min_sec='$min_sec',max_sec='$max_sec',answering_machine='$answering_machine' where status='$status';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23545,7 +23545,7 @@ if ($ADD==431111111111111)
 
 		if ( (strlen($vsc_id) < 2)  or (preg_match("/^UNDEFINED$/i",$vsc_id)) )
 			{
-			echo "<br>"._QXZ("STATUS CATEGORY NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("STATUS CATEGORY NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("the status category cannot be a reserved category").": UNDEFINED\n";
 			echo "<br>"._QXZ("the status category needs to be at least 2 characters in length")."\n";
 			}
@@ -23553,7 +23553,7 @@ if ($ADD==431111111111111)
 			{
 			if (preg_match('/delete/',$stage))
 				{
-				echo "<br><B>"._QXZ("STATUS CATEGORY DELETED").": $vsc_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATUS CATEGORY DELETED").": $vsc_id</B>\n";
 
 				$stmt="DELETE FROM vicidial_status_categories where vsc_id='$vsc_id';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23568,7 +23568,7 @@ if ($ADD==431111111111111)
 				}
 			if (preg_match('/modify/', $stage))
 				{
-				echo "<br><B>"._QXZ("STATUS CATEGORY MODIFIED").": $vsc_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("STATUS CATEGORY MODIFIED").": $vsc_id</B>\n";
 
 				$stmt="SELECT count(*) from vicidial_status_categories where tovdad_display='Y' and vsc_id NOT IN('$vsc_id');";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23614,13 +23614,13 @@ if ($ADD==441111111111111)
 			{
 			if ( (strlen($code) < 1) or (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$code)) )
 				{
-				echo "<br>"._QXZ("QC STATUS CODE NOT DELETED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("QC STATUS CODE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the qc status code cannot be a reserved status").": B,NA,DNC,NA,DROP,INCALL,QUEUE,NEW\n";
 				echo "<br>"._QXZ("the qc status code needs to be at least 1 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("QC STATUS CODE DELETED").": $code</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("QC STATUS CODE DELETED").": $code</B>\n";
 
 				$stmt="DELETE FROM vicidial_qc_codes where code='$code';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23638,13 +23638,13 @@ if ($ADD==441111111111111)
 			{
 			if ( (strlen($code) < 1) or (strlen($code_name) < 2) )
 				{
-				echo "<br>"._QXZ("QC STATUS CODE NOT MODIFIED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("QC STATUS CODE NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("the qc status code needs to be at least 1 characters in length")."\n";
 				echo "<br>"._QXZ("the qc status code name needs to be at least 1 characters in length")."\n";
 				}
 			else
 				{
-				echo "<br><B>"._QXZ("QC STATUS CODE MODIFIED").": $code</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("QC STATUS CODE MODIFIED").": $code</B>\n";
 
 				$stmt="UPDATE vicidial_qc_codes SET code_name='$code_name' where code='$code';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -23687,7 +23687,7 @@ if ($ADD==5)
 
 	if ( (strlen($user) < 2) or ($LOGdelete_users < 1) )
 		{
-		echo "<br>"._QXZ("USER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("USER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("User be at least 2 characters in length")."\n";
 		}
 	else
@@ -23709,7 +23709,7 @@ if ($ADD==51)
 
 	if ( (strlen($campaign_id) < 2) or ($LOGdelete_campaigns < 1) )
 		{
-		echo "<br>"._QXZ("CAMPAIGN NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Campaign_id be at least 2 characters in length")."\n";
 		}
 	else
@@ -23755,7 +23755,7 @@ if ($ADD==53)
 
 	if (strlen($campaign_id) < 2)
 		{
-		echo "<br>"._QXZ("VDAC NOT CLEARED FOR CAMPAIGN - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("VDAC NOT CLEARED FOR CAMPAIGN - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Campaign_id be at least 2 characters in length")."\n";
 		}
 	else
@@ -23781,7 +23781,7 @@ if ($ADD==511)
 
 	if ( (strlen($list_id) < 2) or ($LOGdelete_lists < 1) )
 		{
-		echo "<br>"._QXZ("LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("List_id be at least 2 characters in length")."\n";
 		}
 	else
@@ -23803,7 +23803,7 @@ if ($ADD==531)
 
 	if ( (strlen($dl_id) < 2) or ($LOGdelete_lists < 1) )
 		{
-		echo "<br>"._QXZ("DROP LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("dl_id be at least 2 characters in length")."\n";
 		}
 	else
@@ -23824,7 +23824,7 @@ if ($ADD==512)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 	if ( (strlen($list_id) < 2) or ($LOGuser_level < 9) or ($LOGdelete_lists < 1) or ($LOGmodify_lists < 1) or ($LOGmodify_leads < 1) )
 		{
-		echo "<br>"._QXZ("LIST NOT CLEARED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT CLEARED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("List_id must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23845,7 +23845,7 @@ if ($ADD==5111)
 
 	if ( (strlen($group_id) < 2) or ($LOGdelete_ingroups < 1) )
 		{
-		echo "<br>"._QXZ("IN-GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("IN-GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Group_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23867,7 +23867,7 @@ if ($ADD==5311)
 
 	if ( (strlen($did_id) < 1) or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("DID NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("DID NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>did_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -23889,7 +23889,7 @@ if ($ADD==5511)
 
 	if ( (strlen($menu_id) < 2) or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("CALL MENU NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>menu_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23911,7 +23911,7 @@ if ($ADD==5711)
 
 	if ( (strlen($filter_phone_group_id) < 2) or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("FILTER PHONE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("FILTER PHONE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>filter_phone_group_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23933,7 +23933,7 @@ if ($ADD==51111)
 
 	if ( (strlen($remote_agent_id) < 1) or ($LOGdelete_remote_agents < 1) )
 		{
-		echo "<br>"._QXZ("REMOTE AGENT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Remote_agent_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23955,7 +23955,7 @@ if ($ADD==52111)
 
 	if ( (strlen($extension_id) < 1) or ($LOGdelete_remote_agents < 1) )
 		{
-		echo "<br>"._QXZ("EXTENSION GROUP ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("EXTENSION GROUP ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>extension_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -23977,7 +23977,7 @@ if ($ADD==511111)
 
 	if ( (strlen($user_group) < 2) or ($LOGdelete_user_groups < 1) )
 		{
-		echo "<br>"._QXZ("USER GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("USER GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>User_group "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -23999,7 +23999,7 @@ if ($ADD==5111111)
 
 	if ( (strlen($script_id) < 2) or ($LOGdelete_scripts < 1) )
 		{
-		echo "<br>"._QXZ("SCRIPT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCRIPT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Script_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24021,7 +24021,7 @@ if ($ADD==51111111)
 
 	if ( (strlen($lead_filter_id) < 2) or ($LOGdelete_filters < 1) )
 		{
-		echo "<br>"._QXZ("FILTER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("FILTER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Filter ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24043,7 +24043,7 @@ if ($ADD==511111111)
 
 	if ( (strlen($call_time_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("CALL TIME NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CALL TIME NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Call Time ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24065,7 +24065,7 @@ if ($ADD==5111111111)
 
 	if ( (strlen($call_time_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("STATE CALL TIME NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("STATE CALL TIME NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Call Time ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24087,7 +24087,7 @@ if ($ADD==5211111111)
 
 	if ( (strlen($holiday_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("HOLIDAY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("HOLIDAY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Holiday ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24109,7 +24109,7 @@ if ($ADD==531111111)
 
 	if ( (strlen($shift_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("SHIFT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SHIFT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Shift ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24131,7 +24131,7 @@ if ($ADD==51111111111)
 
 	if ( (strlen($extension) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("PHONE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Extension be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24153,7 +24153,7 @@ if ($ADD==52111111111)
 
 	if ( (strlen($alias_id) < 1) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("PHONE ALIAS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Alias ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24174,7 +24174,7 @@ if ($ADD==53111111111)
 
 	if ( (strlen($group_alias_id) < 1) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("GROUP ALIAS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Group Alias ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24195,7 +24195,7 @@ if ($ADD==511111111111)
 
 	if ( (strlen($server_id) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("SERVER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Server ID be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24217,7 +24217,7 @@ if ($ADD==521111111111)
 
 	if ( (strlen($server_id) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFERENCES NOT CLEARED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCES NOT CLEARED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Server ID be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24239,7 +24239,7 @@ if ($ADD==531111111111)
 
 	if (strlen($template_id) < 2)
 		{
-		echo "<br>"._QXZ("CONF TEMPLATE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONF TEMPLATE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Template ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24260,7 +24260,7 @@ if ($ADD==541111111111)
 
 	if (strlen($carrier_id) < 2)
 		{
-		echo "<br>"._QXZ("CARRIER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Carrier ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24281,7 +24281,7 @@ if ($ADD==551111111111)
 
 	if (strlen($tts_id) < 2)
 		{
-		echo "<br>"._QXZ("TTS ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("TTS ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("TTS ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24302,7 +24302,7 @@ if ($ADD==561111111111)
 
 	if (strlen($moh_id) < 2)
 		{
-		echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("MUSIC ON HOLD ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("MOH ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24323,7 +24323,7 @@ if ($ADD==571111111111)
 
 	if (strlen($voicemail_id) < 2)
 		{
-		echo "<br>"._QXZ("VOICEMAIL BOX NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Voicemail ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24344,7 +24344,7 @@ if ($ADD==581111111111)
 
 	if (strlen($label_id) < 2)
 		{
-		echo "<br>"._QXZ("SCREEN LABEL NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCREEN LABEL NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Label ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24365,7 +24365,7 @@ if ($ADD==582111111111)
 
 	if (strlen($colors_id) < 2)
 		{
-		echo "<br>"._QXZ("SCREEN COLROS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCREEN COLROS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Colors ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24386,7 +24386,7 @@ if ($ADD==591111111111)
 
 	if (strlen($contact_id) < 1)
 		{
-		echo "<br>"._QXZ("CONTACT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONTACT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Contact ID must be at least 1 character in length")."\n";
 		}
 	else
@@ -24408,7 +24408,7 @@ if ($ADD==592111111111)
 		{
 		if (strlen($container_id) < 2)
 			{
-			echo "<br>"._QXZ("SETTINGS CONTAINER NOT DELETED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SETTINGS CONTAINER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Container ID be at least 2 characters in length")."\n";
 			}
 		else
@@ -24435,7 +24435,7 @@ if ($ADD==593111111111)
 
 	if (strlen($status_group_id) < 2)
 		{
-		echo "<br>"._QXZ("STATUS GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Status Group ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24457,7 +24457,7 @@ if ($ADD==594111111111)
 
 	if (strlen($report_id) < 2)
 		{
-		echo "<br>"._QXZ("AUTOMATED REPORT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AUTOMATED REPORT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Report ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24478,7 +24478,7 @@ if ($ADD==595111111111)
 
 	if (strlen($ip_list_id) < 2)
 		{
-		echo "<br>"._QXZ("IP LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("IP LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("IP LIST ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -24499,7 +24499,7 @@ if ($ADD==596111111111)
 
 	if (strlen($cid_group_id) < 2)
 		{
-		echo "<br>"._QXZ("CID GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("CID Group ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24520,7 +24520,7 @@ if ($ADD==597111111111)
 
 	if (strlen($leave_vm_message_group_id) < 2)
 		{
-		echo "<br>"._QXZ("VM MESSAGE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("VM MESSAGE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("VM Message Group ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24541,7 +24541,7 @@ if ($ADD==598111111111)
 
 	if (strlen($queue_group) < 2)
 		{
-		echo "<br>"._QXZ("QUEUE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("QUEUE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("QUEUE Group ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -24562,7 +24562,7 @@ if ($ADD==5111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("CONFERENCE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Conference must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24584,7 +24584,7 @@ if ($ADD==51111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFERENCE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Conference must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24606,7 +24606,7 @@ if ($ADD==52111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFBRIDGE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("ConfBridge must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP be at least 7 characters in length")."\n";
 		}
@@ -24638,7 +24638,7 @@ if ($ADD==6)
 
 	if ( ( strlen($user) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_users < 1) )
 		{
-		echo "<br>"._QXZ("USER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("USER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("User be at least 2 characters in length")."\n";
 		}
 	else
@@ -24695,7 +24695,7 @@ if ($ADD==61)
 
 	if ( ( strlen($campaign_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_campaigns < 1) )
 		{
-		echo "<br>"._QXZ("CAMPAIGN NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Campaign_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25142,7 +25142,7 @@ if ($ADD==63)
 
 		if (strlen($campaign_id) < 2)
 			{
-			echo "<br>"._QXZ("VDAC NOT CLEARED FOR CAMPAIGN - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("VDAC NOT CLEARED FOR CAMPAIGN - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("Campaign_id be at least 2 characters in length")."\n";
 			}
 		else
@@ -25165,7 +25165,7 @@ if ($ADD==63)
 				if ($DB) {echo "|$stmt|\n";}
 				$rslt=mysql_to_mysqli($stmt, $link);
 
-				echo "<br><B>"._QXZ("LAST VDAC RECORD CLEARED FOR CAMPAIGN").": $campaign_id</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("LAST VDAC RECORD CLEARED FOR CAMPAIGN").": $campaign_id</B>\n";
 				echo "<br><br>\n";
 				}
 			}
@@ -25194,7 +25194,7 @@ if ($ADD==65)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN LEAD RECYCLE NOT DELETED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN LEAD RECYCLE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 			echo "<br>"._QXZ("attempt delay must be at least 120 seconds")."\n";
 			echo "<br>"._QXZ("maximum attempts must be from 1 to 10")."\n";
@@ -25208,7 +25208,7 @@ if ($ADD==65)
 				{echo "<br>"._QXZ("CAMPAIGN NOT FOUND").": $campaign_id\n";}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN LEAD RECYCLE DELETED").": $campaign_id - $status - $attempt_delay</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN LEAD RECYCLE DELETED").": $campaign_id - $status - $attempt_delay</B>\n";
 
 				$stmt="DELETE FROM vicidial_lead_recycle where campaign_id='$campaign_id' and status='$status' $LOGallowed_campaignsSQL;";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -25248,12 +25248,12 @@ if ($ADD==66)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] < 1)
-			{echo "<br>"._QXZ("AUTO ALT DIAL STATUS NOT DELETED - this auto alt dial status is not in this campaign")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("AUTO ALT DIAL STATUS NOT DELETED - this auto alt dial status is not in this campaign")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 				{
-				echo "<br>"._QXZ("AUTO ALT DIAL STATUS NOT DELETED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("AUTO ALT DIAL STATUS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				}
 			else
@@ -25265,7 +25265,7 @@ if ($ADD==66)
 					{echo "<br>"._QXZ("CAMPAIGN NOT FOUND").": $campaign_id\n";}
 				else
 					{
-					echo "<br><B>"._QXZ("AUTO ALT DIAL STATUS DELETED").": $campaign_id - $status</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("AUTO ALT DIAL STATUS DELETED").": $campaign_id - $status</B>\n";
 
 					$stmt="SELECT auto_alt_dial_statuses from vicidial_campaigns where campaign_id='$campaign_id' $LOGallowed_campaignsSQL;";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -25307,7 +25307,7 @@ if ($ADD==67)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($pause_code) < 1) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN PAUSE CODE NOT DELETED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN PAUSE CODE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("pause code must be between 1 and 6 characters in length")."\n";
 			}
 		else
@@ -25319,7 +25319,7 @@ if ($ADD==67)
 				{echo "<br>"._QXZ("CAMPAIGN PAUSE CODE NOT FOUND").": $campaign_id - $pause_code\n";}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN PAUSE CODE DELETED").": $campaign_id - $pause_code</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN PAUSE CODE DELETED").": $campaign_id - $pause_code</B>\n";
 
 				$stmt="DELETE FROM vicidial_pause_codes where campaign_id='$campaign_id' and pause_code='$pause_code' $LOGallowed_campaignsSQL;";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -25359,12 +25359,12 @@ if ($ADD==68)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] < 1)
-			{echo "<br>"._QXZ("CAMPAIGN DIAL STATUS NOT REMOVED - this dial status is not selected for this campaign")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN DIAL STATUS NOT REMOVED - this dial status is not selected for this campaign")."</span>\n";}
 		else
 			{
 			if ( (strlen($campaign_id) < 2) or (strlen($status) < 1) )
 				{
-				echo "<br>"._QXZ("CAMPAIGN DIAL STATUS NOT REMOVED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN DIAL STATUS NOT REMOVED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				}
 			else
@@ -25376,7 +25376,7 @@ if ($ADD==68)
 					{echo "<br>"._QXZ("CAMPAIGN NOT FOUND").": $campaign_id\n";}
 				else
 					{
-					echo "<br><B>"._QXZ("CAMPAIGN DIAL STATUS REMOVED").": $campaign_id - $status</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN DIAL STATUS REMOVED").": $campaign_id - $status</B>\n";
 
 					$stmt="SELECT dial_statuses from vicidial_campaigns where campaign_id='$campaign_id' $LOGallowed_campaignsSQL;";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -25418,7 +25418,7 @@ if ($ADD==601)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($preset_name) < 1) )
 			{
-			echo "<br>"._QXZ("CAMPAIGN PRESET NOT DELETED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("CAMPAIGN PRESET NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("preset name must be between 1 and 40 characters in length")."\n";
 			}
 		else
@@ -25430,7 +25430,7 @@ if ($ADD==601)
 				{echo "<br>"._QXZ("CAMPAIGN PRESET NOT FOUND").": $campaign_id - $preset_name\n";}
 			else
 				{
-				echo "<br><B>"._QXZ("CAMPAIGN PRESET DELETED").": $campaign_id - $preset_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("CAMPAIGN PRESET DELETED").": $campaign_id - $preset_name</B>\n";
 
 				$stmt="DELETE FROM vicidial_xfer_presets where campaign_id='$campaign_id' and preset_name='$preset_name' $LOGallowed_campaignsSQL;";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -25470,7 +25470,7 @@ if ($ADD==611)
 
 	if ( ( strlen($list_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_lists < 1) )
 		{
-		echo "<br>"._QXZ("LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>List_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25609,7 +25609,7 @@ if ($ADD==631)
 
 	if ( ( strlen($dl_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_lists < 1) )
 		{
-		echo "<br>"._QXZ("DROP LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>dl_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25650,7 +25650,7 @@ if ($ADD==6111)
 
 	if ( (strlen($group_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_ingroups < 1) )
 		{
-		echo "<br>"._QXZ("IN-GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("IN-GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Group_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25725,7 +25725,7 @@ if ($ADD==6311)
 
 	if ( (strlen($did_id) < 1) or ($CoNfIrM != 'YES') or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("DID NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("DID NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>did_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -25766,7 +25766,7 @@ if ($ADD==6511)
 
 	if ( (strlen($menu_id) < 1) or ($CoNfIrM != 'YES') or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("CALL MENU NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CALL MENU NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>menu_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -25809,7 +25809,7 @@ if ($ADD==6711)
 
 	if ( (strlen($filter_phone_group_id) < 1) or ($CoNfIrM != 'YES') or ($LOGdelete_dids < 1) )
 		{
-		echo "<br>"._QXZ("FILTER PHONE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("FILTER PHONE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>filter_phone_group_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -25852,7 +25852,7 @@ if ($ADD==61111)
 
 	if ( (strlen($remote_agent_id) < 1) or ($CoNfIrM != 'YES') or ($LOGdelete_remote_agents < 1) )
 		{
-		echo "<br>"._QXZ("REMOTE AGENT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("REMOTE AGENT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Remote_agent_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25885,7 +25885,7 @@ if ($ADD==62111)
 
 	if ( (strlen($extension_id) < 1) or ($CoNfIrM != 'YES') or ($LOGdelete_remote_agents < 1) )
 		{
-		echo "<br>"._QXZ("EXTENSION GROUP ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("EXTENSION GROUP ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>extension_id "._QXZ("must be at least 1 characters in length")."\n";
 		}
 	else
@@ -25918,7 +25918,7 @@ if ($ADD==611111)
 
 	if ( (strlen($user_group) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_user_groups < 1) )
 		{
-		echo "<br>"._QXZ("USER GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("USER GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>User_group "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -25966,7 +25966,7 @@ if ($ADD==6111111)
 
 	if ( (strlen($script_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_scripts < 1) )
 		{
-		echo "<br>"._QXZ("SCRIPT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCRIPT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>Script_id "._QXZ("must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26006,7 +26006,7 @@ if ($ADD==61111111)
 
 	if ( (strlen($lead_filter_id) < 2) or ($CoNfIrM != 'YES') or ($LOGdelete_filters < 1) )
 		{
-		echo "<br>"._QXZ("FILTER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("FILTER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Filter ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26046,7 +26046,7 @@ if ($ADD==611111111)
 
 	if ( (strlen($call_time_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("CALL TIME NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CALL TIME NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Call Time ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26089,7 +26089,7 @@ if ($ADD==6111111111)
 
 	if ( (strlen($call_time_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("STATE CALL TIME NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("STATE CALL TIME NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Call Time ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26153,7 +26153,7 @@ if ($ADD==6211111111)
 
 	if ( (strlen($holiday_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("HOLIDAY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("HOLIDAY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Holiday ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26217,7 +26217,7 @@ if ($ADD==631111111)
 
 	if ( (strlen($shift_id) < 2) or ($LOGdelete_call_times < 1) )
 		{
-		echo "<br>"._QXZ("SHIFT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SHIFT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Shift ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26257,7 +26257,7 @@ if ($ADD==61111111111)
 
 	if ( (strlen($extension) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("PHONE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("PHONE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Extension must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -26304,7 +26304,7 @@ if ($ADD==62111111111)
 
 	if ( (strlen($alias_id) < 2) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("PHONE ALIAS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("PHONE ALIAS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Alias ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26344,7 +26344,7 @@ if ($ADD==63111111111)
 
 	if ( (strlen($group_alias_id) < 2) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("GROUP ALIAS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("GROUP ALIAS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Group Alias ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26384,7 +26384,7 @@ if ($ADD==611111111111)
 
 	if ( (strlen($server_id) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) or ($LOGmodify_servers!=1) )
 		{
-		echo "<br>"._QXZ("SERVER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SERVER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Server ID must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -26426,7 +26426,7 @@ if ($ADD==622111111111)
 
 	if ( (strlen($server_id) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) or ($LOGmodify_servers!=1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFERENCES NOT CLEARED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCES NOT CLEARED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Server ID must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -26470,7 +26470,7 @@ if ($ADD==621111111111)
 
 		if ( (strlen($campaign_id) < 2) or (strlen($server_ip) < 7) )
 			{
-			echo "<br>"._QXZ("SERVER TRUNK RECORD NOT DELETED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("SERVER TRUNK RECORD NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("campaign must be between 3 and 8 characters in length")."\n";
 			echo "<br>"._QXZ("Server IP must be at least 7 characters")."\n";
 			}
@@ -26483,7 +26483,7 @@ if ($ADD==621111111111)
 				{echo "<br>"._QXZ("SERVER TRUNK NOT FOUND").": $campaign_id - $server_ip\n";}
 			else
 				{
-				echo "<br><B>"._QXZ("SERVER TRUNK RECORD DELETED").": $campaign_id - $server_ip</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("SERVER TRUNK RECORD DELETED").": $campaign_id - $server_ip</B>\n";
 
 				$stmt="DELETE FROM vicidial_server_trunks where campaign_id='$campaign_id' and server_ip='$server_ip';";
 				$rslt=mysql_to_mysqli($stmt, $link);
@@ -26516,7 +26516,7 @@ if ($ADD==631111111111)
 
 	if ( (strlen($template_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("CONF TEMPLATE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONF TEMPLATE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Template ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26565,7 +26565,7 @@ if ($ADD==641111111111)
 
 	if ( (strlen($carrier_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("CARRIER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CARRIER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Carrier ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26615,7 +26615,7 @@ if ($ADD==651111111111)
 
 	if ( (strlen($tts_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("TTS ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("TTS ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("TTS ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26655,7 +26655,7 @@ if ($ADD==661111111111)
 
 	if ( (strlen($moh_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("MUSIC ON HOLD ENTRY NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("MOH ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26698,7 +26698,7 @@ if ($ADD==671111111111)
 
 	if ( (strlen($voicemail_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("VOICEMAIL BOX NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("VOICEMAIL BOX NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Voicemail ID be at least 2 characters in length")."\n";
 		}
 	else
@@ -26746,7 +26746,7 @@ if ($ADD==681111111111)
 
 	if ( (strlen($label_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("SCREEN LABEL NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCREEN LABEL NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Label ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26786,7 +26786,7 @@ if ($ADD==682111111111)
 
 	if ( (strlen($colors_id) < 2) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("SCREEN COLORS NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SCREEN COLORS NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Colors ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26826,7 +26826,7 @@ if ($ADD==691111111111)
 
 	if ( (strlen($contact_id) < 1) or ($CoNfIrM != 'YES') )
 		{
-		echo "<br>"._QXZ("CONTACT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONTACT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Contact ID must be at least 1 character in length")."\n";
 		}
 	else
@@ -26868,7 +26868,7 @@ if ($ADD==692111111111)
 
 	if ( (strlen($container_id) < 2) or ($CoNfIrM != 'YES') or ( ($LOGmodify_servers!=1) and ($LOGmodify_settings_containers!=1) ) )
 		{
-		echo "<br>"._QXZ("SETTINGS CONTAINER NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("SETTINGS CONTAINER NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Container ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26908,7 +26908,7 @@ if ($ADD==693111111111)
 
 	if ( (strlen($status_group_id) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_statuses!=1) )
 		{
-		echo "<br>"._QXZ("STATUS GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("STATUS GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Status Group ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26948,7 +26948,7 @@ if ($ADD==694111111111)
 
 	if ( (strlen($report_id) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_auto_reports!=1) )
 		{
-		echo "<br>"._QXZ("AUTOMATED REPORT NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AUTOMATED REPORT NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Report ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -26988,7 +26988,7 @@ if ($ADD==695111111111)
 
 	if ( (strlen($ip_list_id) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_ip_lists!=1) )
 		{
-		echo "<br>"._QXZ("IP LIST NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("IP LIST NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("IP LIST ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -27028,7 +27028,7 @@ if ($ADD==696111111111)
 
 	if ( (strlen($cid_group_id) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_statuses!=1) )
 		{
-		echo "<br>"._QXZ("CID GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CID GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("CID Group ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -27073,7 +27073,7 @@ if ($ADD==697111111111)
 
 	if ( (strlen($leave_vm_message_group_id) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_statuses!=1) )
 		{
-		echo "<br>"._QXZ("VM MESSAGE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("VM MESSAGE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("VM Message Group ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -27118,7 +27118,7 @@ if ($ADD==698111111111)
 
 	if ( (strlen($queue_group) < 2) or ($CoNfIrM != 'YES') or ($LOGmodify_statuses!=1) )
 		{
-		echo "<br>"._QXZ("QUEUE GROUP NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("QUEUE GROUP NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Queue Group ID must be at least 2 characters in length")."\n";
 		}
 	else
@@ -27158,7 +27158,7 @@ if ($ADD==6111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("CONFERENCE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("CONFERENCE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Conference must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -27191,7 +27191,7 @@ if ($ADD==61111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFERENCE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFERENCE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("Conference must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -27224,7 +27224,7 @@ if ($ADD==62111111111111)
 
 	if ( (strlen($conf_exten) < 2) or (strlen($server_ip) < 7) or ($CoNfIrM != 'YES') or ($LOGast_delete_phones < 1) )
 		{
-		echo "<br>"._QXZ("AGENT CONFBRIDGE NOT DELETED - Please go back and look at the data you entered")."\n";
+		echo "<br><span class=adm-msg-err>"._QXZ("AGENT CONFBRIDGE NOT DELETED - Please go back and look at the data you entered")."</span>\n";
 		echo "<br>"._QXZ("ConfBridge must be at least 2 characters in length")."\n";
 		echo "<br>"._QXZ("Server IP must be at least 7 characters in length")."\n";
 		}
@@ -27495,7 +27495,7 @@ if ($ADD==3)
 
 			echo "<input type=hidden name=user value=\"$user\">\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
-			echo "<center><TABLE width=980 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=980 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("User Number").": </td><td align=left><b>$user</b>$NWB#users-user$NWE</td></tr>\n";
 
 			if ($SSpass_hash_enabled > 0)
@@ -28381,7 +28381,7 @@ if ($ADD==3)
 					echo "<tr bgcolor=#$SSstd_row1_background><td align=right>"._QXZ("Alter Admin Interface Options").": </td><td align=left><select size=1 name=alter_admin_interface_options><option>0</option><option>1</option><option SELECTED>$alter_admin_interface_options</option></select>$NWB#users-alter_admin_interface_options$NWE</td></tr>\n";
 					}
 				}
-			echo "<tr bgcolor=#$SSstd_row1_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row1_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			if ($LOGdelete_users > 0)
@@ -29206,7 +29206,7 @@ if ($ADD==31)
 		echo "<input type=hidden name=park_ext value=\"$park_ext\">\n";
 		echo "<input type=hidden name=old_campaign_allow_inbound value=\"$campaign_allow_inbound\">\n";
 		echo "<input type=hidden name=agent_extended_alt_dial value=\"$agent_extended_alt_dial\">\n";
-		echo "<TABLE width=910 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=910 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Campaign ID").": </td><td align=left><b>$campaign_id</b>$NWB#campaigns-campaign_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_name>"._QXZ("Campaign Name").": </label></td><td align=left><input type=text name=campaign_name id=campaign_name size=40 maxlength=40 value=\"$campaign_name\">$NWB#campaigns-campaign_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_description>"._QXZ("Campaign Description").": </label></td><td align=left><input type=text name=campaign_description id=campaign_description size=40 maxlength=255 value=\"$campaign_description\">$NWB#campaigns-campaign_description$NWE</td></tr>\n";
@@ -29282,7 +29282,7 @@ if ($ADD==31)
 
 			echo "$dial_statuses_list";
 			echo "</select> &nbsp; \n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#campaigns-dial_status$NWE</td></tr>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#campaigns-dial_status$NWE</td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("List Order").": </td><td align=left>";
 			if ($ALTmultiDISABLE > 0)
@@ -31541,7 +31541,7 @@ if ($ADD==31)
 
 		echo "<input type=hidden name=form_end value=\"END\">\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center></FORM>\n";
 
 		if ($SSbrowser_call_alerts > 0)
@@ -31599,7 +31599,7 @@ if ($ADD==31)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$lists_to_print = mysqli_num_rows($rslt);
 
-			echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+			echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 			echo "<TR BGCOLOR=BLACK>";
 			echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=31&campaign_id=$campaign_id&$LISTlink\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST ID")."</B></a></th>";
 			echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=31&campaign_id=$campaign_id&$NAMElink\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST NAME")."</B></a></th>";
@@ -31715,7 +31715,7 @@ if ($ADD==31)
 
 				if ($SSexpanded_list_stats > 0)
 					{
-					echo "<TABLE width=700 cellspacing=3>\n";
+					echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 					$dialable_total=0;
 					$complete_total=0;
 					$fSQL = '';
@@ -31738,7 +31738,7 @@ if ($ADD==31)
 					}
 				else
 					{
-					echo "<TABLE width=500 cellspacing=3>\n";
+					echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 					echo "<tr><td>"._QXZ("STATUS")."</td><td>"._QXZ("STATUS NAME")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 					}
 
@@ -31918,7 +31918,7 @@ if ($ADD==31)
 				echo _QXZ("code").": <input type=text name=phone_code id=phone_code size=2 maxlength=10 value=\"\"> &nbsp; ";
 				echo _QXZ("number").": <input type=text name=phone_number id=phone_number size=14 maxlength=20 value=\"\"> &nbsp; ";
 				echo _QXZ("server").": <select size=1 name=old_server_ip>$servers_menu</select> &nbsp; ";
-				echo "<input style='background-color:#$SSbutton_color' type=submit value=\""._QXZ("PLACE TEST CALL")."\"> &nbsp; $NWB#settings-test_campaign_calls$NWE</form><br><br>\n";
+				echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit value=\""._QXZ("PLACE TEST CALL")."\"> &nbsp; $NWB#settings-test_campaign_calls$NWE</form><br><br>\n";
 				}
 			else
 				{
@@ -32003,7 +32003,7 @@ if ($ADD==31)
 		echo "<center>\n";
 		echo "<br><b>"._QXZ("CUSTOM STATUSES WITHIN THIS CAMPAIGN").": &nbsp; $NWB#campaign_statuses$NWE</b> &nbsp; $sgo_message<br>\n";
 
-		echo "<TABLE width=700 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr height='250'><td align=center valign=bottom><font size=2><b>"._QXZ("STATUS")."</b></font></td>\n";
 		echo "<td align=center valign=bottom><font size=2><b>"._QXZ("DESCRIPTION")."</td>\n";
 		echo "<td align=center valign=bottom><font size=2><b>"._QXZ("CATEGORY")."</td>\n";
@@ -32079,7 +32079,7 @@ if ($ADD==31)
 			echo "</td>\n";
 			echo "<td><input type=text name=min_sec size=3 maxlength=5 value=\"$rowx[12]\" class=\"cust_form\"></td>\n";
 			echo "<td><input type=text name=max_sec size=3 maxlength=5 value=\"$rowx[13]\" class=\"cust_form\"></td>\n";
-			echo "</td><td align=center nowrap><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
+			echo "</td><td align=center nowrap><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
 			echo " &nbsp; \n";
 			
 			if (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$rowx[0]))
@@ -32117,7 +32117,7 @@ if ($ADD==31)
 		if (isset($AScategory)) 
 			{echo "<option selected value=\"$AScategory\">$AScategory".(isset($catsname_list["$AScategory"]) ? " - $catsname_list[$AScategory]" : "")."</option>\n";}
 		echo "</select> &nbsp; <BR>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br><br></center></center>\n";
 
@@ -32128,7 +32128,7 @@ if ($ADD==31)
 	if ($SUB==23)
 		{
 		echo "<br><b>"._QXZ("CUSTOM HOT KEYS WITHIN THIS CAMPAIGN").": &nbsp; $NWB#campaign_hotkeys$NWE</b><br>\n";
-		echo "<TABLE width=400 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("HOT KEY")."</td><td>"._QXZ("STATUS")."</td><td>"._QXZ("DESCRIPTION")."</td><td>"._QXZ("DELETE")."</td></tr>\n";
 
 		$stmt="SELECT status,hotkey,status_name,selectable,campaign_id from vicidial_campaign_hotkeys where campaign_id='$campaign_id' $LOGallowed_campaignsSQL order by hotkey;";
@@ -32175,7 +32175,7 @@ if ($ADD==31)
 		echo "<option value=\"LTMGAD-----"._QXZ("Send to AM Message and Dispo")."\">LTMGAD - "._QXZ("Send to AM Message and Dispo")."</option>\n";
 		echo "<option value=\"XAMMAD-----"._QXZ("Send to AM Message and Dispo")."\">XAMMAD - "._QXZ("Send to AM Message and Dispo")."</option>\n";
 		echo "</select> &nbsp; \n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 		echo "</form><BR>\n";
 		}
 
@@ -32223,7 +32223,7 @@ if ($ADD==31)
 		$o=0;
 
 		echo "<br><br><b>"._QXZ("LEAD RECYCLING WITHIN THIS CAMPAIGN").": &nbsp; $NWB#lead_recycle$NWE</b><br>\n";
-		echo "<TABLE width=700 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("STATUS")."</td><td>"._QXZ("ATTEMPT DELAY")."</td><td>"._QXZ("ATTEMPT MAXIMUM")."</td><td>"._QXZ("LEADS AT LIMIT")."</td><td>"._QXZ("ACTIVE")."</td><td> </td><td>"._QXZ("DELETE")."</td></tr>\n";
 
 		while ($recycle_to_print > $o) 
@@ -32255,7 +32255,7 @@ if ($ADD==31)
 			echo "<td><font size=1><input type=text size=5 maxlength=3 name=attempt_maximum value=\"$RECYCLE_attempt[$o]\"></td>\n";
 			echo "<td align=right><font size=2>$recycle_limit &nbsp; </td>\n";
 			echo "<td><select size=1 name=active><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$RECYCLE_active[$o]' SELECTED>"._QXZ("$RECYCLE_active[$o]")."</option></select></td>\n";
-			echo "<td><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
+			echo "<td><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
 			echo "<td><font size=1><a href=\"$PHP_SELF?ADD=65&campaign_id=$campaign_id&status=$RECYCLE_status[$o]\">"._QXZ("DELETE")."</a></td></tr>\n";
 			$o++;
 			}
@@ -32271,7 +32271,7 @@ if ($ADD==31)
 		echo "</select> &nbsp; \n";
 		echo _QXZ("Attempt Delay").": <input type=text size=7 maxlength=5 name=attempt_delay>\n";
 		echo _QXZ("Attempt Maximum").": <input type=text size=5 maxlength=3 name=attempt_maximum>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br>\n";
 		echo "<br>\n";
@@ -32282,7 +32282,7 @@ if ($ADD==31)
 	if ($SUB==26)
 		{
 		echo "<br><br><b>"._QXZ("AUTO ALT NUMBER DIALING FOR THIS CAMPAIGN").": &nbsp; $NWB#auto_alt_dial_statuses$NWE</b><br>\n";
-		echo "<TABLE width=500 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("STATUSES")."</td><td>"._QXZ("DELETE")."</td></tr>\n";
 
 		$auto_alt_dial_statuses = preg_replace("/ -$/","",$auto_alt_dial_statuses);
@@ -32310,7 +32310,7 @@ if ($ADD==31)
 		echo _QXZ("Status").": <select size=1 name=status>\n";
 		echo "$LRstatuses_list\n";
 		echo "</select> &nbsp; \n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br>\n";
 		}
@@ -32319,7 +32319,7 @@ if ($ADD==31)
 	if ($SUB==27)
 		{
 		echo "<br><br><b>"._QXZ("AGENT PAUSE CODES FOR THIS CAMPAIGN").": &nbsp; $NWB#pause_codes$NWE</b><br>\n";
-		echo "<TABLE width=700 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("PAUSE CODES")."</td><td>"._QXZ("BILLABLE")."</td>";
 		if ($SSenable_pause_code_limits > 0)
 			{
@@ -32354,7 +32354,7 @@ if ($ADD==31)
 				echo "<td><input type=text size=5 maxlength=5 name=time_limit value=\"$rowx[4]\"></td>\n";
 				}
 			echo "<td><select size=1 name=require_mgr_approval><option value='YES'>"._QXZ("YES")."</option><option value='NO'>"._QXZ("NO")."</option><option value='$rowx[5]' SELECTED>"._QXZ("$rowx[5]")."</option></select></td>\n";
-			echo "<td><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
+			echo "<td><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
 			echo "<td><font size=1><a href=\"$PHP_SELF?ADD=67&campaign_id=$campaign_id&pause_code=$rowx[0]\">"._QXZ("DELETE")."</a></td>\n";
 			echo "</tr>\n";
 			}
@@ -32372,7 +32372,7 @@ if ($ADD==31)
 			{
 			echo " &nbsp; "._QXZ("Time Limit").": <input type=text size=5 maxlength=5 name=time_limit>\n";
 			}
-		echo "<BR><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<BR><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</center></FORM><br>\n";
 		}
@@ -32458,7 +32458,7 @@ if ($ADD==31)
 			}
 
 		echo "<br><br><b>"._QXZ("QC SETTINGS FOR THIS CAMPAIGN").":</b><br>\n";
-		echo "<form action=$PHP_SELF method=POST><center><TABLE width=800 cellspacing=3>\n";
+		echo "<form action=$PHP_SELF method=POST><center><TABLE class=adm-form width=800 cellspacing=3>\n";
 #		echo "<tr bgcolor=#$SSstd_row2_background>\n";
 #		echo "<td align=right>"._QXZ("QC Enabled").": </td><td><select size=1 name=qc_enabled><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$qc_enabled' SELECTED>"._QXZ("$qc_enabled")."</option></select> $NWB#campaigns-qc_enabled$NWE</td></tr>\n";
 #		echo "<tr bgcolor=#$SSstd_row1_background><td align=right>"._QXZ("QC Statuses").": <BR> $NWB#campaigns-qc_statuses$NWE</td><td>$qc_statuses_list</td></tr>\n";
@@ -32487,7 +32487,7 @@ if ($ADD==31)
 		echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Get Record Launch").": </td><td><select size=1 name=qc_get_record_launch><option value='NONE'>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option><option value='QCSCRIPT'>"._QXZ("QCSCRIPT")."</option><option value='QCWEBFORM'>"._QXZ("QCWEBFORM")."</option><option value='$qc_get_record_launch' SELECTED>"._QXZ("$qc_get_record_launch")."</option></select> $NWB#campaigns-qc_get_record_launch$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Show Recording").": </td><td><select size=1 name=qc_show_recording><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$qc_show_recording' SELECTED>"._QXZ("$qc_show_recording")."</option></select> $NWB#campaigns-qc_show_recording$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</table>\n";
 		echo "<BR></center></FORM><br>\n";
 		}
@@ -32497,7 +32497,7 @@ if ($ADD==31)
 		{
 
 		echo "<center><br><b>"._QXZ("SURVEY SETTINGS FOR THIS CAMPAIGN").":</b><br>\n";
-		echo "<form action=$PHP_SELF method=POST name=admin_form id=admin_form><center><TABLE width=850 cellspacing=3>\n";
+		echo "<form action=$PHP_SELF method=POST name=admin_form id=admin_form><center><TABLE class=adm-form width=850 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row2_background><td align=right><input type=hidden name=ADD value=40A>\n";
 		echo "<input type=hidden name=campaign_id value=\"$campaign_id\">\n";
 
@@ -32529,7 +32529,7 @@ if ($ADD==31)
 		echo "<tr bgcolor=#$SSstd_row2_background><td align=right><a href=\"$PHP_SELF?ADD=3511&menu_id=$survey_menu_id\">"._QXZ("Survey Call Menu")."</a>: </td><td align=left><select size=1 name=survey_menu_id id=survey_menu_id>$call_menu_list<option SELECTED>$survey_menu_id</option></select>$NWB#campaigns-survey_menu_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=survey_recording>"._QXZ("Survey Recording").": </label></td><td align=left><select size=1 name=survey_recording id=survey_recording><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='Y_WITH_AMD'>"._QXZ("Y_WITH_AMD")."</option><option value='$survey_recording' SELECTED>"._QXZ("$survey_recording")."</option></select>$NWB#campaigns-survey_recording$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</table>\n";
 		echo "<BR></center></FORM><br>\n";
 		}
@@ -32571,10 +32571,10 @@ if ($ADD==31)
 		echo " "._QXZ("Number").": <input type=text size=18 maxlength=50 name=preset_number style=\"font-family: sans-serif; font-size: 10px;\">\n";
 		echo " "._QXZ("DTMF").": <input type=text size=5 maxlength=50 name=preset_dtmf style=\"font-family: sans-serif; font-size: 10px;\">\n";
 		echo " &nbsp; "._QXZ("Hide Number").": <select size=1 name=preset_hide_number style=\"font-family: sans-serif; font-size: 10px;\"><option value='Y'>"._QXZ("Y")."</option><option value='N' SELECTED>"._QXZ("N")."</option></select> &nbsp;\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."' style=\"font-family: sans-serif; font-size: 10px;\"><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."' style=\"font-family: sans-serif; font-size: 10px;\"><BR>\n";
 		echo "</font></center></FORM><br>\n";
 
-		echo "<center><table width=700 cellspacing=3>\n";
+		echo "<center><table class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr><td># </td><td>"._QXZ("PRESET NAME")."</td><td>"._QXZ("NUMBER")."</td><td>"._QXZ("DTMF")."</td><td>"._QXZ("HIDE")."</td><td>"._QXZ("MODIFY")."</td><td>"._QXZ("DELETE")."</td></tr>\n";
 
 		$o=0;
@@ -32597,7 +32597,7 @@ if ($ADD==31)
 			echo "<td><input type=text size=20 maxlength=50 name=preset_number value=\"$rowx[1]\" style=\"font-family: sans-serif; font-size: 10px;\"></td>\n";
 			echo "<td><input type=text size=20 maxlength=50 name=preset_dtmf value=\"$rowx[2]\" style=\"font-family: sans-serif; font-size: 10px;\"></td>\n";
 			echo "<td><select size=1 name=preset_hide_number style=\"font-family: sans-serif; font-size: 10px;\"><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$rowx[3]' SELECTED>"._QXZ("$rowx[3]")."</option></select></td>\n";
-			echo "<td><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."' style=\"font-family: sans-serif; font-size: 10px;\"></td>\n";
+			echo "<td><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."' style=\"font-family: sans-serif; font-size: 10px;\"></td>\n";
 			echo "<td><font size=1><a href=\"$PHP_SELF?ADD=601&campaign_id=$campaign_id&preset_name=$rowx[0]\">"._QXZ("DELETE")."</a></td></tr></form>\n";
 			}
 
@@ -32617,7 +32617,7 @@ if ($ADD==31)
 		echo "<input type=hidden name=ADD value=202>\n";
 		echo "<input type=hidden name=stage value=MODIFY>\n";
 		echo "<input type=hidden name=campaign_id value=\"$campaign_id\">\n";
-		echo "<center><TABLE width=700 cellspacing=2>\n";
+		echo "<center><TABLE class=adm-form width=700 cellspacing=2>\n";
 
 		$stmt="SELECT areacode,outbound_cid,active,cid_description,call_count_today from vicidial_campaign_cid_areacodes where campaign_id='$campaign_id' $LOGallowed_campaignsSQL order by areacode,outbound_cid;";
 		$rslt=mysql_to_mysqli($stmt, $link);
@@ -32695,7 +32695,7 @@ if ($ADD==31)
 			}
 
 		echo "</table>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
 
 		echo "<br>"._QXZ("ADD NEW AREACODE CID")."<BR><form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=202>\n";
@@ -32704,7 +32704,7 @@ if ($ADD==31)
 		echo _QXZ("Areacode").": <input type=text size=7 maxlength=5 name=areacode>\n";
 		echo _QXZ("Outbound CID").": <input type=text size=20 maxlength=20 name=outbound_cid><BR>\n";
 		echo _QXZ("Description").": <input type=text size=50 maxlength=100 name=cid_description>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</center></FORM><br>\n";
 		if ( ($LOGuser_level >= 9) and ( (preg_match("/Administration Change Log/",$LOGallowed_reports)) or (preg_match("/ALL REPORTS/",$LOGallowed_reports)) ) )
@@ -32961,7 +32961,7 @@ if ($ADD==34)
 		echo "<input type=hidden name=ADD value=44>\n";
 		echo "<input type=hidden name=campaign_id value=\"$campaign_id\">\n";
 		echo "<input type=hidden name=old_campaign_allow_inbound value=\"$campaign_allow_inbound\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Campaign ID").": </td><td align=left><b>$campaign_id</b>$NWB#campaigns-campaign_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=campaign_name>"._QXZ("Campaign Name").": </label></td><td align=left><input type=text name=campaign_name id=campaign_name size=40 maxlength=40 value=\"$row[1]\">$NWB#campaigns-campaign_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Campaign Description").": </td><td align=left>$row[57]$NWB#campaigns-campaign_description$NWE</td></tr>\n";
@@ -33012,7 +33012,7 @@ if ($ADD==34)
 
 			echo "$dial_statuses_list";
 			echo "</select> &nbsp; \n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#campaigns-dial_status$NWE</td></tr>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#campaigns-dial_status$NWE</td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("List Order").": </td><td align=left>";
 			if ($ALTmultiDISABLE > 0)
@@ -33354,7 +33354,7 @@ if ($ADD==34)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Get Call Launch").": </td><td align=left>"._QXZ("$get_call_launch")."</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center></FORM>\n";
 
 		echo "<center>\n";
@@ -33399,7 +33399,7 @@ if ($ADD==34)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$lists_to_print = mysqli_num_rows($rslt);
 
-		echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<TR BGCOLOR=BLACK>";
 		echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=34&campaign_id=$campaign_id&$LISTlink\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST ID")."</B></a></th>";
 		echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=34&campaign_id=$campaign_id&$NAMElink\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST NAME")."</B></a></th>";
@@ -33509,7 +33509,7 @@ if ($ADD==34)
 
 			echo "<br><b>"._QXZ("STATUSES WITHIN THE ACTIVE LISTS FOR THIS CAMPAIGN").":</b>\n";
 			echo " - <font size=1><a href=\"$PHP_SELF?ADD=34&campaign_id=$campaign_id&stage=hide_leadscount\">"._QXZ("HIDE")."</a></font><BR>";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("STATUS")."</td><td>"._QXZ("STATUS NAME")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 
 			$leads_in_list = 0;
@@ -33625,7 +33625,7 @@ if ($ADD==34)
 		### list of agent rank or skill-level for this campaign
 		echo "<center>\n";
 		echo "<br><b>"._QXZ("AGENT RANKS FOR THIS CAMPAIGN").":</b><br>\n";
-		echo "<TABLE width=600 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=600 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("USER")."</td><td> &nbsp; &nbsp; "._QXZ("RANK")."</td><td> &nbsp; &nbsp; "._QXZ("GRADE")."</td><td> &nbsp; &nbsp; "._QXZ("CALLS TODAY")."</td></tr>\n";
 
 		$stmt="SELECT user_group from vicidial_user_groups where ( (allowed_campaigns LIKE \"%-ALL-CAMPAIGNS-%\") or (allowed_campaigns LIKE \"% $campaign_id %\") )  $LOGadmin_viewable_groupsSQL;";
@@ -33890,7 +33890,7 @@ if ( ($ADD==34) or ($ADD==31) )
 			
 			if ($q > 39) {$AE_disabled = 'DISABLED';}
 			else {$AE_disabled = '';}
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("ADD ENTRY")."\" $AE_disabled>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("ADD ENTRY")."\" $AE_disabled>\n";
 			echo "</form></td>\n";
 
 			$X='X';
@@ -33929,7 +33929,7 @@ if ( ($ADD==34) or ($ADD==31) )
 		echo "<td>"._QXZ("Dial Status").": <select size=1 name=status>\n";
 		echo "$dial_statuses_list";
 		echo "</select></td>\n";
-		echo "<td> &nbsp; <input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></form></td>\n";
+		echo "<td> &nbsp; <input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></form></td>\n";
 		echo "</tr>\n";
 		echo "</table>\n";
 
@@ -33961,7 +33961,7 @@ if ($ADD==32)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CUSTOM CAMPAIGN STATUSES LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34023,7 +34023,7 @@ if ($ADD==33)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN HOTKEYS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34085,7 +34085,7 @@ if ($ADD==35)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN LEAD RECYCLE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34147,7 +34147,7 @@ if ($ADD==36)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN LEAD AUTO-ALT DIAL LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34209,7 +34209,7 @@ if ($ADD==37)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN AGENT PAUSE CODE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34271,7 +34271,7 @@ if ($ADD==39)
 		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN LIST MIX LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34333,7 +34333,7 @@ if ($ADD==301)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN PRESET LISTINGS").":\n";
-	echo "<center><TABLE width=900 cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=900 cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34402,7 +34402,7 @@ if ($ADD==302)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CAMPAIGN AREACODE CID LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("CAMPAIGN")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -34626,7 +34626,7 @@ if ($ADD==311)
 		echo "<input type=hidden name=ADD value=411>\n";
 		echo "<input type=hidden name=list_id value=\"$list_id\">\n";
 		echo "<input type=hidden name=old_campaign_id value=\"$campaign_id\">\n";
-		echo "<center><TABLE width=900 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=900 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("List ID").": </td><td align=left><b>$list_id</b>$NWB#lists-list_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=list_name>"._QXZ("List Name").": </label></td><td align=left><input type=text name=list_name id=list_name size=30 maxlength=30 value=\"$list_name\">$NWB#lists-list_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=list_description>"._QXZ("List Description").": </label></td><td align=left><input type=text name=list_description id=list_description size=30 maxlength=255 value=\"$list_description\">$NWB#lists-list_description$NWE</td></tr>\n";
@@ -35038,7 +35038,7 @@ if ($ADD==311)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=time_zone_setting>"._QXZ("Time Zone Setting").": </label></td><td align=left><select size=1 name=time_zone_setting id=time_zone_setting><option value='COUNTRY_AND_AREA_CODE'>"._QXZ("COUNTRY_AND_AREA_CODE")."</option><option value='POSTAL_CODE'>"._QXZ("POSTAL_CODE")."</option><option value='NANPA_PREFIX'>"._QXZ("NANPA_PREFIX")."</option><option value='OWNER_TIME_ZONE_CODE'>"._QXZ("OWNER_TIME_ZONE_CODE")."</option><option value='$time_zone_setting' SELECTED>"._QXZ("$time_zone_setting")."</option></select>$NWB#lists-time_zone_setting$NWE</td></tr>\n";
 
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "<center>\n";
@@ -35046,7 +35046,7 @@ if ($ADD==311)
 
 		if ($SSexpanded_list_stats > 0)
 			{
-			echo "<TABLE width=700 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 			$dialable_total=0;
 			$complete_total=0;
 			$fSQL = '';
@@ -35077,7 +35077,7 @@ if ($ADD==311)
 			}
 		else
 			{
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("STATUS")."</td><td>"._QXZ("STATUS NAME")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 			}
 
@@ -35193,7 +35193,7 @@ if ($ADD==311)
 
 		echo "<center>\n";
 		echo "<br><b>"._QXZ("TIME ZONES WITHIN THIS LIST").":</b><br>\n";
-		echo "<TABLE width=500 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("GMT OFFSET NOW (local time)")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 
 		$stmt="SELECT gmt_offset_now,called_since_last_reset,count(*) from vicidial_list where list_id='$list_id' group by gmt_offset_now,called_since_last_reset order by gmt_offset_now,called_since_last_reset;";
@@ -35267,7 +35267,7 @@ if ($ADD==311)
 			echo "<input type=hidden name=DB value=$DB>\n";
 			echo "<input type=hidden name=stage value=territory_reset>\n";
 			echo "<input type=hidden name=list_id value=\"$list_id\">\n";
-			echo "<TABLE width=600 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=600 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("OWNER")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td><td align=center>"._QXZ("RESET")."</td></tr>\n";
 
 			$leads_in_list = 0;
@@ -35327,14 +35327,14 @@ if ($ADD==311)
 				}
 
 			echo "<tr><td><font size=1>"._QXZ("SUBTOTALS")."</td><td><font size=1>$lead_list[Y_count]</td><td><font size=1>$lead_list[N_count]</td>\n";
-			echo "<td rowspan=2 align=center bgcolor=\"#$SSframe_background\"><input style='background-color:#$SSbutton_color' type=submit value=\""._QXZ("SUBMIT")."\"></td></tr>\n";
+			echo "<td rowspan=2 align=center bgcolor=\"#$SSframe_background\"><input class=adm-btn style='background-color:#$SSbutton_color' type=submit value=\""._QXZ("SUBMIT")."\"></td></tr>\n";
 			echo "<tr bgcolor=\"#$SSstd_row1_background\"><td><font size=1>"._QXZ("TOTAL")."</td><td colspan=3 align=center><font size=1>$lead_list[count]</td></tr>\n";
 			echo "</form>\n";
 
 			}
 		else
 			{
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("OWNER")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 
 			$leads_in_list = 0;
@@ -35402,7 +35402,7 @@ if ($ADD==311)
 
 		echo "<center>\n";
 		echo "<br><b>"._QXZ("RANKS WITHIN THIS LIST").":</b><br>\n";
-		echo "<TABLE width=500 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("RANK")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 
 		$leads_in_list = 0;
@@ -35471,7 +35471,7 @@ if ($ADD==311)
 			{
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("COUNTRY CODES WITHIN THIS LIST").":</b><br>\n";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("CODE")."</td><td>"._QXZ("CALLED")."</td><td>"._QXZ("NOT CALLED")."</td></tr>\n";
 
 			$leads_in_list = 0;
@@ -35775,7 +35775,7 @@ if ($ADD==431)
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] < 1) or (strlen($dl_id) < 2) )
 			{
-			echo "<br>"._QXZ("DROP LIST DROP NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST DROP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("drop list id must be between 2 and 30 characters in length")."\n";
 			}
 		else
@@ -35789,10 +35789,10 @@ if ($ADD==431)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("DROP LIST DROP STATUS NOT ADDED - there is already an entry for this drop list with this status")."\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST DROP STATUS NOT ADDED - there is already an entry for this drop list with this status")."</span>\n";}
 				else
 					{
-					echo "<br><B>"._QXZ("DROP LIST STATUS ADDED").": $dl_id - $drop_status</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("DROP LIST STATUS ADDED").": $dl_id - $drop_status</B>\n";
 
 					$stmt="SELECT drop_statuses from vicidial_drop_lists where dl_id='$dl_id';";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -35816,7 +35816,7 @@ if ($ADD==431)
 			else
 				{
 				### BEGIN modify drop list ###
-				echo "<br><B>"._QXZ("DROP LIST MODIFIED").": $dl_id - $dl_name</B>\n";
+				echo "<br><B class=adm-msg-ok>"._QXZ("DROP LIST MODIFIED").": $dl_id - $dl_name</B>\n";
 
 				$p=0;
 				$DL_weekdays='';
@@ -35870,12 +35870,12 @@ if ($ADD==333)
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$row=mysqli_fetch_row($rslt);
 		if ($row[0] < 1)
-			{echo "<br>"._QXZ("DROP LIST DROP STATUS NOT REMOVED - this drop status is not selected for this drop list")."\n";}
+			{echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST DROP STATUS NOT REMOVED - this drop status is not selected for this drop list")."</span>\n";}
 		else
 			{
 			if ( (strlen($dl_id) < 2) or (strlen($status) < 1) )
 				{
-				echo "<br>"._QXZ("DROP LIST DROP STATUS NOT REMOVED - Please go back and look at the data you entered")."\n";
+				echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST DROP STATUS NOT REMOVED - Please go back and look at the data you entered")."</span>\n";
 				echo "<br>"._QXZ("status must be between 1 and 6 characters in length")."\n";
 				}
 			else
@@ -35887,7 +35887,7 @@ if ($ADD==333)
 					{echo "<br>"._QXZ("DROP LIST NOT FOUND").": $dl_id";}
 				else
 					{
-					echo "<br><B>"._QXZ("DROP LIST DROP STATUS REMOVED").": $dl_id - $status</B>\n";
+					echo "<br><B class=adm-msg-ok>"._QXZ("DROP LIST DROP STATUS REMOVED").": $dl_id - $status</B>\n";
 
 					$stmt="SELECT drop_statuses from vicidial_drop_lists where dl_id='$dl_id' $LOGadmin_viewable_groupsSQL;";
 					$rslt=mysql_to_mysqli($stmt, $link);
@@ -35937,7 +35937,7 @@ if ($ADD==331)
 		$row=mysqli_fetch_row($rslt);
 		if ( ($row[0] < 1) or (strlen($dl_id) < 2) )
 			{
-			echo "<br>"._QXZ("DROP LIST DROP NOT MODIFIED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("DROP LIST DROP NOT MODIFIED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("drop list id must be between 2 and 30 characters in length")."\n";
 			}
 		else
@@ -35980,7 +35980,7 @@ if ($ADD==331)
 			echo "<input type=hidden name=ADD value=431>\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
 			echo "<input type=hidden name=dl_id value=\"$dl_id\">\n";
-			echo "<center><TABLE width=980 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=980 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Drop List ID").": </td><td align=left><B>$dl_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=dl_name>"._QXZ("Drop List Name").": </label></td><td align=left><input type=text name=dl_name id=dl_name size=40 maxlength=100 value=\"$dl_name\"> $NWB#drop_lists-dl_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Last Run Time").": </td><td align=left><B>$last_run</B></td></tr>\n";
@@ -36070,7 +36070,7 @@ if ($ADD==331)
 			echo "<option>TIMEOT</option>\n";
 			echo "<option>PDROP</option>\n";
 			echo "</select> &nbsp; \n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#drop_lists-drop_statuses$NWE</td></tr>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'> &nbsp; &nbsp; $NWB#drop_lists-drop_statuses$NWE</td></tr>\n";
 
 			$closer_campaignsSQL = 'closer_campaigns';
 			$groups_list='';
@@ -36115,7 +36115,7 @@ if ($ADD==331)
 			echo "$groups_list";
 			echo "</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "</center><BR><BR>\n";
@@ -36561,7 +36561,7 @@ if ($ADD==3111)
 		echo "<input type=hidden name=group_id value=\"$query_group_id\">\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=\"SUBMIT\">\n";
-		echo "<center><TABLE width=900 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=900 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left><b>$query_group_id</b>$NWB#inbound_groups-group_id$NWE $allowed_campaigns_warning</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_name>"._QXZ("Group Name").": </label></td><td align=left><input type=text name=group_name id=group_name size=30 maxlength=30 value=\"$group_name\">$NWB#inbound_groups-group_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group Color")." <font size=2>(<a href=\"javascript:launch_color_chooser('group_color','color','1');\">"._QXZ("color chooser")."</a>)</font>: </td><td align=left bgcolor=\"$group_color\" id=\"group_color_td\"><input type=text name=group_color id=group_color size=7 maxlength=20 value=\"$group_color\"> $NWB#inbound_groups-group_color$NWE</td></tr>\n";
@@ -37656,7 +37656,7 @@ if ($ADD==3111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_ten>"._QXZ("Custom 10").": </label></td><td align=left><input type=text name=custom_ten id=custom_ten size=40 maxlength=2000 value=\"$custom_ten\"> $NWB#inbound_groups-custom_fields$NWE</td></tr>\n";
 
 		echo "<input type=hidden name=form_end value=\"END\">\n";
-		echo "<tr bgcolor=#$SSstd_row3_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row3_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		if ($SSqc_features_active > 0)
 			{
@@ -37799,13 +37799,13 @@ if ($ADD==3111)
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Get Record Launch").": </td><td><select size=1 name=qc_get_record_launch><option value='NONE'>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option><option value='QCSCRIPT'>"._QXZ("QCSCRIPT")."</option><option value='QCWEBFORM'>"._QXZ("QCWEBFORM")."</option><option value='$qc_get_record_launch' SELECTED>"._QXZ("$qc_get_record_launch")."</option></select> $NWB#inbound_groups-qc_get_record_launch$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Show Recording").": </td><td><select size=1 name=qc_show_recording><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$qc_show_recording' SELECTED>"._QXZ("$qc_show_recording")."</option></select> $NWB#inbound_groups-qc_show_recording$NWE</td></tr>\n";
 	
-			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 */
 			}
 
 		echo "<input type=hidden name=form_end value=\"END\">\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2> &nbsp; </td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		echo "</table>\n";
 		echo "<BR></center><BR><BR>\n";
@@ -37825,7 +37825,7 @@ if ($ADD==3111)
 		### list of agent rank or skill-level for this inbound group
 		echo "<center><a name=\"agent_ranks\">\n";
 		echo "<br><b>"._QXZ("AGENT RANKS FOR THIS INBOUND GROUP").":</b><br>\n";
-		echo "<TABLE width=800 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=800 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("USER")."</td><td>"._QXZ("GROUP")."</td><td>"._QXZ("SELECTED")."</td><td> &nbsp; "._QXZ("RANK")." &nbsp; </td><td> &nbsp; "._QXZ("GRADE")." &nbsp; </td><td> "._QXZ("DAILY LIMIT")." </td><td> "._QXZ("CALLS TODAY")." </td></tr>\n";
 
 		$stmt="SELECT user,full_name,closer_campaigns,user_group from vicidial_users where active='Y' $LOGadmin_viewable_groupsSQL order by user;";
@@ -38056,7 +38056,7 @@ if ($ADD==3111)
 
 		echo "$users_output";
 
-		echo "<tr><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		echo "</table></center><br></FORM>\n";
 
@@ -38438,7 +38438,7 @@ if ($ADD==3811)
 		echo "<input type=hidden name=group_id value=\"$query_group_id\">\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=\"SUBMIT\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left><b>$query_group_id</b>$NWB#inbound_groups-group_id$NWE $allowed_campaigns_warning</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_name>"._QXZ("Group Name").": </label></td><td align=left><input type=text name=group_name id=group_name size=30 maxlength=30 value=\"$group_name\">$NWB#inbound_groups-group_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group Color")." <font size=2>(<a href=\"javascript:launch_color_chooser('group_color','color','1');\">"._QXZ("color chooser")."</a>)</font>: </td><td align=left bgcolor=\"$group_color\" id=\"group_color_td\"><input type=text name=group_color id=group_color size=7 maxlength=20 value=\"$group_color\"> $NWB#inbound_groups-group_color$NWE</td></tr>\n";
@@ -38672,7 +38672,7 @@ if ($ADD==3811)
 		echo "<input type=hidden name=form_end value=\"END\">\n";
 		echo "</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		if ($SSqc_features_active > 0)
 			{
@@ -38775,7 +38775,7 @@ if ($ADD==3811)
 
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Get Record Launch").": </td><td><select size=1 name=qc_get_record_launch><option value='NONE'>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option><option value='QCSCRIPT'>"._QXZ("QCSCRIPT")."</option><option value='QCWEBFORM'>"._QXZ("QCWEBFORM")."</option><option value='$qc_get_record_launch' SELECTED>"._QXZ("$qc_get_record_launch")."</option></select> $NWB#inbound_groups-qc_get_record_launch$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Show Recording").": </td><td><select size=1 name=qc_show_recording><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$qc_show_recording' SELECTED>"._QXZ("$qc_show_recording")."</option></select> $NWB#inbound_groups-qc_show_recording$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			}
 
 		echo "</table>\n";
@@ -38785,7 +38785,7 @@ if ($ADD==3811)
 		### list of agent rank or skill-level for this inbound group
 		echo "<center><a name=\"agent_ranks\">\n";
 		echo "<br><b>"._QXZ("AGENT RANKS FOR THIS INBOUND GROUP").":</b><br>\n";
-		echo "<TABLE width=800 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=800 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("USER")."</td><td>"._QXZ("GROUP")."</td><td>"._QXZ("SELECTED")."</td><td> &nbsp; "._QXZ("RANK")." &nbsp; </td><td> &nbsp; "._QXZ("GRADE")." &nbsp; </td><td> "._QXZ("DAILY LIMIT")." </td><td> "._QXZ("CALLS TODAY")." </td></tr>\n";
 
 		$stmt="SELECT user,full_name,closer_campaigns,user_group from vicidial_users where active='Y' $LOGadmin_viewable_groupsSQL order by user;";
@@ -39016,7 +39016,7 @@ if ($ADD==3811)
 
 		echo "$users_output";
 
-		echo "<tr><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		echo "</table></center><br></FORM>\n";
 
@@ -39367,7 +39367,7 @@ if ($ADD==3911)
 		echo "<input type=hidden name=group_id value=\"$query_group_id\">\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=\"SUBMIT\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group ID").": </td><td align=left><b>$query_group_id</b>$NWB#inbound_groups-group_id$NWE $allowed_campaigns_warning</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_name>"._QXZ("Group Name").": </label></td><td align=left><input type=text name=group_name id=group_name size=30 maxlength=30 value=\"$group_name\">$NWB#inbound_groups-group_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group Color")." <font size=2>(<a href=\"javascript:launch_color_chooser('group_color','color','1');\">"._QXZ("color chooser")."</a>)</font>: </td><td align=left bgcolor=\"$group_color\" id=\"group_color_td\"><input type=text name=group_color id=group_color size=7 maxlength=20 value=\"$group_color\"> $NWB#inbound_groups-group_color$NWE</td></tr>\n";
@@ -39595,7 +39595,7 @@ if ($ADD==3911)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=custom_ten>"._QXZ("Custom 10").": </label></td><td align=left><input type=text name=custom_ten id=custom_ten size=40 maxlength=2000 value=\"$custom_ten\"> $NWB#inbound_groups-custom_fields$NWE</td></tr>\n";
 
 		echo "<input type=hidden name=form_end value=\"END\">\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		if ($SSqc_features_active > 0)
 			{
@@ -39698,7 +39698,7 @@ if ($ADD==3911)
 
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Get Record Launch").": </td><td><select size=1 name=qc_get_record_launch><option value='NONE'>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option><option value='QCSCRIPT'>"._QXZ("QCSCRIPT")."</option><option value='QCWEBFORM'>"._QXZ("QCWEBFORM")."</option><option value='$qc_get_record_launch' SELECTED>"._QXZ("$qc_get_record_launch")."</option></select> $NWB#inbound_groups-qc_get_record_launch$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("QC Show Recording").": </td><td><select size=1 name=qc_show_recording><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$qc_show_recording' SELECTED>"._QXZ("$qc_show_recording")."</option></select> $NWB#inbound_groups-qc_show_recording$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row2_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			}
 
 		echo "</table>\n";
@@ -39708,7 +39708,7 @@ if ($ADD==3911)
 		### list of agent rank or skill-level for this inbound group
 		echo "<center><a name=\"agent_ranks\">\n";
 		echo "<br><b>"._QXZ("AGENT RANKS FOR THIS INBOUND GROUP").":</b><br>\n";
-		echo "<TABLE width=800 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=800 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("USER")."</td><td>"._QXZ("GROUP")."</td><td>"._QXZ("SELECTED")."</td><td> &nbsp; "._QXZ("RANK")." &nbsp; </td><td> &nbsp; "._QXZ("GRADE")." &nbsp; </td><td> "._QXZ("DAILY LIMIT")." </td><td> "._QXZ("CALLS TODAY")." </td></tr>\n";
 
 		$stmt="SELECT user,full_name,closer_campaigns,user_group from vicidial_users where active='Y' $LOGadmin_viewable_groupsSQL order by user;";
@@ -39939,7 +39939,7 @@ if ($ADD==3911)
 
 		echo "$users_output";
 
-		echo "<tr><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'></td></tr>\n";
 
 		echo "</table></center><br></FORM>\n";
 
@@ -40244,7 +40244,7 @@ if ($ADD==3311)
 		echo "<input type=hidden name=ADD value=4311>\n";
 		echo "<input type=hidden name=did_id value=\"$did_id\">\n";
 		echo "<input type=hidden name=did_pattern value=\"$did_pattern\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	#	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_pattern>DID Extension: </label></td><td align=left><input type=text name=did_pattern id=did_pattern size=30 maxlength=50 value=\"$did_pattern\">$NWB#inbound_dids-did_pattern$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("DID Extension").": </td><td align=left>$did_pattern $NWB#inbound_dids-did_pattern$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=did_description>"._QXZ("DID Description").": </label></td><td align=left><input type=text name=did_description id=did_description size=40 maxlength=50 value=\"$did_description\">$NWB#inbound_dids-did_description$NWE</td></tr>\n";
@@ -40661,7 +40661,7 @@ if ($ADD==3311)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Custom")." 4: </td><td align=left><input type=text name=custom_four size=50 maxlength=100 value=\"$custom_four\">$NWB#inbound_dids-custom_one$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Custom")." 5: </td><td align=left><input type=text name=custom_five size=50 maxlength=100 value=\"$custom_five\">$NWB#inbound_dids-custom_one$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</table>\n";
 		echo "<BR></center></FORM><br>\n";
 
@@ -40801,7 +40801,7 @@ if ($ADD==1320)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("REMOTE AGENT EXTENSION OVERRIDE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr>\n";
 	echo "<td><B>"._QXZ("DID")."</B></td>\n";
 	echo "<td><B>"._QXZ("NAME")."</B></td>\n";
@@ -40878,12 +40878,12 @@ if ($ADD==3321)
 				$rslt=mysql_to_mysqli($stmt, $link);
 				$row=mysqli_fetch_row($rslt);
 				if ($row[0] > 0)
-					{echo "<br>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT ADDED - there is already an entry for this DID with this RA EXTENSION")."<br>\n";}
+					{echo "<br><span class=adm-msg-err>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT ADDED - there is already an entry for this DID with this RA EXTENSION")."</span><br>\n";}
 				else
 					{
 					if ( (strlen($did_id) < 1) or (strlen($user_start) < 2) or (strlen($extension) < 4) )
 						{
-						echo "<br>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT ADDED - Please go back and look at the data you entered")."<br>\n";
+						echo "<br><span class=adm-msg-err>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT ADDED - Please go back and look at the data you entered")."</span><br>\n";
 						}
 					else
 						{
@@ -40909,12 +40909,12 @@ if ($ADD==3321)
 			$rslt=mysql_to_mysqli($stmt, $link);
 			$row=mysqli_fetch_row($rslt);
 			if ($row[0] < 1)
-				{echo "<br>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT DELETED - this entry does not exist")."<br>\n";}
+				{echo "<br><span class=adm-msg-err>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT DELETED - this entry does not exist")."</span><br>\n";}
 			else
 				{
 				if ( (strlen($did_id) < 1) or (strlen($user_start) < 2) or (strlen($extension) < 4) )
 					{
-					echo "<br>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT DELETED - Please go back and look at the data you entered")."<br>\n";
+					echo "<br><span class=adm-msg-err>"._QXZ("DID REMOTE AGENT EXTENSION OVERRIDE NOT DELETED - Please go back and look at the data you entered")."</span><br>\n";
 					}
 				else
 					{
@@ -41011,7 +41011,7 @@ if ($ADD==3321)
 		echo "<input type=hidden name=ADD value=3321>\n";
 		echo "<input type=hidden name=stage value=MODIFY>\n";
 		echo "<input type=hidden name=did_id value=\"$did_id\">\n";
-		echo "<center><TABLE width=700 cellspacing=2>\n";
+		echo "<center><TABLE class=adm-form width=700 cellspacing=2>\n";
 		echo "<tr><td>#</td><td>"._QXZ("USER START")."</td><td>"._QXZ("EXTENSION")."</td><td>"._QXZ("DESCRIPTION")."</td><td>"._QXZ("ACTIVE")."</td><td>"._QXZ("CALLS")."</td><td>"._QXZ("DELETE")."</td></tr>\n";
 
 		$stmt="SELECT user_start,extension,active,description,call_count_today from vicidial_did_ra_extensions where did_id='$did_id' order by user_start,extension;";
@@ -41072,7 +41072,7 @@ if ($ADD==3321)
 			}
 
 		echo "</table>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
 
 		echo "<br>"._QXZ("ADD NEW REMOTE AGENT EXTENSION OVERRIDE")."<BR><form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=3321>\n";
@@ -41081,7 +41081,7 @@ if ($ADD==3321)
 		echo _QXZ("User Start").": <input type=text size=10 maxlength=20 name=user_start>\n";
 		echo _QXZ("Extension").": <input type=text size=20 maxlength=20 name=extension><BR>\n";
 		echo _QXZ("Description").": <input type=text size=50 maxlength=100 name=description>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</center></FORM><br>\n";
 
@@ -41143,7 +41143,7 @@ if ($ADD==3511)
 		echo "<br>"._QXZ("MODIFY A CALL MENU RECORD").": $menu_id<form action=$PHP_SELF method=POST name=admin_form id=admin_form>\n";
 		echo "<input type=hidden name=ADD value=4511>\n";
 		echo "<input type=hidden name=menu_id value=\"$menu_id\">\n";
-		echo "<center><TABLE width=1000 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=1000 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Menu ID").": </td><td align=left>$menu_id $NWB#call_menu-menu_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=menu_name>"._QXZ("Menu Name").": </label></td><td align=left><input type=text name=menu_name id=menu_name size=40 maxlength=50 value=\"$menu_name\">$NWB#call_menu-menu_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -41248,7 +41248,7 @@ if ($ADD==3511)
 			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='Y'></td></tr>";
 			}
 
-		echo "<tr><td align=center colspan=2> <input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'> </td></tr>\n";
+		echo "<tr><td align=center colspan=2> <input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'> </td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=CENTER colspan=2> "._QXZ("Call Menu Options").": </td></tr>\n";
 
 		$j=0;
@@ -41458,7 +41458,7 @@ if ($ADD==3511)
 		else
 			{echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right> </td><td align=left> <input type=hidden name=qualify_sql value=\"\"></td></tr>\n";}
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</table>\n";
 		echo "<BR></center></FORM><br>\n";
 
@@ -41601,7 +41601,7 @@ if ($ADD==31111)
 			echo "<input type=hidden name=ADD value=41111>\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
 			echo "<input type=hidden name=remote_agent_id value=\"$row[0]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=3&user=$user_start\">"._QXZ("User ID Start")."</a>: </td><td align=left><input type=text name=user_start size=9 maxlength=9 value=\"$user_start\"> ("._QXZ("numbers only, incremented, must be an existing vicidial user").")$NWB#remote_agents-user_start$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=number_of_lines>"._QXZ("Number of Lines").": </label></td><td align=left><input type=text name=number_of_lines id=number_of_lines size=3 maxlength=3 value=\"$number_of_lines\"> ("._QXZ("numbers only").")$NWB#remote_agents-number_of_lines$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
@@ -41630,7 +41630,7 @@ if ($ADD==31111)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=top>"._QXZ("Inbound Groups").": <BR>$NWB#remote_agents-closer_campaigns$NWE</td><td align=left>\n";
 			echo "$groups_list";
 			echo "</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center>\n";
 			echo _QXZ("NOTE: It can take up to 30 seconds for changes submitted on this screen to go live")."\n";
 
@@ -41667,7 +41667,7 @@ if ($ADD==31111)
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
 			echo "<input type=hidden name=stage value=\"ORPHAN\">\n";
 			echo "<input type=hidden name=remote_agent_id value=\"$row[0]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=3&user=$user_start\">"._QXZ("User ID Start")."</a>: </td><td align=left><input type=text name=user_start size=9 maxlength=9 value=\"$user_start\"> ("._QXZ("numbers only, incremented, must be an existing vicidial user").")$NWB#remote_agents-user_start$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=number_of_lines>"._QXZ("Number of Lines").": </label></td><td align=left><input type=text name=number_of_lines id=number_of_lines size=3 maxlength=3 value=\"$number_of_lines\"> ("._QXZ("numbers only").")$NWB#remote_agents-number_of_lines$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP").": </label></td><td align=left><select size=1 name=server_ip id=server_ip>\n";
@@ -41692,7 +41692,7 @@ if ($ADD==31111)
 			echo "</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Inbound Groups").": </td><td align=left>\n";
 			echo "$NWB#remote_agents-closer_campaigns$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center>\n";
 			echo _QXZ("NOTE: It can take up to 30 seconds for changes submitted on this screen to go live")."\n";
 			exit;
@@ -41732,7 +41732,7 @@ if ($ADD==3711)
 		echo "<br>"._QXZ("Modify Filter Phone Group").": $filter_phone_group_id<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=4711>\n";
 		echo "<input type=hidden name=filter_phone_group_id value=\"$filter_phone_group_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Filter Phone Group ID").": </td><td align=left> <B>$filter_phone_group_id</B> $NWB#filter_phone_groups-filter_phone_group_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_name>"._QXZ("Filter Phone Group Name").": </label></td><td align=left><input type=text name=filter_phone_group_name id=filter_phone_group_name size=40 maxlength=40 value=\"$filter_phone_group_name\"> $NWB#filter_phone_groups-filter_phone_group_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=filter_phone_group_description>"._QXZ("Filter Phone Group Description").": </label></td><td align=left><input type=text name=filter_phone_group_description id=filter_phone_group_description size=60 maxlength=100 value=\"$filter_phone_group_description\"> $NWB#filter_phone_groups-filter_phone_group_description$NWE</td></tr>\n";
@@ -41740,7 +41740,7 @@ if ($ADD==3711)
 		echo "$UUgroups_list";
 		echo "<option SELECTED value=\"$user_group\">".(preg_match('/\-\-ALL\-\-/', $user_group) ? _QXZ("$user_group") : $user_group)."</option>\n";
 		echo "</select>$NWB#filter_phone_groups-user_group$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		$stmt="SELECT count(*) from vicidial_filter_phone_numbers where filter_phone_group_id='$filter_phone_group_id';";
@@ -41799,7 +41799,7 @@ if ($ADD==32111)
 		echo "<br>"._QXZ("MODIFY AN EXTENSION GROUP ENTRY").": $row[0]<form action=$PHP_SELF method=POST>\n";
 		echo "<input type=hidden name=ADD value=42111>\n";
 		echo "<input type=hidden name=extension_id value=\"$extension_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension_group_id>"._QXZ("Extension Group").": </label></td><td align=left><input type=text name=extension_group_id id=extension_group_id size=20 maxlength=20 value=\"$extension_group_id\"> ("._QXZ("no spaces").")$NWB#extension_groups-extension_group_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Extension").": </label></td><td align=left><input type=text name=extension id=extension size=18 maxlength=18 value=\"$extension\"> ("._QXZ("numbers only").")$NWB#extension_groups-extension$NWE</td></tr>\n";
@@ -41823,7 +41823,7 @@ if ($ADD==32111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Call Count Today").": </td><td align=left>$call_count_today</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Last Call Time").": </td><td align=left>$last_call_time</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Last Call ID").": </td><td align=left>$last_callerid</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		if ($LOGdelete_remote_agents > 0)
@@ -41905,7 +41905,7 @@ if ($ADD==311111)
 			echo "<input type=hidden name=ADD value=411111>\n";
 			echo "<input type=hidden name=OLDuser_group value=\"$user_group\">\n";
 			echo "<input type=hidden name=user_group value=\"$user_group\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group").": </td><td align=left>$user_group $NWB#user_groups-user_group$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_name>"._QXZ("Description").": </label></td><td align=left><input type=text name=group_name id=group_name size=40 maxlength=40 value=\"$group_name\"> ("._QXZ("description of group").")$NWB#user_groups-group_name$NWE</td></tr>\n";
 
@@ -42292,7 +42292,7 @@ if ($ADD==311111)
 				}
 			echo " <BR>&nbsp;</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center>\n";
 
 
@@ -42305,7 +42305,7 @@ if ($ADD==311111)
 
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("USERS WITHIN THIS USER GROUP").": $users_to_print</b><br>\n";
-			echo "<TABLE width=400 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("USER")."</td><td>"._QXZ("FULL NAME")."</td><td>"._QXZ("LEVEL")."</td><td>"._QXZ("ACTIVE")."</td></tr>\n";
 
 			$o=0;
@@ -42352,7 +42352,7 @@ if ($ADD==311111)
 				}
 			echo "<select size=1 name=stage><option value=\"add\" SELECTED>"._QXZ("add")."</option><option value=\"remove\">"._QXZ("remove")."</option></select> &nbsp; \n";
 			echo _QXZ("In-Group").": <select size=1 name=group_id>$Xgroups_menu</select><br>\n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></form>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></form>\n";
 			##### END add/remove in-group as selected for all active users in this group #####
 
 
@@ -42365,7 +42365,7 @@ if ($ADD==311111)
 
 			echo "<br><br><center>\n";
 			echo "<br><b>"._QXZ("USERS WITHIN THIS SECONDARY USER GROUP").": $users_to_print</b><br>\n";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("USER")."</td><td>"._QXZ("FULL NAME")."</td><td>"._QXZ("LEVEL")."</td><td>"._QXZ("ACTIVE")."</td><td>"._QXZ("USER GROUP")."</td></tr>\n";
 
 			$o=0;
@@ -42449,7 +42449,7 @@ if ($ADD==3111111)
 		echo "<input type=hidden name=ADD value=4111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=script_id value=\"$script_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Script ID").": </td><td align=left><B>$script_id</B>$NWB#scripts-script_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=script_name>"._QXZ("Script Name").": </label></td><td align=left><input type=text name=script_name id=script_name size=40 maxlength=50 value=\"$script_name\"> ("._QXZ("title of the script").")$NWB#scripts-script_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=script_comments>"._QXZ("Script Comments").": </label></td><td align=left><input type=text name=script_comments id=script_comments size=50 maxlength=255 value=\"$script_comments\"> $NWB#scripts-script_comments$NWE</td></tr>\n";
@@ -42542,7 +42542,7 @@ if ($ADD==3111111)
 		echo "<input type=\"button\" name=\"insertField\" value=\""._QXZ("Insert")."\" onClick=\"scriptInsertField();\"><BR>";
 		# END Insert Field
 		echo "<TEXTAREA NAME=script_text ROWS=20 COLS=50>$script_text</TEXTAREA> $NWB#scripts-script_text$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 
@@ -42681,7 +42681,7 @@ if ($ADD==31111111)
 		echo "<input type=hidden name=ADD value=41111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=lead_filter_id value=\"$lead_filter_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Filter ID").": </td><td align=left><B>$lead_filter_id</B>$NWB#lead_filters-lead_filter_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=lead_filter_name>"._QXZ("Filter Name").": </label></td><td align=left><input type=text name=lead_filter_name id=lead_filter_name size=40 maxlength=50 value=\"$lead_filter_name\"> ("._QXZ("short description of the filter").")$NWB#lead_filters-lead_filter_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=lead_filter_comments>"._QXZ("Filter Comments").": </label></td><td align=left><input type=text name=lead_filter_comments id=lead_filter_comments size=50 maxlength=255 value=\"$lead_filter_comments\"> $NWB#lead_filters-lead_filter_comments$NWE</td></tr>\n";
@@ -42690,7 +42690,7 @@ if ($ADD==31111111)
 		echo "<option SELECTED value=\"$user_group\">".(preg_match('/\-\-ALL\-\-/', $user_group) ? _QXZ("$user_group") : $user_group)."</option>\n";
 		echo "</select>$NWB#lead_filters-user_group$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=lead_filter_sql>"._QXZ("Filter SQL").":</label></td><td align=left><TEXTAREA NAME=lead_filter_sql ROWS=20 COLS=50>$lead_filter_sql</TEXTAREA> $NWB#lead_filters-lead_filter_sql$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center></form>\n";
 
 		##### get campaigns listing for dynamic pulldown
@@ -42715,7 +42715,7 @@ if ($ADD==31111111)
 		echo "<select size=1 name=campaign_id>\n";
 		echo "$campaigns_list";
 		echo "</select>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'>\n";
 
 
 		echo "<BR><BR><B>"._QXZ("CAMPAIGNS USING THIS FILTER").":</B><BR>\n";
@@ -43011,7 +43011,7 @@ if ($ADD==311111111)
 		echo "<input type=hidden name=ADD value=411111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=call_time_id value=\"$call_time_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Call Time ID").": </td><td align=left colspan=3><B>$call_time_id</B>$NWB#call_times-call_time_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_name>"._QXZ("Call Time Name").": </label></td><td align=left colspan=3><input type=text name=call_time_name id=call_time_name size=40 maxlength=50 value=\"$call_time_name\"> ("._QXZ("short description of the call time").")$NWB#call_times-call_time_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_comments>"._QXZ("Call Time Comments").": </label></td><td align=left colspan=3><input type=text name=call_time_comments id=call_time_comments size=50 maxlength=255 value=\"$call_time_comments\"> $NWB#call_times-call_time_comments$NWE</td></tr>\n";
@@ -43027,7 +43027,7 @@ if ($ADD==311111111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_thursday_start>"._QXZ("Thursday Start").":</label></td><td align=left><input type=text name=ct_thursday_start id=ct_thursday_start size=5 maxlength=4 value=\"$ct_thursday_start\"> </td><td align=right><label for=ct_thursday_stop>"._QXZ("Thursday Stop").":</label></td><td align=left><input type=text name=ct_thursday_stop id=ct_thursday_stop size=5 maxlength=4 value=\"$ct_thursday_stop\"> $NWB#call_times-ct_sunday_start$NWE &nbsp; &nbsp; &nbsp; "._QXZ("AH Override").": <input type=text name=thursday_afterhours_filename_override id=thursday_afterhours_filename_override size=20 maxlength=255 value=\"$thursday_afterhours_filename_override\"> <a href=\"javascript:launch_chooser('thursday_afterhours_filename_override','date');\">"._QXZ("audio chooser")."</a> $NWB#call_times-default_afterhours_filename_override$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_friday_start>"._QXZ("Friday Start").":</label></td><td align=left><input type=text name=ct_friday_start id=ct_friday_start size=5 maxlength=4 value=\"$ct_friday_start\"> </td><td align=right><label for=ct_friday_stop>"._QXZ("Friday Stop").":</label></td><td align=left><input type=text name=ct_friday_stop id=ct_friday_stop size=5 maxlength=4 value=\"$ct_friday_stop\"> $NWB#call_times-ct_sunday_start$NWE &nbsp; &nbsp; &nbsp; "._QXZ("AH Override").": <input type=text name=friday_afterhours_filename_override id=friday_afterhours_filename_override size=20 maxlength=255 value=\"$friday_afterhours_filename_override\"> <a href=\"javascript:launch_chooser('friday_afterhours_filename_override','date');\">"._QXZ("audio chooser")."</a> $NWB#call_times-default_afterhours_filename_override$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_saturday_start>"._QXZ("Saturday Start").":</label></td><td align=left><input type=text name=ct_saturday_start id=ct_saturday_start size=5 maxlength=4 value=\"$ct_saturday_start\"> </td><td align=right><label for=ct_saturday_stop>"._QXZ("Saturday Stop").":</label></td><td align=left><input type=text name=ct_saturday_stop id=ct_saturday_stop size=5 maxlength=4 value=\"$ct_saturday_stop\"> $NWB#call_times-ct_sunday_start$NWE &nbsp; &nbsp; &nbsp; "._QXZ("AH Override").": <input type=text name=saturday_afterhours_filename_override id=saturday_afterhours_filename_override size=20 maxlength=255 value=\"$saturday_afterhours_filename_override\"> <a href=\"javascript:launch_chooser('saturday_afterhours_filename_override','date');\">"._QXZ("audio chooser")."</a> $NWB#call_times-default_afterhours_filename_override$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
 
 		$ct_srs=1;
 		$b=0;
@@ -43080,7 +43080,7 @@ if ($ADD==311111111)
 		echo _QXZ("Add state call time rule").": </td><td align=left colspan=2><select size=1 name=state_rule>\n";
 		echo "$sct_list";
 		echo "</select></td>\n";
-		echo "<td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
+		echo "<td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
 
 
 		$ct_hrs=1;
@@ -43136,7 +43136,7 @@ if ($ADD==311111111)
 		echo _QXZ("Add holiday rule").": </td><td align=left colspan=2><select size=1 name=holiday_rule>\n";
 		echo "$hct_list";
 		echo "</select></td>\n";
-		echo "<td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
+		echo "<td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
 
 
 		echo "</TABLE><BR><BR>\n";
@@ -43272,7 +43272,7 @@ if ($ADD==3111111111)
 		echo "<input type=hidden name=ADD value=4111111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=call_time_id value=\"$call_time_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Call Time ID").": </td><td align=left colspan=3><B>$call_time_id</B>$NWB#call_times-call_time_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=state_call_time_state>"._QXZ("State Call Time State").": </label></td><td align=left colspan=3><input type=text name=state_call_time_state id=state_call_time_state size=4 maxlength=2 value=\"$state_call_time_state\"> $NWB#call_times-state_call_time_state$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_time_name>"._QXZ("State Call Time Name").": </label></td><td align=left colspan=3><input type=text name=call_time_name id=call_time_name size=40 maxlength=50 value=\"$call_time_name\"> (short description of the call time)$NWB#call_times-call_time_name$NWE</td></tr>\n";
@@ -43289,7 +43289,7 @@ if ($ADD==3111111111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_thursday_start>"._QXZ("Thursday Start").":</label></td><td align=left><input type=text name=ct_thursday_start id=ct_thursday_start size=5 maxlength=4 value=\"$ct_thursday_start\"> </td><td align=right><label for=ct_thursday_stop>"._QXZ("Thursday Stop").":</label></td><td align=left><input type=text name=ct_thursday_stop id=ct_thursday_stop size=5 maxlength=4 value=\"$ct_thursday_stop\"> $NWB#call_times-ct_sunday_start$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_friday_start>"._QXZ("Friday Start").":</label></td><td align=left><input type=text name=ct_friday_start id=ct_friday_start size=5 maxlength=4 value=\"$ct_friday_start\"> </td><td align=right><label for=ct_friday_stop>"._QXZ("Friday Stop").":</label></td><td align=left><input type=text name=ct_friday_stop id=ct_friday_stop size=5 maxlength=4 value=\"$ct_friday_stop\"> $NWB#call_times-ct_sunday_start$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ct_saturday_start>"._QXZ("Saturday Start").":</label></td><td align=left><input type=text name=ct_saturday_start id=ct_saturday_start size=5 maxlength=4 value=\"$ct_saturday_start\"> </td><td align=right><label for=ct_saturday_stop>"._QXZ("Saturday Stop").":</label></td><td align=left><input type=text name=ct_saturday_stop id=ct_saturday_stop size=5 maxlength=4 value=\"$ct_saturday_stop\"> $NWB#call_times-ct_sunday_start$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4>&nbsp;</form></td></tr>\n";
 
 
@@ -43345,11 +43345,11 @@ if ($ADD==3111111111)
 		echo _QXZ("Add outbound holiday rule").": </td><td align=left colspan=2><select size=1 name=holiday_rule>\n";
 		echo "$hct_list";
 		echo "</select></td>\n";
-		echo "<td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
+		echo "<td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></FORM></td></tr>\n";
 
 
 
-		# echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		# echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE><BR><BR>\n";
 		echo "<B>"._QXZ("CALL TIMES USING THIS STATE CALL TIME").":</B><BR>\n";
 		echo "<TABLE>\n";
@@ -43421,7 +43421,7 @@ if ($ADD==3211111111)
 		echo "<input type=hidden name=ADD value=4211111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=holiday_id value=\"$holiday_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Holiday ID").": </td><td align=left colspan=3><B>$holiday_id</B>$NWB#call_times-holiday_id$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_name>"._QXZ("Holiday Name").": </label></td><td align=left colspan=3><input type=text name=holiday_name id=holiday_name size=40 maxlength=100 value=\"$holiday_name\"> (short description of the holiday)$NWB#call_times-holiday_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_comments>"._QXZ("Holiday Comments").": </label></td><td align=left colspan=3><input type=text name=holiday_comments id=holiday_comments size=50 maxlength=255 value=\"$holiday_comments\"> $NWB#call_times-holiday_comments$NWE</td></tr>\n";
@@ -43449,7 +43449,7 @@ if ($ADD==3211111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=holiday_method>"._QXZ("Holiday Inbound Method").": </label></td><td align=left colspan=3><select size=1 name=holiday_method id=holiday_method><option value='REPLACE'>"._QXZ("REPLACE")."</option><option value='ADDITION_REVERSE'>"._QXZ("ADDITION_REVERSE")."</option><option value='$holiday_method' SELECTED>"._QXZ("$holiday_method")."</option></select>$NWB#call_times-holiday_method$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=4><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE><BR><BR>\n";
 		echo "<B>"._QXZ("CALL TIMES USING THIS HOLIDAY").":</B><BR>\n";
 		echo "<TABLE>\n";
@@ -43557,7 +43557,7 @@ if ($ADD==331111111)
 		echo "<input type=hidden name=ADD value=431111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=shift_id value=\"$shift_id\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Shift ID").": </td><td align=left><B>$shift_id</B></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=shift_name>"._QXZ("Shift Name").": </label></td><td align=left><input type=text name=shift_name id=shift_name size=50 maxlength=50 value=\"$shift_name\"> ("._QXZ("short description of the shift").")$NWB#shifts-shift_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -43602,7 +43602,7 @@ if ($ADD==331111111)
 			}
 		echo "</select>$NWB#shifts-report_rank$NWE</td></tr>\n";
 		
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "</TABLE><BR><BR>\n";
@@ -43672,7 +43672,7 @@ if ($ADD==31111111111)
 		echo "<input type=hidden name=client_browser value=\"$row[34]\">\n";
 		echo "<input type=hidden name=install_directory value=\"$row[35]\">\n";
 
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Phone Extension").": </label></td><td align=left><input type=text name=extension id=extension size=20 maxlength=100 value=\"$row[0]\">$NWB#phones-extension$NWE <i></i></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=dialplan_number>"._QXZ("Dial Plan Number").": </label></td><td align=left><input type=text name=dialplan_number id=dialplan_number size=15 maxlength=20 value=\"$row[1]\"> ("._QXZ("digits only").")$NWB#phones-dialplan_number$NWE$reserved_dialplan_warning</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Voicemail Box").": </td><td align=left><input type=text name=voicemail_id size=10 maxlength=10 value=\"$row[2]\"> ("._QXZ("digits only").")$NWB#phones-voicemail_id$NWE</td></tr>\n";
@@ -43860,7 +43860,7 @@ if ($ADD==31111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_override>"._QXZ("Conf Override").": </label></td><td align=left><TEXTAREA NAME=conf_override ROWS=10 COLS=70>$row[69]</TEXTAREA> $NWB#phones-conf_override$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "<br><br><a href=\"./phone_stats.php?extension=$row[0]&server_ip=$row[5]\">"._QXZ("Click here for phone stats")."</a>\n";
@@ -43908,7 +43908,7 @@ if ($ADD==32111111111)
 			echo "<br>"._QXZ("MODIFY A PHONE ALIAS RECORD").": $row[0]<form action=$PHP_SELF method=POST>\n";
 			echo "<input type=hidden name=ADD value=42111111111>\n";
 			echo "<input type=hidden name=alias_id value=\"$row[0]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Alias ID").": </td><td align=left><B>$row[0]</B> $NWB#phones-alias_id$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alias_name>"._QXZ("Alias Name").": </label></td><td align=left><input type=text name=alias_name id=alias_name size=30 maxlength=50 value=\"$row[1]\"> $NWB#phones-alias_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -43916,7 +43916,7 @@ if ($ADD==32111111111)
 			echo "<option SELECTED value=\"$row[3]\">"._QXZ("$row[3]")."</option>\n";
 			echo "</select>$NWB#phones-user_group$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=logins_list>"._QXZ("Phones Logins List").": </label></td><td align=left><input type=text name=logins_list id=logins_list size=50 maxlength=255 value=\"$row[2]\"> ("._QXZ("comma separated").")$NWB#phones-logins_list$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 		
 
@@ -43925,7 +43925,7 @@ if ($ADD==32111111111)
 		 
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("PHONES WITHIN THIS PHONES ALIAS").":</b><br>\n";
-			echo "<TABLE width=600 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=600 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("LOGIN")."</td><td>"._QXZ("EXTENSION")."</td><td>"._QXZ("SERVER")."</td><td>"._QXZ("PROTOCOL")."</td><td>"._QXZ("IP")."</td></tr>\n";
 
 			$stmt="SELECT login,extension,server_ip,protocol,phone_ip from phones where login IN ('$phone_alias_SQL') $LOGadmin_viewable_groupsSQL;";
@@ -43994,7 +43994,7 @@ if ($ADD==33111111111)
 			echo "<br>"._QXZ("MODIFY A GROUP ALIAS RECORD").": $row[0]<form action=$PHP_SELF method=POST>\n";
 			echo "<input type=hidden name=ADD value=43111111111>\n";
 			echo "<input type=hidden name=group_alias_id value=\"$row[0]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Group Alias ID").": </td><td align=left><B>$row[0]</B> $NWB#phones-group_alias_id$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_alias_name>"._QXZ("Group Alias Name").": </label></td><td align=left><input type=text name=group_alias_name id=group_alias_name size=30 maxlength=50 value=\"$row[1]\"> $NWB#phones-group_alias_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -44004,7 +44004,7 @@ if ($ADD==33111111111)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=caller_id_number>"._QXZ("CallerID Number").": </label></td><td align=left><input type=text name=caller_id_number id=caller_id_number size=20 maxlength=20 value=\"$row[2]\"> $NWB#phones-caller_id_number$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=caller_id_name>"._QXZ("CallerID Name").": </label></td><td align=left><input type=text name=caller_id_name id=caller_id_name size=20 maxlength=20 value=\"$row[3]\"> $NWB#phones-caller_id_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=active>"._QXZ("Active").": </label></td><td align=left><select size=1 name=active id=active><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option selected value='$row[4]'>"._QXZ("$row[4]")."</option></select></td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 
@@ -44134,7 +44134,7 @@ if ($ADD==311111111111)
 			echo "<input type=hidden name=old_server_id value=\"$server_id\">\n";
 			echo "<input type=hidden name=old_server_ip value=\"$server_ip\">\n";
 			echo "<input type=hidden name=DB value=$DB>\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_id>"._QXZ("Server ID").": </label></td><td align=left><input type=text name=server_id id=server_id size=10 maxlength=10 value=\"$server_id\">$NWB#servers-server_id$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_description>"._QXZ("Server Description").": </label></td><td align=left><input type=text name=server_description id=server_description size=30 maxlength=255 value=\"$server_description\">$NWB#servers-server_description$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=server_ip>"._QXZ("Server IP Address").": </label></td><td align=left><input type=text name=server_ip id=server_ip size=20 maxlength=15 value=\"$server_ip\">$NWB#servers-server_ip$NWE</td></tr>\n";
@@ -44223,13 +44223,13 @@ if ($ADD==311111111111)
 
 
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center></form>\n";
 
 
 			### vicidial server trunk records for this server
 			echo "<br><br><b>"._QXZ("TRUNKS FOR THIS SERVER").": &nbsp; $NWB#server_trunks$NWE</b><br>\n";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td> "._QXZ("CAMPAIGN")."</td><td> "._QXZ("TRUNKS")." </td><td> "._QXZ("RESTRICTION")." </td><td> </td><td> "._QXZ("DELETE")." </td></tr>\n";
 
 			$stmt="SELECT server_ip,campaign_id,dedicated_trunks,trunk_restriction from vicidial_server_trunks where server_ip='$server_ip' $LOGallowed_campaignsSQL order by campaign_id;";
@@ -44252,7 +44252,7 @@ if ($ADD==311111111111)
 				echo "<input type=hidden name=ADD value=421111111111></td>\n";
 				echo "<td><font size=1><input size=6 maxlength=4 name=dedicated_trunks value=\"$rowx[2]\"></td>\n";
 				echo "<td><select size=1 name=trunk_restriction><option value='MAXIMUM_LIMIT'>"._QXZ("MAXIMUM_LIMIT")."</option><option value='OVERFLOW_ALLOWED'>"._QXZ("OVERFLOW_ALLOWED")."</option><option value='$rowx[3]' SELECTED>"._QXZ("$rowx[3]")."</option></select></td>\n";
-				echo "<td><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
+				echo "<td><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'></form></td>\n";
 				echo "<td><font size=1><a href=\"$PHP_SELF?ADD=621111111111&campaign_id=$rowx[1]&server_ip=$server_ip\">"._QXZ("DELETE")."</a></td></tr>\n";
 				}
 
@@ -44266,7 +44266,7 @@ if ($ADD==311111111111)
 			echo "$campaigns_list\n";
 			echo "</select><BR>\n";
 			echo _QXZ("RESTRICTION").": <select size=1 name=trunk_restriction><option value='MAXIMUM_LIMIT'>"._QXZ("MAXIMUM_LIMIT")."</option><option value='OVERFLOW_ALLOWED'>"._QXZ("OVERFLOW_ALLOWED")."</option></select><BR>\n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 			echo "</center></FORM><br>\n";
 
@@ -44274,7 +44274,7 @@ if ($ADD==311111111111)
 			### list of carriers on this server
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("CARRIERS WITHIN THIS SERVER").":</b><br>\n";
-			echo "<TABLE width=600 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=600 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("CARRIER ID")."</td><td>"._QXZ("NAME")."</td><td>"._QXZ("REGISTRATION")."</td><td>"._QXZ("ACTIVE")."</td></tr>\n";
 
 			$active_carriers = 0;
@@ -44307,7 +44307,7 @@ if ($ADD==311111111111)
 			### list of phones on this server
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("PHONES WITHIN THIS SERVER").":</b><br>\n";
-			echo "<TABLE width=400 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("EXTENSION")."</td><td>"._QXZ("NAME")."</td><td>"._QXZ("ACTIVE")."</td></tr>\n";
 
 			$active_phones = 0;
@@ -44340,7 +44340,7 @@ if ($ADD==311111111111)
 			### list of conferences on this server
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("CONFERENCES WITHIN THIS SERVER").":</b><br>\n";
-			echo "<TABLE width=400 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("CONFERENCE")."</td><td>"._QXZ("EXTENSION")."</td></tr>\n";
 
 			$active_confs = 0;
@@ -44371,7 +44371,7 @@ if ($ADD==311111111111)
 			### list of vicidial conferences on this server
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("AGENT CONFERENCES WITHIN THIS SERVER").":</b><br>\n";
-			echo "<TABLE width=400 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("VD CONFERENCE")."</td><td>"._QXZ("EXTENSION")."</td></tr>\n";
 
 			$active_vdconfs = 0;
@@ -44402,7 +44402,7 @@ if ($ADD==311111111111)
 			### list of vicidial confbridges on this server
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("AGENT CONFBRIDGES WITHIN THIS SERVER").":</b><br>\n";
-			echo "<TABLE width=400 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=400 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("VD CONFBRIDGE")."</td><td>"._QXZ("EXTENSION")."</td></tr>\n";
 
 			$active_vdconfs = 0;
@@ -44489,7 +44489,7 @@ if ($ADD==331111111111)
 			echo "<input type=hidden name=ADD value=431111111111>\n";
 			echo "<input type=hidden name=template_id value=\"$template_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Template ID").": </td><td align=left><B>$template_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=template_name>"._QXZ("Template Name").": </label></td><td align=left><input type=text name=template_name id=template_name size=40 maxlength=50 value=\"$template_name\">$NWB#conf_templates-template_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_group>"._QXZ("Admin User Group").": </label></td><td align=left><select size=1 name=user_group id=user_group>\n";
@@ -44497,7 +44497,7 @@ if ($ADD==331111111111)
 			echo "<option SELECTED value=\"$user_group\">$user_group</option>\n";
 			echo "</select>$NWB#conf_templates-user_group$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=template_contents>"._QXZ("Template Contents").": </label></td><td align=left><TEXTAREA NAME=template_contents ROWS=12 COLS=70>$template_contents</TEXTAREA> $NWB#conf_templates-template_contents$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -44505,7 +44505,7 @@ if ($ADD==331111111111)
 			### list of phones using this conf template
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("PHONES USING THIS CONF TEMPLATE").":</b><br>\n";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("EXTENSION")."</td><td>"._QXZ("NAME")."</td><td>"._QXZ("SERVER")."</td><td>"._QXZ("ACTIVE")."</td></tr>\n";
 
 			$active_phones = 0;
@@ -44536,7 +44536,7 @@ if ($ADD==331111111111)
 			### list of carriers using this conf template
 			echo "<center>\n";
 			echo "<br><b>"._QXZ("CARRIERS USING THIS CONF TEMPLATE").":</b><br>\n";
-			echo "<TABLE width=500 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=500 cellspacing=3>\n";
 			echo "<tr><td>"._QXZ("CARRIER")."</td><td>"._QXZ("NAME")."</td><td>"._QXZ("SERVER")."</td><td>"._QXZ("ACTIVE")."</td></tr>\n";
 
 			$active_phones = 0;
@@ -44621,7 +44621,7 @@ if ($ADD==341111111111)
 			echo "<input type=hidden name=ADD value=441111111111>\n";
 			echo "<input type=hidden name=carrier_id value=\"$carrier_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Carrier ID").": </td><td align=left><B>$carrier_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_name>"._QXZ("Carrier Name").": </label></td><td align=left><input type=text name=carrier_name id=carrier_name size=40 maxlength=50 value=\"$carrier_name\">$NWB#server_carriers-carrier_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=carrier_description>"._QXZ("Carrier Description").": </label></td><td align=left><input type=text name=carrier_description id=carrier_description size=70 maxlength=255 value=\"$carrier_description\">$NWB#server_carriers-carrier_description$NWE</td></tr>\n";
@@ -44665,7 +44665,7 @@ if ($ADD==341111111111)
 			echo "<option SELECTED>$server_ip</option>\n";
 			echo "</select> <i>(0.0.0.0 "._QXZ("is all servers").")</i>$NWB#server_carriers-server_ip$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=active>"._QXZ("Active").": </label></td><td align=left><select size=1 name=active id=active><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$active' SELECTED>"._QXZ("$active")."</option></select>$NWB#server_carriers-active$NWE</td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -44716,7 +44716,7 @@ if ($ADD==351111111111)
 		echo "<input type=hidden name=ADD value=451111111111>\n";
 		echo "<input type=hidden name=tts_id value=\"$tts_id\">\n";
 
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("TTS ID").": </td><td align=left><B>$tts_id</B></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=tts_name>"._QXZ("TTS Name").": </label></td><td align=left><input type=text name=tts_name id=tts_name size=50 maxlength=100 value=\"$tts_name\">$NWB#tts_prompts-tts_name$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=active>"._QXZ("Active").": </label></td><td align=left><select size=1 name=active id=active><option value='N'>"._QXZ("N")."</option><option value='Y'>"._QXZ("Y")."</option><option value='$active' SELECTED>"._QXZ("$active")."</option></select>$NWB#tts_prompts-active$NWE</td></tr>\n";
@@ -44729,7 +44729,7 @@ if ($ADD==351111111111)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=tts_text>"._QXZ("TTS Text").": </label></td><td align=left><TEXTAREA NAME=tts_text ROWS=20 COLS=70>$tts_text</TEXTAREA> $NWB#tts_prompts-tts_text$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "<center><b>\n";
@@ -44780,7 +44780,7 @@ if ($ADD==361111111111)
 			echo "<input type=hidden name=ADD value=461111111111>\n";
 			echo "<input type=hidden name=moh_id value=\"$moh_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Music On Hold ID").": </td><td align=left><B>$moh_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=moh_name>"._QXZ("Music On Hold Name").": </label></td><td align=left><input type=text name=moh_name id=moh_name size=50 maxlength=100 value=\"$moh_name\">$NWB#music_on_hold-moh_name$NWE</td></tr>\n";
 
@@ -44820,7 +44820,7 @@ if ($ADD==361111111111)
 
 			echo "<tr bgcolor=#$SSstd_row2_background><td align=right>"._QXZ("Add An Audio File").": </td><td><input type=text size=50 maxlength=50 name=filename id=filename value=\"\"> <a href=\"javascript:launch_chooser('filename','date');\">"._QXZ("audio chooser")."</a>  $NWB#music_on_hold-filename$NWE</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -44872,7 +44872,7 @@ if ($ADD==397111111111)
 			echo "<input type=hidden name=DB value=$DB>\n";
 			echo "<input type=hidden name=leave_vm_message_group_id value=\"$leave_vm_message_group_id\">\n";
 
-			echo "<center><TABLE width=900 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=900 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("VM Message Group ID").": </td><td align=left><B>$leave_vm_message_group_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=leave_vm_message_group_notes>"._QXZ("VM Message Group Notes").": </label></td><td align=left><input type=text name=leave_vm_message_group_notes id=leave_vm_message_group_notes size=50 maxlength=255 value=\"$leave_vm_message_group_notes\">$NWB#vm_message_groups$NWE</td></tr>\n";
 
@@ -44928,7 +44928,7 @@ if ($ADD==397111111111)
 			echo ""._QXZ("Display Name").": <input type=text size=20 maxlength=255 name=audio_name value=\"\"> &nbsp; "._QXZ("Time Range").": <input type=text size=4 maxlength=4 name=time_start value=\"0000\"> "._QXZ("to")." <input type=text size=4 maxlength=4 name=time_end value=\"2400\">\n";
 			echo "</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -44998,7 +44998,7 @@ if ($ADD==398111111111)
 			echo "<input type=hidden name=DB value=$DB>\n";
 			echo "<input type=hidden name=queue_group value=\"$queue_group\">\n";
 
-			echo "<center><TABLE width=900 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=900 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Queue Group ID").": </td><td align=left><B>$queue_group</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=queue_group_name>"._QXZ("Queue Group Name").": </label></td><td align=left><input type=text name=queue_group_name id=queue_group_name size=50 maxlength=255 value=\"$queue_group_name\">$NWB#queue_groups$NWE</td></tr>\n";
 
@@ -45016,7 +45016,7 @@ if ($ADD==398111111111)
 			echo "$qg_groups_list";
 			echo " <BR>&nbsp;</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -45078,7 +45078,7 @@ if ($ADD==371111111111)
 			echo "<input type=hidden name=DB value=$DB>\n";
 			echo "<input type=hidden name=voicemail_id value=\"$voicemail_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Voicemail ID").": </td><td align=left><B>$voicemail_id</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=pass>"._QXZ("Password").": </label></td><td align=left><input type=text name=pass id=pass size=12 maxlength=10 value=\"$pass\">$NWB#voicemail-pass$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=fullname>"._QXZ("Name").": </label></td><td align=left><input type=text name=fullname id=fullname size=50 maxlength=100 value=\"$fullname\">$NWB#voicemail-fullname$NWE</td></tr>\n";
@@ -45121,7 +45121,7 @@ if ($ADD==371111111111)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("New Messages").": </td><td align=left><B>$messages</B></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Old Messages").": </td><td align=left><B>$old_messages</B></td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -45216,7 +45216,7 @@ if ($ADD==381111111111)
 			echo "<input type=hidden name=ADD value=481111111111>\n";
 			echo "<input type=hidden name=label_id value=\"$label_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Label ID").": </td><td align=left><B>$label_id</B></td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=label_name>"._QXZ("Label Name").": </label></td><td align=left><input type=text name=label_name id=label_name size=50 maxlength=100 value=\"$label_name\">$NWB#screen_labels-label_name$NWE</td></tr>\n";
@@ -45298,7 +45298,7 @@ if ($ADD==381111111111)
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=label_entry_list_id>"._QXZ("Label Entry List ID").": </label></td><td align=left><input type=text name=label_entry_list_id id=label_entry_list_id size=20 maxlength=60 value=\"$label_entry_list_id\">$NWB#screen_labels-default_field_labels$NWE</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -45380,7 +45380,7 @@ if ($ADD==382111111111)
 			echo "<input type=hidden name=ADD value=482111111111>\n";
 			echo "<input type=hidden name=colors_id value=\"$colors_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Colors ID").": </td><td align=left colspan=2><B>$colors_id</B></td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=colors_name>"._QXZ("Colors Name").": </label></td><td align=left colspan=2><input type=text name=colors_name id=colors_name size=50 maxlength=100 value=\"$colors_name\">$NWB#screen_colors-colors_name$NWE</td></tr>\n";
@@ -45458,7 +45458,7 @@ if ($ADD==382111111111)
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Button Color")." <font size=2>(<a href=\"javascript:launch_color_chooser('button_color','color','2');\">"._QXZ("color chooser")."</a>)</font>: </td><td align=left bgcolor=\"$button_color\" id=\"button_color_td\" colspan=2><input type=text name=button_color id=button_color size=7 maxlength=6 value=\"$button_color\"> $NWB#screen_colors-alt_row_background$NWE</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=3><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=3><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -45540,7 +45540,7 @@ if ($ADD==391111111111)
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=job_title>"._QXZ("Job Title").": </label></td><td align=left><input type=text name=job_title id=job_title value=\"$job_title\" size=50 maxlength=100>$NWB#contact_information$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=location>"._QXZ("Location").": </label></td><td align=left><input type=text name=location id=location value=\"$location\" size=50 maxlength=100>$NWB#contact_information$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "<center><b>\n";
@@ -45592,7 +45592,7 @@ if ($ADD==392111111111)
 			echo "<input type=hidden name=container_id value=\"$container_id\">\n";
 			echo "<input type=hidden name=stage value=\"$container_type\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Container ID").": </td><td align=left><B>$container_id</B></td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=container_notes>"._QXZ("Container Notes").": </label></td><td align=left><input type=text name=container_notes id=container_notes size=50 maxlength=255 value=\"$container_notes\">$NWB#settings_containers-container_notes$NWE</td></tr>\n";
@@ -45644,7 +45644,7 @@ if ($ADD==392111111111)
 				{
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=container_entry>"._QXZ("Container Entry").": </label></td><td align=left><TEXTAREA NAME=container_entry ROWS=25 COLS=75>$container_entry</TEXTAREA> $NWB#settings_containers-container_entry$NWE</td></tr>\n";
 				}
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -45811,7 +45811,7 @@ if ($ADD==393111111111)
 			echo "<input type=hidden name=ADD value=493111111111>\n";
 			echo "<input type=hidden name=status_group_id value=\"$status_group_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Status Group ID").": </td><td align=left><B>$status_group_id</B></td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=status_group_notes>"._QXZ("Status Group Notes").": </label></td><td align=left><input type=text name=status_group_notes id=status_group_notes size=50 maxlength=255 value=\"$status_group_notes\">$NWB#status_groups$NWE</td></tr>\n";
@@ -45821,7 +45821,7 @@ if ($ADD==393111111111)
 			echo "<option SELECTED value=\"$user_group\">".(preg_match('/\-\-ALL\-\-/', $user_group) ? _QXZ("$user_group") : $user_group)."</option>\n";
 			echo "</select>$NWB#status_groups$NWE</td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center></form>\n";
 
 			echo "<center><b>\n";
@@ -45842,7 +45842,7 @@ if ($ADD==393111111111)
 				$o++;
 				}
 
-			echo "<TABLE width=700 cellspacing=3>\n";
+			echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 			echo "<tr height='250'><td align=center valign=bottom><font size=2><b>"._QXZ("STATUS")."</b></font></td>\n";
 			echo "<td align=center valign=bottom><font size=2><b>"._QXZ("DESCRIPTION")."</td>\n";
 			echo "<td align=center valign=bottom><font size=2><b>"._QXZ("CATEGORY")."</td>\n";
@@ -45903,7 +45903,7 @@ if ($ADD==393111111111)
 				echo "</td>\n";
 				echo "<td><input type=text name=min_sec size=3 maxlength=5 value=\"$rowx[12]\" class=\"cust_form\"></td>\n";
 				echo "<td><input type=text name=max_sec size=3 maxlength=5 value=\"$rowx[13]\" class=\"cust_form\"></td>\n";
-				echo "</td><td align=center nowrap><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
+				echo "</td><td align=center nowrap><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
 				echo " &nbsp; \n";
 				
 				if (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$rowx[0]))
@@ -45944,7 +45944,7 @@ if ($ADD==393111111111)
 				echo "<option selected value=\"$AScategory\">$AScategory".(isset($catsname_list[$AScategory]) ? " - $catsname_list[$AScategory]" : "")."</option>\n";
 				}
 			echo "</select> &nbsp; <BR>\n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 			echo "</FORM><br>\n";
 
@@ -46064,7 +46064,7 @@ if ($ADD==394111111111)
 		echo "<input type=hidden name=ADD value=494111111111>\n";
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=report_id value=\"$report_id\">\n";
-		echo "<center><TABLE width=980 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=980 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Report ID").": </td><td align=left><B>$report_id</B></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Last Run Time").": </td><td align=left><B>$report_last_run</B> &nbsp; <font size=1>($report_last_length "._QXZ("seconds").")</font></td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_name>"._QXZ("Report Name").": </label></td><td align=left><input type=text name=report_name id=report_name size=60 maxlength=100 value=\"$report_name\"> $NWB#auto_reports-report_name$NWE</td></tr>\n";
@@ -46136,7 +46136,7 @@ if ($ADD==394111111111)
 		echo "<option value=\"$run_now_trigger\" SELECTED>"._QXZ("$run_now_trigger")."</option>\n";
 		echo "</select>$NWB#auto_reports-run_now_trigger$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=report_url>"._QXZ("Report URL").": </label></td><td align=left><TEXTAREA NAME=report_url ROWS=25 COLS=75>$report_url</TEXTAREA> $NWB#auto_reports-report_url$NWE</td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "</center><BR><BR>\n";
@@ -46304,7 +46304,7 @@ if ($ADD==395111111111)
 			echo "<input type=hidden name=ADD value=395111111111>\n";
 			echo "<input type=hidden name=ip_list_id value=\"$ip_list_id\">\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
-			echo "<center><TABLE width=800 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=800 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("IP List").": </td><td align=left><b>$ip_list_id</b></td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ip_list_name>"._QXZ("IP List Name").": </label></td><td align=left><input type=text name=ip_list_name id=ip_list_name size=60 maxlength=100 value=\"$ip_list_name\"> $NWB#ip_lists-ip_list_name$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=active>"._QXZ("Active").": </label></td><td align=left><select size=1 name=active id=active>\n";
@@ -46317,7 +46317,7 @@ if ($ADD==395111111111)
 			echo "<option SELECTED value=\"$user_group\">".(preg_match('/\-\-ALL\-\-/', $user_group) ? _QXZ("$user_group") : $user_group)."</option>\n";
 			echo "</select>$NWB#ip_lists-user_group$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ip_address>"._QXZ("IP Addresses").": <BR><BR> ("._QXZ("one ip address per line only").")<BR>$NWB#ip_lists-ip_address$NWE</label></td><td align=left><TEXTAREA name=ip_address id=ip_address ROWS=20 COLS=45>$vaf_textarea</TEXTAREA></td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</FORM></TABLE></center><BR>\n";
 
 			echo "<B>"._QXZ("USER GROUPS USING THIS IP LIST").":</B><BR>\n";
@@ -46409,7 +46409,7 @@ if ($ADD==396111111111)
 			echo "<input type=hidden name=ADD value=496111111111>\n";
 			echo "<input type=hidden name=cid_group_id value=\"$cid_group_id\">\n";
 
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("CID Group ID").": </td><td align=left><B>$cid_group_id</B></td></tr>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=cid_group_notes>"._QXZ("CID Group Notes").": </label></td><td align=left><input type=text name=cid_group_notes id=cid_group_notes size=50 maxlength=255 value=\"$cid_group_notes\">$NWB#cid_groups$NWE</td></tr>\n";
@@ -46438,7 +46438,7 @@ if ($ADD==396111111111)
 				echo "<input type=hidden name=cid_auto_rotate_minimum value=\"$cid_auto_rotate_minimum\"></td></tr>\n";
 				}
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center></form>\n";
 
 			echo "<center><b>\n";
@@ -46451,7 +46451,7 @@ if ($ADD==396111111111)
 			echo "<input type=hidden name=stage value=MODIFY>\n";
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
 			echo "<input type=hidden name=cid_group_id value=\"$cid_group_id\">\n";
-			echo "<center><TABLE width=700 cellspacing=2>\n";
+			echo "<center><TABLE class=adm-form width=700 cellspacing=2>\n";
 
 			$stmt="SELECT areacode,outbound_cid,active,cid_description,call_count_today from vicidial_campaign_cid_areacodes where campaign_id='$cid_group_id' order by areacode,outbound_cid;";
 			$rslt=mysql_to_mysqli($stmt, $link);
@@ -46529,7 +46529,7 @@ if ($ADD==396111111111)
 				}
 
 			echo "</table>\n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value=\""._QXZ("SUBMIT CHANGES")."\"></form><br><br>\n";
 
 			echo "<br>"._QXZ("ADD NEW $cid_group_type CID")."<BR><form action=$PHP_SELF method=POST>\n";
 			echo "<input type=hidden name=ADD value=496111111111>\n";
@@ -46542,7 +46542,7 @@ if ($ADD==396111111111)
 				{echo _QXZ("$cid_group_type").": <input type=text size=7 maxlength=5 name=areacode>\n";}
 			echo _QXZ("Outbound CID").": <input type=text size=20 maxlength=20 name=outbound_cid><BR>\n";
 			echo _QXZ("Description").": <input type=text size=50 maxlength=100 name=cid_description>\n";
-			echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+			echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 			echo "</center></FORM><br></center>\n";
 
@@ -46628,7 +46628,7 @@ if ($ADD==3111111111111)
 		echo "<input type=hidden name=ADD value=4111111111111>\n";
 		echo "<input type=hidden name=old_conf_exten value=\"$conf_exten\">\n";
 		echo "<input type=hidden name=old_server_ip value=\"$server_ip\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("Conference").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=10 maxlength=7 value=\"$conf_exten\">$NWB#conferences-conf_exten$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=311111111111&server_ip=$server_ip\">"._QXZ("Server IP")."</a>: </td><td align=left><select size=1 name=server_ip>\n";
 
@@ -46636,7 +46636,7 @@ if ($ADD==3111111111111)
 		echo "<option SELECTED>$server_ip</option>\n";
 		echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Current Extension").": </label></td><td align=left><input type=text name=extension id=extension size=20 maxlength=20 value=\"$extension\"></td></tr>\n";
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 
 		echo "<center><b>\n";
@@ -46680,7 +46680,7 @@ if ($ADD==31111111111111)
 			echo "<input type=hidden name=ADD value=41111111111111>\n";
 			echo "<input type=hidden name=old_conf_exten value=\"$row[0]\">\n";
 			echo "<input type=hidden name=old_server_ip value=\"$row[1]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("Conference").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=10 maxlength=7 value=\"$row[0]\">$NWB#conferences-conf_exten$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=311111111111&server_ip=$row[1]\">"._QXZ("Server IP")."</a>: </td><td align=left><select size=1 name=server_ip>\n";
 
@@ -46688,7 +46688,7 @@ if ($ADD==31111111111111)
 			echo "<option SELECTED>$row[1]</option>\n";
 			echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Current Extension").": </label></td><td align=left><input type=text name=extension id=extension size=20 maxlength=20 value=\"$row[2]\"></td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -46733,7 +46733,7 @@ if ($ADD==32111111111111)
 			echo "<input type=hidden name=ADD value=42111111111111>\n";
 			echo "<input type=hidden name=old_conf_exten value=\"$row[0]\">\n";
 			echo "<input type=hidden name=old_server_ip value=\"$row[1]\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=conf_exten>"._QXZ("ConfBridge").": </label></td><td align=left><input type=text name=conf_exten id=conf_exten size=10 maxlength=7 value=\"$row[0]\">$NWB#conferences-conf_exten$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=311111111111&server_ip=$row[1]\">"._QXZ("Server IP")."</a>: </td><td align=left><select size=1 name=server_ip>\n";
 
@@ -46741,7 +46741,7 @@ if ($ADD==32111111111111)
 			echo "<option SELECTED>$row[1]</option>\n";
 			echo "</select>$NWB#conferences-server_ip$NWE</td></tr>\n";
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension>"._QXZ("Current Extension").": </label></td><td align=left><input type=text name=extension id=extension size=20 maxlength=20 value=\"$row[2]\"></td></tr>\n";
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 			echo "</TABLE></center>\n";
 
 			echo "<center><b>\n";
@@ -46772,7 +46772,7 @@ if ($ADD==311111111111111)
 			$modify_footer_refresh=1;
 			}
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_settings.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_settings.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		$stmt="SELECT count(*) from vicidial_phone_codes;";
 		$rslt=mysql_to_mysqli($stmt, $link);
@@ -47121,7 +47121,7 @@ if ($ADD==311111111111111)
 		echo "<input type=hidden name=ADD value=411111111111111>\n";
 		echo "<input type=hidden name=DB value='$DB'>\n";
 		echo "<input type=hidden name=sounds_web_directory value=\"$sounds_web_directory\">\n";
-		echo "<center><TABLE width=900 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=900 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Version").": </td><td align=left> $version</td></tr>\n";
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("SVN Version").": </td><td align=left> <a href=\"$PHP_SELF?ADD=999991\">$svn_revision</a></td></tr>\n";
 
@@ -48089,7 +48089,7 @@ if ($ADD==311111111111111)
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=vtiger_pass>"._QXZ("Vtiger DB Password").": </label></td><td align=left><input type=text name=vtiger_pass id=vtiger_pass size=18 maxlength=50 value=\"$vtiger_pass\">$NWB#settings-vtiger_pass$NWE</td></tr>\n";
 		echo "<tr bgcolor=#CCFFFF><td align=right><label for=vtiger_url>"._QXZ("Vtiger URL").": </label></td><td align=left><input type=text name=vtiger_url id=vtiger_url size=50 maxlength=255 value=\"$vtiger_url\">$NWB#settings-vtiger_url$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("SUBMIT")."'</td></tr>\n";
 		echo "</TABLE></center>\n";
 		echo "</form>\n";
 
@@ -48128,11 +48128,11 @@ if ($ADD==321111111111111)
 			$modify_footer_refresh=1;
 			}
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_statuses.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_statuses.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br>\n";
 		echo "<b>"._QXZ("STATUSES WITHIN THIS SYSTEM").": &nbsp; $NWB#system_statuses$NWE</b><br>\n";
-		echo "<center><TABLE width=700 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr height='250'><td align=center valign=bottom><font size=2><b>"._QXZ("STATUS")."</b></font></td>\n";
 		echo "<td align=center valign=bottom><font size=2><b>"._QXZ("DESCRIPTION")."</td>\n";
 		echo "<td align=center valign=bottom><font size=2><b>"._QXZ("CATEGORY")."</td>\n";
@@ -48206,7 +48206,7 @@ if ($ADD==321111111111111)
 			echo "</td>\n";
 			echo "<td><input type=text name=min_sec size=3 maxlength=5 value=\"$rowx[12]\" class=\"cust_form\"></td>\n";
 			echo "<td><input type=text name=max_sec size=3 maxlength=5 value=\"$rowx[13]\" class=\"cust_form\"></td>\n";
-			echo "</td><td align=center nowrap><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
+			echo "</td><td align=center nowrap><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
 			echo " &nbsp; \n";
 			
 			if (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$rowx[0]))
@@ -48241,7 +48241,7 @@ if ($ADD==321111111111111)
 		echo "$cats_list";
 		echo "<option selected value=\"$AScategory\">$AScategory".(isset($catsname_list[$AScategory]) ? " - $catsname_list[$AScategory]" : "")."</option>\n";
 		echo "</select> &nbsp; <BR>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br>\n";
 
@@ -48267,11 +48267,11 @@ if ($ADD==331111111111111)
 			$modify_footer_refresh=1;
 			}
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_statusgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_statusgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br><center>\n";
 		echo "<b>"._QXZ("STATUS CATEGORIES").": &nbsp; $NWB#status_categories$NWE</b><br>\n";
-		echo "<TABLE width=700 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=700 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("CATEGORY")."</td><td>"._QXZ("NAME")."</td><td>"._QXZ("STATUSES IN THIS CATEGORY")."</td></tr>\n";
 
 		$stmt="SELECT vsc_id,vsc_name,vsc_description,tovdad_display,sale_category,dead_lead_category from vicidial_status_categories order by vsc_id;";
@@ -48331,7 +48331,7 @@ if ($ADD==331111111111111)
 			echo "<tr $bgcolor>\n";
 			echo "<td colspan=3>"._QXZ("To Realtime Display").": <select size=1 name=tovdad_display><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$Atovdad_display[$p]' selected>"._QXZ("$Atovdad_display[$p]")."</option></select> &nbsp; &nbsp; "._QXZ("Sale Category").": <select size=1 name=sale_category><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$Asale_category[$p]' selected>"._QXZ("$Asale_category[$p]")."</option></select> &nbsp; &nbsp; "._QXZ("Dead Lead Category").": <select size=1 name=dead_lead_category><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$Adead_lead_category[$p]' selected>"._QXZ("$Adead_lead_category[$p]")."</option></select> &nbsp; </td></tr>\n";
 			echo "<tr $bgcolor><td colspan=3><font size=1>"._QXZ("Description").": <input type=text name=vsc_description size=90 maxlength=255 value=\"$Avsc_description[$p]\"></td></tr>\n";
-			echo "<tr $bgcolor><td colspan=3 align=center><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
+			echo "<tr $bgcolor><td colspan=3 align=center><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
 			echo " &nbsp; <a href=\"$PHP_SELF?ADD=431111111111111&vsc_id=$Avsc_id[$p]&stage=delete\">"._QXZ("DELETE")."</a></td></tr>\n";
 			echo "<tr><td colspan=4><font size=1> &nbsp; </form></td></tr>\n";
 
@@ -48348,7 +48348,7 @@ if ($ADD==331111111111111)
 		echo _QXZ("Sale Category").": <select size=1 name=sale_category><option value='Y'>"._QXZ("Y")."</option><option value='N' SELECTED>"._QXZ("N")."</option></select> &nbsp; \n";
 		echo _QXZ("Dead Lead Category").": <select size=1 name=dead_lead_category><option value='Y'>"._QXZ("Y")."</option><option value='N' SELECTED>"._QXZ("N")."</option></select> &nbsp; <BR>\n";
 		echo _QXZ("Description").": <input type=text name=vsc_description size=80 maxlength=255> &nbsp; \n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br>\n";
 
@@ -48371,12 +48371,12 @@ if ($ADD==241111111111111)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$row=mysqli_fetch_row($rslt);
 	if ($row[0] > 0)
-		{echo "<br>"._QXZ("QC STATUS CODE NOT ADDED - there is already a qc status code in the system with this name").": $row[0]\n";}
+		{echo "<br><span class=adm-msg-err>"._QXZ("QC STATUS CODE NOT ADDED - there is already a qc status code in the system with this name").": $row[0]</span>\n";}
 	else
 		{
 		if ( (strlen($code) < 1) or (strlen($code_name) < 2) )
 			{
-			echo "<br>"._QXZ("QC STATUS CODE NOT ADDED - Please go back and look at the data you entered")."\n";
+			echo "<br><span class=adm-msg-err>"._QXZ("QC STATUS CODE NOT ADDED - Please go back and look at the data you entered")."</span>\n";
 			echo "<br>"._QXZ("code must be between 1 and 8 characters in length")."\n";
 			echo "<br>"._QXZ("code name must be between 2 and 30 characters in length")."\n";
 			}
@@ -48415,11 +48415,11 @@ if ($ADD==341111111111111)
 			$modify_footer_refresh=1;
 			}
 		echo "<TABLE><TR><TD>\n";
-		echo "<img src=\"images/icon_black_qc.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+		echo "<img class=adm-title-icon src=\"images/icon_black_qc.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 		echo "<br><center>\n";
 		echo "<b>"._QXZ("QC STATUS CODES WITHIN THIS SYSTEM").": &nbsp; $NWB#vicidial_qc_status_codes$NWE</b><br>\n";
-		echo "<TABLE width=600 cellspacing=3>\n";
+		echo "<TABLE class=adm-form width=600 cellspacing=3>\n";
 		echo "<tr><td>"._QXZ("STATUS CODE")."</td><td>"._QXZ("DESCRIPTION")."</td><td>"._QXZ("QC CATEGORY")."</td><td>"._QXZ("MODIFY/DELETE")."</td></tr>\n";
 
 		##### go through each QC status code
@@ -48449,7 +48449,7 @@ if ($ADD==341111111111111)
 				echo "<font size=2><B>$rowx[0]</B></td>\n";
 				echo "<td><input type=text name=code_name size=20 maxlength=30 value=\"$rowx[1]\"></td>\n";
 				echo "<td><font size=2><B>"._QXZ("$rowx[2]")."</B></td>\n";
-				echo "<td align=center nowrap><font size=1><input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
+				echo "<td align=center nowrap><font size=1><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("MODIFY")."'> &nbsp; &nbsp; &nbsp; &nbsp; \n";
 				echo " &nbsp; \n";
 
 				if (preg_match("/^B$|^NA$|^DNC$|^NA$|^DROP$|^INCALL$|^QUEUE$|^NEW$/i",$rowx[0]))
@@ -48470,7 +48470,7 @@ if ($ADD==341111111111111)
 		echo _QXZ("Status").": <input type=text name=code size=9 maxlength=8> &nbsp; \n";
 		echo _QXZ("Description").": <input type=text name=code_name size=25 maxlength=30> \n";
 		echo _QXZ("QC Category").": <select name=qc_category><option selected value=''>-"._QXZ("Choose")."-</option><option value='PASS'>"._QXZ("PASS")."</option><option value='FAIL'>"._QXZ("FAIL")."</option><option value='CANCEL'>"._QXZ("CANCEL")."</option><option value='COMMIT'>"._QXZ("COMMIT")."</option><BR>\n";
-		echo "<input style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
+		echo "<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=submit value='"._QXZ("ADD")."'><BR>\n";
 
 		echo "</FORM><br>\n";
 		}
@@ -48492,7 +48492,7 @@ if ($ADD==550)
 
 	echo "<br>"._QXZ("SEARCH FOR A USER")."<form action=$PHP_SELF method=POST>\n";
 	echo "<input type=hidden name=ADD value=660>\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("User Number").": </td><td align=left><input type=text name=user size=20 maxlength=20></td></tr>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=full_name>"._QXZ("Full Name").": </label></td><td align=left><input type=text name=full_name id=full_name size=30 maxlength=30></td></tr>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=user_level>"._QXZ("User Level").": </label></td><td align=left><select size=1 name=user_level id=user_level><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></td></tr>\n";
@@ -48511,7 +48511,7 @@ if ($ADD==550)
 		}
 	echo "$groups_list</select></td></tr>\n";
 
-	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=search value='"._QXZ("search")."'></td></tr>\n";
+	echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=search value='"._QXZ("search")."'></td></tr>\n";
 	echo "</TABLE></center>\n";
 	}
 
@@ -48538,7 +48538,7 @@ if ($ADD==660)
 	$people_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("SEARCH RESULTS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 
 	$o=0;
 	while ($people_to_print > $o) 
@@ -48710,7 +48710,7 @@ if ($ADD==82)
 	$cb_to_print = mysqli_num_rows($rslt);
 
 	echo "<TABLE><TR><TD>\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>\n";
 	echo "<td><font size=1 color=white>"._QXZ("LEAD")."</td><td><font size=1 color=white>"._QXZ("LIST")."</td>\n";
 	echo "<td><font size=1 color=white> "._QXZ("CAMPAIGN")."</td>\n";
@@ -48765,7 +48765,7 @@ if ($ADD=="0A")
 	{
 	echo "<TABLE><TR><TD>\n";
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
-	echo "<img src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> "._QXZ("USER LISTINGS").": ";
+	echo "<img class=adm-title-icon src=\"images/icon_black_users.png\" alt=\"Users\" width=42 height=42> "._QXZ("USER LISTINGS").": ";
 	if (preg_match('/display_all/',$status))
 		{
 		$SQLstatus = '';
@@ -48797,7 +48797,7 @@ if ($ADD=="0A")
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$people_to_print = mysqli_num_rows($rslt);
 
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=0A&status=$status&$USERlink\"><font size=1 color=white><B>"._QXZ("USER ID")."</B></a> &nbsp; ";
 	echo "<a href=\"$PHP_SELF?ADD=0A&status=$status&$USERNUMlink\"><font size=1 color=white><B>- # -</B></a></td>";
@@ -48848,7 +48848,7 @@ if ($ADD==10)
 	if (file_exists('options.php'))
 		{require('options.php');}
 
-	echo "<img src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> "._QXZ("CAMPAIGN LISTINGS").":\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_campaigns.png\" alt=\"Campaigns\" width=42 height=42> "._QXZ("CAMPAIGN LISTINGS").":\n";
 	if ( (preg_match('/display_active/',$status)) or ( (!preg_match('/display_all/',$status)) and ($active_only_default_campaigns > 0) ) )
 		{
 		$SQLstatus = 'Y';
@@ -48867,7 +48867,7 @@ if ($ADD==10)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$campaigns_to_print = mysqli_num_rows($rslt);
 
-	echo "<center><TABLE width=900 cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=900 cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left NOWRAP><font size=1 color=white align=left><B>"._QXZ("CAMPAIGN ID")."</B></th>";
 	echo "<th scope=col align=left NOWRAP><font size=1 color=white><CENTER><B>"._QXZ("NAME")."</B></CENTER></th>";
@@ -48983,7 +48983,7 @@ if ($ADD==100)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$lists_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> "._QXZ("LIST LISTINGS").": \n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_lists.png\" alt=\"Lists\" width=42 height=42> "._QXZ("LIST LISTINGS").": \n";
 	$rankLINK="";
 	if ($SSadmin_list_counts > 0)
 		{
@@ -49010,7 +49010,7 @@ if ($ADD==100)
 			echo " &nbsp; &nbsp; <a href=\"$PHP_SELF?ADD=100&status=display_all$rankLINK\"><font size=1 color=black>"._QXZ("show all lists")."</font></a>\n";
 			}
 		}
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=100&$LISTlink$rankLINK\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST ID")."</B></a></th>";
 	echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=100&$NAMElink$rankLINK\"><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("LIST NAME")."</B></a></th>";
@@ -49107,7 +49107,7 @@ if ($ADD==130)
 	$droplists_to_print = mysqli_num_rows($rslt);
 
 	echo _QXZ("DROP LISTS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("DROP LIST NAME")."</th>";
@@ -49182,7 +49182,7 @@ if ($ADD==1001)
 	?>
 
 	</head><BODY BGCOLOR=WHITE>
-	<img src="images/icon_black_inbound.png" alt="Inbound" width=42 height=42> <FONT FACE="ARIAL,HELVETICA" SIZE=4><B> <?php echo _QXZ("Inbound"); ?></B></FONT><BR><CENTER>
+	<img class=adm-title-icon src="images/icon_black_inbound.png" alt="Inbound" width=42 height=42> <FONT FACE="ARIAL,HELVETICA" SIZE=4><B> <?php echo _QXZ("Inbound"); ?></B></FONT><BR><CENTER>
 	<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=0 WIDTH=800>
 	<?php
 	echo "<TR>\n";
@@ -49191,7 +49191,7 @@ if ($ADD==1001)
 	echo "<TD ALIGN=LEFT VALIGN=TOP WIDTH=720>\n";
 	echo "<TABLE BORDER=0 CELLPADDING=3 CELLSPACING=5 WIDTH=100%>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1000';\"";} echo ">\n";
-	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1000\"><img src=\"images/icon_black_inbound.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1000\"><img class=adm-title-icon src=\"images/icon_black_inbound.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Inbound Groups")." </SPAN></a></TD>\n";
 	echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1000';\"";} echo "><a href=\"$PHP_SELF?ADD=1000\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_black_inbound.png\" border=0 width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Show In-Groups")." </FONT></a></TD></TR>\n";
 	if ($add_copy_disabled < 1) {
@@ -49202,7 +49202,7 @@ if ($ADD==1001)
 	if ($SSemail_enabled>0) 
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1800';\"";} echo ">\n";
-		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1800\"><img src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1800\"><img class=adm-title-icon src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1800\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Email Groups")." </SPAN></a></TD>\n";
 		echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1800';\"";} echo "><a href=\"$PHP_SELF?ADD=1800\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_email.png\" border=0 alt=\"Email Groups\" width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Show Email Groups")." </FONT></a></TD></TR>\n";
 		if ($add_copy_disabled < 1) {
@@ -49214,7 +49214,7 @@ if ($ADD==1001)
 	if ($SSchat_enabled>0) 
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1900';\"";} echo ">\n";
-		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1900\"><img src=\"images/icon_chat.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1900\"><img class=adm-title-icon src=\"images/icon_chat.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1900\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Chat Groups")." </SPAN></a></TD>\n";
 		echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1900';\"";} echo "><a href=\"$PHP_SELF?ADD=1900\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_chat.png\" border=0 alt=\" Chat Groups\" width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Show Chat Groups")." </FONT></a></TD></TR>\n";
 		if ($add_copy_disabled < 1) {
@@ -49224,7 +49224,7 @@ if ($ADD==1001)
 		echo "</TR>\n";
 		}
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1300';\"";} echo ">\n";
-	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1300\"><img src=\"images/icon_cidgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1300\"><img class=adm-title-icon src=\"images/icon_cidgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1300\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Inbound DIDs")." </SPAN></a></TD>\n";
 	echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1300';\"";} echo "><a href=\"$PHP_SELF?ADD=1300\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_cidgroups.png\" border=0 alt=\" DIDs\" width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Show DIDs")." </FONT></a></TD></TR>\n";
 		if ($add_copy_disabled < 1) {
@@ -49237,7 +49237,7 @@ if ($ADD==1001)
 		}
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1500';\"";} echo ">\n";
-	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1500\"><img src=\"images/icon_callmenu.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1500\"><img class=adm-title-icon src=\"images/icon_callmenu.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1500\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Call Menus")." </SPAN></a></TD>\n";
 	echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1500';\"";} echo "><a href=\"$PHP_SELF?ADD=1500\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_callmenu.png\" border=0 alt=\" Call Menus\" width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Show Call Menus")." </FONT></a></TD></TR>\n";
 	if ($add_copy_disabled < 1) {
@@ -49248,7 +49248,7 @@ if ($ADD==1001)
 	if ($LOGdelete_from_dnc > 0) {$FPGlink = _QXZ("Add-Delete FPG Number");}
 	else {$FPGlink = _QXZ("Add FPG Number");}
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1700';\"";} echo ">\n";
-	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1700\"><img src=\"images/icon_filterphonegroup.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1700\"><img class=adm-title-icon src=\"images/icon_filterphonegroup.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD ROWSPAN=3><a href=\"$PHP_SELF?ADD=1700\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Filter Phone Groups")." </SPAN></a></TD>\n";
 	echo "<TD CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1700';\"";} echo "><a href=\"$PHP_SELF?ADD=1700\" STYLE=\"text-decoration:none;\"><img src=\"images/icon_filterphonegroup.png\" border=0 alt=\" Filter Phone Groups\" width=11 height=11 valign=middle><FONT STYLE=\"font-family:HELVETICA;font-size:11;color:BLACK;\"> "._QXZ("Filter Phone Groups")." </FONT></a></TD></TR>\n";
 		if ($add_copy_disabled < 1) {
@@ -49290,8 +49290,8 @@ if ($ADD==1000)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$ingroups_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_inbound.png\" alt=\"Inbound Groups\" width=42 height=42> "._QXZ("INBOUND GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_inbound.png\" alt=\"Inbound Groups\" width=42 height=42> "._QXZ("INBOUND GROUP LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("IN-GROUP")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NAME")."</th>";
@@ -49387,8 +49387,8 @@ if ( ($ADD==1800) and ($SSallow_emails>0) )
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$ingroups_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("EMAIL GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_email.png\" alt=\"Email Groups\" width=42 height=42> "._QXZ("EMAIL GROUP LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("IN-GROUP")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NAME")."</th>";
@@ -49454,8 +49454,8 @@ if ( ($ADD==1900) and ($SSallow_chats>0) )
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$ingroups_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("CHAT GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_chat.png\" alt=\"Chat Groups\" width=42 height=42> "._QXZ("CHAT GROUP LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("IN-GROUP")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NAME")."</th>";
@@ -49594,7 +49594,7 @@ if ($ADD==1300)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$dids_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_cidgroups.png\" alt=\"Inbound DIDs\" width=42 height=42> "._QXZ("INBOUND DID LISTINGS").":\n";
+	echo "<img class=adm-title-icon src=\"images/icon_cidgroups.png\" alt=\"Inbound DIDs\" width=42 height=42> "._QXZ("INBOUND DID LISTINGS").":\n";
 	if (strlen($next_prev_HTML) > 10)
 		{echo "<br><b> &nbsp; $next_prev_HTML</b><br>";}
 	echo "<center>\n";
@@ -49604,7 +49604,7 @@ if ($ADD==1300)
 	echo "<input type='hidden' name='status' id='status' value='$status'>\n";
 	echo "<input type='hidden' name='stage' id='stage' value='$stage'>\n";
 	echo "<input type='hidden' name='start_count' id='start_count' value='$start_count'>\n";
-	echo "<TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR bgcolor='#e6e6e6'>";
 	echo "<TD colspan='2' align='right'><font size=1 color=black>Filter/search DIDs:</TD>";
 	echo "<TD align='left'><input type='text' class='form_field' name='did_pattern_filter' id='did_pattern_filter' value='$did_pattern_filter' size='10' maxlength='20'>$NWB#inbound_dids-filter_search$NWE</TD>";
@@ -49687,8 +49687,8 @@ if ($ADD==1500)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$menus_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("CALL MENU LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_callmenu.png\" alt=\"Call Menus\" width=42 height=42> "._QXZ("CALL MENU LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("MENU ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NAME")."</th>";
@@ -49753,8 +49753,8 @@ if ($ADD==1700)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$lists_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_filterphonegroup.png\" alt=\"Filter Phone Groups\" width=42 height=42> "._QXZ("FILTER PHONE GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_filterphonegroup.png\" alt=\"Filter Phone Groups\" width=42 height=42> "._QXZ("FILTER PHONE GROUP LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("FPG ID")."</B></a></th>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("FPG NAME")."</B></th>";
@@ -49843,8 +49843,8 @@ if ($ADD==10000)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$remoteagents_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_remoteagents.png\" alt=\"Remote Agents\" width=42 height=42> "._QXZ("REMOTE AGENTS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_remoteagents.png\" alt=\"Remote Agents\" width=42 height=42> "._QXZ("REMOTE AGENTS LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("USER")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("LINES")."</B></th>";
@@ -49919,7 +49919,7 @@ if ($ADD==12000)
 	$extensiongroups_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("EXTENSION GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("GROUP")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("EXTENSION")."</B></th>";
@@ -49965,8 +49965,8 @@ if ($ADD==100000)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$usergroups_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_usergroups.png\" alt=\"User Groups\" width=42 height=42> "._QXZ("USER GROUPS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_usergroups.png\" alt=\"User Groups\" width=42 height=42> "._QXZ("USER GROUPS LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("USER GROUP")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("GROUP NAME")."</B></th>";
@@ -50038,8 +50038,8 @@ if ($ADD==1000000)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$scripts_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_scripts.png\" alt=\"Scripts\" width=42 height=42> "._QXZ("SCRIPTS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_scripts.png\" alt=\"Scripts\" width=42 height=42> "._QXZ("SCRIPTS LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("SCRIPT ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("SCRIPT NAME")."</B></th>";
@@ -50081,8 +50081,8 @@ if ($ADD==10000000)
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$filters_to_print = mysqli_num_rows($rslt);
 
-	echo "<img src=\"images/icon_black_filters.png\" alt=\"Filters\" width=42 height=42> "._QXZ("LEAD FILTER LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<img class=adm-title-icon src=\"images/icon_black_filters.png\" alt=\"Filters\" width=42 height=42> "._QXZ("LEAD FILTER LISTINGS").":\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("FILTER ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("FILTER NAME")."</B></th>";
@@ -50114,7 +50114,7 @@ if ($ADD==10000000)
 if ($ADD==100000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	if (strlen($whereLOGadmin_viewable_groupsSQL) > 0) {$tempLOGadmin_viewable_call_timesSQL = $LOGadmin_viewable_call_timesSQL;}
 	else {$tempLOGadmin_viewable_call_timesSQL = $whereLOGadmin_viewable_call_timesSQL;}
@@ -50124,7 +50124,7 @@ if ($ADD==100000000)
 	$calltimes_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("CALL TIME LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CALLTIME ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("CALLTIME NAME")."</B></th>";
@@ -50160,14 +50160,14 @@ if ($ADD==100000000)
 if ($ADD==1000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT state_call_time_id,state_call_time_state,state_call_time_name,sct_default_start,sct_default_stop,user_group from vicidial_state_call_times $whereLOGadmin_viewable_groupsSQL order by state_call_time_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$statecalltimes_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("STATE CALL TIME LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CALLTIME ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("CALLTIME STATE")."</B></th>";
@@ -50205,14 +50205,14 @@ if ($ADD==1000000000)
 if ($ADD==1200000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_calltimes.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT holiday_id,holiday_date,holiday_name,holiday_status,ct_default_start,ct_default_stop,user_group from vicidial_call_time_holidays $whereLOGadmin_viewable_groupsSQL order by holiday_date,holiday_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$holidays_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("HOLIDAY LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("HOLIDAY ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("DATE")."</B></th>";
@@ -50252,14 +50252,14 @@ if ($ADD==1200000000)
 if ($ADD==130000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_shifts.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_shifts.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT shift_id,shift_name,shift_start_time,shift_length,shift_weekdays,user_group from vicidial_shifts $whereLOGadmin_viewable_groupsSQL order by shift_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$shifts_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("SHIFT LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("SHIFT ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("SHIFT NAME")."</B></th>";
@@ -50297,7 +50297,7 @@ if ($ADD==130000000)
 if ($ADD==10000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$EXTENlink="stage=EXTENDOWN&status=$status";
 	$EXTENNUMlink="stage=EXTENNUMDOWN&status=$status";
@@ -50365,7 +50365,7 @@ if ($ADD==10000000000)
 	echo "<br>"._QXZ("PHONE LISTINGS").":\n";
 	if (strlen($next_prev_HTML) > 10)
 		{echo "<br><br><b> &nbsp; $next_prev_HTML</b><br>";}
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><a href=\"$PHP_SELF?ADD=10000000000&$EXTENlink\"><font size=1 color=white><B>"._QXZ("EXTEN")."</B></a> &nbsp; ";
 	echo "<a href=\"$PHP_SELF?ADD=10000000000&$EXTENNUMlink\"><font size=1 color=white><B>- # -</B></a></td>";
@@ -50412,14 +50412,14 @@ if ($ADD==10000000000)
 if ($ADD==12000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT alias_id,alias_name,logins_list,user_group from phones_alias $whereLOGadmin_viewable_groupsSQL order by alias_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$phonealias_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("PHONE ALIAS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("ALIAS ID")."</B></a></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("ALIAS NAME")."</B></a></th>";
@@ -50453,14 +50453,14 @@ if ($ADD==12000000000)
 if ($ADD==13000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_phones.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT group_alias_id,group_alias_name,caller_id_number,caller_id_name,active,user_group from groups_alias $whereLOGadmin_viewable_groupsSQL order by group_alias_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$phonealias_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("GROUP ALIAS LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("GROUP ALIAS ID")."</B></a></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("GROUP ALIAS NAME")."</B></a></th>";
@@ -50498,14 +50498,14 @@ if ($ADD==13000000000)
 if ($ADD==100000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_servers.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_servers.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT server_id,server_description,server_ip,active,asterisk_version,max_vicidial_trunks,local_gmt,active_agent_login_server from servers $whereLOGadmin_viewable_groupsSQL order by server_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$servers_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("SERVER LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("SERVER ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("NAME")."</B></th>";
@@ -50547,14 +50547,14 @@ if ($ADD==100000000000)
 if ($ADD==130000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_templates.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_templates.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT template_id,template_name,user_group from vicidial_conf_templates $whereLOGadmin_viewable_groupsSQL order by template_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$templates_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("CONF TEMPLATE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("Template ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Template Name")."</B></th>";
@@ -50586,14 +50586,14 @@ if ($ADD==130000000000)
 if ($ADD==140000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_carriers.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_carriers.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT carrier_id,carrier_name,server_ip,protocol,registration_string,active,user_group from vicidial_server_carriers $whereLOGadmin_viewable_groupsSQL order by carrier_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$carriers_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("CARRIER LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("Carrier ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Carrier Name")."</B></th>";
@@ -50639,14 +50639,14 @@ if ($ADD==140000000000)
 if ($ADD==150000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_texttospeech.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_texttospeech.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT tts_id,tts_name,active,tts_text,tts_voice,user_group from vicidial_tts_prompts $whereLOGadmin_viewable_groupsSQL order by tts_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$tts_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("TEXT-TO-SPEECH(TTS) LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("TTS ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("TTS Name")."</B></th>";
@@ -50688,14 +50688,14 @@ if ($ADD==150000000000)
 if ($ADD==160000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_musiconhold.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_musiconhold.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT moh_id,moh_name,active,random,user_group from vicidial_music_on_hold where remove='N' $LOGadmin_viewable_groupsSQL order by moh_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$moh_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("MUSIC-ON-HOLD(MOH) LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("MOH ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("MOH Name")."</B></th>";
@@ -50735,14 +50735,14 @@ if ($ADD==160000000000)
 if ($ADD==170000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_voicemail.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_voicemail.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT voicemail_id,fullname,active,messages,old_messages,delete_vm_after_email,user_group from vicidial_voicemail $whereLOGadmin_viewable_groupsSQL order by voicemail_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$vm_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("VOICEMAIL BOXES").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("VOICEMAIL ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Name")."</B></th>";
@@ -50783,14 +50783,14 @@ if ($ADD==170000000000)
 if ($ADD==180000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_screenlabels.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_screenlabels.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT label_id,label_name,active,user_group from vicidial_screen_labels $whereLOGadmin_viewable_groupsSQL order by label_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$lb_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("Agent Screen Labels").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("LABEL ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Name")."</B></th>";
@@ -50825,14 +50825,14 @@ if ($ADD==180000000000)
 if ($ADD==182000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_screencolors.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_screencolors.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT colors_id,colors_name,active,user_group,menu_background,frame_background,std_row1_background,web_logo from vicidial_screen_colors $whereLOGadmin_viewable_groupsSQL order by colors_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$lb_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("Screen Colors").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("COLORS ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Name")."</B></th>";
@@ -50897,7 +50897,7 @@ if ($ADD==182000000000)
 if ($ADD==190000000000)
 	{
 	echo "<CENTER><TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_contacts.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_contacts.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	if ( (preg_match("/contact_information/",$SStables_use_alt_log_db)) and (strlen($SSalt_log_server_ip)>4) and (strlen($SSalt_log_dbname)>0) )
 		{
@@ -50914,7 +50914,7 @@ if ($ADD==190000000000)
 	$lb_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("Contacts").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("NAME")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Office Number")."</B></th>";
@@ -50960,14 +50960,14 @@ if ($ADD==190000000000)
 if ($ADD==192000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_settingscontainer.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_settingscontainer.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT container_id,container_notes,container_type,user_group,container_entry from vicidial_settings_containers $whereLOGadmin_viewable_groupsSQL order by container_type,container_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$sc_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("Settings Containers").":\n";
-	echo "<center><TABLE width=900 cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=900 cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("Container ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Notes")."</B></th>";
@@ -51004,14 +51004,14 @@ if ($ADD==192000000000)
 if ($ADD==193000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_statusgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_statusgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT status_group_id,status_group_notes,user_group from vicidial_status_groups $whereLOGadmin_viewable_groupsSQL order by status_group_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$status_groups_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("STATUS GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("STATUS GROUP ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NOTES")."</th>";
@@ -51062,14 +51062,14 @@ if ($ADD==193000000000)
 if ($ADD==194000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_autoreports.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_autoreports.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT report_id,report_name,report_destination,active,user_group,report_last_run,report_last_length,report_server from vicidial_automated_reports $whereLOGadmin_viewable_groupsSQL order by report_destination,report_id";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$sc_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("Automated Reports").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("Auto Report ID")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("Name")."</B></th>";
@@ -51112,14 +51112,14 @@ if ($ADD==194000000000)
 if ($ADD==195000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_iplists.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_iplists.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT ip_list_id,ip_list_name,active,user_group from vicidial_ip_lists $whereLOGadmin_viewable_groupsSQL order by ip_list_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$ip_lists_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("IP LIST LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("IP LIST ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NAME")."</th>";
@@ -51174,14 +51174,14 @@ if ($ADD==195000000000)
 if ($ADD==196000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_cidgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_cidgroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT cid_group_id,cid_group_notes,cid_group_type,user_group,cid_auto_rotate_minutes from vicidial_cid_groups $whereLOGadmin_viewable_groupsSQL order by cid_group_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$cid_groups_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("CID GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("CID GROUP ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NOTES")."</th>";
@@ -51241,14 +51241,14 @@ if ($ADD==196000000000)
 if ($ADD==197000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_vm_messages.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_vm_messages.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT leave_vm_message_group_id,leave_vm_message_group_notes,active,user_group from leave_vm_message_groups $whereLOGadmin_viewable_groupsSQL order by leave_vm_message_group_id;";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$vmm_groups_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("VM MESSAGE GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("VMM GROUP ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NOTES")."</th>";
@@ -51303,7 +51303,7 @@ if ($ADD==197000000000)
 if ($ADD==198000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_queuegroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_queuegroups.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT queue_group,queue_group_name,active,user_group,included_campaigns,included_inbound_groups from vicidial_queue_groups $whereLOGadmin_viewable_groupsSQL order by queue_group;";
 	$rslt=mysql_to_mysqli($stmt, $link);
@@ -51311,7 +51311,7 @@ if ($ADD==198000000000)
 	if ($DB) {echo "|$queue_groups_to_print|$stmt|\n";}
 
 	echo "<br>"._QXZ("QUEUE GROUP LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("QUEUE GROUP ID")."</th>";
 	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("NOTES")."</th>";
@@ -51381,14 +51381,14 @@ if ($ADD==198000000000)
 if ($ADD==1000000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT conf_exten,server_ip,extension from conferences order by conf_exten";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$conferences_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("CONFERENCE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CONFERENCE")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("SERVER IP")."</B></th>";
@@ -51420,14 +51420,14 @@ if ($ADD==1000000000000)
 if ($ADD==10000000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT conf_exten,server_ip,extension from vicidial_conferences order by conf_exten";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$vicidialconf_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("AGENT CONFERENCE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CONFERENCE")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("SERVER IP")."</B></th>";
@@ -51459,14 +51459,14 @@ if ($ADD==10000000000000)
 if ($ADD==12000000000000)
 	{
 	echo "<TABLE><TR><TD>\n";
-	echo "<img src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+	echo "<img class=adm-title-icon src=\"images/icon_conferences.png\" width=42 height=42 align=left> <FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	$stmt="SELECT conf_exten,server_ip,extension from vicidial_confbridges order by conf_exten";
 	$rslt=mysql_to_mysqli($stmt, $link);
 	$vicidialconf_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("AGENT CONFBRIDGE LISTINGS").":\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>";
 	echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CONFBRIDGE")."</B></th>";
 	echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("SERVER IP")."</B></th>";
@@ -51507,7 +51507,7 @@ if (($ADD==100000000000000))
 		}
 	else
 		{
-    echo "<img src=\"images/icon_black_qc.png\" alt=\"Quality Control\" width=42 height=42> "._QXZ("Quality Control Listings").":\n";
+    echo "<img class=adm-title-icon src=\"images/icon_black_qc.png\" alt=\"Quality Control\" width=42 height=42> "._QXZ("Quality Control Listings").":\n";
 
 	if (!$qc_display_group_type) {$qc_display_group_type="CAMPAIGN";}
 
@@ -51517,7 +51517,7 @@ if (($ADD==100000000000000))
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$vicidialconf_to_print = mysqli_num_rows($rslt);
 
-		echo "<BR><BR><B>"._QXZ("Campaigns").":</B><BR><center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<BR><BR><B>"._QXZ("Campaigns").":</B><BR><center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<tr bgcolor=black>";
 		echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("CAMPAIGN ID")."</B></font></th>";
 		echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("CAMPAIGN NAME")."</B></font></th>";
@@ -51534,7 +51534,7 @@ if (($ADD==100000000000000))
 		$rslt=mysql_to_mysqli($stmt, $link);
 		$vicidialconf_to_print = mysqli_num_rows($rslt);
 
-		echo "<BR><BR><B>"._QXZ("Ingroups").":</B><BR><center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<BR><BR><B>"._QXZ("Ingroups").":</B><BR><center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<tr bgcolor=black>";
 		echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("GROUP ID")."</B></font></th>";
 		echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("GROUP NAME")."</B></font></th>";
@@ -51552,7 +51552,7 @@ if (($ADD==100000000000000))
 		# echo $stmt;
 	    $vicidialconf_to_print = mysqli_num_rows($rslt);
 
-		echo "<BR><BR><B>"._QXZ("Lists").":</B><BR><center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<BR><BR><B>"._QXZ("Lists").":</B><BR><center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<tr bgcolor=black>";
 		echo "<th scope=col align=left><font size=1 color=white align=left><B>"._QXZ("LIST ID")."</B></font></th>";
 		echo "<th scope=col align=left><font size=1 color=white><B>"._QXZ("LIST NAME")."</B></font></th>";
@@ -51691,7 +51691,7 @@ if (($ADD==881) && ($qc_auth=='1'))
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 	# echo "<TABLE>\n";
 	
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 
 	if ($queue_ct_row[0]>0)
 		{
@@ -51961,7 +51961,7 @@ if ($ADD==700000000000000)
 	$logs_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("ADMIN CHANGE LOG").": ("._QXZ("Last 5000 records").")\n";
-	echo "<center><TABLE width=980 cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=980 cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("ID")."</B></th>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("DATE TIME")."</B></th>";
@@ -52050,7 +52050,7 @@ if ($ADD==710000000000000)
 	$logs_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("ADMIN CHANGE LOG: Changes made by")." $stage - $user_name\n";
-	echo "<center><TABLE width=980 cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=980 cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("ID")."</B></th>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("DATE TIME")."</B></th>";
@@ -52136,7 +52136,7 @@ if ($ADD==720000000000000)
 		$logs_to_print = mysqli_num_rows($rslt);
 
 		echo "<br>"._QXZ("ADMIN CHANGE LOG: Section Records")." - $category - $stage\n";
-		echo "<center><TABLE width=980 cellspacing=0 cellpadding=1>\n";
+		echo "<center><TABLE class=adm-list width=980 cellspacing=0 cellpadding=1>\n";
 		echo "<TR BGCOLOR=BLACK>";
 		echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("ID")."</B></th>";
 		echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("DATE TIME")."</B></th>";
@@ -52255,7 +52255,7 @@ if ($ADD==730000000000000)
 				}
 
 			echo "<br>"._QXZ("ADMIN CHANGE LOG: Record Detail")." - $stage<BR><BR>\n";
-			echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=0>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=0>\n";
 			echo "<TR>";
 			echo "<TD ALIGN=RIGHT><B><FONT FACE=\"Arial,Helvetica\" size=2>"._QXZ("ID").": </B></TD>";
 			echo "<TD ALIGN=LEFT><FONT FACE=\"Arial,Helvetica\" size=2>$log_id</TD>";
@@ -52387,7 +52387,7 @@ if ($ADD==800000000000000)
 
 
 	echo "<br>"._QXZ("ADMIN REPORT LOG: (Last 5000 records)")."\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("ID")."</B></th>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("DATE TIME")."</B></th>";
@@ -52455,7 +52455,7 @@ if ($ADD==810000000000000)
 	$logs_to_print = mysqli_num_rows($rslt);
 
 	echo "<br>"._QXZ("ADMIN REPORT LOG: Changes made by")." $stage - $user_name\n";
-	echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<TR BGCOLOR=BLACK>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("ID")."</B></th>";
 	echo "<th scope=col align=left><B><FONT FACE=\"Arial,Helvetica\" size=1 color=white>"._QXZ("DATE TIME")."</B></th>";
@@ -52527,7 +52527,7 @@ if ($ADD==830000000000000)
 			$row[8] = preg_replace("/\'|\"|\\\\|<|>/","",$row[8]);
 
 			echo "<br>"._QXZ("ADMIN REPORT LOG: Record Detail")." - $stage<BR><BR>\n";
-			echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=0>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=0>\n";
 			echo "<TR>";
 			echo "<TD ALIGN=RIGHT><B><FONT FACE=\"Arial,Helvetica\" size=2>"._QXZ("ID").": </B></TD>";
 			echo "<TD ALIGN=LEFT><FONT FACE=\"Arial,Helvetica\" size=2>$row[0]</TD>";
@@ -52653,7 +52653,7 @@ if ($ADD==999999)
 		?>
 
 		</head><BODY BGCOLOR=WHITE>
-		<img src="images/icon_black_reports.png" alt="Reports" width=42 height=42 align=left> 
+		<img class=adm-title-icon src="images/icon_black_reports.png" alt="Reports" width=42 height=42 align=left> 
 		<FONT SIZE=4><B><?php echo _QXZ("Server Stats and Reports"); ?></B></FONT><BR>
 		<FONT SIZE=1><B> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (<a href="admin.php"><FONT FACE="ARIAL,HELVETICA" COLOR=BLACK><?php echo _QXZ("System Summary"); ?></font></a>)</B></FONT><BR><BR>
 		<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=0><TR><TD VALIGN=TOP>
@@ -53053,7 +53053,7 @@ if ($ADD==999998)
 	?>
 
 	</head><BODY BGCOLOR=WHITE>
-	<img src="images/icon_black_admin.png" alt="Admin" width=42 height=42> <FONT FACE="ARIAL,HELVETICA" SIZE=4><B> <?php echo _QXZ("Administration"); ?></B></FONT><BR><CENTER>
+	<img class=adm-title-icon src="images/icon_black_admin.png" alt="Admin" width=42 height=42> <FONT FACE="ARIAL,HELVETICA" SIZE=4><B> <?php echo _QXZ("Administration"); ?></B></FONT><BR><CENTER>
 	<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=0 WIDTH=800>
 	<?php
 	echo "<TR>\n";
@@ -53062,27 +53062,27 @@ if ($ADD==999998)
 	echo "<TD ALIGN=LEFT VALIGN=TOP WIDTH=220>\n";
 	echo "<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=5 WIDTH=100%>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=100000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=100000000\"><img src=\"images/icon_calltimes.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=100000000\"><img class=adm-title-icon src=\"images/icon_calltimes.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=100000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Call Times")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=130000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=130000000\"><img src=\"images/icon_shifts.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=130000000\"><img class=adm-title-icon src=\"images/icon_shifts.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=130000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Shifts")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=10000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=10000000000\"><img src=\"images/icon_phones.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=10000000000\"><img class=adm-title-icon src=\"images/icon_phones.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=10000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Phones")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=130000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=130000000000\"><img src=\"images/icon_templates.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=130000000000\"><img class=adm-title-icon src=\"images/icon_templates.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=130000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Templates")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=140000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=140000000000\"><img src=\"images/icon_carriers.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=140000000000\"><img class=adm-title-icon src=\"images/icon_carriers.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=140000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Carriers")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=100000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=100000000000\"><img src=\"images/icon_servers.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=100000000000\"><img class=adm-title-icon src=\"images/icon_servers.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=100000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Servers")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "</TABLE>\n";
@@ -53091,33 +53091,33 @@ if ($ADD==999998)
 	echo "<TD ALIGN=LEFT VALIGN=TOP WIDTH=220>\n";
 	echo "<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=5 WIDTH=100%>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=1000000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=1000000000000\"><img src=\"images/icon_conferences.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=1000000000000\"><img class=adm-title-icon src=\"images/icon_conferences.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=1000000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Conferences")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=311111111111111';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=311111111111111\"><img src=\"images/icon_settings.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=311111111111111\"><img class=adm-title-icon src=\"images/icon_settings.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=311111111111111\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("System Settings")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=180000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=180000000000\"><img src=\"images/icon_screenlabels.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=180000000000\"><img class=adm-title-icon src=\"images/icon_screenlabels.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=180000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Agent Screen Labels")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=182000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=182000000000\"><img src=\"images/icon_screencolors.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=182000000000\"><img class=adm-title-icon src=\"images/icon_screencolors.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=182000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Screen Colors")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=321111111111111';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=321111111111111\"><img src=\"images/icon_statuses.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=321111111111111\"><img class=adm-title-icon src=\"images/icon_statuses.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=321111111111111\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("System Statuses")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=193000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=193000000000\"><img src=\"images/icon_statusgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=193000000000\"><img class=adm-title-icon src=\"images/icon_statusgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=193000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Status Groups")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	if ($SScampaign_cid_areacodes_enabled == '1')
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=196000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=196000000000\"><img src=\"images/icon_cidgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=196000000000\"><img class=adm-title-icon src=\"images/icon_cidgroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=196000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("CID Groups")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
@@ -53127,43 +53127,43 @@ if ($ADD==999998)
 	echo "<TD ALIGN=LEFT VALIGN=TOP WIDTH=220>\n";
 	echo "<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=5 WIDTH=100%>\n";
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=170000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=170000000000\"><img src=\"images/icon_voicemail.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=170000000000\"><img class=adm-title-icon src=\"images/icon_voicemail.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=170000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Voicemail")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	if ($SSemail_enabled > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='admin_email_accounts.php';\"";} echo ">\n";
-		echo "<TD><a href=\"admin_email_accounts.php\"><img src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"admin_email_accounts.php\"><img class=adm-title-icon src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"admin_email_accounts.php\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Email Accounts")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ( ($sounds_central_control_active > 0) or ($SSsounds_central_control_active > 0) )
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='audio_store.php';\"";} echo ">\n";
-		echo "<TD><a href=\"audio_store.php\"><img src=\"images/icon_audiostore.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"audio_store.php\"><img class=adm-title-icon src=\"images/icon_audiostore.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"audio_store.php\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Audio Store")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=160000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=160000000000\"><img src=\"images/icon_musiconhold.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=160000000000\"><img class=adm-title-icon src=\"images/icon_musiconhold.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=160000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Music On Hold")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ($SSenable_languages > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='admin_languages.php?ADD=163000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"admin_languages.php?ADD=163000000000\"><img src=\"images/icon_languages.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"admin_languages.php?ADD=163000000000\"><img class=adm-title-icon src=\"images/icon_languages.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"admin_languages.php?ADD=163000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Languages")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ( (preg_match("/soundboard/",$SSactive_modules) ) or ($SSagent_soundboards > 0) )
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='admin_soundboard.php?ADD=162000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"admin_soundboard.php?ADD=162000000000\"><img src=\"images/icon_audiosoundboards.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"admin_soundboard.php?ADD=162000000000\"><img class=adm-title-icon src=\"images/icon_audiosoundboards.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"admin_soundboard.php?ADD=162000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Audio Soundboards")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='admin.php?ADD=197000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"admin.php?ADD=197000000000\"><img src=\"images/icon_vm_messages.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"admin.php?ADD=197000000000\"><img class=adm-title-icon src=\"images/icon_vm_messages.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"admin.php?ADD=197000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("VM Message Groups")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	echo "</TABLE>\n";
@@ -53174,44 +53174,44 @@ if ($ADD==999998)
 	if ($SSenable_tts_integration > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=150000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=150000000000\"><img src=\"images/icon_texttospeech.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=150000000000\"><img class=adm-title-icon src=\"images/icon_texttospeech.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=150000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Text To Speech")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ($SScallcard_enabled > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='callcard_admin.php';\"";} echo ">\n";
-		echo "<TD><a href=\"callcard_admin.php\"><img src=\"images/icon_callcard.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"callcard_admin.php\"><img class=adm-title-icon src=\"images/icon_callcard.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"callcard_admin.php\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("CallCard Admin")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ($SScontacts_enabled > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=190000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=190000000000\"><img src=\"images/icon_contacts.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=190000000000\"><img class=adm-title-icon src=\"images/icon_contacts.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=190000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Contacts")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=192000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=192000000000\"><img src=\"images/icon_settingscontainer.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=192000000000\"><img class=adm-title-icon src=\"images/icon_settingscontainer.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=192000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Settings Containers")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 	if ($SSenable_auto_reports > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=194000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=194000000000\"><img src=\"images/icon_autoreports.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=194000000000\"><img class=adm-title-icon src=\"images/icon_autoreports.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=194000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Automated Reports")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	if ($SSallow_ip_lists > 0)
 		{
 		echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=195000000000';\"";} echo ">\n";
-		echo "<TD><a href=\"$PHP_SELF?ADD=195000000000\"><img src=\"images/icon_iplists.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+		echo "<TD><a href=\"$PHP_SELF?ADD=195000000000\"><img class=adm-title-icon src=\"images/icon_iplists.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 		echo "<TD><a href=\"$PHP_SELF?ADD=195000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("IP Lists")." </SPAN></a></TD>\n";
 		echo "</TR>\n";
 		}
 	echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$PHP_SELF?ADD=198000000000';\"";} echo ">\n";
-	echo "<TD><a href=\"$PHP_SELF?ADD=198000000000\"><img src=\"images/icon_queuegroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+	echo "<TD><a href=\"$PHP_SELF?ADD=198000000000\"><img class=adm-title-icon src=\"images/icon_queuegroups.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 	echo "<TD><a href=\"$PHP_SELF?ADD=198000000000\" STYLE=\"text-decoration:none;\"><SPAN $subhead_font> "._QXZ("Queue Groups")." </SPAN></a></TD>\n";
 	echo "</TR>\n";
 
@@ -53314,13 +53314,13 @@ if ($ADD==999997)
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=SUBMIT>\n";
 		echo "<input type=hidden name=user value=\"$PHP_AUTH_USER\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=reg_pass>"._QXZ("New Password").": </label></td><td align=left style=\"display:table-cell; vertical-align:middle;\" NOWRAP><input type=text id=reg_pass name=pass size=50 maxlength=100 onkeyup=\"return pwdChanged('reg_pass','reg_pass_img','pass_length','$SSrequire_password_length');\"> &nbsp; &nbsp; <font size=1>"._QXZ("Strength").":</font> <IMG id=reg_pass_img src='images/pixel.gif' style=\"vertical-align:middle;\" onLoad=\"return pwdChanged('reg_pass','reg_pass_img','pass_length','$SSrequire_password_length');\"> &nbsp; <font size=1> "._QXZ("Length").": <span id=pass_length name=pass_length>0</span></font></td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("You are required to change your password before you can continue on to Administration. The longer the password is, the stronger it will be. Your password must be from 2 to 100 characters in length and cannot contain any characters that are not letters or numbers. Be sure that this password is something that you can remember, because as soon as you make this change you will be prompted to enter your new password to log back in to Administration")."</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center></form>\n";
 		}
 	}
@@ -53334,7 +53334,7 @@ if ($ADD==99999701)
 	{
 	$subhead_font = "style=\"font-family:HELVETICA;font-size:14;color:BLACK;font-weight:bold;\"";
 
-	echo "<img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" SIZE=4><B> "._QXZ("Two-Factor-Authentication")."</B></FONT><BR><CENTER>\n";
+	echo "<img class=adm-title-icon src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" SIZE=4><B> "._QXZ("Two-Factor-Authentication")."</B></FONT><BR><CENTER>\n";
 
 	if ( ($SStwo_factor_auth_hours < 1) or ($SStwo_factor_container == '') or ($SStwo_factor_container == '---DISABLED---') )
 		{
@@ -53735,7 +53735,7 @@ if ($ADD==99999701)
 		echo "<input type=hidden name=auth_entry value='2'>\n";
 		echo "<input type=hidden name=rank value=''>\n";
 		echo "<input type=hidden name=user value=\"$PHP_AUTH_USER\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("Please enter the Auth Code that you have received by %1s into the field below, and click the SUBMIT button",0,'',$stage).". <a href=\"#\" onclick=\"back_2FA();\"><font color='black'>"._QXZ("To resend your auth code, click here to go back")."</font></a>.<br> &nbsp; </td></tr>\n";
 
@@ -53775,7 +53775,7 @@ if ($ADD==99999701)
 			echo "<input type=hidden name=stage value=\"\">\n";
 			echo "<input type=hidden name=auth_entry value='1'>\n";
 			echo "<input type=hidden name=user value=\"$PHP_AUTH_USER\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("Your account has Two-Factor-Authorization enabled on it. In order to log in, you will need to verify your identity by submitting a temporary authorization code. Click on the icon below for the delivery method you would like to use to receive your authorization code").":</td></tr>\n";
 
@@ -53786,7 +53786,7 @@ if ($ADD==99999701)
 			if ( (preg_match("/YES/i",$email_auth)) and (strlen($LOGemail) > 3) )
 				{
 				echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('EMAIL');\"";} echo ">\n";
-				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('EMAIL');\"><img src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('EMAIL');\"><img class=adm-title-icon src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 				echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('EMAIL');\"><SPAN $subhead_font> "._QXZ("Email you an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Send an email to").": </font><font face=\"Courier\" size=2>$OBSCUREemail</font></TD>\n";
 				echo "</TR>\n";
 				$displayed_2FA++;
@@ -53794,7 +53794,7 @@ if ($ADD==99999701)
 			if ( (preg_match("/YES/i",$phone_auth)) and (strlen($LOGmobile_number) > 1) )
 				{
 				echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('PHONE');\"";} echo ">\n";
-				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('PHONE');\"><img src=\"images/icon_black_inbound.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('PHONE');\"><img class=adm-title-icon src=\"images/icon_black_inbound.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 				echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('PHONE');\"><SPAN $subhead_font> "._QXZ("Call you and play an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Place a phone call to").": </font><font face=\"Courier\" size=2>$OBSCUREmobile_number</font></TD>\n";
 				echo "</TR>\n";
 				$displayed_2FA++;
@@ -53802,7 +53802,7 @@ if ($ADD==99999701)
 			if ( (preg_match("/YES/i",$sms_auth)) and (strlen($LOGmobile_number) > 1) )
 				{
 				echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('SMS');\"";} echo ">\n";
-				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('SMS');\"><img src=\"images/icon_chat.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+				echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('SMS');\"><img class=adm-title-icon src=\"images/icon_chat.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
 				echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('SMS');\"><SPAN $subhead_font> "._QXZ("Text-Message you an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Send a message to").": </font><font face=\"Courier\" size=2>$OBSCUREmobile_number</font></TD>\n";
 				echo "</TR>\n";
 				$displayed_2FA++;
@@ -53816,7 +53816,7 @@ if ($ADD==99999701)
 
 			echo "</td></tr>\n";
 
-			#echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			#echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center></form>\n";
 			}
 		}
@@ -53935,7 +53935,7 @@ if ($ADD==999996)
 			echo "<input type=hidden name=DB value=\"$DB\">\n";
 			echo "<input type=hidden name=stage value=SUBMIT>\n";
 			echo "<input type=hidden name=user value=\"$PHP_AUTH_USER\">\n";
-			echo "<center><TABLE width=$section_width cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("You are required to change your password before you can continue on to Administration. The longer the password is, the stronger it will be. Your password must be from 2 to 100 characters in length and cannot contain any characters that are not letters or numbers. Be sure that this password is something that you can remember, because as soon as you complete this initial setup screen you will be prompted to enter your new password in again to log back in to Administration")."</td></tr>\n";
 
@@ -53977,7 +53977,7 @@ if ($ADD==999996)
 
 			echo "<tr><td colspan=2> &nbsp; </td></tr>\n";
 
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+			echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 			echo "</TABLE></center></form>\n";
 			}
 		}
@@ -53994,7 +53994,7 @@ if ($ADD==999995)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br><B> "._QXZ("Welcome to ViciDial: copyright, trademark and license page")."</B><BR><BR>\n";
-	echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=2>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2>\n";
 
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=top><B><font size=3>"._QXZ("Copyright").": </B></td><td align=left> &nbsp; "._QXZ("The ViciDial Contact Center Suite is maintained by the")." <a href=\"http://www.vicidial.com/\" target=\"_blank\">ViciDial Group</a>, &copy; 2026</td></tr>\n";
 
@@ -54014,7 +54014,7 @@ if ($ADD==999995)
 
 	echo "<br><br><B> "._QXZ("Other integrated software disclaimers").":</B><BR><BR>\n";
 
-	echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=2>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=middle rowspan=3 nowrap><B><font size=3>"._QXZ("Matex").": </B></td>";
 	echo "<td align=right valign=top><B><font size=2>"._QXZ("Copyright").": </B></td><td align=left><font size=1> &nbsp; "._QXZ("Matex PHP Mathematical expression parser and evaluator library was written by Dorin Marcoci").", &copy; 2023</td></tr>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=top><B><font size=2>"._QXZ("License").": </B></td><td align=left><font size=1> &nbsp; "._QXZ("Matex is licensed under the")." <a href=\"https://github.com/madorin/matex/blob/master/LICENSE.md\" target=\"_blank\">MIT "._QXZ("open source license")."</a></td></tr>\n";
@@ -54022,7 +54022,7 @@ if ($ADD==999995)
 
 	echo "<tr><td colspan=3> &nbsp; </tr>";
 
-	echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=2>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=middle rowspan=3 nowrap><B><font size=3>"._QXZ("Pure-knob").": </B></td>";
 	echo "<td align=right valign=top><B><font size=2>"._QXZ("Copyright").": </B></td><td align=left><font size=1> &nbsp; "._QXZ("The pure-knob javascript library was written by Andre Pl&ouml;tze").", &copy; 2018</td></tr>\n";
 	echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=top><B><font size=2>"._QXZ("License").": </B></td><td align=left><font size=1> &nbsp; "._QXZ("Pure-knob is licensed under the")." <a href=\"https://github.com/andrepxx/pure-knob/blob/master/LICENSE\" target=\"_blank\">Apache 2.0 "._QXZ("open source license")."</a></td></tr>\n";
@@ -54070,7 +54070,7 @@ if ($ADD==999994)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br><B> "._QXZ("Administration: hidden utilities page - If you do not know what these utilities do, you probably should not use them")."</B><BR><BR>\n";
-	echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=2><tr bgcolor=#$SSstd_row4_background><td align=left valign=top>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2><tr bgcolor=#$SSstd_row4_background><td align=left valign=top>\n";
 
 	if ( ($LOGuser_level >= 9) and ( (preg_match("/Admin Utilities Page/",$LOGallowed_reports)) or (preg_match("/ALL REPORTS/",$LOGallowed_reports)) ) )
 		{
@@ -54198,10 +54198,10 @@ if ($ADD==999993)
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=\"$stage\">\n";
 		echo "<input type=hidden name=campaign_id value=\"$campaign_id\">\n";
-		echo "Days: <input type=text id=SUB name=SUB size=5 maxlength=4 value=\"$day_count\"> &nbsp; &nbsp;<input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'>\n";
+		echo "Days: <input type=text id=SUB name=SUB size=5 maxlength=4 value=\"$day_count\"> &nbsp; &nbsp;<input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'>\n";
 		echo "</form>\n";
 		
-		echo "<center><TABLE width=$section_width cellspacing=5 cellpadding=2>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2>\n";
 
 		if ($stage == 'remote-agent')
 			{
@@ -54289,7 +54289,7 @@ if ($ADD==999992)
 	echo "o_cal.a_tpl.yearscroll = false;\n";
 	echo "// o_cal.a_tpl.weekstart = 1; // Monday week start\n";
 	echo "</script>&nbsp;&nbsp;&nbsp;&nbsp;<input style='background-color:#$SSbutton_color' type='submit' name='max_system_stats_submit' VALUE='"._QXZ("ADJUST DATE RANGE")."'><input type='hidden' name='ADD' value='$ADD'><input type='hidden' name='stage' value='$stage'></form><BR>\n";
-	echo "<center><a href='$PHP_SELF?query_date=$query_date&end_date=$end_date&max_system_stats_submit=$max_system_stats_submit&ADD=$ADD&stage=$stage&download_max_system_stats_metric_name=ALL'>["._QXZ("DOWNLOAD ALL")."]</a><TABLE width=$section_width cellspacing=5 cellpadding=2>\n";
+	echo "<center><a href='$PHP_SELF?query_date=$query_date&end_date=$end_date&max_system_stats_submit=$max_system_stats_submit&ADD=$ADD&stage=$stage&download_max_system_stats_metric_name=ALL'>["._QXZ("DOWNLOAD ALL")."]</a><TABLE class=adm-form width=$section_width cellspacing=5 cellpadding=2>\n";
 
 	if ( (preg_match("/Maximum System Stats/",$LOGallowed_reports)) or (preg_match("/ALL REPORTS/",$LOGallowed_reports)) )
 		{
@@ -54458,16 +54458,16 @@ if ($ADD==999990)
 		echo "<center>";
 		echo "<TABLE width=$section_width cellpadding=6 cellspacing=0>\n";
 		echo "<tr"; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='realtime_report.php?report_display_type=HTML';\"";} echo ">";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img src=\"images/icon_users.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_users.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Agents Logged In")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img src=\"images/icon_agentsincalls.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_agentsincalls.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Agents In Calls")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img src=\"images/icon_calls.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_calls.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Active Calls")."</font></td>";
 		echo "<td width=10 rowspan=2> &nbsp; </td>";
-		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img src=\"images/icon_ringing.png\" width=42 height=42 border=0></a></td>";
+		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background' rowspan=2><a href=\"realtime_report.php?report_display_type=HTML\"><img class=adm-title-icon src=\"images/icon_ringing.png\" width=42 height=42 border=0></a></td>";
 		echo "<td align='center' valign='middle' bgcolor='#$SSmenu_background'><font style=\"font-family:HELVETICA;font-size:11;color:white;font-weight:bold;\">"._QXZ("Calls Ringing")."</font></td>";
 		echo "</tr>";
 		echo "<tr"; if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='realtime_report.php?report_display_type=HTML';\"";} echo ">";
@@ -54480,7 +54480,7 @@ if ($ADD==999990)
 		echo "<br><br>";
 
 
-		echo "<TABLE width=$section_width cellspacing=2>\n";
+		echo "<TABLE class=adm-form width=$section_width cellspacing=2>\n";
 		echo "<tr>";
 		echo "<td align='left' colspan='4'><font style=\"font-family:HELVETICA;font-size:16;color:black;font-weight:bold;\">"._QXZ("System Summary").":</font></td>";
 		echo "</tr>";
@@ -54645,7 +54645,7 @@ if ($ADD==999990)
 		$stmt="SELECT * from vicidial_daily_max_stats where stats_date='$today' and stats_flag='OPEN' and stats_type='TOTAL' $LOGallowed_campaignsSQL order by stats_date, campaign_id asc";
 		if ($DB) {echo "|$stmt|\n";}
 		$rslt=mysql_to_mysqli($stmt, $link);
-		echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<tr>";
 		echo "<td align='left' colspan='3'><font style=\"font-family:HELVETICA;font-size:12;color:black;font-weight:bold;\">"._QXZ("Total Stats for Today").":</font></td>";
 		echo "<td align='right'><font size=1><a href='$PHP_SELF?query_date=$thirtydays&end_date=$today&max_system_stats_submit=ADJUST+DATE+RANGE&ADD=999992&stage=TOTAL'>["._QXZ("view max stats")."]</a></font></td>";
@@ -54695,7 +54695,7 @@ if ($ADD==999990)
 				}
 			}
 
-		echo "<center><TABLE width=$section_width cellspacing=0 cellpadding=1>\n";
+		echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 		echo "<tr>";
 		echo "<td align='left' colspan='3'><font style=\"font-family:HELVETICA;font-size:12;color:black;font-weight:bold;\">"._QXZ("Total Stats for Yesterday").":</font></td>";
 		echo "<td align='right'><font size=1><a href='$PHP_SELF?query_date=$thirtydays&end_date=$today&max_system_stats_submit=ADJUST+DATE+RANGE&ADD=999992&stage=TOTAL'>["._QXZ("view max stats")."]</a></font></td>";
@@ -54736,7 +54736,7 @@ if ($ADD==999990)
 		{
 		$section_width=640;
 		echo "<BR><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
-		echo "<center><TABLE width=$section_width cellspacing=2>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=2>\n";
 		echo "<tr>";
 		echo "<td align='left' colspan='4'>"._QXZ("Welcome")."</td>";
 		echo "</tr>";
@@ -54971,7 +54971,7 @@ if ($ADD==999989)
 		echo "<input type=hidden name=DB value=\"$DB\">\n";
 		echo "<input type=hidden name=stage value=SUBMIT>\n";
 		echo "<input type=hidden name=user value=\"$PHP_AUTH_USER\">\n";
-		echo "<center><TABLE width=$section_width cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Current Language").": </td><td align=left style=\"display:table-cell; vertical-align:middle;\">$VUselected_language</td></tr>\n";
 
@@ -55000,7 +55000,7 @@ if ($ADD==999989)
 		echo "</select>\n";
 		echo "</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input class=adm-btn style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center></form>\n";
 		}
 	}
@@ -55018,7 +55018,7 @@ if ($ADD==999988)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("AVAILABLE TIMEZONES")."\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B>"._QXZ("Country")."</B></td>\n";
 	echo "<td align=center><B>"._QXZ("Zone")."</B></td>\n";
@@ -55087,7 +55087,7 @@ if ($ADD==999987)
 
 	echo "<br><b>"._QXZ("PHONE CODES")."</b><br>\n";
 	echo "<br><font size=1>$zones_to_print "._QXZ("RECORDS")." &nbsp; $PCfilterTEXT</font><br>\n";
-	echo "<center><TABLE width=1100 cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=1100 cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B>"._QXZ("Code")."</B></td>\n";
 	echo "<td align=center><B>"._QXZ("Country")."</B></td>\n";
@@ -55184,7 +55184,7 @@ if ($ADD==999986)
 
 	echo "<br><b>"._QXZ("POSTAL CODES")."</b><br>\n";
 	echo "<br>$next_prev_HTML\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B>"._QXZ("Country")."</B></td>\n";
 	echo "<td align=center><B>"._QXZ("Postal Code")."</B></td>\n";
@@ -55299,10 +55299,10 @@ if ($ADD==999985)
 	echo "&nbsp; <font size=2>"._QXZ("county").":</font><input type=text size=15 maxlength=60 name=county_rule value=\"$county_rule\" class=\"cust_form\">";
 	echo "&nbsp; <font size=2>"._QXZ("state").":</font><input type=text size=2 maxlength=4 name=state_rule value=\"$state_rule\" class=\"cust_form\">";
 	echo "&nbsp; <font size=2>"._QXZ("ac").":</font><input type=text size=3 maxlength=4 name=ac_rule value=\"$ac_rule\" class=\"cust_form\">";
-	echo "<input type=submit value=submit>";
+	echo "<input class=adm-btn type=submit value=submit>";
 	echo "</form></td></tr></table>";
 	echo "<br>$next_prev_HTML\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B>"._QXZ("Country")."</B></td>\n";
 	echo "<td align=center><B>"._QXZ("Postal Code")."</B></td>\n";
@@ -55384,7 +55384,7 @@ if ($ADD==999984)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("CRASHED DATABASE TABLES")."\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B> # </B></td>\n";
 	echo "<td align=center><B>"._QXZ("Table Name")."</B></td>\n";
@@ -55451,7 +55451,7 @@ if ($ADD==999983)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("SERVER DRIVE PARTITIONS FOR SERVER").": <a href=\"$PHP_SELF?ADD=311111111111&server_id=$server_id\">$server_id - $server_ip</a>\n";
-	echo "<center><TABLE width=$section_width cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=$section_width cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B> # </B></td>\n";
 	echo "<td align=center><B>"._QXZ("Path")."</B></td>\n";
@@ -55576,7 +55576,7 @@ if ($ADD==999982)
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
 
 	echo "<br>"._QXZ("INTERNAL PROCESS LOG ENTRIES FOR ")."$header_day $backlink\n";
-	echo "<center><TABLE width=1050 cellspacing=3>\n";
+	echo "<center><TABLE class=adm-form width=1050 cellspacing=3>\n";
 	echo "<tr bgcolor=#$SSstd_row3_background>\n";
 	echo "<td align=center><B> # </B></td>\n";
 	echo "<td align=left><font size=2><B> &nbsp; "._QXZ("Server IP")."</B></td>\n";
@@ -55645,7 +55645,7 @@ if ($ADD==999982)
 			}
 
 		echo "<br>"._QXZ("SUMMARY PROCESS LOG ENTRIES FOR THIS SERVER").": $server_ip $SERVERbacklink\n";
-		echo "<center><TABLE width=1050 cellspacing=3>\n";
+		echo "<center><TABLE class=adm-form width=1050 cellspacing=3>\n";
 		echo "<tr bgcolor=#$SSstd_row3_background>\n";
 		echo "<td align=center><B> # </B></td>\n";
 		echo "<td align=left><font size=2><B> &nbsp; "._QXZ("Process")."</B></td>\n";
@@ -55701,7 +55701,7 @@ if ($ADD==999982)
 				}
 
 			echo "<br>"._QXZ("DETAIL PROCESS LOG ENTRIES FOR THIS SERVER PROCESS").": $server_ip - $stage\n";
-			echo "<center><TABLE width=1050 cellspacing=3>\n";
+			echo "<center><TABLE class=adm-form width=1050 cellspacing=3>\n";
 			echo "<tr bgcolor=#$SSstd_row3_background>\n";
 			echo "<td align=center><B> # </B></td>\n";
 			echo "<td align=left><font size=2><B> &nbsp; "._QXZ("Date Time")."</B></td>\n";

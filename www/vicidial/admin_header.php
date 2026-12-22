@@ -2039,6 +2039,9 @@ echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n
 echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"admin_skin.css?v=".@filemtime(dirname(__FILE__).'/admin_skin.css')."\">\n";
 echo "<style type=\"text/css\">\n";
 if (preg_match('/^[0-9a-fA-F]{6}$/',$SSmenu_background)) {echo "body.adm-skin {--adm-menu: #$SSmenu_background;}\n";}
+# the open section of a campaign (tabs): upstream marks it with $subcamp_color
+if ( (isset($subcamp_color)) and (preg_match('/^#[0-9a-fA-F]{6}$/',$subcamp_color)) )
+	{echo "body.adm-skin .adm-content td[bgcolor=\"$subcamp_color\" i] {--adm-tab-line: var(--tw-color-sky-700); --adm-tab-ink: var(--tw-color-sky-800); --adm-tab-weight: 600;}\n";}
 foreach ($adm_skin_rows as $adm_skin_hex => $adm_skin_var)
 	{
 	if (preg_match('/^[0-9a-fA-F]{6}$/',$adm_skin_hex))
