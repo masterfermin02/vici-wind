@@ -95,8 +95,8 @@
 	}
 
 	/*
-	 * Customer information form: a 6 column grid (label, control) x 3.
-	 * 550px wide like the old table, growing only if the fields need more.
+	 * Customer information form outside the agent screen grid: 550px wide like
+	 * the old table. The agent screen sets its own 12 column grid further down.
 	 */
 	.agc-form {
 		@apply tw:box-border tw:grid tw:w-[550px] tw:min-w-min tw:items-center tw:gap-x-[4px] tw:gap-y-[2px] tw:px-[4px] tw:py-[2px] tw:font-sans tw:text-[12px] tw:text-slate-700;
@@ -107,12 +107,6 @@
 	}
 	.agc-form-control {
 		@apply tw:text-left;
-	}
-	.agc-form-span3 {
-		@apply tw:col-span-3;
-	}
-	.agc-form-span5 {
-		@apply tw:col-span-5;
 	}
 	.agc-form-row {
 		@apply tw:col-span-full;
@@ -1133,19 +1127,6 @@
 	.agc-app .agc-input {
 		@apply tw:box-border tw:max-w-full tw:rounded tw:px-2 tw:py-[5px] tw:text-[13px];
 	}
-	/* name row: title, first, middle initial and last share the line and wrap
-	   as a unit; the two names take the free space */
-	.agc-app .agc-form-control:has(> #title) {
-		@apply tw:flex tw:flex-wrap tw:items-center tw:gap-x-1.5 tw:gap-y-1;
-		font-size: 0;
-	}
-	.agc-app .agc-form-control:has(> #title) > label {
-		@apply tw:text-[13px];
-	}
-	.agc-app .agc-form-control:has(> #title) > #first_name,
-	.agc-app .agc-form-control:has(> #title) > #last_name {
-		@apply tw:min-w-[110px] tw:flex-1;
-	}
 	.agc-app .agc-form-control > input.agc-input:only-child,
 	.agc-app .agc-form-control > textarea.agc-input:only-child {
 		@apply tw:w-full;
@@ -1773,16 +1754,6 @@
 	}
 	/* narrow windows: one field per row, narrower controls */
 	@media (max-width: 900px) {
-		.agc-app .agc-form {
-			grid-template-columns: fit-content(120px) minmax(0, 1fr);
-		}
-		.agc-app .agc-form-span3,
-		.agc-app .agc-form-span5 {
-			grid-column: span 1;
-		}
-		.agc-app .agc-form-row {
-			grid-column: 1 / -1;
-		}
 	}
 	@media (max-width: 640px) {
 		.agc-app {
@@ -1793,6 +1764,335 @@
 		}
 		.agc-topline {
 			@apply tw:flex-wrap;
+		}
+	}
+
+	/*
+	 * Second design pass, after the "VICIdial Agent Screen Redesign" mock-up:
+	 * light header with pill tabs, a dark band for the call status, the
+	 * customer form with labels above 36px fields on a 12 column grid, taller
+	 * call buttons, and the transfer panel as a side column on wide windows.
+	 * The call controls stay in their left column: VICIdial adds optional
+	 * buttons there and the tab panels are laid over the customer column.
+	 */
+	body:has(.agc-app) {
+		@apply tw:bg-slate-100;
+	}
+	.agc-topline {
+		@apply tw:bg-white tw:pt-2 tw:pb-0 tw:text-slate-500;
+	}
+	.agc-topline span,
+	.agc-topline a {
+		color: var(--tw-color-slate-700) !important;
+	}
+	.agc-topline b,
+	.agc-topline strong {
+		color: var(--tw-color-slate-900);
+	}
+	.agc-topline > div:last-child a {
+		@apply tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1 tw:font-semibold tw:hover:bg-slate-100;
+	}
+	.agc-tabbar {
+		@apply tw:gap-1 tw:border-slate-200 tw:py-2;
+	}
+	.agc-tabbar .agc-tab {
+		@apply tw:inline-block tw:h-9 tw:rounded-md tw:border-transparent tw:bg-transparent tw:px-3.5 tw:text-[13px] tw:leading-[34px] tw:font-medium tw:tracking-normal tw:text-slate-600 tw:lowercase;
+		@apply tw:hover:border-transparent tw:hover:bg-slate-100 tw:hover:text-slate-900;
+	}
+	.agc-tabbar .agc-tab::first-letter {
+		text-transform: uppercase;
+	}
+	/* the tab of the panel in front */
+	.agc-app:has(> #ScriptPanel[style*="visibility: visible"]) .agc-tab[onclick^="ScriptPanelToFront"],
+	.agc-app:has(> #Script2Panel[style*="visibility: visible"]) .agc-tab[onclick^="ScriptPanel2ToFront"],
+	.agc-app:has(> #FormPanel[style*="visibility: visible"]) .agc-tab[onclick^="FormPanelToFront"],
+	.agc-app:has(> #EmailPanel[style*="visibility: visible"]) .agc-tab[onclick^="EmailPanelToFront"],
+	.agc-app:not(:has(> :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel)[style*="visibility: visible"])) .agc-tab-main {
+		@apply tw:bg-sky-100 tw:text-sky-900;
+	}
+
+	/* call status: a dark band across the screen */
+	.agc-app .agc-main-status {
+		@apply tw:box-border tw:flex tw:h-12 tw:min-h-0 tw:items-center tw:gap-2 tw:overflow-hidden tw:bg-slate-900 tw:py-0 tw:pr-24 tw:pl-4 tw:text-white;
+	}
+	.agc-app .agc-main-status > span:not(#post_phone_time_diff_span) {
+		@apply tw:flex tw:min-w-0 tw:items-center tw:gap-3 tw:text-white;
+	}
+	.agc-app .agc-main-status > span > span:first-child {
+		@apply tw:text-[11px] tw:text-slate-400;
+	}
+	.agc-app #MainStatuSSpan {
+		background: transparent !important;
+		color: #fff !important;
+		@apply tw:overflow-hidden tw:p-0 tw:text-[16px] tw:font-semibold tw:text-ellipsis tw:whitespace-nowrap;
+	}
+	/* chat tabs: the same pill; red when there is something new */
+	.agc-tabbar .agc-chat-tab {
+		@apply tw:no-underline;
+	}
+	.agc-tabbar .agc-chat-tab .agc-state {
+		width: auto;
+		@apply tw:inline-block tw:h-9 tw:rounded-md tw:border-transparent tw:bg-transparent tw:px-3.5 tw:text-[13px] tw:leading-[34px] tw:font-medium tw:tracking-normal tw:whitespace-nowrap tw:text-slate-600 tw:lowercase;
+	}
+	.agc-tabbar .agc-chat-tab .agc-state::first-letter {
+		text-transform: uppercase;
+	}
+	.agc-tabbar .agc-chat-tab .agc-state br {
+		@apply tw:hidden;
+	}
+	.agc-tabbar .agc-chat-tab:hover .agc-state[class*="chat_OFF"] {
+		@apply tw:border-transparent tw:bg-slate-100 tw:text-slate-900;
+	}
+	.agc-tabbar .agc-chat-tab .agc-state:is([class*="chat_ON"], [class*="chat_ALERT"]) {
+		@apply tw:border-red-300 tw:bg-red-50 tw:font-semibold tw:text-red-700;
+	}
+	.agc-app:has(> #CustomerChatPanel[style*="visibility: visible"]) .agc-state[class*="customer_chat_OFF"],
+	.agc-app:has(> #InternalChatPanel[style*="visibility: visible"]) .agc-state[class*="internal_chat_OFF"] {
+		@apply tw:bg-sky-100 tw:text-sky-900;
+	}
+	.agc-app > #ScriptPanel,
+	.agc-app > #Script2Panel,
+	.agc-app > #FormPanel,
+	.agc-app > #EmailPanel,
+	.agc-app > #CustomerChatPanel,
+	.agc-app > #InternalChatPanel {
+		@apply tw:mt-[60px];
+	}
+	.agc-app > #MainCommit,
+	.agc-app > #ScriptRefresH,
+	.agc-app > #Script2RefresH,
+	.agc-app > #FormRefresH,
+	.agc-app > #EmailRefresH {
+		@apply tw:mt-[15px];
+	}
+	.agc-app > #MainCommit a,
+	.agc-app > #ScriptRefresH a,
+	.agc-app > #Script2RefresH a,
+	.agc-app > #FormRefresH a,
+	.agc-app > #EmailRefresH a {
+		@apply tw:rounded tw:border tw:border-solid tw:border-slate-600 tw:px-2 tw:py-0.5 tw:text-slate-200 tw:hover:bg-slate-800 tw:hover:text-white tw:hover:no-underline;
+	}
+
+	/* with the state descriptions banner everything sits 24px lower */
+	.agc-app:has(> #BannerPanel > table) > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
+		@apply tw:mt-[84px];
+	}
+	.agc-app:has(> #BannerPanel > table) > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) {
+		@apply tw:mt-[39px];
+	}
+
+	/* call controls column */
+	.agc-app .agc-main-controls {
+		@apply tw:pt-3;
+	}
+	.agc-app .agc-main-controls .agc-btn:not(.agc-btn-vol):not(.agc-btn-mute) {
+		height: 36px !important;
+		@apply tw:rounded-md tw:text-[12px];
+	}
+	/* the blank lines around HANGUP become a margin, half as tall */
+	.agc-app .agc-main-controls > [id^="SpacerSpan"] + br {
+		@apply tw:hidden;
+	}
+	.agc-app .agc-main-controls > #HangupControl {
+		@apply tw:my-2 tw:inline-block tw:w-full;
+	}
+	.agc-app .agc-main-data {
+		container-type: inline-size;
+		@apply tw:pt-2 tw:pr-4;
+	}
+
+	/* customer form */
+	.agc-app .agc-form {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		@apply tw:max-w-[1180px] tw:items-start tw:gap-x-3 tw:gap-y-2.5 tw:rounded-lg tw:px-5 tw:py-4;
+	}
+	.agc-app .agc-field {
+		grid-column: span 4;
+		@apply tw:min-w-0;
+	}
+	.agc-app .agc-field-2 { grid-column: span 2; }
+	.agc-app .agc-field-8 { grid-column: span 8; }
+	.agc-app .agc-field-12 { grid-column: span 12; }
+	.agc-app .agc-field-comments,
+	.agc-app .agc-field-notes {
+		grid-column: span 6;
+	}
+	/* comments take the whole row when there is no call notes box beside them */
+	.agc-app .agc-form:not(:has(textarea#call_notes)) .agc-field-comments {
+		grid-column: span 12;
+	}
+	/* room for it: address on one row, phone numbers on another */
+	@container (min-width: 880px) {
+		.agc-app .agc-field:has(#address1) { grid-column: span 6; }
+		.agc-app .agc-field:has(#address2),
+		.agc-app .agc-field:has(#address3) { grid-column: span 3; }
+		.agc-app .agc-field:has(#state) { grid-column: span 2; }
+		.agc-app .agc-field:has(#postal_code),
+		.agc-app .agc-field:has(#province) { grid-column: span 3; }
+		.agc-app .agc-field:has(#vendor_lead_code),
+		.agc-app .agc-field:has(#phone_code) { grid-column: span 2; }
+		.agc-app .agc-field:has(#GENDERhideFORie) { grid-column: span 2; }
+		.agc-app .agc-field:has(#phone_number),
+		.agc-app .agc-field:has(#alt_phone) { grid-column: span 3; }
+	}
+	/* a hidden field leaves no gap */
+	.agc-app .agc-field:has(> .agc-form-control > #phone_numberDISP):has(> .agc-form-label:empty) {
+		@apply tw:hidden;
+	}
+	.agc-app .agc-field:not(:has(input:not([type="hidden"]), select, textarea, a, span[id$="DISP"])) {
+		@apply tw:hidden;
+	}
+	/* the gender list is parked outside the form while a box is open: keep its place */
+	.agc-app .agc-field:has(#GENDERhideFORie):has(> .agc-form-label > label) {
+		display: block;
+	}
+	.agc-app .agc-field:has(#GENDERhideFORie:empty) > .agc-form-control {
+		@apply tw:box-border tw:h-9 tw:rounded-md tw:bg-slate-100;
+	}
+	.agc-app .agc-form-label {
+		@apply tw:mb-1 tw:flex tw:items-center tw:gap-2 tw:text-left tw:text-[12px] tw:leading-4 tw:font-medium tw:text-slate-600;
+	}
+	.agc-app .agc-form-label br {
+		@apply tw:hidden;
+	}
+	.agc-app .agc-form-control .agc-input,
+	.agc-app .agc-form-control > span > select.agc-input {
+		@apply tw:box-border tw:h-9 tw:w-full tw:rounded-md tw:border-slate-400 tw:px-2.5 tw:text-[14px];
+	}
+	.agc-app .agc-form-control textarea.agc-input {
+		@apply tw:h-[68px] tw:py-2 tw:leading-5;
+	}
+	.agc-app .agc-form-control > span[id$="DISP"] {
+		@apply tw:box-border tw:flex tw:h-9 tw:items-center tw:rounded-md tw:bg-slate-100 tw:px-2.5 tw:text-[14px] tw:font-medium tw:text-slate-900 tw:tabular-nums;
+	}
+	.agc-app .agc-form-heading {
+		@apply tw:py-1 tw:text-left;
+	}
+
+	/* transfer panel: a side column next to the customer form on wide windows
+	   (not while the agents view or the side web phone take the right edge) */
+	@media (min-width: 1280px) {
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) {
+			grid-template-columns: 184px minmax(0, 1fr) 372px;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain {
+			grid-area: 3 / 3 / 4 / 4;
+			align-self: start;
+			@apply tw:mt-[60px] tw:mr-3;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) > #MainPanel {
+			grid-column: 1 / -1;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) .agc-main-data {
+			@apply tw:mr-[372px];
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain {
+			@apply tw:box-border tw:rounded-lg tw:border tw:border-solid tw:border-slate-200 tw:bg-white tw:shadow-sm;
+			padding: 14px 16px !important;
+			display: block;
+			height: auto !important;
+			overflow: visible !important;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain #TransferMaindiv,
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain #TransferMaindiv > .body_text {
+			display: block;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain a[onclick*="DtMf_PreSet"],
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td:has(> span > a[onclick*="DtMf_PreSet"]) a {
+			@apply tw:text-[12px];
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain table {
+			background: transparent !important;
+			@apply tw:border-0 tw:p-0 tw:shadow-none;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain table,
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain tbody {
+			display: block;
+			width: auto !important;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain table,
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain tr,
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td {
+			height: auto !important;
+		}
+		/* the tab panels keep to the customer column, beside the transfer panel */
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
+			grid-column: 2 / 3;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain tr {
+			@apply tw:flex tw:flex-wrap tw:items-center tw:gap-2 tw:py-1;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td {
+			display: block;
+			flex: 1 1 calc(50% - 8px);
+			width: auto !important;
+			@apply tw:box-border tw:min-w-0 tw:p-0 tw:text-left;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td:has(select),
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain tr:first-child td {
+			flex-basis: 100%;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain select {
+			width: 100% !important;
+			height: 36px !important;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain .agc-btn:not(.agc-btn-caption) {
+			width: 100% !important;
+			height: 36px !important;
+			@apply tw:box-border;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain span[style*="visibility: hidden"],
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain span[style*="visibility:hidden"] {
+			display: none !important;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td:not(:has(input, select, a, img, span.agc-btn-caption, span:not([style*="visibility: hidden"]):not([style*="visibility:hidden"]) > .agc-btn)) {
+			display: none;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td > a,
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td > span:has(> .agc-btn),
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain td > span > a:has(> .agc-btn) {
+			@apply tw:block;
+		}
+	}
+
+	/* minimised disposition box: the javascript parks it at 340px, which now
+	   covers half of the customer form; park it under the form instead, leaving
+	   its title and the maximize link in view */
+	.agc-app > #DispoSelectBox[style*="top: 340px"] {
+		top: max(340px, min(668px, calc(100vh - 150px))) !important;
+	}
+	/* narrow windows: two fields per row, then one */
+	@media (max-width: 900px) {
+		.agc-app .agc-field {
+			grid-column: span 6;
+		}
+		.agc-app .agc-field-12,
+		.agc-app .agc-field:has(#email),
+		.agc-app .agc-field-comments,
+		.agc-app .agc-field-notes,
+		.agc-app .agc-form:not(:has(textarea#call_notes)) .agc-field-comments {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 640px) {
+		/* room for the whole phone number in the status band */
+		.agc-app .agc-main-status {
+			@apply tw:pr-20 tw:pl-2;
+		}
+		.agc-app .agc-main-status > span > span:first-child {
+			@apply tw:hidden;
+		}
+		.agc-app #MainStatuSSpan {
+			@apply tw:text-[13px];
+		}
+		.agc-app .agc-field {
+			grid-column: 1 / -1;
+		}
+		.agc-app .agc-form {
+			@apply tw:p-3;
+		}
+		.agc-app .agc-main-data {
+			@apply tw:pr-2;
 		}
 	}
 }

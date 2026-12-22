@@ -24211,6 +24211,7 @@ $zi=2;
 <span style="position:absolute;left:0px;top:13px;z-index:<?php $zi++; echo $zi ?>;" id="Tabs">
     <div class="agc-tabbar">
     <a href="#" onclick="MainPanelToFront('NO','YES');" class="tw:block tw:h-[30px] tw:shrink-0 tw:overflow-hidden tw:rounded" style="background-color:#<?php echo $SSstd_row5_background ?>"><img src="<?php echo $selected_logo ?>" alt="MAIN" width="115px" height="30px" border="0" class="tw:block" /></a>
+    <a href="#" onclick="MainPanelToFront('NO','YES');return false;" class="agc-tab agc-tab-main"><?php echo _QXZ("CUSTOMER"); ?></a>
     <a href="#" onclick="ScriptPanelToFront('YES');" class="agc-tab"><?php echo _QXZ("SCRIPT"); ?></a>
 	<?php if ($SSenable_second_script > 0)
     {echo "<a href=\"#\" onclick=\"ScriptPanel2ToFront('YES');\" class=\"agc-tab\">"._QXZ("SCRIPT 2")."</a>\n";}
@@ -24226,13 +24227,13 @@ $zi=2;
 		# INTERNAL CHAT
 		# Always show if chat is enabled for the system
 		# (the agent screen javascript changes its state with agc_state() to signal new messages)
-		echo "<a href=\"#\" onclick=\"InternalChatContentsLoad('YES');\" class=\"agc-chat-tab\"><span id='agc_state_InternalChatImg' class='agc-state agc-state-internal_chat_OFF'>"._QXZ("CHAT")."<br />"._QXZ("INTERNAL")."</span></a>\n";
+		echo "<a href=\"#\" onclick=\"InternalChatContentsLoad('YES');\" class=\"agc-chat-tab\"><span id='agc_state_InternalChatImg' class='agc-state agc-state-internal_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("INTERNAL")."</span></a>\n";
 
 		if ($campaign_chat_enabled=='Y')
 			{
 			# CUSTOMER CHAT
 			# Only show if chat is enabled for the system AND the campaign the agent is using.
-			echo "<a href=\"#\" onclick=\"CustomerChatPanelToFront('1', 'YES');\" class=\"agc-chat-tab\"><span id='agc_state_CustomerChatImg' class='agc-state agc-state-customer_chat_OFF'>"._QXZ("CHAT")."<br />"._QXZ("CUSTOMER")."</span></a>\n";
+			echo "<a href=\"#\" onclick=\"CustomerChatPanelToFront('1', 'YES');\" class=\"agc-chat-tab\"><span id='agc_state_CustomerChatImg' class='agc-state agc-state-customer_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("CUSTOMER")."</span></a>\n";
 			}
 		}
 	?>
@@ -24382,11 +24383,10 @@ $zi=2;
 			}
 		return array("<label for=\"$name\">$label:</label>", "<input type=\"text\" size=\"$size\" name=\"$name\" id=\"$name\" maxlength=\"$maxlength\" class=\"agc-input\" value=\"\"$readonly />");
 		}
-	# one label cell + one control cell of the form grid ($span = grid columns taken by the control)
-	function agc_cust_cells($field, $span=1)
+	# one field of the form grid: its label above its control ($cols = how many of the 12 grid columns it takes)
+	function agc_cust_cells($field, $cols=4)
 		{
-		$span_class = ($span > 1) ? " agc-form-span$span" : '';
-		return "<div class=\"agc-form-label\">$field[0]</div><div class=\"agc-form-control$span_class\">$field[1]</div>\n";
+		return "<div class=\"agc-field agc-field-$cols\"><div class=\"agc-form-label\">$field[0]</div><div class=\"agc-form-control\">$field[1]</div></div>\n";
 		}
 
 	$required_fields = '|';
@@ -24398,17 +24398,17 @@ $zi=2;
 	$Ffirst_name =		agc_cust_field('first_name',$label_first_name,17,$MAXfirst_name,$required_fields);
 	$Fmiddle_initial =	agc_cust_field('middle_initial',$label_middle_initial,1,$MAXmiddle_initial,$required_fields);
 	$Flast_name =		agc_cust_field('last_name',$label_last_name,23,$MAXlast_name,$required_fields);
-	echo "<div class=\"agc-form-label\">$Ftitle[0]</div><div class=\"agc-form-control agc-form-span5\">$Ftitle[1]";
-	echo " &nbsp; $Ffirst_name[0] $Ffirst_name[1]";
-	echo " &nbsp; $Fmiddle_initial[0] $Fmiddle_initial[1]";
-	echo " &nbsp; $Flast_name[0] $Flast_name[1]</div>\n";
+	echo agc_cust_cells($Ftitle,2);
+	echo agc_cust_cells($Ffirst_name,4);
+	echo agc_cust_cells($Fmiddle_initial,2);
+	echo agc_cust_cells($Flast_name,4);
 
 	### row 2: address1
-	echo agc_cust_cells(agc_cust_field('address1',$label_address1,85,$MAXaddress1,$required_fields),5);
+	echo agc_cust_cells(agc_cust_field('address1',$label_address1,85,$MAXaddress1,$required_fields),12);
 
 	### row 3: address2, address3
 	echo agc_cust_cells(agc_cust_field('address2',$label_address2,20,$MAXaddress2,$required_fields));
-	echo agc_cust_cells(agc_cust_field('address3',$label_address3,45,$MAXaddress3,$required_fields),3);
+	echo agc_cust_cells(agc_cust_field('address3',$label_address3,45,$MAXaddress3,$required_fields),8);
 
 	### row 4: city, state, postal code
 	echo agc_cust_cells(agc_cust_field('city',$label_city,20,$MAXcity,$required_fields));
@@ -24440,7 +24440,7 @@ $zi=2;
 
 	### row 7: security phrase, email
 	echo agc_cust_cells(agc_cust_field('security_phrase',$label_security_phrase,20,$MAXsecurity_phrase,$required_fields));
-	echo agc_cust_cells(agc_cust_field('email',$label_email,45,$MAXemail,$required_fields),3);
+	echo agc_cust_cells(agc_cust_field('email',$label_email,45,$MAXemail,$required_fields),8);
 
 	### optional row: read-only lead fields
 	if (strlen($agent_display_fields) > 3)
@@ -24464,38 +24464,38 @@ $zi=2;
 	### comments
 	if ($label_comments == '---HIDE---')
 		{
-		echo "<div class=\"agc-form-label\"></div><div class=\"agc-form-control agc-form-span5\">";
+		echo "<div class=\"agc-field agc-field-12\"><div class=\"agc-form-label\"></div><div class=\"agc-form-control\">";
 		echo "<input type=\"hidden\" name=\"comments\" id=\"comments\" value=\"\" />\n";
 		echo "<input type=\"hidden\" name=\"other_tab_comments\" id=\"other_tab_comments\" value=\"\" />\n";
 		echo "<input type=\"hidden\" name=\"dispo_comments\" id=\"dispo_comments\" value=\"\" />\n";
 		echo "<input type=\"hidden\" name=\"callback_comments\" id=\"callback_comments\" value=\"\" />\n";
 		echo "<span id='viewcommentsdisplay'><input type='button' id='ViewCommentButton' class='agc-btn-sm' onClick=\"ViewComments('ON','','','YES')\" value='-"._QXZ("History")."-'/></span>\n";
 		echo "<span id='otherviewcommentsdisplay'><input type='button' id='OtherViewCommentButton' class='agc-btn-sm' onClick=\"ViewComments('ON','','','YES')\" value='-"._QXZ("History")."-'/></span>\n";
-		echo "</div>\n";
+		echo "</div></div>\n";
 		}
 	else
 		{
-		echo "<div class=\"agc-form-label\"><label for=\"comments\">$label_comments:</label> <br /><span id='viewcommentsdisplay'><input type='button' id='ViewCommentButton' class='agc-btn-sm' onClick=\"ViewComments('ON','','','YES')\" value='-"._QXZ("History")."-'/></span></div>";
-		echo "<div class=\"agc-form-control agc-form-span5\">";
+		echo "<div class=\"agc-field agc-field-comments\"><div class=\"agc-form-label\"><label for=\"comments\">$label_comments:</label> <br /><span id='viewcommentsdisplay'><input type='button' id='ViewCommentButton' class='agc-btn-sm' onClick=\"ViewComments('ON','','','YES')\" value='-"._QXZ("History")."-'/></span></div>";
+		echo "<div class=\"agc-form-control\">";
 		if ( ($multi_line_comments) )
 			{echo "<textarea name=\"comments\" id=\"comments\" rows=\"2\" cols=\"85\" class=\"agc-input agc-textarea\"></textarea>";}
 		else
 			{echo "<input type=\"text\" size=\"65\" name=\"comments\" id=\"comments\" maxlength=\"255\" class=\"agc-input\" value=\"\" />";}
-		echo "</div>\n";
+		echo "</div></div>\n";
 		}
 
 	### per-call notes
 	if ($per_call_notes == 'ENABLED')
 		{
-		echo "<div class=\"agc-form-label\"><label for=\"call_notes\">"._QXZ("Call Notes: ")."</label>";
+		echo "<div class=\"agc-field agc-field-notes\"><div class=\"agc-form-label\"><label for=\"call_notes\">"._QXZ("Call Notes: ")."</label>";
 		if ($agent_call_log_view == '1')
 			{echo "<br /><span id=\"CallNotesButtons\"><a href=\"#\" onclick=\"VieWNotesLoG();return false;\" class=\"agc-link\">"._QXZ("view notes")."</a></span> ";}
-		echo "</div><div class=\"agc-form-control agc-form-span5\">";
-		echo "<textarea name=\"call_notes\" id=\"call_notes\" rows=\"2\" cols=\"85\" class=\"agc-input agc-textarea\"></textarea></div>\n";
+		echo "</div><div class=\"agc-form-control\">";
+		echo "<textarea name=\"call_notes\" id=\"call_notes\" rows=\"2\" cols=\"85\" class=\"agc-input agc-textarea\"></textarea></div></div>\n";
 		}
 	else
 		{
-		echo "<div class=\"agc-form-label\"></div><div class=\"agc-form-control agc-form-span5\"><input type=\"hidden\" name=\"call_notes\" id=\"call_notes\" value=\"\" /><span id=\"CallNotesButtons\"></span></div>\n";
+		echo "<div class=\"agc-field agc-field-12\"><div class=\"agc-form-label\"></div><div class=\"agc-form-control\"><input type=\"hidden\" name=\"call_notes\" id=\"call_notes\" value=\"\" /><span id=\"CallNotesButtons\"></span></div></div>\n";
 		}
 
 	echo "<input type=\"hidden\" name=\"required_fields\" id=\"required_fields\" value=\"$required_fields\" />\n";

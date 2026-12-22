@@ -16,7 +16,7 @@ changes, so `git diff <first-commit> HEAD -- www/agc` shows exactly what was tou
 
 Taken in a local test environment with sample data.
 
-| Agent screen (dialing, hot keys active) | Login |
+| Agent screen (dialing) | Login |
 | --- | --- |
 | ![Agent screen](docs/screenshots/agent-screen.png) | ![Login](docs/screenshots/login.png) |
 
@@ -37,6 +37,10 @@ Taken in a local test environment with sample data.
 | ![Inbound email](docs/screenshots/email.png) | ![Customer chat](docs/screenshots/customer-chat.png) |
 
 The same agent screen in a 400 px wide window:
+
+| Transfer panel beside the customer form (1280 px and wider) |
+| --- |
+| ![Transfer panel](docs/screenshots/transfer.png) |
 
 <img src="docs/screenshots/agent-screen-narrow.png" alt="Agent screen in a narrow window" width="320" />
 
@@ -63,7 +67,17 @@ The same agent screen in a 400 px wide window:
   transfer and comments panels opening under it (the hot keys list is a popover), and a dock at the bottom with volume,
   mute, status and the action links. The full-screen boxes (disposition, pause codes, manual
   dial, callbacks, lead search...) are dialog cards centred on an opaque backdrop, the agents
-  view is a drawer on the right, and under 900 px the customer form shows one field per row.
+  view is a drawer on the right, and the customer form shows two fields per row under 900 px
+  and one under 640 px.
+- Second design pass, after a mock-up of the agent screen: a light header where the tabs are
+  pills and the one in front is highlighted (with a new "Customer" tab that calls the same
+  `MainPanelToFront()` as the logo), the call status as a dark band across the screen, the
+  customer form with each label above a 36 px field on a 12 column grid that packs more fields
+  per row when there is room, 36 px call buttons, and the transfer panel as a side column next
+  to the form in windows 1280 px wide or more (it opens under the form in narrower windows or
+  while the agents view is open). The parts of the mock-up that need new JavaScript (a call
+  timer, the customer name as a headline, call controls as one bar) and its web font are not
+  included.
   Call buttons are 30 px tall and customer fields use 13 px type at every size.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
@@ -218,6 +232,16 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   dock, as tall as `$webphone_height`), the state descriptions banner (injected by hand, as a
   line under the tabs), and a 400 px wide window, where the full-screen boxes, the disposition
   list and the callback calendar fit without horizontal scroll.
+- The second design pass was rendered while dialing at 1440, 1280, 1100, 760, 420 and 400 px:
+  main panel, script tab, transfer panel (side column and under the form, with and without the
+  agents view) and the state descriptions banner (injected by hand); the script, form, email
+  and customer chat tabs at 1280 px; the disposition box (unchanged, and minimised: it now
+  parks under the customer form instead of at 340 px) and the manual dial box. The red state
+  of the chat tabs was checked by computed style only. No JavaScript errors and no horizontal
+  scroll. At
+  1280x800 the version line at the very bottom is below the fold. Not rendered again: the bar
+  web phone, the form with hidden fields, single-line comments or without call notes, and the
+  read-only lead fields row.
 - Not rendered with the new layout: the `LEFT_EDGE` script frame option, a second script tab,
   and a connected call (the test setup has no Asterisk).
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
@@ -233,6 +257,8 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   links in the dock.
 - The new page colour, the login page background and the box action buttons use `:has()` and
   `:not()` with a complex selector. Browsers without them fall back to the previous look.
+  The second design pass also uses `:has()` for the highlighted tab and the side transfer
+  panel, and a container query (`@container`) for the denser customer form.
 - Left untouched on purpose:
   - The pixel geometry computed in PHP and the `showDiv` / `hideDiv` logic: the grid is applied
     from the stylesheet, so the upstream file keeps merging cleanly.
