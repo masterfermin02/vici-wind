@@ -371,7 +371,11 @@ header ("Cache-Control: no-cache, must-revalidate");  // HTTP/1.1
 header ("Pragma: no-cache");                          // HTTP/1.0
 
 if ($stage=='WELCOME')
-	{echo "FORM"; exit;}
+	{
+	require_once("agc_ui.php");
+	echo agc_frame_empty(_QXZ("No form loaded"), _QXZ("The custom fields of the lead appear here during a call."));
+	exit;
+	}
 
 $txt = '.txt';
 $StarTtime = date("U");

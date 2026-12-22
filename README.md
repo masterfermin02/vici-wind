@@ -28,6 +28,14 @@ Taken in a local test environment with sample data.
 | --- | --- |
 | ![Manual dial](docs/screenshots/manual-dial.png) | ![Callbacks list](docs/screenshots/callbacks-list.png) |
 
+| Script tab | Custom fields form |
+| --- | --- |
+| ![Script tab](docs/screenshots/script.png) | ![Custom fields form](docs/screenshots/custom-form.png) |
+
+| Inbound email | Customer chat |
+| --- | --- |
+| ![Inbound email](docs/screenshots/email.png) | ![Customer chat](docs/screenshots/customer-chat.png) |
+
 The same agent screen in a 400 px wide window:
 
 <img src="docs/screenshots/agent-screen-narrow.png" alt="Agent screen in a narrow window" width="320" />
@@ -214,8 +222,13 @@ of the logged-in page and run them through `node --check`. It catches broken quo
   and a connected call (the test setup has no Asterisk).
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
   of pushing it; close them with their "View -" link in the dock.
-- The script / form / email / chat frames load their own pages; those were stretched to the
-  window, not redesigned.
+- The pages loaded in the tab frames (`vdc_form_display.php`, `vdc_email_display.php`,
+  `vdc_chat_display.php`, `agc_agent_manager_chat_interface.php`) are restyled from the
+  stylesheet: label and field columns, the email as message plus reply, chat messages as
+  bubbles, and an empty-state page instead of the bare "FORM" / "EMAIL" text. They were
+  rendered at 1280 and 420 px with a sample email and a sample chat inserted in the test
+  database; sending a reply, attachments and chat transfer were not exercised. Script text is
+  written by the administrator, so only its container and default type were changed.
 - Click targets still under 24 px: the D1-D5 links, LEAD SEARCH, commit / refresh, and the
   links in the dock.
 - The new page colour, the login page background and the box action buttons use `:has()` and

@@ -131,7 +131,11 @@ header ("Cache-Control: no-cache, must-revalidate");  // HTTP/1.1
 header ("Pragma: no-cache");                          // HTTP/1.0
 
 if ($stage=='WELCOME')
-	{echo "EMAIL"; exit;}
+	{
+	require_once("agc_ui.php");
+	echo agc_frame_empty(_QXZ("No email open"), _QXZ("An inbound email appears here when one is sent to you."));
+	exit;
+	}
 
 $txt = '.txt';
 $StarTtime = date("U");

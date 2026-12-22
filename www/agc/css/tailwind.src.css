@@ -731,25 +731,161 @@
 	.agc-frame button {
 		@apply tw:cursor-pointer tw:rounded tw:font-sans;
 	}
-	/* inbound email frame: received message on top, reply form below */
-	.agc-frame-email table[bgcolor="#CCCCCC"] {
-		@apply tw:rounded tw:bg-slate-300;
+	/*
+	 * Pages loaded in the tab frames (form, email, customer chat, internal
+	 * chat). Their markup is legacy tables printed by their own PHP files, so
+	 * it is restyled from the outside; !important is used against their inline
+	 * styles and the unlayered rules of vicidial_stylesheet.css / simpletree.css.
+	 */
+	/* no background here: the form page prints the colour of the script as
+	   its BGCOLOR, and the other frames show the panel behind them */
+	body.agc-frame {
+		@apply tw:m-0 tw:p-4 tw:text-[13px] tw:leading-5;
+	}
+	.agc-frame a {
+		@apply tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:underline;
+	}
+	.agc-frame input[type="text"],
+	.agc-frame input[type="password"],
+	.agc-frame select:not([size]):not([multiple]),
+	.agc-frame select[size="1"] {
+		@apply tw:box-border tw:h-[30px] tw:max-w-full tw:rounded-md tw:px-2 tw:text-[13px];
+	}
+	.agc-frame textarea {
+		@apply tw:box-border tw:max-w-full tw:rounded-md tw:px-2 tw:py-1.5 tw:text-[13px] tw:leading-5;
+	}
+	.agc-frame input[type="checkbox"],
+	.agc-frame input[type="radio"] {
+		@apply tw:h-4 tw:w-4 tw:align-middle tw:accent-sky-700;
+	}
+	/* nothing loaded in the frame yet */
+	body.agc-frame-empty {
+		@apply tw:box-border tw:flex tw:min-h-screen tw:items-center tw:justify-center;
+	}
+	.agc-empty {
+		@apply tw:max-w-[360px] tw:text-center tw:text-slate-500;
+	}
+	.agc-empty-title {
+		@apply tw:m-0 tw:text-[15px] tw:font-semibold tw:text-slate-700;
+	}
+	.agc-empty-text {
+		@apply tw:mx-0 tw:mt-1 tw:mb-0;
+	}
+
+	/* custom fields form: label column and field column */
+	.agc-frame-form center > table {
+		width: min(100%, 780px);
+		@apply tw:border-separate tw:border-spacing-x-0 tw:border-spacing-y-1 tw:text-left;
+	}
+	.agc-frame-form td,
+	.agc-frame-form td font {
+		@apply tw:text-[13px];
+	}
+	.agc-frame-form center > table > tbody > tr > td {
+		@apply tw:py-1 tw:align-top;
+	}
+	.agc-frame-form center > table > tbody > tr > td[align="right"] {
+		width: 32%;
+		@apply tw:pt-2.5 tw:pr-3 tw:text-slate-600;
+	}
+	.agc-frame-form td[align="right"] b {
+		@apply tw:font-semibold;
+	}
+	.agc-frame-form textarea {
+		@apply tw:w-full tw:max-w-[520px];
+	}
+	.agc-frame-form input[type="button"],
+	.agc-frame-form input[type="submit"] {
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-4 tw:py-1.5 tw:text-[13px] tw:font-bold tw:text-white tw:hover:bg-sky-800;
+	}
+
+	/* inbound email: the received message, then the reply */
+	.agc-frame-email center > table {
+		width: min(100%, 860px);
+		@apply tw:border-collapse tw:bg-transparent tw:text-left;
 	}
 	.agc-frame-email td {
-		@apply tw:px-2 tw:py-1 tw:text-[13px];
+		@apply tw:px-0 tw:py-2 tw:align-top tw:text-[13px];
 	}
 	.agc-frame-email td[align="right"] {
-		@apply tw:bg-slate-50 tw:font-semibold tw:text-slate-600;
+		width: 130px;
+		@apply tw:pr-4 tw:font-semibold tw:text-slate-500;
 	}
 	.agc-frame-email pre {
-		@apply tw:m-0 tw:font-sans;
+		@apply tw:m-0 tw:rounded-md tw:border tw:border-solid tw:border-slate-200 tw:bg-slate-50 tw:p-3 tw:font-sans tw:leading-5 tw:whitespace-pre-wrap;
+	}
+	.agc-frame-email hr {
+		@apply tw:my-1 tw:border-0 tw:border-t tw:border-solid tw:border-slate-200;
 	}
 	.agc-frame-email textarea {
-		@apply tw:box-border tw:w-full tw:p-1 tw:text-[13px];
+		@apply tw:min-h-[160px] tw:w-full;
 	}
-	.agc-frame-email input[type="button"],
+	.agc-frame-email input[type="file"] {
+		@apply tw:my-0.5 tw:font-sans tw:text-[12px] tw:text-slate-600;
+	}
 	.agc-frame-email input[type="submit"] {
-		@apply tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-3 tw:py-1 tw:text-[11px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-sky-800 tw:bg-sky-700 tw:px-6 tw:py-2 tw:text-[13px] tw:font-bold tw:tracking-wide tw:text-white tw:hover:bg-sky-800;
+	}
+	.agc-frame-email input[type="button"] {
+		@apply tw:mt-1 tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-2 tw:py-1 tw:text-[11px] tw:font-semibold tw:text-slate-700 tw:hover:bg-slate-100;
+	}
+
+	/* narrow frames: labels go above their fields, chat columns stack */
+	@media (max-width: 560px) {
+		body.agc-frame {
+			@apply tw:p-2;
+		}
+		.agc-frame-form center > table,
+		.agc-frame-form center > table > tbody,
+		.agc-frame-form center > table > tbody > tr,
+		.agc-frame-form center > table > tbody > tr > td,
+		.agc-frame-email center > table,
+		.agc-frame-email center > table > tbody,
+		.agc-frame-email center > table > tbody > tr,
+		.agc-frame-email center > table > tbody > tr > td,
+		.agc-frame-chat form > table,
+		.agc-frame-chat form > table > tbody,
+		.agc-frame-chat form > table > tbody > tr,
+		.agc-frame-chat form > table > tbody > tr > td {
+			display: block;
+			width: auto !important;
+			text-align: left;
+			@apply tw:box-border;
+		}
+		.agc-frame-form center > table > tbody > tr > td[align="right"],
+		.agc-frame-email td[align="right"] {
+			@apply tw:pt-2 tw:pb-0;
+		}
+		.agc-frame-chat #ChatConsoleSpan > table,
+		.agc-frame-chat #XferConsoleSpan > table {
+			width: 100% !important;
+		}
+		.agc-frame-chat input.green_btn,
+		.agc-frame-chat input.blue_btn,
+		.agc-frame-chat input.red_btn {
+			min-width: 0;
+			@apply tw:px-2!;
+		}
+		.agc-frame-chat #ChatConsoleSpan > table,
+		.agc-frame-chat #ChatConsoleSpan > table > tbody,
+		.agc-frame-chat #ChatConsoleSpan > table > tbody > tr {
+			display: block;
+		}
+		.agc-frame-chat #ChatConsoleSpan > table > tbody > tr > td {
+			display: inline-block;
+			@apply tw:mr-2 tw:mb-2 tw:align-top;
+		}
+		.agc-frame-chat #ChatConsoleSpan > table > tbody > tr > td[colspan="3"] {
+			display: block;
+			@apply tw:mr-0;
+		}
+		body.agc-frame-chat .scrolling_transcript,
+		body.agc-frame-chat #ChatDisplay {
+			height: 240px !important;
+		}
+		.agc-frame input[type="file"] {
+			@apply tw:max-w-full;
+		}
 	}
 	.agc-frame-chat tr[bgcolor="#E6E6E6"] {
 		@apply tw:bg-slate-100;
@@ -778,6 +914,115 @@
 	}
 	.agc-frame-chat input.red_btn {
 		@apply tw:border-red-700! tw:bg-red-600!;
+	}
+	.agc-frame-chat input.green_btn,
+	.agc-frame-chat input.blue_btn,
+	.agc-frame-chat input.red_btn {
+		height: 30px;
+		min-width: 110px;
+		width: auto !important;
+		@apply tw:rounded-md tw:px-3! tw:text-[12px]!;
+	}
+	.agc-frame-chat input[type="button"]:not(.green_btn, .blue_btn, .red_btn) {
+		height: 30px;
+		@apply tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-3 tw:text-[12px] tw:font-semibold tw:text-slate-700 tw:hover:bg-slate-100;
+	}
+	.agc-frame-chat .arial,
+	.agc-frame-chat .arial_bold,
+	.agc-frame-chat .small_arial,
+	.agc-frame-chat .small_arial_bold,
+	.agc-frame-chat td.chat_message {
+		font-family: var(--tw-font-sans) !important;
+		@apply tw:text-[13px]! tw:text-slate-700!;
+	}
+	.agc-frame-chat .small_arial_bold,
+	.agc-frame-chat td.chat_message {
+		@apply tw:text-[12px]! tw:font-normal!;
+	}
+	.agc-frame-chat tr[bgcolor="#E6E6E6"] {
+		@apply tw:bg-transparent;
+	}
+	/* internal (agent / manager) chat: transcript on the left, chat list on the right */
+	.agc-frame-chat #agent_manager_chat_form > table,
+	.agc-frame-chat #AgentNewChatSpan table {
+		width: min(100%, 980px) !important;
+	}
+	.agc-frame-chat .scrolling_transcript {
+		width: auto !important;
+		height: calc(100vh - 190px) !important;
+		min-height: 160px;
+		@apply tw:box-border tw:rounded-lg! tw:bg-slate-50! tw:p-3;
+	}
+	.agc-frame-chat .scrolling_chat_display {
+		width: auto !important;
+		height: 190px !important;
+		@apply tw:box-border tw:rounded-lg! tw:p-2;
+	}
+	.agc-frame-chat ul.chatview {
+		@apply tw:m-0 tw:list-none tw:p-0;
+	}
+	.agc-frame-chat ul.chatview li {
+		@apply tw:rounded tw:px-2 tw:py-1;
+	}
+	.agc-frame-chat #manager_message,
+	.agc-frame-chat #chat_message {
+		width: 100% !important;
+		@apply tw:mb-2 tw:border! tw:border-solid! tw:border-slate-400! tw:bg-white!;
+	}
+	/* customer chat: conversation, open chats, then the message box */
+	.agc-frame-chat form[name="chat_form"] > table {
+		@apply tw:border-separate tw:border-spacing-x-3 tw:border-spacing-y-2;
+	}
+	.agc-frame-chat td.chat_window {
+		height: auto !important;
+		@apply tw:border-0! tw:bg-transparent! tw:p-0!;
+	}
+	.agc-frame-chat #ChatDisplay {
+		height: calc(100vh - 240px) !important;
+		min-height: 160px;
+		@apply tw:box-border tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:bg-slate-50 tw:p-3;
+	}
+	/* conversation: one bubble per message, the agent's own in blue */
+	.agc-frame-chat #ChatDisplay table {
+		@apply tw:border-separate tw:border-spacing-x-0 tw:border-spacing-y-1.5;
+	}
+	.agc-frame-chat #ChatDisplay td[bgcolor] {
+		@apply tw:rounded-xl tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3 tw:py-2;
+	}
+	.agc-frame-chat #ChatDisplay td[bgcolor="#CCFFCC"] {
+		@apply tw:border-sky-200 tw:bg-sky-50;
+	}
+	.agc-frame-chat #ChatDisplay li,
+	.agc-frame-chat #ActiveChats li {
+		@apply tw:list-none;
+	}
+	.agc-frame-chat .chat_title {
+		font-family: var(--tw-font-sans) !important;
+		@apply tw:text-[14px]! tw:font-semibold! tw:text-slate-800;
+	}
+	.agc-frame-chat .chat_message {
+		font-family: var(--tw-font-sans) !important;
+		@apply tw:text-[13px]!;
+	}
+	.agc-frame-chat .chat_timestamp {
+		font-family: var(--tw-font-sans) !important;
+		@apply tw:text-[11px]!;
+	}
+	.agc-frame-chat #ChatDisplay .chat_timestamp {
+		@apply tw:font-normal! tw:text-slate-500;
+	}
+	.agc-frame-chat #ActiveChats ul {
+		@apply tw:m-0 tw:p-0 tw:pl-2;
+	}
+	.agc-frame-chat #ActiveChats li.submenu {
+		@apply tw:cursor-pointer tw:rounded-md tw:px-2 tw:py-1 tw:hover:bg-slate-100;
+	}
+	.agc-frame-chat #ActiveChats {
+		@apply tw:box-border tw:block tw:min-h-[120px] tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:p-2;
+	}
+	.agc-frame-chat #ChatConsoleSpan > table,
+	.agc-frame-chat #XferConsoleSpan > table {
+		width: min(100%, 680px) !important;
 	}
 }
 
@@ -937,13 +1182,36 @@
 	.agc-app #EmailContents,
 	.agc-app #ChatContents,
 	.agc-app #InternalChatContents {
-		@apply tw:absolute tw:inset-2 tw:top-7;
+		@apply tw:absolute tw:inset-0 tw:overflow-hidden tw:rounded-lg;
 		width: auto !important;
 		height: auto !important;
 	}
 	.agc-app #ScriptContents,
 	.agc-app #Script2Contents {
-		@apply tw:overflow-auto;
+		@apply tw:box-border tw:overflow-auto tw:px-4 tw:py-2 tw:font-sans tw:text-[14px] tw:leading-[1.55] tw:text-slate-800;
+	}
+	/* the panel is a card, like the customer form */
+	.agc-app > #ScriptPanel > table,
+	.agc-app > #Script2Panel > table,
+	.agc-app > #FormPanel > table,
+	.agc-app > #EmailPanel > table,
+	.agc-app > #CustomerChatPanel > table,
+	.agc-app > #InternalChatPanel > table {
+		@apply tw:rounded-lg tw:border tw:border-solid tw:border-slate-300 tw:shadow-sm;
+	}
+	.agc-app > #ScriptPanel,
+	.agc-app > #Script2Panel,
+	.agc-app > #FormPanel,
+	.agc-app > #EmailPanel,
+	.agc-app > #CustomerChatPanel,
+	.agc-app > #InternalChatPanel {
+		@apply tw:mr-3 tw:mb-2 tw:ml-3;
+	}
+	.agc-app > #ScriptRefresH a,
+	.agc-app > #Script2RefresH a,
+	.agc-app > #FormRefresH a,
+	.agc-app > #EmailRefresH a {
+		@apply tw:font-sans tw:text-[11px] tw:font-bold tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline;
 	}
 	.agc-app > #FormPanel iframe,
 	.agc-app > #EmailPanel iframe,
@@ -1119,6 +1387,16 @@
 	.agc-dock #callsinqueuelink { @apply tw:order-12; }
 	.agc-dock > #AgentViewLinkSpan { @apply tw:order-13; }
 	.agc-dock > #OtherTabCommentsSpan { @apply tw:order-20 tw:basis-full; }
+	/* comments field shown under the other tabs */
+	.agc-dock > #OtherTabCommentsSpan table {
+		max-width: 100%;
+	}
+	.agc-dock #other_tab_comments {
+		width: 100%;
+		max-width: 480px;
+		min-width: 120px;
+		@apply tw:box-border;
+	}
 	.agc-dock > #callsinqueuedisplay {
 		@apply tw:order-21 tw:max-h-[220px] tw:basis-full tw:overflow-auto!;
 		width: auto !important;
@@ -1487,6 +1765,12 @@
 		@apply tw:max-w-[94vw] tw:-translate-x-1/2;
 	}
 
+	/* the tab panels start right under the status line, so it stays on one line */
+	@media (max-width: 900px) {
+		.agc-app .agc-main-status {
+			@apply tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
+		}
+	}
 	/* narrow windows: one field per row, narrower controls */
 	@media (max-width: 900px) {
 		.agc-app .agc-form {

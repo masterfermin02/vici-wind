@@ -99,4 +99,14 @@ function agc_btn($gif, $alt='', $valign_middle=0)
 
 	return "<span class='$class' style='width:".$width."px;height:".$height."px' title='$label'>$stereo$label</span>";
 	}
+
+# Empty state of a tab frame (form, email, customer chat, internal chat): a
+# complete small page, shown until there is something to load in the frame.
+function agc_frame_empty($title, $text='')
+	{
+	$title = htmlspecialchars($title, ENT_QUOTES);
+	$text = htmlspecialchars($text, ENT_QUOTES);
+	$css_v = @filemtime(dirname(__FILE__).'/css/tailwind.css');
+	return "<!DOCTYPE html>\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<link rel=\"stylesheet\" type=\"text/css\" href=\"css/tailwind.css?v=$css_v\" />\n</head>\n<body class=\"agc-frame agc-frame-empty\">\n<div class=\"agc-empty\"><p class=\"agc-empty-title\">$title</p><p class=\"agc-empty-text\">$text</p></div>\n</body>\n</html>\n";
+	}
 ?>

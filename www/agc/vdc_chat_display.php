@@ -174,7 +174,7 @@ else
 
 if( (strlen($stage) > 0) and ($stage == 'WELCOME') )
 	{
-	echo _QXZ("Customer Chat Frame");
+	echo agc_frame_empty(_QXZ("No customer chat open"), _QXZ("A customer chat appears here when one is sent to you."));
 	exit;
 	}
 if ($SSallow_chats < 1)
