@@ -2037,6 +2037,9 @@ $adm_skin_rows = array(
 	$SSalt_row3_background => 'var(--adm-ok-c)');
 echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
 echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"admin_skin.css?v=".@filemtime(dirname(__FILE__).'/admin_skin.css')."\">\n";
+# dark mode: the same switch the agent screen uses (localStorage "agc_theme"), set on
+# <html> before the first paint. Only these pages get the class: the reports stay light.
+echo "<script type=\"text/javascript\">(function(){var d=document.documentElement;function g(){try{return window.localStorage.getItem('agc_theme');}catch(e){return null;}}if(g()=='dark'){d.className+=' agc-dark';}window.adm_theme_toggle=function(){var k=(' '+d.className+' ').indexOf(' agc-dark ')>=0;try{window.localStorage.setItem('agc_theme',k?'light':'dark');}catch(e){}d.className=k?(' '+d.className+' ').replace(' agc-dark ',' ').replace(/^ +| +\$/g,''):d.className+' agc-dark';return false;};})();</script>\n";
 echo "<style type=\"text/css\">\n";
 if (preg_match('/^[0-9a-fA-F]{6}$/',$SSmenu_background)) {echo "body.adm-skin {--adm-menu: #$SSmenu_background;}\n";}
 # the open section of a campaign (tabs): upstream marks it with $subcamp_color
@@ -2854,7 +2857,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 # name of the open section, shown at the start of the top bar
 $adm_crumbs = array('reports' => 'Reports', 'users' => 'Users', 'campaigns' => 'Campaigns', 'lists' => 'Lists', 'scripts' => 'Scripts', 'filters' => 'Filters', 'ingroups' => 'Inbound', 'usergroups' => 'User Groups', 'remoteagent' => 'Remote Agents', 'admin' => 'Admin', 'qc' => 'Quality Control');
 if ( (isset($hh)) and (isset($adm_crumbs[$hh])) ) {echo '<strong class="adm-crumb">'._QXZ($adm_crumbs[$hh]).'</strong>';}
-?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<?php echo $PHP_AUTH_USER ?>)
+?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<?php echo $PHP_AUTH_USER ?>) | <a href="#" class="adm-theme-toggle" onclick="return adm_theme_toggle();" STYLE="text-decoration:none;"><?php echo _QXZ("Dark mode"); ?></a>
 
 <?php
 if ($SSenable_languages == '1')

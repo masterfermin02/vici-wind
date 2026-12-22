@@ -477,7 +477,7 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   pages, and a form row printed inside a loop would repeat its id. The menu no longer
   uses the header font size and font colour settings (`$header_font_size`,
   `$subheader_font_size`, `$subcamp_font_size` and the menu font colours of
-  `options.php`): the stylesheet sets them. There is no dark mode for the admin. The
+  `options.php`): the stylesheet sets them. The admin pages with the long header have a dark mode (the "Dark mode" link in the top bar; same switch as the agent screen, kept in the browser): cells with colours that are not in the Screen Colors setting lose them there, and the reports, the help pop-up and the choosers stay light. It was looked at on the campaign form, the campaign list and system statuses only. The
   `:has()` rules need Firefox 121 or a current Chrome or Safari.
 - Not rendered with the new layout: the `LEFT_EDGE` script frame option and a second script tab.
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
