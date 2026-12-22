@@ -216,8 +216,16 @@ The custom fields form, email and customer chat pictures were taken before the t
       report file is edited: the rules hang on the bar that `admin_header.php` prints
       (`body:has(nav.adm-bar)`). The real-time report keeps its own stylesheet and only
       takes the bar.
-    - Pages that do not load `admin_header.php` are not changed. The pages have no doctype,
-      as upstream.
+    - **Pages without a header** (`tools/admin-plain.py`): eleven pages print their own
+      `<BODY>` and never load `admin_header.php` (the help page, the phone stats, the voice
+      lab, the closer page, the caller ID call page and six old stand-alone reports). The
+      script adds the stylesheet link and `class=adm-plain` to that tag, and the report
+      rules match that class too, so they get the same background, typeface, form controls
+      and buttons. They have no theme switch and stay light. Six more pages of this kind
+      (`qc_modify_lead.php`, `vdremote.php`, `sph_report.php`, `closer_dispo.php`,
+      `closer_popup.php`, `remote_dispo.php`) are left as upstream, because they could not
+      be opened in a working state on the test system. The pages have no doctype, as
+      upstream.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -270,6 +278,9 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    server's own `admin.php` instead and change its footer by hand, or keep its `admin.php`:
    the version line then shows at the end of the page). The stylesheet reads the fonts from
    `../agc/fonts`.
+   The eleven pages without a header are separate and optional: copy them from
+   `www/vicidial/` as well (or run `tools/admin-plain.py` on the server's own copies);
+   they only need `admin_skin.css` beside them.
 3. Open the agent screen as usual (`/agc/vicidial.php`). The CSS link carries the file's
    modification time, so the browser picks up the new version without clearing the cache.
 

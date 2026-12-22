@@ -168,7 +168,7 @@ if (mysqli_num_rows($rslt)>0) {
 <head>
 <title><?php echo _QXZ("email frame"); ?></title>
 </head>
-<body topmargin=0 leftmargin=0>
+<link rel=stylesheet href=admin_skin.css><body class=adm-plain topmargin=0 leftmargin=0>
 <?php echo $EMAIL_form; ?>
 </body>
 </html>

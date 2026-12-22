@@ -327,7 +327,7 @@ else
 header ("Content-type: text/html; charset=utf-8");
 echo "</title>\n";
 echo "</head>\n";
-echo "<BODY BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>\n";
+echo "<link rel=stylesheet href=admin_skin.css><BODY class=adm-plain BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>\n";
 echo "<CENTER>\n";
 echo "<TABLE WIDTH=98% BGCOLOR=#E6E6E6 cellpadding=2 cellspacing=0><TR><TD ALIGN=LEFT><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=4><B>"._QXZ("ADMINISTRATION: HELP")."<BR></B></FONT><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2><BR><BR>\n";
 

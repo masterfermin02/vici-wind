@@ -228,7 +228,7 @@ require("screen_colors.php");
 
 <TITLE><?php echo _QXZ("CLOSER: Main"); ?></TITLE></HEAD>
 </HEAD>
-<BODY BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>
+<link rel=stylesheet href=admin_skin.css><BODY class=adm-plain BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>
 <CENTER><FONT FACE="Courier" COLOR=BLACK SIZE=3>
 
 <?php

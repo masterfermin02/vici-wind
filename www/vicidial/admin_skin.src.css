@@ -496,7 +496,7 @@ nav.adm-bar .adm-bar-menu a {
 nav.adm-bar .adm-bar-menu a:hover { background: rgba(255, 255, 255, 0.16); }
 nav.adm-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 
-body:has(nav.adm-bar):not(.rt-skin) {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) {
 	--adm-ink: var(--tw-color-slate-900);
 	--adm-line: var(--tw-color-slate-300);
 	--adm-link: var(--tw-color-sky-700);
@@ -508,7 +508,7 @@ body:has(nav.adm-bar):not(.rt-skin) {
 	font-size: 14px;
 	line-height: 1.45;
 }
-body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar { margin: 0 -18px 14px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) nav.adm-bar { margin: 0 -18px 14px; }
 /* some pages put the bar in a positioned span */
 body:has(> span > nav.adm-bar):not(.rt-skin) { padding: 0; }
 body:has(> span > nav.adm-bar):not(.rt-skin) > span:has(> nav.adm-bar) { box-sizing: border-box; min-width: 100%; }
@@ -521,52 +521,52 @@ body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu a { padding: 
 body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo { flex: none; }
 body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3px"] { margin-left: 12px; margin-top: 8px; }
-body:has(nav.adm-bar):not(.rt-skin) table[bgcolor] { border-radius: 8px; }
-body:has(nav.adm-bar):not(.rt-skin) table,
-body:has(nav.adm-bar):not(.rt-skin) td,
-body:has(nav.adm-bar):not(.rt-skin) th,
-body:has(nav.adm-bar):not(.rt-skin) font,
-body:has(nav.adm-bar):not(.rt-skin) input,
-body:has(nav.adm-bar):not(.rt-skin) select,
-body:has(nav.adm-bar):not(.rt-skin) textarea,
-body:has(nav.adm-bar):not(.rt-skin) button {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) table[bgcolor] { border-radius: 8px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) table,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) td,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) th,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) font,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) select,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) textarea,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button {
 	@apply tw:font-sans;
 }
 /* sizes: only a default for cells (zero specificity, so the classes of
  * vicidial_stylesheet.php win) and the font size attributes */
-:where(body:has(nav.adm-bar):not(.rt-skin)) :where(td, th) { font-size: 14px; }
-body:has(nav.adm-bar):not(.rt-skin) font[size="1"] { font-size: 11px; }
-body:has(nav.adm-bar):not(.rt-skin) font[size="2"] { font-size: 13px; }
-body:has(nav.adm-bar):not(.rt-skin) font[size="3"] { font-size: 15px; }
+:where(:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin)) :where(td, th) { font-size: 14px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) font[size="1"] { font-size: 11px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) font[size="2"] { font-size: 13px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) font[size="3"] { font-size: 15px; }
 /* text reports are drawn with spaces: everything inside pre stays in one monospace
  * family; the sizes follow the font tags, as upstream */
-body:has(nav.adm-bar):not(.rt-skin) pre,
-body:has(nav.adm-bar):not(.rt-skin) pre *,
-body:has(nav.adm-bar):not(.rt-skin) pre font,
-body:has(nav.adm-bar):not(.rt-skin) tt {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre *,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre font,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) tt {
 	@apply tw:font-mono;
 }
-body:has(nav.adm-bar):not(.rt-skin) pre { font-size: 12.5px; line-height: 1.5; }
-body:has(nav.adm-bar):not(.rt-skin) pre font[size="1"] { font-size: 10.5px; }
-body:has(nav.adm-bar):not(.rt-skin) pre font[size="2"] { font-size: 12px; }
-body:has(nav.adm-bar):not(.rt-skin) pre font[size="3"] { font-size: 13px; }
-body:has(nav.adm-bar):not(.rt-skin) pre table,
-body:has(nav.adm-bar):not(.rt-skin) pre td,
-body:has(nav.adm-bar):not(.rt-skin) pre th,
-body:has(nav.adm-bar):not(.rt-skin) pre td font,
-body:has(nav.adm-bar):not(.rt-skin) pre input,
-body:has(nav.adm-bar):not(.rt-skin) pre select {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre { font-size: 12.5px; line-height: 1.5; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre font[size="1"] { font-size: 10.5px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre font[size="2"] { font-size: 12px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre font[size="3"] { font-size: 13px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre table,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre td,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre th,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre td font,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre input,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) pre select {
 	@apply tw:font-sans;
 }
-body:has(nav.adm-bar):not(.rt-skin) a { color: var(--adm-link); }
-body:has(nav.adm-bar):not(.rt-skin) a:hover { color: var(--tw-color-sky-800); }
-body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar a { color: #fff; }
-body:has(nav.adm-bar):not(.rt-skin) input[type="text"],
-body:has(nav.adm-bar):not(.rt-skin) input[type="password"],
-body:has(nav.adm-bar):not(.rt-skin) input[type="number"],
-body:has(nav.adm-bar):not(.rt-skin) input:not([type]),
-body:has(nav.adm-bar):not(.rt-skin) select,
-body:has(nav.adm-bar):not(.rt-skin) textarea {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) a { color: var(--adm-link); }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) a:hover { color: var(--tw-color-sky-800); }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) nav.adm-bar a { color: #fff; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="text"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="password"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="number"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input:not([type]),
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) select,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) textarea {
 	box-sizing: border-box;
 	max-width: 100%;
 	padding: 4px 8px;
@@ -577,17 +577,17 @@ body:has(nav.adm-bar):not(.rt-skin) textarea {
 	font-size: 13px;
 	line-height: 1.4;
 }
-body:has(nav.adm-bar):not(.rt-skin) select[multiple] { padding: 4px; }
-body:has(nav.adm-bar):not(.rt-skin) input[type="text"]:focus,
-body:has(nav.adm-bar):not(.rt-skin) select:focus,
-body:has(nav.adm-bar):not(.rt-skin) textarea:focus {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) select[multiple] { padding: 4px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="text"]:focus,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) select:focus,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) textarea:focus {
 	border-color: var(--adm-link);
 	outline: 2px solid rgba(3, 105, 161, 0.25);
 	outline-offset: 0;
 }
-body:has(nav.adm-bar):not(.rt-skin) input[type="submit"],
-body:has(nav.adm-bar):not(.rt-skin) input[type="button"],
-body:has(nav.adm-bar):not(.rt-skin) button {
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="submit"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button {
 	padding: 6px 14px;
 	border: 1px solid var(--tw-color-sky-800);
 	border-radius: 6px;
@@ -597,10 +597,10 @@ body:has(nav.adm-bar):not(.rt-skin) button {
 	font-weight: 600;
 	cursor: pointer;
 }
-body:has(nav.adm-bar):not(.rt-skin) input[type="submit"]:hover,
-body:has(nav.adm-bar):not(.rt-skin) input[type="button"]:hover,
-body:has(nav.adm-bar):not(.rt-skin) button:hover { background: var(--tw-color-sky-800) !important; }
-body:has(nav.adm-bar):not(.rt-skin) :focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="submit"]:hover,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"]:hover,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button:hover { background: var(--tw-color-sky-800) !important; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
 
 
 /* ==== components put on upstream's markup by tools/admin-html.py ==== */
@@ -1189,3 +1189,7 @@ body.adm-skin .adm-content button.adm-sections-item:focus-visible { outline: 2px
 	body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) { display: flex; flex-wrap: wrap; }
 	body.adm-skin .adm-content tr:has(> td font.sub_sub_head_links) > td { display: block; width: auto !important; }
 }
+
+/* pages without a header (body.adm-plain): an anchor that only names a place in the
+   page (the help page is made of them) is text, not a link */
+body.adm-plain:not(.rt-skin) a:not([href]):not([onclick]) { color: inherit; font-weight: inherit; text-decoration: none; }

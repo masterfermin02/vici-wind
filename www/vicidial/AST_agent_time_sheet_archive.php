@@ -312,7 +312,7 @@ if ( ($SSweb_logo!='default_new') and ($SSweb_logo!='default_old') )
 
 <?php 
 echo "<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=utf-8\">\n";
-echo "<TITLE>"._QXZ("ADMIN: Agent Time Sheet")."</TITLE></HEAD><BODY BGCOLOR=WHITE>\n";
+echo "<TITLE>"._QXZ("ADMIN: Agent Time Sheet")."</TITLE></HEAD><link rel=stylesheet href=admin_skin.css><BODY class=adm-plain BGCOLOR=WHITE>\n";
 echo "<a href=\"./admin.php\">"._QXZ("ADMIN")."</a>: "._QXZ("Agent Time Sheet")."\n";
 echo " - <a href=\"./user_stats.php?user=$agent\">"._QXZ("User Stats")."</a>\n";
 echo " - <a href=\"./user_status.php?user=$agent\">"._QXZ("User Status")."</a>\n";
