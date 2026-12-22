@@ -5,10 +5,11 @@ The [VICIdial](https://www.vicidial.org/) agent screen with a new visual layer b
 
 - **Base:** VICIdial SVN trunk, revision 4073 (`svn://svn.eflo.net/agc_2-X/trunk`),
   agent screen version 2.14-733c, build 261213-2305.
-- **Scope:** the agent interface (`www/agc`), plus one stylesheet for the real-time report
-  (`www/vicidial/realtime_report.php` gains one `<link>` and one class). The rest of the tree
-  is the original VICIdial, unchanged.
-- **License:** AGPLv2, the same as VICIdial (see `LICENSE`, a copy of `docs/LICENSE.txt`).
+- **Scope:** the agent interface (`www/agc`), plus the admin: a stylesheet for the real-time
+  report (`www/vicidial/realtime_report.php` gains one `<link>` and one class), and the shared
+  admin header (`www/vicidial/admin_header.php`) rewritten as semantic HTML with its own
+  stylesheet, with `www/vicidial/admin.php` cleaned by a script (`tools/admin-html.py`). The
+  rest of the tree is the original VICIdial, unchanged.
 
 The first commit of the repository is the original VICIdial and the following ones are the
 changes, so `git diff <first-commit> HEAD -- www/agc` shows exactly what was touched.
@@ -48,6 +49,12 @@ The same agent screen in a 400 px wide window:
 | Dark mode | Real-time report |
 | --- | --- |
 | ![Agent screen in dark mode](docs/screenshots/agent-screen-dark.png) | ![Real-time report](docs/screenshots/realtime-report.png) |
+
+| Admin: campaign | Admin: reports |
+| --- | --- |
+| ![Admin campaign page](docs/screenshots/admin-campaign.png) | ![Admin reports page](docs/screenshots/admin-reports.png) |
+
+<img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" />
 
 The custom fields form, email and customer chat pictures were taken before the third pass
 (they still show the call controls as a left column and the system typeface).
@@ -116,7 +123,29 @@ The custom fields form, email and customer chat pictures were taken before the t
     (`realtime_skin.css`) with the same typeface, the view switches as buttons, the campaign
     settings and the text tables as cards, and the counters as tiles. Its markup, its
     JavaScript, the text tables and the status colours of the agent rows are not changed.
-    The rest of the admin interface is not touched.
+  - **Admin pages**, for the pages that use the long admin header (`admin.php` and about 30
+    pages built on it, such as user stats, lead search and list custom fields):
+    - **Shell** (`admin_header.php`): the outer layout table and `<center>` are gone. The
+      page is a CSS grid with a skip link, a `<nav>` holding the menu as a `<ul>` (it was 107
+      table rows with unclosed `<font>` tags), a `<header>` with the top bar and the section
+      links, `<main>` for the page and a `<footer>` for the version (`admin.php` prints it).
+      No `<table>` or `<font>` is left in the menu or the top bar. Under 900 px the menu
+      moves above the page and its entries wrap; a wide table scrolls inside `<main>`
+      instead of moving the whole page.
+    - **Page bodies** (`admin.php`, by `tools/admin-html.py`): 1,647 form rows have a real
+      `<label for>` bound to their field (click the label to focus it; screen readers
+      announce it), and the black heading rows of the lists use `<th scope=col>` cells. The script is idempotent, so it can be run again on a newer upstream
+      `admin.php`. It skips a row when the label holds a link (93), when the id is already
+      used elsewhere in the file (39) and for a few input types (8). The `<font>` tags,
+      `bgcolor` attributes and layout tables inside the page bodies are still there.
+    - **Look** (`admin_skin.css`, plain CSS scoped to `body.adm-skin`): dark sidebar with the
+      selected section and sub-section marked, a light top bar, list headings and hover,
+      and form rows, inputs, selects and buttons with the typeface of the agent screen. The
+      menu colour and the row colours still come from Admin > Screen Colors:
+      `admin_header.php` writes the selectors for them from the same values. The new header
+      markup depends on this stylesheet; the two files go together.
+    - Pages with the short header (most reports) and pages that do not load
+      `admin_header.php` are not changed. The pages have no doctype, as upstream.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -160,6 +189,14 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    Optional, for the real-time report: copy `www/vicidial/realtime_report.php` (modified) and
    `www/vicidial/realtime_skin.css` (new) into the admin folder (usually `vicidial/`). The
    stylesheet reads the fonts from `../agc/fonts`.
+
+   Optional, for the admin pages: copy `www/vicidial/admin_header.php` and
+   `www/vicidial/admin.php` (modified) and `www/vicidial/admin_skin.css` (new) into the same
+   folder. The header and the stylesheet must go together; `admin.php` must match the
+   VICIdial revision of the server (on another revision, run `tools/admin-html.py` on that
+   server's own `admin.php` instead and change its footer by hand, or keep its `admin.php`:
+   the version line then shows at the end of the page). The stylesheet reads the fonts from
+   `../agc/fonts`.
 3. Open the agent screen as usual (`/agc/vicidial.php`). The CSS link carries the file's
    modification time, so the browser picks up the new version without clearing the cache.
 
@@ -359,6 +396,25 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   - Not rendered in the third pass: the form, email and chat tabs with content, the agents
     view, the bar web phone, the state descriptions banner with the controls bar, and the
     real-time report with calls waiting or agents on calls.
+- Admin: checked in Firefox on 113 pages (80 `admin.php` pages reached from the menu, the
+  section links and the first MODIFY link of each list, plus 33 other pages that load the
+  long header). A snapshot of every page was taken before the HTML changes and compared
+  after them: the forms (name, type, value and options of each control), the controls
+  outside a form, the inline event handlers and the number of duplicate ids are identical
+  on all 113; the links and the visible text differ only by the added skip link and the
+  version footer. No JavaScript errors. Saving the campaign, user and list forms unchanged
+  leaves the same database rows as saving them with the original files. The help pop-up
+  opens. At 1280 px the page never scrolls sideways; three wide tables scroll inside the
+  content area (called counts of a list 78 px, system statuses 56 px, KHOMP 1 px). At
+  760 px the fixed-width form tables scroll inside the content area (180 to 260 px).
+  Not checked: custom screen colours, saving the other forms, pages with a lot of data,
+  other browsers, a custom logo, a screen reader, and the pages the crawl does not reach
+  (add, copy and delete confirmations); duplicate ids were only counted on the crawled
+  pages, and a form row printed inside a loop would repeat its id. The menu no longer
+  uses the header font size and font colour settings (`$header_font_size`,
+  `$subheader_font_size`, `$subcamp_font_size` and the menu font colours of
+  `options.php`): the stylesheet sets them. There is no dark mode for the admin. The
+  `:has()` rules need Firefox 121 or a current Chrome or Safari.
 - Not rendered with the new layout: the `LEFT_EDGE` script frame option and a second script tab.
 - Under 900 px the agents view and the side web phone cover the right part of the screen instead
   of pushing it; close them with their "View -" link in the dock.
