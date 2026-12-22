@@ -1233,3 +1233,9 @@ html.agc-dark body:not(.rt-skin) :is(font, td, span)[class^="data_records"] { co
 html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph),
 html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph) :is(td, th, font, b, span, div) { color: #0f172a; }
 html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph) a { color: #075985 !important; }
+
+/* a row that opens a record and was given a place in the Tab order by admin_ui.js */
+body.adm-skin .adm-content tr[role="link"]:focus-visible { outline: 2px solid var(--tw-color-sky-600); outline-offset: -2px; }
+
+/* a row that opens a record and was given a place in the Tab order by admin_ui.js */
+body.adm-skin .adm-content tr[role="link"]:focus-visible { outline: 2px solid var(--tw-color-sky-600); outline-offset: -2px; }

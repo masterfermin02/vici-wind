@@ -48772,14 +48772,14 @@ if ($ADD==82)
 	echo "<TABLE><TR><TD>\n";
 	echo "<center><TABLE class=adm-list width=$section_width cellspacing=0 cellpadding=1>\n";
 	echo "<tr bgcolor=black>\n";
-	echo "<td><font size=1 color=white>"._QXZ("LEAD")."</td><td><font size=1 color=white>"._QXZ("LIST")."</td>\n";
-	echo "<td><font size=1 color=white> "._QXZ("CAMPAIGN")."</td>\n";
-	echo "<td><a href=\"$PHP_SELF?$oldADD&$ENDATElink\"><font size=1 color=white><B>"._QXZ("ENTRY DATE")."</B></a></td>\n";
-	echo "<td><font size=1 color=white>"._QXZ("CALLBACK DATE")."</td>\n";
-	echo "<td><a href=\"$PHP_SELF?$oldADD&$USERlink\"><font size=1 color=white><B>"._QXZ("USER")."</B></a></td>\n";
-	echo "<td><font size=1 color=white>"._QXZ("RECIPIENT")."</td>\n";
-	echo "<td><font size=1 color=white>"._QXZ("STATUS")."</td>\n";
-	echo "<td><a href=\"$PHP_SELF?$oldADD&$GROUPlink\"><font size=1 color=white><B>"._QXZ("GROUP")."</B></a></td></tr>\n";
+	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("LEAD")."</th><th scope=col align=left><font size=1 color=white>"._QXZ("LIST")."</th>\n";
+	echo "<th scope=col align=left><font size=1 color=white> "._QXZ("CAMPAIGN")."</th>\n";
+	echo "<th scope=col align=left><a href=\"$PHP_SELF?$oldADD&$ENDATElink\"><font size=1 color=white><B>"._QXZ("ENTRY DATE")."</B></a></th>\n";
+	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("CALLBACK DATE")."</th>\n";
+	echo "<th scope=col align=left><a href=\"$PHP_SELF?$oldADD&$USERlink\"><font size=1 color=white><B>"._QXZ("USER")."</B></a></th>\n";
+	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("RECIPIENT")."</th>\n";
+	echo "<th scope=col align=left><font size=1 color=white>"._QXZ("STATUS")."</th>\n";
+	echo "<th scope=col align=left><a href=\"$PHP_SELF?$oldADD&$GROUPlink\"><font size=1 color=white><B>"._QXZ("GROUP")."</B></a></th></tr>\n";
 
 	$o=0;
 	while ($cb_to_print > $o) 
@@ -54708,10 +54708,10 @@ if ($ADD==999990)
 		echo "</tr>";
 		echo "<tr bgcolor=black>";
 		# echo "<td><font size=1 color=white align=left><B>CAMPAIGN ID</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Inbound Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Outbound Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Maximum Agents")." &nbsp;</B></font></td>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Inbound Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Outbound Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Maximum Agents")." &nbsp;</B></font></th>";
 
 		if (mysqli_num_rows($rslt)>0) 
 			{
@@ -54758,10 +54758,10 @@ if ($ADD==999990)
 		echo "</tr>";
 		echo "<tr bgcolor=black>";
 	#	echo "<td><font size=1 color=white align=left><B>CAMPAIGN ID</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Inbound Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Total Outbound Calls")." &nbsp;</B></font></td>";
-		echo "<td><font size=1 color=white><B>&nbsp; "._QXZ("Maximum Agents")." &nbsp;</B></font></td>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Inbound Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Total Outbound Calls")." &nbsp;</B></font></th>";
+		echo "<th scope=col align=left><font size=1 color=white><B>&nbsp; "._QXZ("Maximum Agents")." &nbsp;</B></font></th>";
 
 		$stmt="SELECT * from vicidial_daily_max_stats where stats_date='$yesterday' and stats_type='TOTAL' $LOGallowed_campaignsSQL order by stats_date, campaign_id asc";
 		if ($DB) {echo "|$stmt|\n";}

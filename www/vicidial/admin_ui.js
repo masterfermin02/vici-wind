@@ -400,6 +400,25 @@
 	}
 
 	// ---- sections: the titled parts of a long form, as an index above it ----
+	// A row that opens a record on click (Admin > System Settings > Admin Row Click) and
+	// holds no link or control of its own gets a place in the Tab order; Enter opens it.
+	function rowKeys() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		each(main.querySelectorAll('tr[onclick]'), function (r) {
+			if (r.querySelector('a[href], button, input, select, textarea')) { return; }
+			// a row laid out as display: contents (the tiles of the home page) cannot take focus
+			if (win.getComputedStyle && win.getComputedStyle(r).display == 'contents') { return; }
+			r.tabIndex = 0;
+			r.setAttribute('role', 'link');
+			r.addEventListener('keydown', function (e) {
+				if (e.target !== r || (e.key != 'Enter' && e.keyCode != 13)) { return; }
+				e.preventDefault();
+				r.click();
+			});
+		});
+	}
+
 	function sections() {
 		var main = doc.querySelector('main.adm-content');
 		if (!main) { return; }
@@ -440,6 +459,7 @@
 		run('help', help);
 		run('lists', lists);
 		run('sections', sections);
+		run('row keys', rowKeys);
 	}
 	if (doc.readyState == 'loading') { doc.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();

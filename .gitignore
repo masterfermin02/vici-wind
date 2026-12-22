@@ -6,3 +6,5 @@ node_modules/
 www/agc/vicidial_auth_entries.txt
 www/agc/project_auth_entries.txt
 www/agc/vicidial_debug.txt
+www/vicidial/old_clear
+www/vicidial/project_auth_entries.txt

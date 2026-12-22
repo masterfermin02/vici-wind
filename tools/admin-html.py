@@ -149,11 +149,12 @@ for line in lines:
             line = cells(line)
             if ended:
                 in_head = False
-        else:
+        elif not line.strip().startswith('#'):
+            # a commented-out line inside the heading does not end it
             in_head = False
     if 'bgcolor=black' in line.lower():
         line = HEAD.sub(fix_head, line)
-        if TR_OPEN.search(line) and line.rstrip().lower().endswith('<tr bgcolor=black>";'):
+        if TR_OPEN.search(line) and re.search(r'<tr bgcolor=black>(\\n)?";$', line.rstrip(), re.I):
             in_head = True
     out.append(line)
 new = '\n'.join(out)
