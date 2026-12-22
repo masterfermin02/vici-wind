@@ -374,6 +374,9 @@ if ($stage=='WELCOME')
 	{
 	require_once("agc_ui.php");
 	echo agc_frame_empty(_QXZ("No form loaded"), _QXZ("The custom fields of the lead appear here during a call."));
+	# the agent screen reads the custom fields from this frame while FORM_LOADED is 1:
+	# with no form in it, say so (upstream leaves the flag at 1 and the next dial fails)
+	echo "<script type=\"text/javascript\">try {parent.document.getElementById('FORM_LOADED').value='0';} catch(e) {}</script>\n";
 	exit;
 	}
 

@@ -1911,8 +1911,11 @@
 	.agc-app .agc-main-status > span:not(#post_phone_time_diff_span) {
 		@apply tw:flex tw:min-w-0 tw:items-center tw:gap-3 tw:text-white;
 	}
-	.agc-app .agc-main-status > span > span:first-child {
-		@apply tw:text-[11px] tw:text-slate-400;
+	.agc-app .agc-main-status > span:not(.agc-call-head) > span:first-child {
+		@apply tw:text-[11px];
+		/* a fixed colour: the band is dark in both themes, and the utility
+		   class on the element would win over a themed one */
+		color: #94a3b8 !important;
 	}
 	.agc-app #MainStatuSSpan {
 		background: transparent !important;
