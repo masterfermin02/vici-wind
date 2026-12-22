@@ -15,6 +15,9 @@ a new upstream revision and it converts only what is not converted yet.
      echo "<td>...</td>" lines) use <th scope=col> cells instead of <td>.
      align=left is added where the cell had no align, so the cells keep
      their place without any stylesheet.
+  3. Rows that hold nothing but hidden fields (<tr ...><td ...>, empty or with
+     <input type=hidden> only) get class=adm-hid, so a stylesheet can take
+     them out of the layout; the fields are still submitted.
 
 Usage: python3 tools/admin-html.py [--check]   (--check only reports)
 """
@@ -35,7 +38,7 @@ ROW = re.compile(
 existing_ids = set(re.findall(r'\bid=' + Q + r'([A-Za-z_][A-Za-z0-9_]*)', src, flags=re.I))
 js_ids = set(re.findall(r'getElementById\(\\?[\'"]([A-Za-z_][A-Za-z0-9_]*)', src))
 
-stats = {'labels': 0, 'skip_id': 0, 'skip_link': 0, 'skip_type': 0, 'skip_used': 0, 'th_rows': 0}   # th_rows counts lines
+stats = {'labels': 0, 'skip_id': 0, 'skip_link': 0, 'skip_type': 0, 'skip_used': 0, 'th_rows': 0, 'hid_rows': 0}   # th_rows counts lines
 
 def fix_row(m):
     lab, ctl, name = m.group('lab'), m.group('ctl'), m.group('name')
@@ -73,11 +76,20 @@ def cells(text):
 TR_OPEN = re.compile(r'<tr bgcolor=black>(?!.*</tr>)', re.I)
 TD_LINE = re.compile(r'^\s*(?:if \([^{]*\)\s*\{\s*)?echo "<td\b', re.I)
 
+HID = re.compile(r'<tr(?P<a>(?: bgcolor=[^\s>]+)?)>(?P<b>(?:<td[^>]*>(?:\s|&nbsp;|<input type=hidden\b[^>]*>)*</td>)+</tr>)', re.I)
+def fix_hid(m):
+    if 'type=hidden' not in m.group('b').lower():
+        return m.group(0)
+    stats['hid_rows'] += 1
+    return '<tr class=adm-hid' + m.group('a') + '>' + m.group('b')
+
 out = []
 in_head = False
 for line in lines:
     if '<td align=right>' in line:
         line = ROW.sub(fix_row, line)
+    if 'type=hidden' in line.lower() and '<tr' in line.lower():
+        line = HID.sub(fix_hid, line)
     if in_head:
         if TD_LINE.search(line) and '<table' not in line.lower():
             ended = '</tr>' in line.lower()

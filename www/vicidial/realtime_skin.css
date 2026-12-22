@@ -55,8 +55,8 @@ body.rt-skin {
 }
 
 /* admin menu bar: the whole width of the window */
-body.rt-skin > table:first-of-type {
-	width: 100%;
+body.rt-skin > nav.adm-bar {
+	margin: 0;
 }
 
 /* title, option links and view switches */

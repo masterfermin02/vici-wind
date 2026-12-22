@@ -7,7 +7,8 @@
  * (head_style, subhead_style ...). Inside main the markup is still upstream's
  * tables. The row colours come from the screen colours setting, so the rules
  * that match them are generated in admin_header.php and only the variables are
- * defined here. The pages have no doctype (quirks mode): type is set on the
+ * defined here. The reports (short header) are styled at the end of the file,
+ * from the bar nav.adm-bar. The pages have no doctype (quirks mode): type is set on the
  * cells, not inherited from body.
  */
 @font-face {
@@ -382,3 +383,192 @@ body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] 
 
 /* labels are real <label for> elements: clicking one focuses its field */
 body.adm-skin .adm-content label[for] { cursor: pointer; }
+
+/* ---- long pages: the menu stays in view and scrolls on its own ---- */
+@media (min-width: 901px) {
+	body.adm-skin .adm-side {
+		position: sticky;
+		top: 0;
+		align-self: start;
+		box-sizing: border-box;
+		height: 100vh;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+	}
+}
+
+/* page title: upstream prints a 42px black icon and loose text in a font tag */
+body.adm-skin .adm-content img[width="42"][height="42"] {
+	width: 26px;
+	height: 26px;
+	margin-right: 4px;
+	vertical-align: middle;
+	opacity: 0.8;
+}
+body.adm-skin .adm-content font:has(> img[width="42"][height="42"]),
+body.adm-skin .adm-content img[width="42"][height="42"] + font {
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--adm-ink);
+}
+body.adm-skin .adm-content img[width="42"][height="42"] + font > br:first-child { display: none; }
+body.adm-skin .adm-content img[width="42"][height="42"] + font > a { font-size: 13px; font-weight: 400; }
+body.adm-skin .adm-content font:has(> img[width="42"][height="42"]) > a { font-size: 13px; font-weight: 400; }
+
+/* help icons sit on the line of their field, quieter than the field */
+body.adm-skin img[src$="help.png"],
+body:has(nav.adm-bar) img[src$="help.png"] {
+	width: 16px;
+	height: 16px;
+	margin: 0 2px 0 5px;
+	vertical-align: middle;
+	opacity: 0.55;
+	cursor: pointer;
+}
+body.adm-skin img[src$="help.png"]:hover,
+body:has(nav.adm-bar) img[src$="help.png"]:hover { opacity: 1; }
+
+/* rows that only carry hidden fields, and empty separator rows, drew thin stripes */
+body.adm-skin .adm-content tr.adm-hid { display: none; }
+body.adm-skin .adm-content tr > td[colspan]:only-child:empty { padding: 0; height: 10px; background: var(--adm-page) !important; border: 0; }
+
+/* ==== reports: pages with the short header (nav.adm-bar) ====
+ * They print their own <head> and <body>, so there is no body class: the rules
+ * hang on the bar that admin_header.php prints. The real-time report has its
+ * own stylesheet and only takes the bar. */
+nav.adm-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	padding: 6px 16px;
+	background: var(--adm-menu, #015b91);
+	font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	text-align: left;
+}
+nav.adm-bar.adm-bar-logo-only { background: #fff; border-bottom: 1px solid #cbd5e1; }
+nav.adm-bar .adm-bar-logo img { display: block; padding: 3px 5px; border-radius: 5px; background: #fff; }
+nav.adm-bar .adm-bar-menu { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; list-style: none; }
+nav.adm-bar .adm-bar-menu a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	white-space: nowrap;
+}
+nav.adm-bar .adm-bar-menu a:hover { background: rgba(255, 255, 255, 0.16); }
+nav.adm-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+body:has(nav.adm-bar):not(.rt-skin) {
+	--adm-ink: #0f172a;
+	--adm-line: #cbd5e1;
+	--adm-link: #0369a1;
+	margin: 0;
+	padding: 0 18px 28px;
+	background: #f1f5f9;
+	color: var(--adm-ink);
+	font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.45;
+}
+body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar { margin: 0 -18px 14px; }
+/* some pages put the bar in a positioned span */
+body:has(> span > nav.adm-bar):not(.rt-skin) { padding: 0; }
+body:has(> span > nav.adm-bar):not(.rt-skin) > span:has(> nav.adm-bar) { box-sizing: border-box; min-width: 100%; }
+/* ...with the whole page inside it: the span takes the page padding */
+body:not(.rt-skin) > span:not(#admin_header):has(> nav.adm-bar) { padding: 0 18px 28px; }
+/* ...or with the report in other layers placed 30px from the top: a bar of that height */
+body:not(.rt-skin) > span#admin_header > nav.adm-bar { margin: 0; padding: 0 12px; height: 28px; flex-wrap: nowrap; overflow: hidden; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo img { width: 58px; height: 18px; padding: 1px 4px; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu a { padding: 3px 8px; font-size: 12px; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo { flex: none; }
+body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3px"] { margin-left: 12px; margin-top: 8px; }
+body:has(nav.adm-bar):not(.rt-skin) table[bgcolor] { border-radius: 8px; }
+body:has(nav.adm-bar):not(.rt-skin) table,
+body:has(nav.adm-bar):not(.rt-skin) td,
+body:has(nav.adm-bar):not(.rt-skin) th,
+body:has(nav.adm-bar):not(.rt-skin) font,
+body:has(nav.adm-bar):not(.rt-skin) input,
+body:has(nav.adm-bar):not(.rt-skin) select,
+body:has(nav.adm-bar):not(.rt-skin) textarea,
+body:has(nav.adm-bar):not(.rt-skin) button {
+	font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+/* sizes: only a default for cells (zero specificity, so the classes of
+ * vicidial_stylesheet.php win) and the font size attributes */
+:where(body:has(nav.adm-bar):not(.rt-skin)) :where(td, th) { font-size: 14px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="1"] { font-size: 11px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="2"] { font-size: 13px; }
+body:has(nav.adm-bar):not(.rt-skin) font[size="3"] { font-size: 15px; }
+/* text reports are drawn with spaces: everything inside pre stays in one monospace
+ * family; the sizes follow the font tags, as upstream */
+body:has(nav.adm-bar):not(.rt-skin) pre,
+body:has(nav.adm-bar):not(.rt-skin) pre *,
+body:has(nav.adm-bar):not(.rt-skin) pre font,
+body:has(nav.adm-bar):not(.rt-skin) tt {
+	font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body:has(nav.adm-bar):not(.rt-skin) pre { font-size: 12.5px; line-height: 1.5; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="1"] { font-size: 10.5px; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="2"] { font-size: 12px; }
+body:has(nav.adm-bar):not(.rt-skin) pre font[size="3"] { font-size: 13px; }
+body:has(nav.adm-bar):not(.rt-skin) pre table,
+body:has(nav.adm-bar):not(.rt-skin) pre td,
+body:has(nav.adm-bar):not(.rt-skin) pre th,
+body:has(nav.adm-bar):not(.rt-skin) pre td font,
+body:has(nav.adm-bar):not(.rt-skin) pre input,
+body:has(nav.adm-bar):not(.rt-skin) pre select {
+	font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+body:has(nav.adm-bar):not(.rt-skin) a { color: var(--adm-link); }
+body:has(nav.adm-bar):not(.rt-skin) a:hover { color: #075985; }
+body:has(nav.adm-bar):not(.rt-skin) nav.adm-bar a { color: #fff; }
+body:has(nav.adm-bar):not(.rt-skin) input[type="text"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="password"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="number"],
+body:has(nav.adm-bar):not(.rt-skin) input:not([type]),
+body:has(nav.adm-bar):not(.rt-skin) select,
+body:has(nav.adm-bar):not(.rt-skin) textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 4px 8px;
+	border: 1px solid var(--adm-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--adm-ink);
+	font-size: 13px;
+	line-height: 1.4;
+}
+body:has(nav.adm-bar):not(.rt-skin) select[multiple] { padding: 4px; }
+body:has(nav.adm-bar):not(.rt-skin) input[type="text"]:focus,
+body:has(nav.adm-bar):not(.rt-skin) select:focus,
+body:has(nav.adm-bar):not(.rt-skin) textarea:focus {
+	border-color: var(--adm-link);
+	outline: 2px solid rgba(3, 105, 161, 0.25);
+	outline-offset: 0;
+}
+body:has(nav.adm-bar):not(.rt-skin) input[type="submit"],
+body:has(nav.adm-bar):not(.rt-skin) input[type="button"],
+body:has(nav.adm-bar):not(.rt-skin) button {
+	padding: 6px 14px;
+	border: 1px solid #075985;
+	border-radius: 6px;
+	background: var(--adm-link) !important;
+	color: #fff !important;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+body:has(nav.adm-bar):not(.rt-skin) input[type="submit"]:hover,
+body:has(nav.adm-bar):not(.rt-skin) input[type="button"]:hover,
+body:has(nav.adm-bar):not(.rt-skin) button:hover { background: #075985 !important; }
+body:has(nav.adm-bar):not(.rt-skin) :focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }

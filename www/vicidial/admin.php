@@ -11324,7 +11324,7 @@ if ($ADD==1111)
 		else
 			{
 */
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='PHONE'></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='PHONE'></td></tr>\n";
 #			}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
@@ -11404,7 +11404,7 @@ if ($ADD==1811)
 			{$achHTML .= "<option value='CHAT'>"._QXZ("CHAT")."</option>";}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=get_call_launch>"._QXZ("Get Call Launch").": </label></td><td align=left><select size=1 name=get_call_launch id=get_call_launch><option value='NONE' selected>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option>$eswHTML$cfwHTML$aemHTML$achHTML</select>$NWB#inbound_groups-get_call_launch$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='EMAIL'></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='EMAIL'></td></tr>\n";
 		
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
@@ -11485,7 +11485,7 @@ if ($ADD==18111)
 			{$achHTML .= "<option value='CHAT'>"._QXZ("CHAT")."</option>";}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=get_call_launch>"._QXZ("Get Call Launch").": </label></td><td align=left><select size=1 name=get_call_launch id=get_call_launch><option value='NONE' selected>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option>$eswHTML$cfwHTML$aemHTML$achHTML</select>$NWB#inbound_groups-get_call_launch$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='CHAT'></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value='CHAT'></td></tr>\n";
 		
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</TABLE></center>\n";
@@ -27716,7 +27716,7 @@ if ($ADD==3)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td><input type=hidden name=user_new_lead_limit value=\"$user_new_lead_limit\"></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td><input type=hidden name=user_new_lead_limit value=\"$user_new_lead_limit\"></td></tr>\n";
 				}
 			if ( ($LOGuser_level > 7) and ( ($LOGalter_agent_interface == "1") or ($LOGalter_admin_interface > 0) ) )
 				{
@@ -27820,14 +27820,14 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=agentcall_email value=$agentcall_email></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=agentcall_email value=$agentcall_email></td></tr>\n";
 					}
 				if ($SSallow_chats > 0) {
 					echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=agentcall_chat>"._QXZ("Agent Call Chat").": </label></td><td align=left><select size=1 name=agentcall_chat id=agentcall_chat><option>0</option><option>1</option><option SELECTED>$agentcall_chat</option></select>$NWB#users-agentcall_chat$NWE</td></tr>\n";
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=agentcall_chat value=$agentcall_chat></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=agentcall_chat value=$agentcall_chat></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=vicidial_recording>"._QXZ("Agent Recording").": </label></td><td align=left><select size=1 name=vicidial_recording id=vicidial_recording><option>0</option><option>1</option><option SELECTED>$vicidial_recording</option></select>$NWB#users-agent_recording$NWE</td></tr>\n";
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=vicidial_transfers>"._QXZ("Agent Transfers").": </label></td><td align=left><select size=1 name=vicidial_transfers id=vicidial_transfers><option>0</option><option>1</option><option SELECTED>$vicidial_transfers</option></select>$NWB#users-agent_transfers$NWE</td></tr>\n";
@@ -27855,7 +27855,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=user_choose_language value=$user_choose_language><input type=hidden name=selected_language value=\"$selected_language\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=user_choose_language value=$user_choose_language><input type=hidden name=selected_language value=\"$selected_language\"></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=vicidial_recording_override>"._QXZ("Agent Recording Override").": </label></td><td align=left><select size=1 name=vicidial_recording_override id=vicidial_recording_override><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='NEVER'>"._QXZ("NEVER")."</option><option value='ONDEMAND'>"._QXZ("ONDEMAND")."</option><option value='ALLCALLS'>"._QXZ("ALLCALLS")."</option><option value='ALLFORCE'>"._QXZ("ALLFORCE")."</option><option value='$vicidial_recording_override' SELECTED>"._QXZ("$vicidial_recording_override")."</option></select>$NWB#users-agent_recording_override$NWE</td></tr>\n";
 
@@ -27865,7 +27865,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=mute_recordings_users value=\"$mute_recordings_users\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=mute_recordings_users value=\"$mute_recordings_users\"></td></tr>\n";
 					}
 
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=alter_custdata_override>"._QXZ("Agent Alter Customer Data Override").": </label></td><td align=left><select size=1 name=alter_custdata_override id=alter_custdata_override><option value='NOT_ACTIVE'>"._QXZ("NOT_ACTIVE")."</option><option value='ALLOW_ALTER'>"._QXZ("ALLOW_ALTER")."</option><option value='$alter_custdata_override'  SELECTED>"._QXZ("$alter_custdata_override")."</option></select>$NWB#users-alter_custdata_override$NWE</td></tr>\n";
@@ -27896,7 +27896,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=user_hide_realtime value=\"$user_hide_realtime\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=user_hide_realtime value=\"$user_hide_realtime\"></td></tr>\n";
 					}
 
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Alert Enabled").": </td><td align=left>$alert_enabled $NWB#users-alert_enabled$NWE</td></tr>\n";
@@ -28003,7 +28003,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=inbound_credits value=\"$inbound_credits\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=inbound_credits value=\"$inbound_credits\"></td></tr>\n";
 					}
 
 				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=max_hopper_calls>"._QXZ("Max Manual Dial Hopper Calls").": </label></td><td align=left><input type=text name=max_hopper_calls id=max_hopper_calls size=6 maxlength=5 value=\"$max_hopper_calls\">$NWB#users-max_hopper_calls$NWE &nbsp; &nbsp; <i>"._QXZ("hopper calls today").": $USER_hopper_calls_today</i></td></tr>\n";
@@ -28196,7 +28196,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row1_background><td align=right></td><td align=left><input type=hidden name=user_admin_redirect_url value=\"$user_admin_redirect_url\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row1_background><td align=right></td><td align=left><input type=hidden name=user_admin_redirect_url value=\"$user_admin_redirect_url\"></td></tr>\n";
 					}
 
 				echo "<tr bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("ADMIN INTERFACE OPTIONS").":</td></tr>\n";
@@ -28209,7 +28209,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row1_background><td align=right></td><td align=left><input type=hidden name=access_recordings value=\"$access_recordings\"></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row1_background><td align=right></td><td align=left><input type=hidden name=access_recordings value=\"$access_recordings\"></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=alter_agent_interface_options>"._QXZ("Alter Agent Interface Options").": </label></td><td align=left><select size=1 name=alter_agent_interface_options id=alter_agent_interface_options><option>0</option><option>1</option><option SELECTED>$alter_agent_interface_options</option></select>$NWB#users-alter_agent_interface_options$NWE</td></tr>\n";
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=modify_users>"._QXZ("Modify Users").": </label></td><td align=left><select size=1 name=modify_users id=modify_users><option>0</option><option>1</option><option SELECTED>$modify_users</option></select>$NWB#users-modify_sections$NWE</td></tr>\n";
@@ -28275,7 +28275,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_email_accounts value=$modify_email_accounts></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_email_accounts value=$modify_email_accounts></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=modify_labels>"._QXZ("Modify Labels").": </label></td><td align=left><select size=1 name=modify_labels id=modify_labels><option>0</option><option>1</option><option SELECTED>$modify_labels</option></select>$NWB#users-modify_sections$NWE</td></tr>\n";
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=modify_colors>"._QXZ("Modify Colors").": </label></td><td align=left><select size=1 name=modify_colors id=modify_colors><option>0</option><option>1</option><option SELECTED>$modify_colors</option></select>$NWB#users-modify_sections$NWE</td></tr>\n";
@@ -28285,7 +28285,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_languages value=$modify_languages></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_languages value=$modify_languages></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=modify_statuses>"._QXZ("Modify Statuses").": </label></td><td align=left><select size=1 name=modify_statuses id=modify_statuses><option>0</option><option>1</option><option SELECTED>$modify_statuses</option></select>$NWB#users-modify_statuses$NWE</td></tr>\n";
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=modify_voicemail>"._QXZ("Modify Voicemail").": </label></td><td align=left><select size=1 name=modify_voicemail id=modify_voicemail><option>0</option><option>1</option><option SELECTED>$modify_voicemail</option></select>$NWB#users-modify_sections$NWE</td></tr>\n";
@@ -28302,7 +28302,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_auto_reports value=$modify_auto_reports></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_auto_reports value=$modify_auto_reports></td></tr>\n";
 					}
 
 				echo "<tr bgcolor=#$SSstd_row1_background><td align=right><label for=add_timeclock_log>"._QXZ("Add Timeclock Log Record").": </label></td><td align=left><select size=1 name=add_timeclock_log id=add_timeclock_log><option>0</option><option>1</option><option SELECTED>$add_timeclock_log</option></select>$NWB#users-add_timeclock_log$NWE</td></tr>\n";
@@ -28315,7 +28315,7 @@ if ($ADD==3)
 				if (preg_match("/cf_encrypt/",$SSactive_modules))
 					{echo "<tr bgcolor=#$SSstd_row1_background><td align=right><label for=admin_cf_show_hidden>"._QXZ("Admin Custom Fields Show Hidden").": </label></td><td align=left><select size=1 name=admin_cf_show_hidden id=admin_cf_show_hidden><option>0</option><option>1</option><option SELECTED>$admin_cf_show_hidden</option></select>$NWB#users-admin_cf_show_hidden$NWE</td></tr>\n";}
 				else
-					{echo "<tr bgcolor=#$SSstd_row2_background><td colspan=2><input type=hidden name=admin_cf_show_hidden value=\"$admin_cf_show_hidden\"></td></tr>\n";}
+					{echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td colspan=2><input type=hidden name=admin_cf_show_hidden value=\"$admin_cf_show_hidden\"></td></tr>\n";}
 
 				echo "<tr bgcolor=#$SSmenu_background><td colspan=2 align=center><font color=white><B>"._QXZ("SECURITY OPTIONS, Only enable if needed").":</td></tr>\n";
 				if ($SSallow_ip_lists > 0)
@@ -28326,7 +28326,7 @@ if ($ADD==3)
 					}
 				else
 					{
-					echo "<tr bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_ip_lists value=$modify_ip_lists><input type=hidden name=ignore_ip_list value=$ignore_ip_list></td></tr>\n";
+					echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=modify_ip_lists value=$modify_ip_lists><input type=hidden name=ignore_ip_list value=$ignore_ip_list></td></tr>\n";
 					}
 				echo "<tr bgcolor=#$SSstd_row2_background><td align=right><label for=two_factor_override>"._QXZ("Two Factor Auth Override").": </label></td><td align=left><select size=1 name=two_factor_override id=two_factor_override><option value=\"NOT_ACTIVE\">"._QXZ("NOT_ACTIVE")."</option><option value=\"DISABLED\">"._QXZ("DISABLED")."</option><option SELECTED value=\"$two_factor_override\">"._QXZ("$two_factor_override")."</option></select>$NWB#users-two_factor_override$NWE</td></tr>\n";
 
@@ -29243,7 +29243,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=allow_emails value=$allow_emails></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=allow_emails value=$allow_emails></td></tr>\n";
 			}
 		if ($SSallow_chats > 0) 
 			{
@@ -29251,7 +29251,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=allow_chats value=$allow_chats></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=allow_chats value=$allow_chats></td></tr>\n";
 			}
 		if ($SSoutbound_autodial_active > 0)
 			{
@@ -29594,7 +29594,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=auto_active_list_new value='$auto_active_list_new'><input type=hidden name=call_quota_lead_ranking_campaigns value='$call_quota_lead_ranking_campaigns'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=auto_active_list_new value='$auto_active_list_new'><input type=hidden name=call_quota_lead_ranking_campaigns value='$call_quota_lead_ranking_campaigns'></td></tr>\n";
 				}
 
 			if ($SSdemographic_quotas > 0)
@@ -29647,7 +29647,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=demographic_quotas_campaigns value='$demographic_quotas_campaigns'><input type=hidden name=demographic_quotas_container value='$demographic_quotas_container'><input type=hidden name=demographic_quotas_rerank value='$demographic_quotas_rerank'><input type=hidden name=demographic_quotas_list_resets value='$demographic_quotas_list_resets'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=demographic_quotas_campaigns value='$demographic_quotas_campaigns'><input type=hidden name=demographic_quotas_container value='$demographic_quotas_container'><input type=hidden name=demographic_quotas_rerank value='$demographic_quotas_rerank'><input type=hidden name=demographic_quotas_list_resets value='$demographic_quotas_list_resets'></td></tr>\n";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right>"._QXZ("Hopper Drop-Run Trigger").": </td><td align=left><input type=checkbox name=hopper_drop_run_trigger value=\"Y\"> &nbsp; "._QXZ("All Drops").": <input type=checkbox name=hopper_drop_run_trigger_all value=\"A\">$NWB#campaigns-hopper_drop_run_trigger$NWE</td></tr>\n";
@@ -29660,7 +29660,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=ofcom_uk_drop_calc value='$ofcom_uk_drop_calc'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=ofcom_uk_drop_calc value='$ofcom_uk_drop_calc'></td></tr>\n";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=call_count_limit>"._QXZ("Call Count Limit").": </label></td><td align=left><input type=text name=call_count_limit id=call_count_limit size=4 maxlength=5 value=\"$call_count_limit\"> $NWB#campaigns-call_count_limit$NWE</td></tr>\n";
@@ -29687,7 +29687,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=daily_call_count_limit value='$daily_call_count_limit'><input type=hidden name=daily_limit_manual value='$daily_limit_manual'><input type=hidden name=daily_phone_number_call_limit value='$daily_phone_number_call_limit'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=daily_call_count_limit value='$daily_call_count_limit'><input type=hidden name=daily_limit_manual value='$daily_limit_manual'><input type=hidden name=daily_phone_number_call_limit value='$daily_phone_number_call_limit'></td></tr>\n";
 				}
 
 			if ($SScall_limit_24hour > 0)
@@ -29739,7 +29739,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=call_limit_24hour_method value='$call_limit_24hour_method'><input type=hidden name=call_limit_24hour_scope value='$call_limit_24hour_scope'><input type=hidden name=call_limit_24hour value='$call_limit_24hour'><input type=hidden name=call_limit_24hour_override value='$call_limit_24hour_override'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=call_limit_24hour_method value='$call_limit_24hour_method'><input type=hidden name=call_limit_24hour_scope value='$call_limit_24hour_scope'><input type=hidden name=call_limit_24hour value='$call_limit_24hour'><input type=hidden name=call_limit_24hour_override value='$call_limit_24hour_override'></td></tr>\n";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=hopper_level>"._QXZ("Minimum Hopper Level").": </label></td><td align=left><select size=1 name=hopper_level id=hopper_level><option>1</option><option>5</option><option>10</option><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option><option>700</option><option>1000</option><option>2000</option><option>3000</option><option>4000</option><option>5000</option><option SELECTED>$hopper_level</option></select>$NWB#campaigns-hopper_level$NWE</td></tr>\n";
@@ -29767,7 +29767,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=hopper_hold_inserts value='$hopper_hold_inserts'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=hopper_hold_inserts value='$hopper_hold_inserts'></td></tr>\n";
 				}
 
 			if ( (preg_match("/RATIO|ADAPT/",$dial_method)) and ($SSdisable_auto_dial > 0) )
@@ -29940,7 +29940,7 @@ if ($ADD==31)
 				echo "</select> $NWB#campaigns-shared_dial_rank$NWE</td></tr>\n";
 				}
 			else
-				{echo "<tr bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=shared_dial_rank value=\"$shared_dial_rank\"></td></tr>";}
+				{echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=shared_dial_rank value=\"$shared_dial_rank\"></td></tr>";}
 
 			echo "<tr bgcolor=#$SSalt_row1_background><td align=right><label for=drop_rate_group>"._QXZ("Multiple Campaign Drop Rate Group").": </label></td><td align=left><select size=1 name=drop_rate_group id=drop_rate_group>";
 			##### get list_mix listings for dynamic pulldown
@@ -30092,7 +30092,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=dial_prefix value=\"$dial_prefix\"><input type=hidden name=manual_dial_prefix value=\"$manual_dial_prefix\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=dial_prefix value=\"$dial_prefix\"><input type=hidden name=manual_dial_prefix value=\"$manual_dial_prefix\"></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=omit_phone_code>"._QXZ("Omit Phone Code").": </label></td><td align=left><select size=1 name=omit_phone_code id=omit_phone_code><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$omit_phone_code' SELECTED>"._QXZ("$omit_phone_code")."</option></select>$NWB#campaigns-omit_phone_code$NWE</td></tr>\n";
@@ -30172,7 +30172,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=cid_group_id value=\"$cid_group_id\"><input type=hidden name=cid_group_id_two value=\"$cid_group_id_two\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=cid_group_id value=\"$cid_group_id\"><input type=hidden name=cid_group_id_two value=\"$cid_group_id_two\"></td></tr>";
 			}
 
 		if ($SSopensips_cid_name == '1')
@@ -30180,7 +30180,7 @@ if ($ADD==31)
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=opensips_cid_name_campaigns>"._QXZ("Campaign CID Name").": </label></td><td align=left><input type=text name=opensips_cid_name_campaigns id=opensips_cid_name_campaigns size=17 maxlength=15 value=\"$opensips_cid_name_campaigns\">$NWB#campaigns-opensips_cid_name$NWE\n";
 			}
 		else
-			{echo "<tr bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=opensips_cid_name_campaigns value=\"$opensips_cid_name_campaigns\"></td></tr>";}
+			{echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=opensips_cid_name_campaigns value=\"$opensips_cid_name_campaigns\"></td></tr>";}
 
 		if ($SSoutbound_autodial_active > 0)
 			{
@@ -30200,12 +30200,12 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=agent_search_method value=\"$agent_search_method\"></td></tr>";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=agent_search_method value=\"$agent_search_method\"></td></tr>";
 				}
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=campaign_vdad_exten value=\"$campaign_vdad_exten\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=campaign_vdad_exten value=\"$campaign_vdad_exten\"></td></tr>";
 			}
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=campaign_rec_exten>"._QXZ("Campaign Rec exten").": </label></td><td align=left><input type=text name=campaign_rec_exten id=campaign_rec_exten size=10 maxlength=10 value=\"$campaign_rec_exten\">$NWB#campaigns-campaign_rec_exten$NWE</td></tr>\n";
 
@@ -30223,7 +30223,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=mute_recordings_campaigns value='$mute_recordings_campaigns'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=mute_recordings_campaigns value='$mute_recordings_campaigns'></td></tr>\n";
 			}
 
 		if ( ($SSstereo_recording =='1') or ($SSstereo_recording =='2') or ($SSstereo_recording =='3') or ($SSstereo_recording =='4') or ($SSstereo_recording =='5') )
@@ -30236,7 +30236,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_recording value='$stereo_recording'><input type=hidden name=stereo_rec_filename value='$stereo_rec_filename'><input type=hidden name=stereo_recording_agent value='$stereo_recording_agent'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_recording value='$stereo_recording'><input type=hidden name=stereo_rec_filename value='$stereo_rec_filename'><input type=hidden name=stereo_recording_agent value='$stereo_recording_agent'></td></tr>\n";
 			}
 		if ( ( ($SSstereo_recording =='1') or ($SSstereo_recording =='2') or ($SSstereo_recording =='3') or ($SSstereo_recording =='4') or ($SSstereo_recording =='5') ) and ($SSstereo_parallel_recording == '1') )
 			{
@@ -30250,7 +30250,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_parallel_recording value='$stereo_parallel_recording'><input type=hidden name=parallel_rec_co_filename value='$parallel_rec_co_filename'><input type=hidden name=parallel_rec_cm_filename value='$parallel_rec_cm_filename'><input type=hidden name=parallel_rec_fr_filename value='$parallel_rec_fr_filename'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_parallel_recording value='$stereo_parallel_recording'><input type=hidden name=parallel_rec_co_filename value='$parallel_rec_co_filename'><input type=hidden name=parallel_rec_cm_filename value='$parallel_rec_cm_filename'><input type=hidden name=parallel_rec_fr_filename value='$parallel_rec_fr_filename'></td></tr>\n";
 			}
 		if ( ( ($SSrecording_dtmf_muting =='1') or ($SSrecording_dtmf_muting >= 2) ) and ($SSrecording_dtmf_detection == '1') )
 			{
@@ -30260,7 +30260,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=per_call_notes>"._QXZ("Call Notes Per Call").": </label></td><td align=left><select size=1 name=per_call_notes id=per_call_notes><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$per_call_notes' SELECTED>"._QXZ("$per_call_notes")."</option></select>$NWB#campaigns-per_call_notes$NWE</td></tr>\n";
@@ -30305,7 +30305,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=campaign_script_two value='$campaign_script_two'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=campaign_script_two value='$campaign_script_two'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=clear_script>"._QXZ("Clear Script").": </label></td><td align=left><select size=1 name=clear_script id=clear_script><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='$clear_script' SELECTED>"._QXZ("$clear_script")."</option></select>$NWB#campaigns-clear_script$NWE</td></tr>\n";
@@ -30360,7 +30360,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_campaigns value=\"$browser_alert_sound_campaigns\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_campaigns value=\"$browser_alert_sound_campaigns\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=show_confetti>"._QXZ("Show Confetti").": </label></td><td align=left><select size=1 name='show_confetti' id='show_confetti'>\n";
@@ -30408,7 +30408,7 @@ if ($ADD==31)
 			{
 			$AMD_extra='';
 			$ViciAMD_settings='';
-			$amd_agent_displayHTML="<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=amd_agent_display value=\"$amd_agent_display\"></td></tr>\n";;
+			$amd_agent_displayHTML="<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=amd_agent_display value=\"$amd_agent_display\"></td></tr>\n";;
 			$SSviciamd_enabled = intval($SSviciamd_enabled);
 			if ($SSviciamd_enabled > 0)
 				{
@@ -30531,7 +30531,7 @@ if ($ADD==31)
 				echo ": </td><td align=left><select size=1 name=khomp_settings_container><option value='KHOMPSETTINGS'>"._QXZ("KHOMPSETTINGS")."</option>$khomp_settings_menu</select>$NWB#campaigns-khomp_settings_container$NWE</td></tr>\n";
 				}
 			else
-				{echo "<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=khomp_settings_container value=\"$khomp_settings_container\"></td></tr>\n";}
+				{echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=khomp_settings_container value=\"$khomp_settings_container\"></td></tr>\n";}
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><a href=\"$PHP_SELF?ADD=397111111111&leave_vm_message_group_id=$leave_vm_message_group_id\">"._QXZ("VM Message Group")."</a>: </td><td align=left><select size=1 name=leave_vm_message_group_id>";
@@ -30589,7 +30589,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=three_way_dial_prefix value=\"$three_way_dial_prefix\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=three_way_dial_prefix value=\"$three_way_dial_prefix\"></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=three_way_volume_buttons>"._QXZ("3-Way Volume Buttons").": </label></td><td align=left><select size=1 name=three_way_volume_buttons id=three_way_volume_buttons><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$three_way_volume_buttons' SELECTED>"._QXZ("$three_way_volume_buttons")."</option></select>$NWB#campaigns-three_way_volume_buttons$NWE</td></tr>\n";
@@ -30832,7 +30832,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=agent_hide_hangup value='$agent_hide_hangup'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=agent_hide_hangup value='$agent_hide_hangup'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=hangup_again_link>"._QXZ("Show Hangup Again Link").": </label></td><td align=left><select size=1 name=hangup_again_link id=hangup_again_link><option value='ENABLED'>"._QXZ("ENABLED")."</option><option value='DISABLED'>"._QXZ("DISABLED")."</option><option value='$hangup_again_link' SELECTED>"._QXZ("$hangup_again_link")."</option></select>$NWB#campaigns-hangup_again_link$NWE</td></tr>\n";
@@ -30957,7 +30957,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=max_logged_in_agents value='$max_logged_in_agents'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=max_logged_in_agents value='$max_logged_in_agents'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=customer_gone_seconds>"._QXZ("Customer Gone Warning Seconds").": </label></td><td align=left><input type=text name=customer_gone_seconds id=customer_gone_seconds size=5 maxlength=4 value=\"$customer_gone_seconds\">$NWB#campaigns-customer_gone_seconds$NWE</td></tr>\n";
@@ -30995,7 +30995,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=sip_event_logging_campaigns value='$sip_event_logging_campaigns'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=sip_event_logging_campaigns value='$sip_event_logging_campaigns'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=use_internal_dnc>"._QXZ("Use Internal DNC List").": </label></td><td align=left><select size=1 name=use_internal_dnc id=use_internal_dnc><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='AREACODE'>"._QXZ("AREACODE")."</option><option value='$use_internal_dnc' SELECTED>"._QXZ("$use_internal_dnc")."</option></select>$NWB#campaigns-use_internal_dnc$NWE</td></tr>\n";
@@ -31035,7 +31035,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=agent_select_territories value='$agent_select_territories'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td colspan=2><input type=hidden name=agent_select_territories value='$agent_select_territories'></td></tr>\n";
 				}
 			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=agent_display_dialable_leads>"._QXZ("Agent Display Dialable Leads").": </label></td><td align=left><select size=1 name=agent_display_dialable_leads id=agent_display_dialable_leads><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$agent_display_dialable_leads' SELECTED>"._QXZ("$agent_display_dialable_leads")."</option></select>$NWB#campaigns-agent_display_dialable_leads$NWE</td></tr>\n";
 			}
@@ -31276,7 +31276,7 @@ if ($ADD==31)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=manual_dial_validation value='$manual_dial_validation'></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=manual_dial_validation value='$manual_dial_validation'></td></tr>\n";
 				}
 			}
 
@@ -31292,7 +31292,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=manual_minimum_ring_seconds value=\"$manual_minimum_ring_seconds\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=manual_minimum_ring_seconds value=\"$manual_minimum_ring_seconds\"></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=manual_minimum_attempt_seconds>"._QXZ("Manual Minimum Attempt Seconds").": </label></td><td align=left><input type=text name=manual_minimum_attempt_seconds id=manual_minimum_attempt_seconds size=4 maxlength=3 value=\"$manual_minimum_attempt_seconds\"> <i>"._QXZ("in seconds")."</i> $NWB#campaigns-manual_minimum_attempt_seconds$NWE</td></tr>\n";
@@ -31315,7 +31315,7 @@ if ($ADD==31)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=manual_auto_next value='$manual_auto_next'><input type=hidden name=manual_auto_next_options value='$manual_auto_next_options'><input type=hidden name=manual_auto_show value='$manual_auto_show'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td colspan=2><input type=hidden name=manual_auto_next value='$manual_auto_next'><input type=hidden name=manual_auto_next_options value='$manual_auto_next_options'><input type=hidden name=manual_auto_show value='$manual_auto_show'></td></tr>\n";
 			}
 
 		if ($SSoutbound_autodial_active > 0)
@@ -34817,7 +34817,7 @@ if ($ADD==311)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=cid_group_id value=\"$cid_group_id\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right><input type=hidden name=cid_group_id value=\"$cid_group_id\"></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=am_message_exten_override>"._QXZ("Answering Machine Message Override").": </label></td><td align=left><input type=text name=am_message_exten_override id=am_message_exten_override size=50 maxlength=100 value=\"$am_message_exten_override\"> <a href=\"javascript:launch_chooser('am_message_exten_override','date');\">"._QXZ("audio chooser")."</a> $NWB#lists-am_message_exten_override$NWE</td></tr>\n";
@@ -34990,7 +34990,7 @@ if ($ADD==311)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=dial_prefix value=\"$dial_prefix\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=dial_prefix value=\"$dial_prefix\"></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row3_background><td align=right><label for=xferconf_a_number>"._QXZ("Transfer-Conf Number 1 Override").": </label></td><td align=left><input type=text name=xferconf_a_number id=xferconf_a_number size=20 maxlength=50 value=\"$xferconf_a_number\">$NWB#lists-xferconf_a_dtmf$NWE</td></tr>\n";
@@ -35021,7 +35021,7 @@ if ($ADD==311)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=user_new_lead_limit value=\"$user_new_lead_limit\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=user_new_lead_limit value=\"$user_new_lead_limit\"></td></tr>\n";
 			}
 
 		if ($SScall_quota_lead_ranking > 0)
@@ -35030,7 +35030,7 @@ if ($ADD==311)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=auto_active_list_rank value=\"$auto_active_list_rank\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=auto_active_list_rank value=\"$auto_active_list_rank\"></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=inventory_report>"._QXZ("Inventory Report").": </label></td><td align=left><select size=1 name=inventory_report id=inventory_report><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$inventory_report' SELECTED>"._QXZ("$inventory_report")."</option></select>$NWB#lists-inventory_report$NWE</td></tr>\n";
@@ -36617,7 +36617,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=agent_search_method value=\"$agent_search_method\"></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right><input type=hidden name=agent_search_method value=\"$agent_search_method\"></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSalt_row1_background><td align=right><label for=queue_priority>"._QXZ("Queue Priority").": </label></td><td align=left><select size=1 name=queue_priority id=queue_priority>\n";
@@ -36657,7 +36657,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=ingroup_script_two value='$ingroup_script_two'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=ingroup_script_two value='$ingroup_script_two'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ignore_list_script_override>"._QXZ("Ignore List Script Override").": </label></td><td align=left><select size=1 name=ignore_list_script_override id=ignore_list_script_override><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$ignore_list_script_override' SELECTED>"._QXZ("$ignore_list_script_override")."</option></select>$NWB#inbound_groups-ignore_list_script_override$NWE</td></tr>\n";
@@ -36736,7 +36736,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
 			}
 
 		if ($SSallow_emails>0 || $SSallow_chats > 0)
@@ -36747,7 +36747,7 @@ if ($ADD==3111)
 			echo "</select>$NWB#inbound_groups-group_handling$NWE</td></tr>\n";
 			}
 		else
-			{echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value=PHONE></td></tr>\n";}
+			{echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=group_handling value=PHONE></td></tr>\n";}
 
 		if ($SSinbound_answer_config > 0)
 			{
@@ -36755,7 +36755,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='START'></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='START'></td></tr>";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=xferconf_a_dtmf>"._QXZ("Transfer-Conf DTMF")." 1: </label></td><td align=left><input type=text name=xferconf_a_dtmf id=xferconf_a_dtmf size=20 maxlength=50 value=\"$xferconf_a_dtmf\">$NWB#inbound_groups-xferconf_a_dtmf$NWE</td></tr>\n";
@@ -37459,7 +37459,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_recording value='$stereo_recording'><input type=hidden name=stereo_rec_filename value='$stereo_rec_filename'><input type=hidden name=stereo_recording_agent value='$stereo_recording_agent'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_recording value='$stereo_recording'><input type=hidden name=stereo_rec_filename value='$stereo_rec_filename'><input type=hidden name=stereo_recording_agent value='$stereo_recording_agent'></td></tr>\n";
 			}
 		if ( ( ($SSstereo_recording =='1') or ($SSstereo_recording =='2') or ($SSstereo_recording =='3') or ($SSstereo_recording =='4') or ($SSstereo_recording =='5') ) and ($SSstereo_parallel_recording == '1') )
 			{
@@ -37473,7 +37473,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_parallel_recording value='$stereo_parallel_recording'><input type=hidden name=parallel_rec_co_filename value='$parallel_rec_co_filename'><input type=hidden name=parallel_rec_cm_filename value='$parallel_rec_cm_filename'><input type=hidden name=parallel_rec_fr_filename value='$parallel_rec_fr_filename'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=stereo_parallel_recording value='$stereo_parallel_recording'><input type=hidden name=parallel_rec_co_filename value='$parallel_rec_co_filename'><input type=hidden name=parallel_rec_cm_filename value='$parallel_rec_cm_filename'><input type=hidden name=parallel_rec_fr_filename value='$parallel_rec_fr_filename'></td></tr>\n";
 			}
 		if ( ( ($SSrecording_dtmf_muting =='1') or ($SSrecording_dtmf_muting >= 2) ) and ($SSrecording_dtmf_detection == '1') )
 			{
@@ -37483,7 +37483,7 @@ if ($ADD==3111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row3_background><td align=right></td><td align=left><input type=hidden name=recording_dtmf_muting value='$recording_dtmf_muting'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=answer_sec_pct_rt_stat_one>"._QXZ("Stats Percent of Calls Answered Within X seconds")." 1: </label></td><td align=left><input type=text name=answer_sec_pct_rt_stat_one id=answer_sec_pct_rt_stat_one size=5 maxlength=5 value=\"$answer_sec_pct_rt_stat_one\">$NWB#inbound_groups-answer_sec_pct_rt_stat_one$NWE</td></tr>\n";
@@ -38493,7 +38493,7 @@ if ($ADD==3811)
 			{$aemHTML .= "<option value='EMAIL'>"._QXZ("EMAIL")."</option>";}
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=get_call_launch>"._QXZ("Get Call Launch").": </label></td><td align=left><select size=1 name=get_call_launch id=get_call_launch><option value='NONE' selected>"._QXZ("NONE")."</option><option value='SCRIPT'>"._QXZ("SCRIPT")."</option><option value='WEBFORM'>"._QXZ("WEBFORM")."</option>$eswHTML$cfwHTML$aemHTML$achHTML<option value='$get_call_launch' selected>"._QXZ("$get_call_launch")."</option></select>$NWB#inbound_groups-get_call_launch$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_handling>"._QXZ("Group Handling").": </label></td><td align=left><select size=1 name=group_handling id=group_handling><option  value='PHONE'>"._QXZ("PHONE")."</option>";
 		echo "<option selected value='EMAIL'>"._QXZ("EMAIL")."</option>";
@@ -38519,7 +38519,7 @@ if ($ADD==3811)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=ingroup_script_two value='$ingroup_script_two'></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=ingroup_script_two value='$ingroup_script_two'></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=ignore_list_script_override>"._QXZ("Ignore List Script Override").": </label></td><td align=left><select size=1 name=ignore_list_script_override id=ignore_list_script_override><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option value='$ignore_list_script_override' SELECTED>"._QXZ("$ignore_list_script_override")."</option></select>$NWB#inbound_groups-ignore_list_script_override$NWE</td></tr>\n";
@@ -39414,7 +39414,7 @@ if ($ADD==3911)
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=fronter_display>"._QXZ("Fronter Display").": </label></td><td align=left><select size=1 name=fronter_display id=fronter_display><option value='Y'>"._QXZ("Y")."</option><option value='N'>"._QXZ("N")."</option><option SELECTED value='$fronter_display'>"._QXZ("$fronter_display")."</option></select>$NWB#inbound_groups-fronter_display$NWE</td></tr>\n";
 
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=browser_alert_sound_ingroups value=\"$browser_alert_sound_ingroups\"><input type=hidden name=browser_alert_volume value=\"$browser_alert_volume\"></td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=group_handling>"._QXZ("Group Handling").": </label></td><td align=left><select size=1 name=group_handling id=group_handling><option  value='PHONE'>"._QXZ("PHONE")."</option>";
 		echo "<option selected value='CHAT'>"._QXZ("CHAT")."</option>";
@@ -40303,7 +40303,7 @@ if ($ADD==3311)
 				}
 			else
 				{
-				echo "<tr bgcolor=#99FFCC><td align=right></td><td align=left><input type=hidden name=inbound_route_answer value='Y'></td></tr>";
+				echo "<tr class=adm-hid bgcolor=#99FFCC><td align=right></td><td align=left><input type=hidden name=inbound_route_answer value='Y'></td></tr>";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=extension_dids>"._QXZ("Extension").": </label></td><td align=left><input type=text name=extension_dids id=extension_dids size=40 maxlength=50 value=\"$extension_dids\">$NWB#inbound_dids-extension$NWE</td></tr>\n";
@@ -41237,7 +41237,7 @@ if ($ADD==3511)
 			echo "<input type=text name=question size=10 value=\"$question\">$NWB#call_menu-question$NWE</td></tr>\n";
 			}
 		else
-			{echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=alt_dtmf_log value=\"$alt_dtmf_log\"><input type=hidden name=question value=\"$question\"></td></tr>";}
+			{echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=alt_dtmf_log value=\"$alt_dtmf_log\"><input type=hidden name=question value=\"$question\"></td></tr>";}
 
 		if ($SSinbound_answer_config > 0)
 			{
@@ -41245,7 +41245,7 @@ if ($ADD==3511)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='Y'></td></tr>";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=answer_signal value='Y'></td></tr>";
 			}
 
 		echo "<tr><td align=center colspan=2> <input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'> </td></tr>\n";
@@ -41456,7 +41456,7 @@ if ($ADD==3511)
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=qualify_sql>"._QXZ("Qualify SQL").": <BR> $NWB#call_menu-qualify_sql$NWE</label></td><td align=left><TEXTAREA NAME=qualify_sql ROWS=5 COLS=70>$qualify_sql</TEXTAREA></td></tr>\n";
 			}
 		else
-			{echo "<tr bgcolor=#$SSstd_row4_background><td align=right> </td><td align=left> <input type=hidden name=qualify_sql value=\"\"></td></tr>\n";}
+			{echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right> </td><td align=left> <input type=hidden name=qualify_sql value=\"\"></td></tr>\n";}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
 		echo "</table>\n";
@@ -42034,7 +42034,7 @@ if ($ADD==311111)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row1_background><td colspan=2><input type=hidden name=agent_xfer_park_3way value=\"$agent_xfer_park_3way\"></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row1_background><td colspan=2><input type=hidden name=agent_xfer_park_3way value=\"$agent_xfer_park_3way\"></td></tr>\n";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row1_background><td align=right valign=top>"._QXZ("Agent Allowed Chat Groups").": <BR>$NWB#user_groups-agent_allowed_chat_groups$NWE</td><td align=left>\n";
@@ -42225,7 +42225,7 @@ if ($ADD==311111)
 				}
 			else
 				{
-				echo "<tr bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=admin_ip_list value=$admin_ip_list><input type=hidden name=agent_ip_list value=$agent_ip_list><input type=hidden name=api_ip_list value=$api_ip_list></td></tr>\n";
+				echo "<tr class=adm-hid bgcolor=#$SSstd_row2_background><td align=right></td><td align=left><input type=hidden name=admin_ip_list value=$admin_ip_list><input type=hidden name=agent_ip_list value=$agent_ip_list><input type=hidden name=api_ip_list value=$api_ip_list></td></tr>\n";
 				}
 
 			echo "<tr bgcolor=#$SSstd_row4_background><td align=right valign=top>"._QXZ("Allowed User Groups").": <BR>$NWB#user_groups-admin_viewable_groups$NWE</td><td align=left>\n";
@@ -43840,7 +43840,7 @@ if ($ADD==31111111111)
 	#	echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=enable_sipsak_messages>"._QXZ("Enable SIPSAK Messages").": </label></td><td align=left><select size=1 name=enable_sipsak_messages id=enable_sipsak_messages><option>1</option><option>0</option><option selected>$row[66]</option></select>$NWB#phones-enable_sipsak_messages$NWE</td></tr>\n";
 
 		# unused old DB connection fields
-		echo "<tr bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=DBX_server value=\"$row[55]\"><input type=hidden name=DBX_database value=\"$row[56]\"><input type=hidden name=DBX_user value=\"$row[57]\"><input type=hidden name=DBX_pass value=\"$row[58]\"><input type=hidden name=DBX_port value=\"$row[59]\"><input type=hidden name=DBY_server value=\"$row[60]\"><input type=hidden name=DBY_database value=\"$row[61]\"><input type=hidden name=DBY_user value=\"$row[62]\"><input type=hidden name=DBY_pass value=\"$row[63]\"><input type=hidden name=DBY_port value=\"$row[64]\"></td></tr>\n";
+		echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right colspan=2><input type=hidden name=DBX_server value=\"$row[55]\"><input type=hidden name=DBX_database value=\"$row[56]\"><input type=hidden name=DBX_user value=\"$row[57]\"><input type=hidden name=DBX_pass value=\"$row[58]\"><input type=hidden name=DBX_port value=\"$row[59]\"><input type=hidden name=DBY_server value=\"$row[60]\"><input type=hidden name=DBY_database value=\"$row[61]\"><input type=hidden name=DBY_user value=\"$row[62]\"><input type=hidden name=DBY_pass value=\"$row[63]\"><input type=hidden name=DBY_port value=\"$row[64]\"></td></tr>\n";
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><a href=\"$PHP_SELF?ADD=331111111111&template_id=$row[68]\">"._QXZ("Template ID")."</a>: </td><td align=left><select size=1 name=template_id>\n";
 		$stmt="SELECT template_id,template_name from vicidial_conf_templates $whereLOGadmin_viewable_groupsSQL order by template_id;";
@@ -47165,7 +47165,7 @@ if ($ADD==311111111111111)
 			}
 		else
 			{
-			echo "<tr bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=default_language value=\"$default_language\"></td></tr>\n";
+			echo "<tr class=adm-hid bgcolor=#$SSstd_row4_background><td align=right></td><td align=left><input type=hidden name=default_language value=\"$default_language\"></td></tr>\n";
 			}
 
 		echo "<tr bgcolor=#$SSstd_row4_background><td align=right><label for=webroot_writable>"._QXZ("Webroot Writable").": </label></td><td align=left><select size=1 name=webroot_writable id=webroot_writable><option>1</option><option>0</option><option selected>$webroot_writable</option></select>$NWB#settings-webroot_writable$NWE</td></tr>\n";

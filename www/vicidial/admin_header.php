@@ -396,76 +396,65 @@ if($short_header)
 		}
 	else
 		{
+		# short header of the reports: a bar with the sections, as a list of links.
+		# It also loads the admin stylesheet (the page printed its own <head> before this file).
+		$adm_bar_class='adm-bar';
+		$adm_bar_logo=$selected_small_logo;	$adm_bar_logo_size='WIDTH=71 HEIGHT=22';	$adm_bar_home=$ADMIN;
 		if ( ($LOGreports_header_override == 'LOGO_ONLY_SMALL') or ($LOGreports_header_override == 'LOGO_ONLY_LARGE') )
 			{
-			$temp_logo = $selected_logo;
-			$temp_logo_size = 'WIDTH=170 HEIGHT=45 BORDER=0';
-			if ($LOGreports_header_override == 'LOGO_ONLY_SMALL') 
-				{
-				$temp_logo = $selected_small_logo;
-				$temp_logo_size = 'WIDTH=71 HEIGHT=22';
-				}
-			# echo "$SSmenu_background"
-			?>
-			<TABLE CELLPADDING=0 CELLSPACING=0 BGCOLOR=white><TR>
-			<TD><A HREF="<?php echo $admin_home_url_LU ?>"><IMG SRC="<?php echo $temp_logo; ?>" <?php echo $temp_logo_size ?> BORDER=0 ALT="System logo"></A> &nbsp; </TD>
-			<TD> &nbsp; </TD>
-			<?php 
+			$adm_bar_class='adm-bar adm-bar-logo-only';
+			$adm_bar_home=$admin_home_url_LU;
+			if ($LOGreports_header_override == 'LOGO_ONLY_LARGE') {$adm_bar_logo=$selected_logo;	$adm_bar_logo_size='WIDTH=170 HEIGHT=45';}
 			}
-		else
+		echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"admin_skin.css?v=".@filemtime(dirname(__FILE__).'/admin_skin.css')."\" />\n";
+		if (preg_match('/^[0-9a-fA-F]{6}$/',$SSmenu_background)) {echo "<style>nav.adm-bar {--adm-menu: #$SSmenu_background;}</style>\n";}
+		?>
+		<nav class="<?php echo $adm_bar_class ?>" aria-label="<?php echo _QXZ("ADMINISTRATION"); ?>">
+		<a class="adm-bar-logo" href="<?php echo $adm_bar_home ?>"><IMG SRC="<?php echo $adm_bar_logo; ?>" <?php echo $adm_bar_logo_size ?> BORDER=0 ALT="System logo"></a>
+		<?php
+		if ($adm_bar_class == 'adm-bar')
 			{
-			?>
-			<TABLE CELLPADDING=0 CELLSPACING=0 BGCOLOR=#<?php echo "$SSmenu_background" ?>><TR>
-			<TD><A HREF="<?php echo $ADMIN ?>"><IMG SRC="<?php echo $selected_small_logo; ?>" WIDTH=71 HEIGHT=22 BORDER=0 ALT="System logo"></A> &nbsp; </TD>
-			<?php 
+			echo "<ul class=\"adm-bar-menu\">\n";
 			if ( ($reports_only_user < 1) and ($qc_only_user < 1) )
 				{
-			?>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=999999" ALT="Reports" STYLE="text-decoration:none;"><?php echo $reports_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Reports"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=0A" ALT="Users" STYLE="text-decoration:none;"><?php echo $users_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Users"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=10" ALT="Campaigns" STYLE="text-decoration:none;"><?php echo $campaigns_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Campaigns"); ?></B></FONT></A> &nbsp; </TD>
-			<?php
-			if (($SSqc_features_active=='1') && ($qc_auth=='1')) 
+				?>
+				<li><a href="<?php echo $ADMIN ?>?ADD=999999"><?php echo $reports_icon ?> <span><?php echo _QXZ("Reports"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=0A"><?php echo $users_icon ?> <span><?php echo _QXZ("Users"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10"><?php echo $campaigns_icon ?> <span><?php echo _QXZ("Campaigns"); ?></span></a></li>
+				<?php if (($SSqc_features_active=='1') && ($qc_auth=='1')) { ?>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100000000000000"><?php echo $qc_icon ?> <span><?php echo _QXZ("Quality Control"); ?></span></a></li>
+				<?php } ?>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100"><?php echo $lists_icon ?> <span><?php echo _QXZ("Lists"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=1000000"><?php echo $scripts_icon ?> <span><?php echo _QXZ("Scripts"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10000000"><?php echo $filters_icon ?> <span><?php echo _QXZ("Filters"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=1001"><?php echo $inbound_icon ?> <span><?php echo _QXZ("Inbound"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100000"><?php echo $usergroups_icon ?> <span><?php echo _QXZ("User Groups"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10000"><?php echo $remoteagents_icon ?> <span><?php echo _QXZ("Remote Agents"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=999998"><?php echo $admin_icon ?> <span><?php echo _QXZ("Admin"); ?></span></a></li>
+				<?php
+				}
+			else
 				{
-				?>
-				<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=100000000000000" ALT="Quality Control" STYLE="text-decoration:none;"><?php echo $qc_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Quality Control"); ?></B></FONT></A> &nbsp; </TD>
-				<?php
-				}
-			?>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=100" ALT="Lists" STYLE="text-decoration:none;"><?php echo $lists_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Lists"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=1000000" ALT="Scripts" STYLE="text-decoration:none;"><?php echo $scripts_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Scripts"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=10000000" ALT="Filters" STYLE="text-decoration:none;"><?php echo $filters_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Filters"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=1001" ALT="Inbound" STYLE="text-decoration:none;"><?php echo $inbound_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Inbound"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=100000" ALT="User Groups" STYLE="text-decoration:none;"><?php echo $usergroups_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("User Groups"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=10000" ALT="Remote Agents" STYLE="text-decoration:none;"><?php echo $remoteagents_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Remote Agents"); ?></B></FONT></A> &nbsp; </TD>
-			<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=999998" ALT="Admin" STYLE="text-decoration:none;"><?php echo $admin_icon ?> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Admin"); ?></B></FONT></A> &nbsp; </TD>
-			<?php 
-				}
-			else 
-				{ 
-				?>
-				<TD width=600> &nbsp; &nbsp; </TD>
-				<?php
 				if ($reports_only_user > 0)
 					{
 					?>
-					<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=999999" ALT="Reports"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Reports"); ?></B></A> &nbsp; </TD>
+				<li><a href="<?php echo $ADMIN ?>?ADD=999999"><span><?php echo _QXZ("Reports"); ?></span></a></li>
 					<?php
 					}
 				else
 					{
-					if (($SSqc_features_active=='1') && ($qc_auth=='1')) 
+					if (($SSqc_features_active=='1') && ($qc_auth=='1'))
 						{
 						?>
-						<TD> &nbsp; <A HREF="<?php echo $ADMIN ?>?ADD=100000000000000" ALT="Quality Control"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><?php echo _QXZ("Quality Control"); ?></B></FONT></A> &nbsp; </TD>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100000000000000"><span><?php echo _QXZ("Quality Control"); ?></span></a></li>
 						<?php
 						}
 					}
 				}
+			echo "</ul>\n";
 			}
 		?>
-		</TR>
-		</TABLE>
+		</nav>
 		<?php
 		}
 	}

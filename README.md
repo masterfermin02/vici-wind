@@ -54,7 +54,9 @@ The same agent screen in a 400 px wide window:
 | --- | --- |
 | ![Admin campaign page](docs/screenshots/admin-campaign.png) | ![Admin reports page](docs/screenshots/admin-reports.png) |
 
-<img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" />
+| Admin: a report | Admin: narrow window |
+| --- | --- |
+| ![Agent performance report](docs/screenshots/admin-report-page.png) | <img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" /> |
 
 The custom fields form, email and customer chat pictures were taken before the third pass
 (they still show the call controls as a left column and the system typeface).
@@ -144,8 +146,21 @@ The custom fields form, email and customer chat pictures were taken before the t
       menu colour and the row colours still come from Admin > Screen Colors:
       `admin_header.php` writes the selectors for them from the same values. The new header
       markup depends on this stylesheet; the two files go together.
-    - Pages with the short header (most reports) and pages that do not load
-      `admin_header.php` are not changed. The pages have no doctype, as upstream.
+    - **Long forms and titles:** the menu stays in view while a long form scrolls (it
+      scrolls on its own when it is taller than the window), the page title is larger and
+      semibold beside a small icon (it is still loose text, not a heading element), the help icons sit on the line of their field, and the rows
+      that only carry hidden fields (70, marked `class=adm-hid` by the script) no longer
+      draw empty stripes.
+    - **Reports** (the 95 pages with the short header, such as the outbound calling report
+      and agent performance): the bar on top is a `<nav>` with a list of links instead of a
+      table with `<font>` tags, and it loads the same stylesheet. The reports get the page
+      background, the typeface, the form controls and the buttons of the admin; text
+      reports stay on one monospace grid (IBM Plex Mono) so their columns line up. No
+      report file is edited: the rules hang on the bar that `admin_header.php` prints
+      (`body:has(nav.adm-bar)`). The real-time report keeps its own stylesheet and only
+      takes the bar.
+    - Pages that do not load `admin_header.php` are not changed. The pages have no doctype,
+      as upstream.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -407,6 +422,21 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   opens. At 1280 px the page never scrolls sideways; three wide tables scroll inside the
   content area (called counts of a list 78 px, system statuses 56 px, KHOMP 1 px). At
   760 px the fixed-width form tables scroll inside the content area (180 to 260 px).
+  Reports: 88 of the 95 short-header pages were loaded before and after (the 7 that update
+  or load data were left out); forms and links are the same, the visible text differs by
+  one space (the bar), the two JavaScript errors found (`AST_latency_gaps_report.php`,
+  `AST_timeonVDADall.php`) were there before, and two pages with changing content
+  (`cid_603_report.php`, `shared_debug.php`) differ on every load, with or without the
+  change. Four pages print a message instead of the bar on this test system (feature
+  disabled or missing parameter), as before. The bar was also rendered for the logo-only
+  settings and for a reports-only user; "Load New Leads" was loaded and looked at. Three reports were
+  submitted with data (outbound calling in text and HTML, agent performance, agent time
+  detail) and looked at; the rest were only loaded empty. Ten reports draw their content in
+  layers placed 30 px from the top: there the bar is 28 px high and scrolls sideways in a
+  narrow window. Text reports are about a fifth wider than before: upstream drew them
+  in 10 px Courier and they are now 12 px IBM Plex Mono, so a wide one scrolls sideways
+  sooner (the IVR filter report at 1280 px: 26 px before, 299 px now). That the columns
+  line up was checked by eye on the three submitted reports, not measured.
   Not checked: custom screen colours, saving the other forms, pages with a lot of data,
   other browsers, a custom logo, a screen reader, and the pages the crawl does not reach
   (add, copy and delete confirmations); duplicate ids were only counted on the crawled
