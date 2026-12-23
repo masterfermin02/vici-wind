@@ -22,7 +22,8 @@
  *   adm-btn          buttons (every submit of admin.php; other buttons by type)
  *   adm-input        text fields, selects and textareas (matched by type)
  *   adm-form         a form table: one card, one field per row
- *   adm-list         a listing table: dark heading row, rows that light up
+ *   adm-list         a listing table: small-caps heading row, roomy rows
+ *   adm-user         the signed-in user, a chip in the top bar
  *   adm-title-icon   the icon that opens a page title
  *   adm-crumb        section and name of the page (h1) in the top bar
  *   adm-burger       button of the menu on narrow windows
@@ -502,7 +503,7 @@ nav.adm-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 	--adm-link: var(--tw-color-sky-700);
 	margin: 0;
 	padding: 0 18px 28px;
-	background: var(--tw-color-slate-100);
+	background: var(--adm-canvas, #f6f7f9);
 	color: var(--adm-ink);
 	@apply tw:font-sans;
 	font-size: 14px;
@@ -589,9 +590,9 @@ body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3p
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"],
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button {
 	padding: 6px 14px;
-	border: 1px solid var(--tw-color-sky-800);
-	border-radius: 6px;
-	background: var(--adm-link) !important;
+	border: 1px solid var(--tw-color-slate-900);
+	border-radius: 8px;
+	background: var(--tw-color-slate-900) !important;
 	color: #fff !important;
 	font-size: 13px;
 	font-weight: 600;
@@ -599,7 +600,7 @@ body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3p
 }
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="submit"]:hover,
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"]:hover,
-:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button:hover { background: var(--tw-color-sky-800) !important; }
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button:hover { background: var(--tw-color-slate-700) !important; }
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
 
 
@@ -677,87 +678,108 @@ body.adm-skin .adm-content td a > font.sub_sub_head_links { color: var(--adm-tab
 .adm-msg-err { @apply tw:border-red-300 tw:bg-red-50 tw:text-red-800; }
 
 
-/* ==== redesign: a console. Dark sidebar tinted with the menu colour of the
-   screen colours setting, a white sticky top bar that names the open section,
-   pages on a quiet canvas, forms read left to right (label, then field).
-   These rules come last and replace the first look where they overlap. ==== */
+/* ==== the look: a light workspace. The sidebar is a white surface with a hairline
+   edge; the open section is a tinted pill and its sub-sections hang from a rail. A
+   white top bar stays in view and names the page; the links of a section are quiet
+   chips under it. Pages sit on a pale canvas as flat cards (a hairline, no shadow),
+   lists have roomy rows under a small-caps heading, forms read label then field,
+   and the main action is an ink button; the accent is kept for links, the open
+   item and focus. Everything reads the theme variables, so dark mode follows.
+   These rules come after the first look and replace it where they overlap. ==== */
 body.adm-skin {
-	--adm-side: color-mix(in oklab, var(--adm-menu) 26%, #020617);
-	--adm-accent: color-mix(in oklab, var(--adm-menu) 45%, #38bdf8);
-	--adm-page: #f4f6f9;
+	--adm-side: var(--tw-color-white);
+	--adm-accent: var(--tw-color-sky-700);
+	/* the menu colour of the screen colours setting, dark enough for a white icon */
+	--adm-brand: color-mix(in oklab, var(--adm-menu) 78%, #0f172a);
+	--adm-page: #f6f7f9;
+	--adm-row-b: var(--tw-color-white);
+	--adm-row-c: var(--tw-color-slate-50);
+	--adm-line: var(--tw-color-slate-200);
 }
-body.adm-skin .adm-shell { grid-template-columns: 232px minmax(0, 1fr); }
+body.adm-skin .adm-shell { grid-template-columns: 240px minmax(0, 1fr); }
 
 /* ---- sidebar ---- */
-body.adm-skin .adm-side { background: var(--adm-side); @apply tw:px-3 tw:pt-4 tw:pb-6; }
-body.adm-skin .adm-logo { @apply tw:mx-1 tw:mb-4 tw:text-left; }
-body.adm-skin .adm-logo img { @apply tw:w-[132px] tw:rounded-md tw:px-2 tw:py-1.5; }
+body.adm-skin .adm-side {
+	background: var(--adm-side);
+	@apply tw:border-0 tw:border-r tw:border-solid tw:border-slate-200 tw:px-3 tw:pt-5 tw:pb-6;
+	scrollbar-color: var(--tw-color-slate-300) transparent;
+}
+body.adm-skin .adm-logo { @apply tw:mx-2 tw:mb-5 tw:text-left; }
+body.adm-skin .adm-logo img { @apply tw:w-[124px] tw:rounded-md tw:p-0; }
 body.adm-skin .adm-side-title { @apply tw:hidden; }
 body.adm-skin .adm-menu .horiz_line,
 body.adm-skin .adm-menu .horiz_line_grey { @apply tw:hidden; }
-body.adm-skin .adm-menu .adm-item { @apply tw:my-0.5; }
+body.adm-skin .adm-menu .adm-item { @apply tw:my-px; }
 body.adm-skin .adm-menu .head_style,
 body.adm-skin .adm-menu .head_style_selected {
-	@apply tw:rounded-lg tw:px-3 tw:py-2 tw:text-[13.5px] tw:font-medium;
-	color: rgba(226, 232, 240, 0.82);
+	@apply tw:rounded-lg tw:px-3 tw:py-[7px] tw:text-[13.5px] tw:font-medium tw:text-slate-600;
+	background: transparent !important;
 }
+/* upstream has a white and a black set of icons: both are drawn in the ink of the bar */
 body.adm-skin .adm-menu .head_style img,
-body.adm-skin .adm-menu .head_style_selected img { @apply tw:mr-2.5 tw:opacity-70; }
-body.adm-skin .adm-menu .head_style:hover { background: rgba(255, 255, 255, 0.07) !important; color: #fff; }
+body.adm-skin .adm-menu .head_style_selected img { @apply tw:mr-2.5; filter: brightness(0); opacity: 0.5; }
+body.adm-skin .adm-menu .head_style:hover { background: var(--tw-color-slate-100) !important; @apply tw:text-slate-900; }
+body.adm-skin .adm-menu .head_style:hover img { opacity: 0.8; }
 body.adm-skin .adm-menu .head_style_selected,
 body.adm-skin .adm-menu .head_style_selected:hover {
-	background: rgba(255, 255, 255, 0.1) !important;
-	box-shadow: inset 3px 0 0 var(--adm-accent);
-	color: #fff;
-	@apply tw:font-semibold;
+	background: var(--tw-color-sky-50) !important;
+	box-shadow: none;
+	@apply tw:font-semibold tw:text-sky-800;
 }
-/* the black icon of the open section becomes white on the dark bar */
-body.adm-skin .adm-menu .head_style_selected img { filter: brightness(0) invert(1); opacity: 1; }
+body.adm-skin .adm-menu .head_style_selected img { opacity: 0.85; }
 /* sub-sections hang from a rail */
 body.adm-skin .adm-menu li.subhead_style,
 body.adm-skin .adm-menu li.subhead_style_selected,
 body.adm-skin .adm-menu li:not([class]) {
-	@apply tw:my-0 tw:ml-[22px] tw:rounded-none tw:text-[13px];
-	border-left: 1px solid rgba(255, 255, 255, 0.14);
-	color: rgba(203, 213, 225, 0.78);
+	@apply tw:my-0 tw:ml-[21px] tw:rounded-none tw:border-0 tw:border-l tw:border-solid tw:border-slate-200 tw:text-[13px] tw:font-normal tw:text-slate-500;
 }
 body.adm-skin .adm-menu li.subhead_style > span,
 body.adm-skin .adm-menu li.subhead_style_selected > span,
-body.adm-skin .adm-menu li:not([class]) > span { @apply tw:rounded-none tw:py-[5px] tw:pr-2 tw:pl-3.5; }
+body.adm-skin .adm-menu li:not([class]) > span { @apply tw:rounded-none tw:py-[5px] tw:pr-2 tw:pl-4; }
 body.adm-skin .adm-menu li.subhead_style:hover,
-body.adm-skin .adm-menu li:not([class]):hover { background: transparent !important; color: #fff; }
+body.adm-skin .adm-menu li:not([class]):hover { background: transparent !important; @apply tw:text-slate-900; }
 body.adm-skin .adm-menu li.subhead_style_selected,
 body.adm-skin .adm-menu li:has(> span.subhead_style_selected),
 body.adm-skin .adm-menu li:has(> span.adminmenu_style_selected) {
 	background: transparent !important;
-	box-shadow: none;
-	border-left: 2px solid var(--adm-accent);
-	color: #fff;
-	@apply tw:font-semibold;
+	box-shadow: -1px 0 0 var(--adm-accent);
+	border-left-color: var(--adm-accent);
+	@apply tw:font-semibold tw:text-sky-800;
 }
+body.adm-skin .adm-menu li:not(.adm-item) img { filter: brightness(0); opacity: 0.45; }
 
 /* ---- top bar ---- */
-body.adm-skin .adm-top { @apply tw:sticky tw:top-0 tw:z-30 tw:border-slate-200 tw:bg-white/95; backdrop-filter: blur(6px); }
-body.adm-skin .adm-topbar { @apply tw:items-center tw:gap-x-5 tw:px-7 tw:py-3 tw:text-[13px] tw:text-slate-500; }
+body.adm-skin .adm-top { @apply tw:sticky tw:top-0 tw:z-30 tw:border-slate-200 tw:bg-white/90; backdrop-filter: blur(8px); }
+body.adm-skin .adm-topbar { @apply tw:items-center tw:gap-x-4 tw:px-8 tw:py-2.5 tw:text-[13px] tw:text-slate-500; }
 body.adm-skin .adm-crumb { @apply tw:mr-auto tw:text-[17px] tw:font-semibold tw:tracking-tight tw:text-slate-900; }
-body.adm-skin .adm-topbar a { @apply tw:font-medium tw:text-slate-600; }
-body.adm-skin .adm-topbar a:hover { @apply tw:text-sky-700; }
-/* the links of a section: a row of quiet buttons; upstream separates them with bars */
+/* the links: upstream separates them with bars, which go; the user is a chip */
+body.adm-skin .adm-topbar-links { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-0.5 tw:text-[0px]; }
+body.adm-skin .adm-topbar-links a { @apply tw:rounded-md tw:px-2.5 tw:py-1.5 tw:text-[12.5px] tw:font-medium tw:text-slate-600; }
+body.adm-skin .adm-topbar-links a:hover { @apply tw:bg-slate-100 tw:text-slate-900; }
+body.adm-skin .adm-topbar-links a:has(> .adm-alert) { @apply tw:p-0; }
+body.adm-skin .adm-topbar-links .adm-alert { @apply tw:ml-1 tw:inline-block tw:rounded-md tw:px-2.5 tw:py-1.5 tw:text-[12.5px]; }
+body.adm-skin .adm-user {
+	order: 9;
+	@apply tw:ml-1.5 tw:rounded-full tw:bg-slate-100 tw:px-2.5 tw:py-1 tw:font-mono tw:text-[12px] tw:font-normal tw:text-slate-700;
+}
+body.adm-skin .adm-topbar-links a.adm-theme-toggle { @apply tw:border tw:border-solid tw:border-slate-200 tw:py-[5px]; }
+body.adm-skin .adm-date { @apply tw:text-[12px] tw:text-slate-500; font-variant-numeric: tabular-nums; }
+/* the links of a section: a row of quiet chips */
 body.adm-skin .adm-sub {
-	@apply tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:border-slate-200 tw:bg-slate-50 tw:px-7 tw:py-2 tw:text-[0px];
+	@apply tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:border-0 tw:bg-transparent tw:px-8 tw:pt-0 tw:pb-2.5 tw:text-[0px];
 }
 body.adm-skin .adm-sub a {
-	@apply tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1 tw:text-[12.5px] tw:font-medium tw:text-slate-700 tw:no-underline;
+	@apply tw:rounded-md tw:border-0 tw:bg-slate-100 tw:px-2.5 tw:py-[5px] tw:text-[12.5px] tw:font-medium tw:text-slate-700 tw:no-underline;
 }
-body.adm-skin .adm-sub a:hover { @apply tw:border-sky-700 tw:text-sky-800 tw:no-underline; }
+body.adm-skin .adm-sub a:hover { @apply tw:bg-sky-50 tw:text-sky-800 tw:no-underline; }
 
 /* ---- page ---- */
-body.adm-skin .adm-content { @apply tw:px-7 tw:pt-6 tw:pb-10; }
-body.adm-skin .adm-foot { @apply tw:border-slate-200 tw:px-7; }
+body.adm-skin .adm-content { @apply tw:px-8 tw:pt-7 tw:pb-12; }
+body.adm-skin .adm-foot { @apply tw:border-slate-200 tw:px-8; }
 body.adm-skin .adm-content a { @apply tw:underline-offset-2; }
 /* title: the icon in a tinted square, the text large */
 body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) {
-	@apply tw:mr-2.5 tw:box-content tw:h-[18px] tw:w-[18px] tw:rounded-lg tw:bg-slate-200 tw:p-[7px] tw:opacity-100;
+	@apply tw:mr-2.5 tw:box-content tw:h-[16px] tw:w-[16px] tw:rounded-lg tw:bg-slate-200 tw:p-[7px] tw:opacity-100;
 }
 body.adm-skin .adm-content font:has(> :is(.adm-title-icon, img[width="42"][height="42"])):not(:has(.adm-msg-ok, .adm-msg-err)),
 body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + font:not(:has(.adm-msg-ok, .adm-msg-err)) {
@@ -767,10 +789,10 @@ body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + 
 
 /* ---- adm-form: label on the left, field on the right ---- */
 body.adm-skin .adm-content table.adm-form,
-body.adm-skin .adm-content table.adm-list { @apply tw:mt-3 tw:rounded-xl tw:border-slate-200 tw:shadow-sm; }
-body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:border-slate-100 tw:px-5 tw:py-2.5; }
+body.adm-skin .adm-content table.adm-list { @apply tw:mt-3 tw:rounded-xl tw:border-slate-200; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:border-slate-100 tw:px-6 tw:py-2.5; }
 body.adm-skin .adm-content table.adm-form > tbody > tr > td[align="right" i]:first-child {
-	@apply tw:w-[34%] tw:text-left tw:text-[13px] tw:font-medium tw:text-slate-700;
+	@apply tw:w-[34%] tw:text-left tw:text-[13px] tw:font-medium tw:text-slate-600;
 }
 body.adm-skin .adm-content table.adm-form > tbody > tr:has(> td:nth-child(6)) > td { @apply tw:px-[3px] tw:py-0.5; }
 body.adm-skin .adm-content table.adm-form > tbody > tr > td[colspan]:has(> .adm-btn) { @apply tw:bg-slate-50! tw:py-3.5; }
@@ -782,45 +804,91 @@ body.adm-skin .adm-content input[type="password"],
 body.adm-skin .adm-content input[type="number"],
 body.adm-skin .adm-content input:not([type]),
 body.adm-skin .adm-content select,
-body.adm-skin .adm-content textarea { @apply tw:rounded-lg tw:px-2.5 tw:py-[6px] tw:shadow-xs; }
+body.adm-skin .adm-content textarea { @apply tw:rounded-lg tw:px-2.5 tw:py-[6px]; }
+.adm-input:hover,
+body.adm-skin .adm-content input[type="text"]:hover,
+body.adm-skin .adm-content input[type="password"]:hover,
+body.adm-skin .adm-content input:not([type]):hover,
+body.adm-skin .adm-content select:hover,
+body.adm-skin .adm-content textarea:hover { @apply tw:border-slate-400; }
 .adm-input:focus,
 body.adm-skin .adm-content input[type="text"]:focus,
 body.adm-skin .adm-content input[type="password"]:focus,
 body.adm-skin .adm-content input:not([type]):focus,
 body.adm-skin .adm-content select:focus,
-body.adm-skin .adm-content textarea:focus { @apply tw:outline-[3px] tw:outline-sky-500/30; }
+body.adm-skin .adm-content textarea:focus { @apply tw:border-sky-600 tw:outline-[3px] tw:outline-sky-500/25; }
+/* the main action is ink, not the accent */
 .adm-btn,
 body.adm-skin .adm-content input[type="submit"],
 body.adm-skin .adm-content input[type="button"],
-body.adm-skin .adm-content button { @apply tw:rounded-lg tw:px-4 tw:py-[7px] tw:tracking-wide tw:shadow-xs; }
+body.adm-skin .adm-content button {
+	@apply tw:rounded-lg tw:border-slate-900 tw:bg-slate-900! tw:px-4 tw:py-[7px] tw:tracking-normal;
+}
+.adm-btn:hover,
+body.adm-skin .adm-content input[type="submit"]:hover,
+body.adm-skin .adm-content input[type="button"]:hover,
+body.adm-skin .adm-content button:hover { @apply tw:border-slate-700 tw:bg-slate-700!; }
+.adm-btn:active { @apply tw:bg-slate-800!; }
 /* grids keep small controls */
 body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td select,
-body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="text"] { @apply tw:rounded tw:px-[3px] tw:py-0.5 tw:shadow-none; }
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="text"] { @apply tw:rounded tw:px-[3px] tw:py-0.5; }
 body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] { @apply tw:rounded tw:px-1.5 tw:py-[3px]; }
 
-/* ---- adm-list: light heading row, rows that light up ---- */
+/* ---- adm-list: small-caps heading, roomy rows ---- */
 body.adm-skin .adm-content tr[bgcolor="black" i] > td,
 body.adm-skin .adm-content tr[bgcolor="black" i] > th,
 body.adm-skin .adm-content td[bgcolor="black" i] {
-	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:bg-slate-100! tw:px-3 tw:py-2.5 tw:text-[11.5px] tw:font-semibold tw:tracking-wide tw:text-slate-600;
+	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-3 tw:py-2.5 tw:text-[11px] tw:font-semibold tw:tracking-wider tw:text-slate-500 tw:uppercase;
 }
 body.adm-skin .adm-content tr[bgcolor="black" i] font,
 body.adm-skin .adm-content tr[bgcolor="black" i] a,
-body.adm-skin .adm-content td[bgcolor="black" i] font { @apply tw:text-slate-600; }
+body.adm-skin .adm-content td[bgcolor="black" i] font { @apply tw:text-slate-500; }
 body.adm-skin .adm-content tr[bgcolor="black" i] a { @apply tw:no-underline; }
 body.adm-skin .adm-content tr[bgcolor="black" i] a:hover font { @apply tw:text-sky-800; }
 body.adm-skin .adm-content tr.records_list_x > td,
 body.adm-skin .adm-content tr.records_list_y > td { @apply tw:px-3 tw:py-2.5; }
 body.adm-skin .adm-content tr.records_list_y { background: var(--tw-color-white) !important; }
 body.adm-skin .adm-content tr.records_list_x:hover > td,
-body.adm-skin .adm-content tr.records_list_y:hover > td { @apply tw:bg-sky-50!; }
+body.adm-skin .adm-content tr.records_list_y:hover > td { @apply tw:bg-slate-50!; }
 body.adm-skin .adm-content tr.records_list_x a,
 body.adm-skin .adm-content tr.records_list_y a { @apply tw:font-medium tw:no-underline; }
 body.adm-skin .adm-content tr.records_list_x a:hover,
 body.adm-skin .adm-content tr.records_list_y a:hover { @apply tw:underline; }
+/* the key of a row (first cell) reads first */
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y) > td:first-child { @apply tw:font-semibold tw:text-slate-900; }
 /* dense headings stay tight */
 body.adm-skin .adm-content tr[bgcolor="black" i] > td:has(font[size="1"]):nth-child(n+10),
-body.adm-skin .adm-content tr[bgcolor="black" i]:has(> :nth-child(10)) > * { @apply tw:px-[3px] tw:py-1; }
+body.adm-skin .adm-content tr[bgcolor="black" i]:has(> :nth-child(10)) > * { @apply tw:px-[3px] tw:py-1 tw:tracking-normal; }
+/* ...but a list of up to fourteen columns has room for readable rows: upstream
+   writes them in size-1 type and the grid rule above squeezes them */
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td { @apply tw:px-3 tw:py-[9px]; }
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td,
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td font[size="1"] { font-size: 13px; }
+body.adm-skin .adm-content table.adm-list tr[bgcolor="black" i]:not(:has(> :nth-child(15))) > * { @apply tw:px-3 tw:py-2.5 tw:tracking-wider; }
+
+/* a list takes the width of the page (upstream gives it 700 to 900px, which wraps
+   the cells once the rows are readable): the table upstream wraps every page in
+   stops shrinking to its content, and the list fills it up to a comfortable measure */
+body.adm-skin .adm-content > table:not([class]):has(> tbody > tr:only-child > td:only-child) { width: 100%; }
+body.adm-skin .adm-content table.adm-list:not(:has(> tbody > tr > :nth-child(15))) { width: 100%; max-width: 1120px; }
+body.adm-skin .adm-content table.adm-list[width="700"] { max-width: 860px; }
+/* a title row inside a list card (the home page) */
+body.adm-skin .adm-content table.adm-list > tbody > tr:first-child:not([bgcolor]) > td[colspan] { @apply tw:px-4 tw:py-3; }
+body.adm-skin .adm-content table.adm-list > tbody > tr:first-child:not([bgcolor]) > td[colspan] font[style] {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	@apply tw:font-sans!;
+}
+body.adm-skin .adm-content table.adm-list > tbody > tr:first-child:not([bgcolor]) > td[colspan] + td { @apply tw:px-4; }
+/* a button repeated on every row of a grid is a quiet one: the ink is for the main action */
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] {
+	@apply tw:border-slate-300 tw:bg-white! tw:font-medium tw:text-slate-800!;
+}
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"]:hover { @apply tw:border-slate-400 tw:bg-slate-100!; }
+/* the bands upstream paints in pure cyan and green (columns of the statuses grid,
+   after-hours and codec rows) keep their meaning as tints */
+html:not(.agc-dark) body.adm-skin .adm-content :is([bgcolor="#CCFFFF" i], [bgcolor="#E0FFFF" i], [bgcolor="#AFEEEE" i]):not(#audio_chooser_span *) { background-color: #ecfeff !important; }
+html:not(.agc-dark) body.adm-skin .adm-content :is([bgcolor="#99FFCC" i], [bgcolor="#B1E4BB" i]):not(#audio_chooser_span *) { background-color: #e7f8ef !important; }
 
 /* ---- link lists (the reports page) ---- */
 body.adm-skin .adm-content ul { @apply tw:my-2 tw:list-none tw:pl-0; }
@@ -830,13 +898,27 @@ body.adm-skin .adm-content ul > li a,
 body.adm-skin .adm-content ul > li a font { @apply tw:font-normal tw:text-sky-800; }
 body.adm-skin .adm-content ul > li a:hover { @apply tw:underline; }
 
-/* ---- the bar of the reports takes the colour of the sidebar ---- */
-nav.adm-bar { background: color-mix(in oklab, var(--adm-menu, #015b91) 26%, #020617); }
+/* ---- the bar of the reports: the same white surface as the sidebar ---- */
+nav.adm-bar { background: var(--tw-color-white); border-bottom: 1px solid var(--tw-color-slate-200); }
+nav.adm-bar .adm-bar-menu a,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) nav.adm-bar a { color: var(--tw-color-slate-600); font-weight: 500; }
+nav.adm-bar .adm-bar-menu a:hover,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) nav.adm-bar a:hover { background: var(--tw-color-slate-100); color: var(--tw-color-slate-900); }
+nav.adm-bar .adm-bar-menu img { filter: brightness(0); opacity: 0.5; }
+nav.adm-bar .adm-bar-logo img { padding: 0; }
+nav.adm-bar a:focus-visible { outline-color: var(--tw-color-sky-500); }
+/* the panel that holds the options of a report: a card instead of a blue box */
+html:not(.agc-dark) :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) table[bgcolor="#D9E6FE" i] {
+	background: var(--tw-color-white) !important;
+	border: 1px solid var(--tw-color-slate-200);
+	border-radius: 12px;
+	padding: 8px 10px;
+}
 
 @media (max-width: 900px) {
 	body.adm-skin .adm-shell { grid-template-columns: minmax(0, 1fr); }
-	body.adm-skin .adm-side { @apply tw:px-2.5 tw:py-2; }
-	body.adm-skin .adm-logo { @apply tw:mb-1.5; }
+	body.adm-skin .adm-side { @apply tw:border-r-0 tw:border-b tw:px-3 tw:py-2; }
+	body.adm-skin .adm-logo { @apply tw:mx-0 tw:mb-1.5; }
 	body.adm-skin .adm-menu li.subhead_style,
 	body.adm-skin .adm-menu li.subhead_style_selected,
 	body.adm-skin .adm-menu li:not([class]) { @apply tw:ml-0; border-left: 0; }
@@ -850,15 +932,24 @@ nav.adm-bar { background: color-mix(in oklab, var(--adm-menu, #015b91) 26%, #020
 }
 
 
+
 /* ==== dark mode (html.agc-dark, the switch is in the top bar) ====
    The components read the theme variables, which tailwind.theme.css swaps. What
    is left here is what upstream paints by hand: black font tags, cell colours
    that are not in the screen colours setting, and black icons. ==== */
+html.agc-dark { --adm-canvas: #0b1220; }
 html.agc-dark body.adm-skin {
 	color-scheme: dark;
 	--adm-page: #0b1220;
+	--adm-side: var(--tw-color-slate-50);
 	--adm-row-c: #1c2840;
 }
+/* the icons of the menu and of the reports bar are drawn in ink: light ink here */
+html.agc-dark body.adm-skin .adm-menu img,
+html.agc-dark nav.adm-bar .adm-bar-menu img { filter: brightness(0) invert(1); }
+/* the logo is drawn for a white page: it keeps a white plate */
+html.agc-dark body.adm-skin .adm-logo img,
+html.agc-dark nav.adm-bar .adm-bar-logo img { background: #fff; padding: 4px 8px; }
 html.agc-dark body.adm-skin .adm-content font[color="black" i],
 html.agc-dark body.adm-skin .adm-content font[color="#000000" i],
 html.agc-dark body.adm-skin .adm-content font[color="#000" i] { color: inherit; }
@@ -898,10 +989,10 @@ body.adm-skin .adm-burger { @apply tw:hidden; }
 	html.adm-js body.adm-skin .adm-burger {
 		@apply tw:inline-flex tw:cursor-pointer tw:items-center tw:gap-2 tw:rounded-lg tw:border tw:border-solid tw:bg-transparent tw:px-3 tw:py-2 tw:text-[13.5px] tw:font-medium;
 		@apply tw:font-sans;
-		border-color: rgba(226, 232, 240, 0.28);
-		color: rgba(241, 245, 249, 0.92);
+		border-color: var(--tw-color-slate-300);
+		color: var(--tw-color-slate-700);
 	}
-	html.adm-js body.adm-skin .adm-burger:hover { background: rgba(255, 255, 255, 0.08); }
+	html.adm-js body.adm-skin .adm-burger:hover { background: var(--tw-color-slate-100); }
 	html.adm-js body.adm-skin .adm-burger-icon {
 		@apply tw:block tw:h-[10px] tw:w-4;
 		border-top: 2px solid currentColor;
@@ -912,7 +1003,7 @@ body.adm-skin .adm-burger { @apply tw:hidden; }
 	html.adm-js body.adm-skin .adm-side .adm-menu { @apply tw:mt-2 tw:w-full; }
 	html.adm-js body.adm-skin .adm-side:not(.adm-open) .adm-menu { @apply tw:hidden; }
 }
-body.adm-skin .adm-burger:focus-visible { outline: 2px solid var(--tw-color-sky-300); outline-offset: 2px; }
+body.adm-skin .adm-burger:focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
 
 /* ---- save row: the cell of the main SUBMIT stays at the bottom of the window.
    A sticky cell needs the window as its scroller, so the content stops scrolling
@@ -1073,7 +1164,7 @@ html body.adm-skin .adm-content table.adm-kpis > tbody > tr:nth-child(2) > td fo
 }
 html body.adm-skin .adm-content table.adm-kpis img.adm-kpi-icon {
 	@apply tw:m-0 tw:block tw:h-10 tw:w-10 tw:rounded-lg tw:p-1.5;
-	background: var(--adm-side);
+	background: var(--adm-brand);
 	filter: none;
 }
 @media (max-width: 900px) {
@@ -1132,6 +1223,15 @@ html.agc-dark body.adm-skin .adm-content font[style*=";color:black" i] { color: 
 	body.adm-skin .adm-content table.adm-form > tbody > tr > td > textarea { max-width: 100%; }
 }
 
+/* ...except a form table with a heading row, which is a grid (the summary of the home
+   page): it stays a table, or its heading and rows stop lining up */
+@media (max-width: 760px) {
+	body.adm-skin .adm-content table.adm-form:has(> tbody > tr[bgcolor="black" i]) { display: table; width: 100% !important; }
+	body.adm-skin .adm-content table.adm-form:has(> tbody > tr[bgcolor="black" i]) > tbody { display: table-row-group; }
+	body.adm-skin .adm-content table.adm-form:has(> tbody > tr[bgcolor="black" i]) > tbody > tr:not(.adm-hid) { display: table-row !important; }
+	body.adm-skin .adm-content table.adm-form:has(> tbody > tr[bgcolor="black" i]) > tbody > tr:not(.adm-hid) > td { display: table-cell !important; }
+}
+
 /* ---- choosers (audio, music on hold, voicemail, colours ...): upstream opens them
    at the height of the click and 220px from the left, under the top bar. Here they
    sit in the middle of the window, above everything. ---- */
@@ -1159,22 +1259,22 @@ html.agc-dark body.adm-skin .adm-content [bgcolor="#CCCCCC" i]:not(#audio_choose
 
 /* ---- sections of a long form: a heading row and an index above the form ---- */
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td {
-	@apply tw:border-0 tw:border-t tw:border-solid tw:border-slate-200 tw:bg-slate-100! tw:px-5 tw:pt-5 tw:pb-2 tw:text-left;
+	@apply tw:border-0 tw:border-y tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-6 tw:pt-5 tw:pb-2 tw:text-left;
 	scroll-margin-top: 120px;
 }
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section { scroll-margin-top: 120px; }
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td font,
-body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td b { @apply tw:text-[13px] tw:font-semibold tw:text-slate-700; }
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td b { @apply tw:text-[13.5px] tw:font-semibold tw:text-slate-900; }
 body.adm-skin .adm-sections { @apply tw:mx-auto tw:mt-3 tw:flex tw:max-w-full tw:flex-wrap tw:gap-1.5 tw:text-left; }
 body.adm-skin .adm-content button.adm-sections-item,
 body.adm-skin .adm-content button.adm-sections-item:hover {
-	@apply tw:cursor-pointer tw:rounded-full tw:border tw:border-solid tw:border-slate-300 tw:px-3 tw:py-1 tw:text-[12px] tw:font-medium tw:text-slate-700;
+	@apply tw:cursor-pointer tw:rounded-md tw:border tw:border-solid tw:border-transparent tw:px-2.5 tw:py-1 tw:text-[12px] tw:font-medium tw:text-slate-700;
 	@apply tw:font-sans;
-	background: var(--tw-color-white) !important;
+	background: var(--tw-color-slate-200) !important;
 	color: var(--tw-color-slate-700) !important;
 	box-shadow: none;
 }
-body.adm-skin .adm-content button.adm-sections-item:hover { border-color: var(--tw-color-sky-700); color: var(--tw-color-sky-800) !important; }
+body.adm-skin .adm-content button.adm-sections-item:hover { background: var(--tw-color-sky-100) !important; color: var(--tw-color-sky-800) !important; }
 body.adm-skin .adm-content button.adm-sections-item:focus-visible { outline: 2px solid var(--tw-color-sky-500); outline-offset: 2px; }
 
 /* narrow windows: the table that upstream wraps a page in, and the row of tabs of a
@@ -1202,6 +1302,7 @@ body.adm-plain:not(.rt-skin) a:not([href]):not([onclick]) { color: inherit; font
 		max-width: calc(100vw - 2.5rem);
 		overflow-x: auto;
 	}
+	body.adm-skin .adm-content:has(table.adm-form) table.adm-list > tbody { display: table; min-width: 100%; }
 	body.adm-skin .adm-content center { max-width: 100%; }
 	body.adm-skin .adm-content:has(table.adm-form) table:not([class])[width] { width: auto !important; max-width: 100%; }
 }

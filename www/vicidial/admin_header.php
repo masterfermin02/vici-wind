@@ -2909,7 +2909,7 @@ else
 		}
 	}
 echo '</div>';
-?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<?php echo $PHP_AUTH_USER ?>) | <a href="#" class="adm-theme-toggle" onclick="return adm_theme_toggle();" STYLE="text-decoration:none;"><?php echo _QXZ("Dark mode"); ?></a>
+?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<span class="adm-user"><?php echo $PHP_AUTH_USER ?></span>) | <a href="#" class="adm-theme-toggle" onclick="return adm_theme_toggle();" STYLE="text-decoration:none;"><?php echo _QXZ("Dark mode"); ?></a>
 
 <?php
 if ($SSenable_languages == '1')

@@ -54,6 +54,10 @@ The same agent screen in a 400 px wide window:
 | --- | --- |
 | ![Admin campaign page](docs/screenshots/admin-campaign.png) | ![Admin reports page](docs/screenshots/admin-reports.png) |
 
+| Admin: campaign list | Admin: dark mode |
+| --- | --- |
+| ![Admin campaign list](docs/screenshots/admin-campaign-list.png) | ![Admin user form in dark mode](docs/screenshots/admin-dark.png) |
+
 | Admin: a report | Admin: narrow window |
 | --- | --- |
 | ![Agent performance report](docs/screenshots/admin-report-page.png) | <img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" /> |
@@ -150,17 +154,28 @@ The custom fields form, email and customer chat pictures were taken before the t
       of a save (a green or red notice instead of loose bold text). The sections of a
       campaign (Basic, Detail, Statuses ...) are tabs with the open one underlined. Text
       fields and selects are matched by type (`adm-input`), with no class in the markup.
-    - **Redesign** (last section of `admin_skin.src.css`): the sidebar is near black, tinted
-      with the menu colour of Admin > Screen Colors, with the open section marked by an
-      accent bar and its sub-sections on a rail; a white top bar stays in view and names
-      the open section (`admin_header.php` prints it); the links of a section are a row of
-      buttons; forms read label on the left and field on the right; listings have a light
-      heading row; the reports page is a plain list of links; the bar of the reports takes
-      the colour of the sidebar. Checked by eye at 1280 px on the campaign form and list,
-      the reports page and system statuses, and at 760 px on the campaign form; 17 pages
-      loaded without JavaScript errors. The wider sidebar leaves less room: the three wide
-      grids scroll a little more inside the content area (called counts 110 px, system
-      statuses 40 px, KHOMP 109 px).
+    - **Look** (the "look" section of `admin_skin.src.css`; it replaced the dark console
+      of the first redesign): a light workspace. The sidebar is a white surface with a
+      hairline edge, the open section is a tinted pill and its sub-sections hang from a
+      rail; upstream's white and black icon sets are both drawn in the ink of the bar. A
+      white top bar stays in view and names the open page (`admin_header.php` prints it);
+      its links are quiet buttons without the bars between them and the signed-in user is
+      a chip. The links of a section are a row of chips. Pages sit on a pale canvas as
+      flat cards (a hairline, no shadow). Listings take the width of the page (up to
+      1120 px) with 13 px rows under a small-caps heading, where upstream's 700 to 900 px
+      and size-1 type wrapped the cells; grids of fifteen columns or more stay dense.
+      Forms read label on the left and field on the right. The main action (SUBMIT) is
+      an ink button and a button repeated on every row of a grid is a quiet one; the
+      accent is kept for links, the open item and focus. The cyan and green bands
+      upstream paints (statuses grid, after-hours rows) are tints. The bar and the
+      options panel of the reports are white like the sidebar. The menu colour of
+      Admin > Screen Colors now only tints the icons of the home page tiles. Dark mode
+      follows through the theme variables. Checked by eye in Chromium at 1440 px (light
+      and dark) on the home page, the campaign, user, list, in-group and system settings
+      forms, the campaign, user, list, phone and screen colours listings, system
+      statuses, the reports page and three reports, and at 760 px on the home page and
+      the campaign list and form; 28 pages loaded without JavaScript errors or sideways
+      scroll of the window. Not opened in Firefox or Safari this time.
     - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
       dependencies). They sit on top of the pages as upstream prints them: no form control
       is added, moved or renamed, and with scripts off every page works as before.
