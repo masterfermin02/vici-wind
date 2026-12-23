@@ -2896,6 +2896,13 @@ if (isset($hh))
 	}
 $adm_pg='';
 if ( (isset($adm_page_name)) and (strlen($adm_page_name) > 0) ) {$adm_pg=htmlspecialchars($adm_page_name, ENT_QUOTES, 'ISO-8859-1', false);}
+# a name upstream writes all in capitals reads as a title; initials stay in capitals
+if ( ($adm_pg != '') and (preg_match('/^[A-Z0-9 \-:,.\/()]+$/',$adm_pg)) and (preg_match('/[A-Z]{4}/',$adm_pg)) )
+	{
+	$adm_pg=ucwords(strtolower($adm_pg));
+	$adm_pg=preg_replace_callback('/\b(Did|Qc|Cid|Ivr|Dnc|Api|Url|Ip|Id|Tts|Moh|Db|Sip|Iax|Ac|Gmt|Fpg|Hci|Vm)(s?)\b/',function($m){return strtoupper($m[1]).$m[2];},$adm_pg);
+	$adm_pg=str_replace('Vicidial','VICIdial',$adm_pg);
+	}
 echo '<div class="adm-crumb">';
 if ( ($adm_pg != '') and ($adm_sec != '') )
 	{echo '<span class="adm-crumb-sec">'.$adm_sec.'</span><span class="adm-crumb-sep" aria-hidden="true">&rsaquo;</span><h1 class="adm-crumb-page">'.$adm_pg.'</h1>';}

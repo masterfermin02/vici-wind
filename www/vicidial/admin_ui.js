@@ -13,6 +13,10 @@
 //   help      the help of a field in a side panel, reachable with the keyboard
 //   lists     a filter box and column sort on the listings
 //   sections  an index of the titled parts of a long form (the user form)
+//   marks     in the listings, a Y or N cell gets a class (drawn as a dot and the
+//             letter) and a link that stands alone under a heading of the same name
+//             (MODIFY, STATS ...) gets a class (drawn as a small button); the text is
+//             not touched
 //
 // The visible texts come from admin_header.php (span#adm-ui-txt), so they go through
 // the translation of the system.
@@ -419,6 +423,25 @@
 		});
 	}
 
+	// ---- marks: classes on the Y/N cells and on the action links of a listing ----
+	function marks() {
+		var main = doc.querySelector('main.adm-content');
+		if (!main) { return; }
+		each(main.querySelectorAll('table.adm-list tr.records_list_x, table.adm-list tr.records_list_y'), function (r) {
+			if (r.cells.length > 14) { return; }
+			each(r.cells, function (c) {
+				if (c.querySelector('input, select, textarea, img, table')) { return; }
+				var t = clean(c.textContent), a = c.querySelectorAll('a[href]');
+				if (!a.length && (t == 'Y' || t == 'N')) { c.className += (c.className ? ' ' : '') + 'adm-yn adm-yn-' + t.toLowerCase(); return; }
+				// an action sits alone in a column that carries its name (MODIFY under MODIFY):
+				// a record id written in capitals is not one
+				var table = r.parentNode.parentNode, head = table.querySelector('tr[bgcolor="black" i], tr:has(> th)');
+				var h = head && head.cells.length == r.cells.length ? clean(head.cells[c.cellIndex].textContent) : '';
+				if (a.length == 1 && t.length > 2 && h.toUpperCase() == t.toUpperCase()) { a[0].className += (a[0].className ? ' ' : '') + 'adm-act'; }
+			});
+		});
+	}
+
 	function sections() {
 		var main = doc.querySelector('main.adm-content');
 		if (!main) { return; }
@@ -458,6 +481,7 @@
 		run('notices', notices);
 		run('help', help);
 		run('lists', lists);
+		run('marks', marks);
 		run('sections', sections);
 		run('row keys', rowKeys);
 	}

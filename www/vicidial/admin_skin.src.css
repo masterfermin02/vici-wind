@@ -696,7 +696,7 @@ body.adm-skin {
 	--adm-row-c: var(--tw-color-slate-50);
 	--adm-line: var(--tw-color-slate-200);
 }
-body.adm-skin .adm-shell { grid-template-columns: 240px minmax(0, 1fr); }
+body.adm-skin .adm-shell { grid-template-columns: 228px minmax(0, 1fr); }
 
 /* ---- sidebar ---- */
 body.adm-skin .adm-side {
@@ -712,7 +712,7 @@ body.adm-skin .adm-menu .horiz_line_grey { @apply tw:hidden; }
 body.adm-skin .adm-menu .adm-item { @apply tw:my-px; }
 body.adm-skin .adm-menu .head_style,
 body.adm-skin .adm-menu .head_style_selected {
-	@apply tw:rounded-lg tw:px-3 tw:py-[7px] tw:text-[13.5px] tw:font-medium tw:text-slate-600;
+	@apply tw:rounded-lg tw:px-3 tw:py-[6px] tw:text-[13.5px] tw:font-medium tw:text-slate-700;
 	background: transparent !important;
 }
 /* upstream has a white and a black set of icons: both are drawn in the ink of the bar */
@@ -731,11 +731,11 @@ body.adm-skin .adm-menu .head_style_selected img { opacity: 0.85; }
 body.adm-skin .adm-menu li.subhead_style,
 body.adm-skin .adm-menu li.subhead_style_selected,
 body.adm-skin .adm-menu li:not([class]) {
-	@apply tw:my-0 tw:ml-[21px] tw:rounded-none tw:border-0 tw:border-l tw:border-solid tw:border-slate-200 tw:text-[13px] tw:font-normal tw:text-slate-500;
+	@apply tw:my-0 tw:ml-[21px] tw:rounded-none tw:border-0 tw:border-l tw:border-solid tw:border-slate-200 tw:text-[13px] tw:font-normal tw:text-slate-600;
 }
 body.adm-skin .adm-menu li.subhead_style > span,
 body.adm-skin .adm-menu li.subhead_style_selected > span,
-body.adm-skin .adm-menu li:not([class]) > span { @apply tw:rounded-none tw:py-[5px] tw:pr-2 tw:pl-4; }
+body.adm-skin .adm-menu li:not([class]) > span { @apply tw:rounded-none tw:py-1 tw:pr-2 tw:pl-4; }
 body.adm-skin .adm-menu li.subhead_style:hover,
 body.adm-skin .adm-menu li:not([class]):hover { background: transparent !important; @apply tw:text-slate-900; }
 body.adm-skin .adm-menu li.subhead_style_selected,
@@ -754,7 +754,7 @@ body.adm-skin .adm-topbar { @apply tw:items-center tw:gap-x-4 tw:px-8 tw:py-2.5 
 body.adm-skin .adm-crumb { @apply tw:mr-auto tw:text-[17px] tw:font-semibold tw:tracking-tight tw:text-slate-900; }
 /* the links: upstream separates them with bars, which go; the user is a chip */
 body.adm-skin .adm-topbar-links { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-0.5 tw:text-[0px]; }
-body.adm-skin .adm-topbar-links a { @apply tw:rounded-md tw:px-2.5 tw:py-1.5 tw:text-[12.5px] tw:font-medium tw:text-slate-600; }
+body.adm-skin .adm-topbar-links a { @apply tw:rounded-md tw:px-2.5 tw:py-1.5 tw:text-[12.5px] tw:font-medium tw:text-slate-700; }
 body.adm-skin .adm-topbar-links a:hover { @apply tw:bg-slate-100 tw:text-slate-900; }
 body.adm-skin .adm-topbar-links a:has(> .adm-alert) { @apply tw:p-0; }
 body.adm-skin .adm-topbar-links .adm-alert { @apply tw:ml-1 tw:inline-block tw:rounded-md tw:px-2.5 tw:py-1.5 tw:text-[12.5px]; }
@@ -763,7 +763,11 @@ body.adm-skin .adm-user {
 	@apply tw:ml-1.5 tw:rounded-full tw:bg-slate-100 tw:px-2.5 tw:py-1 tw:font-mono tw:text-[12px] tw:font-normal tw:text-slate-700;
 }
 body.adm-skin .adm-topbar-links a.adm-theme-toggle { @apply tw:border tw:border-solid tw:border-slate-200 tw:py-[5px]; }
-body.adm-skin .adm-date { @apply tw:text-[12px] tw:text-slate-500; font-variant-numeric: tabular-nums; }
+body.adm-skin .adm-date { @apply tw:text-[12px] tw:text-slate-600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1180px) and (min-width: 901px) { body.adm-skin .adm-date { @apply tw:hidden; } }
+/* leaving is set apart from the links that go somewhere */
+body.adm-skin .adm-topbar-links a[href*="force_logout"] { @apply tw:ml-1.5 tw:border tw:border-solid tw:border-slate-200 tw:py-[5px]; order: 10; }
+body.adm-skin .adm-topbar-links a.adm-theme-toggle { order: 8; }
 /* the links of a section: a row of quiet chips */
 body.adm-skin .adm-sub {
 	@apply tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:border-0 tw:bg-transparent tw:px-8 tw:pt-0 tw:pb-2.5 tw:text-[0px];
@@ -790,7 +794,7 @@ body.adm-skin .adm-content :is(.adm-title-icon, img[width="42"][height="42"]) + 
 /* ---- adm-form: label on the left, field on the right ---- */
 body.adm-skin .adm-content table.adm-form,
 body.adm-skin .adm-content table.adm-list { @apply tw:mt-3 tw:rounded-xl tw:border-slate-200; }
-body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:border-slate-100 tw:px-6 tw:py-2.5; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td { @apply tw:border-slate-100 tw:px-6 tw:py-[7px]; }
 body.adm-skin .adm-content table.adm-form > tbody > tr > td[align="right" i]:first-child {
 	@apply tw:w-[34%] tw:text-left tw:text-[13px] tw:font-medium tw:text-slate-600;
 }
@@ -804,7 +808,7 @@ body.adm-skin .adm-content input[type="password"],
 body.adm-skin .adm-content input[type="number"],
 body.adm-skin .adm-content input:not([type]),
 body.adm-skin .adm-content select,
-body.adm-skin .adm-content textarea { @apply tw:rounded-lg tw:px-2.5 tw:py-[6px]; }
+body.adm-skin .adm-content textarea { @apply tw:rounded-lg tw:px-2.5 tw:py-[5px]; }
 .adm-input:hover,
 body.adm-skin .adm-content input[type="text"]:hover,
 body.adm-skin .adm-content input[type="password"]:hover,
@@ -838,11 +842,11 @@ body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] 
 body.adm-skin .adm-content tr[bgcolor="black" i] > td,
 body.adm-skin .adm-content tr[bgcolor="black" i] > th,
 body.adm-skin .adm-content td[bgcolor="black" i] {
-	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-3 tw:py-2.5 tw:text-[11px] tw:font-semibold tw:tracking-wider tw:text-slate-500 tw:uppercase;
+	@apply tw:border-0 tw:border-b tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-3 tw:py-2.5 tw:text-[11px] tw:font-semibold tw:tracking-wider tw:text-slate-600 tw:uppercase;
 }
 body.adm-skin .adm-content tr[bgcolor="black" i] font,
 body.adm-skin .adm-content tr[bgcolor="black" i] a,
-body.adm-skin .adm-content td[bgcolor="black" i] font { @apply tw:text-slate-500; }
+body.adm-skin .adm-content td[bgcolor="black" i] font { @apply tw:text-slate-600; }
 body.adm-skin .adm-content tr[bgcolor="black" i] a { @apply tw:no-underline; }
 body.adm-skin .adm-content tr[bgcolor="black" i] a:hover font { @apply tw:text-sky-800; }
 body.adm-skin .adm-content tr.records_list_x > td,
@@ -861,10 +865,27 @@ body.adm-skin .adm-content tr[bgcolor="black" i] > td:has(font[size="1"]):nth-ch
 body.adm-skin .adm-content tr[bgcolor="black" i]:has(> :nth-child(10)) > * { @apply tw:px-[3px] tw:py-1 tw:tracking-normal; }
 /* ...but a list of up to fourteen columns has room for readable rows: upstream
    writes them in size-1 type and the grid rule above squeezes them */
-body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td { @apply tw:px-3 tw:py-[9px]; }
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td { @apply tw:px-3 tw:py-[7px]; }
 body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td,
 body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td font[size="1"] { font-size: 13px; }
-body.adm-skin .adm-content table.adm-list tr[bgcolor="black" i]:not(:has(> :nth-child(15))) > * { @apply tw:px-3 tw:py-2.5 tw:tracking-wider; }
+body.adm-skin .adm-content table.adm-list tr[bgcolor="black" i]:not(:has(> :nth-child(15))) > * { @apply tw:px-3 tw:py-2 tw:tracking-wider; }
+/* marks set by admin_ui.js: a Y or N cell is a dot and the letter, and the action
+   of a row (MODIFY, STATS ...) is a small button */
+body.adm-skin .adm-content td.adm-yn { @apply tw:whitespace-nowrap tw:font-medium; }
+body.adm-skin .adm-content td.adm-yn::before {
+	content: "";
+	@apply tw:mr-1.5 tw:inline-block tw:h-[7px] tw:w-[7px] tw:rounded-full tw:bg-slate-300 tw:align-middle;
+	position: relative;
+	top: -1px;
+}
+body.adm-skin .adm-content td.adm-yn-y::before { @apply tw:bg-emerald-500; }
+body.adm-skin .adm-content td.adm-yn-n,
+body.adm-skin .adm-content td.adm-yn-n font { @apply tw:text-slate-500; }
+body.adm-skin .adm-content tr:is(.records_list_x, .records_list_y) a.adm-act {
+	@apply tw:inline-block tw:rounded-md tw:border tw:border-solid tw:border-slate-200 tw:bg-white tw:px-2 tw:py-[2px] tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-700 tw:no-underline;
+}
+body.adm-skin .adm-content tr:is(.records_list_x, .records_list_y) a.adm-act font { font-size: 11px !important; color: inherit; }
+body.adm-skin .adm-content tr:is(.records_list_x, .records_list_y) a.adm-act:hover { @apply tw:border-sky-600 tw:bg-sky-50 tw:text-sky-800 tw:no-underline; }
 
 /* a list takes the width of the page (upstream gives it 700 to 900px, which wraps
    the cells once the rows are readable): the table upstream wraps every page in
@@ -1259,12 +1280,12 @@ html.agc-dark body.adm-skin .adm-content [bgcolor="#CCCCCC" i]:not(#audio_choose
 
 /* ---- sections of a long form: a heading row and an index above the form ---- */
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td {
-	@apply tw:border-0 tw:border-y tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-6 tw:pt-5 tw:pb-2 tw:text-left;
+	@apply tw:border-0 tw:border-y tw:border-solid tw:border-slate-200 tw:bg-slate-50! tw:px-6 tw:pt-4 tw:pb-2 tw:text-left;
 	scroll-margin-top: 120px;
 }
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section { scroll-margin-top: 120px; }
 body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td font,
-body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td b { @apply tw:text-[13.5px] tw:font-semibold tw:text-slate-900; }
+body.adm-skin .adm-content table.adm-form > tbody > tr.adm-section > td b { @apply tw:text-[11.5px] tw:font-semibold tw:tracking-wider tw:text-slate-600 tw:uppercase; }
 body.adm-skin .adm-sections { @apply tw:mx-auto tw:mt-3 tw:flex tw:max-w-full tw:flex-wrap tw:gap-1.5 tw:text-left; }
 body.adm-skin .adm-content button.adm-sections-item,
 body.adm-skin .adm-content button.adm-sections-item:hover {

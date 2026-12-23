@@ -170,11 +170,19 @@ The custom fields form, email and customer chat pictures were taken before the t
       upstream paints (statuses grid, after-hours rows) are tints. The bar and the
       options panel of the reports are white like the sidebar. The menu colour of
       Admin > Screen Colors now only tints the icons of the home page tiles. Dark mode
-      follows through the theme variables. Checked by eye in Chromium at 1440 px (light
+      follows through the theme variables. In the listings a Y or N cell shows a dot
+      (green for Y) before the letter, and a link that stands alone under a heading of
+      the same name (MODIFY, STATS ...) is a small button: `admin_ui.js` only puts a
+      class on the cell or the link, so without scripts they are the plain text and
+      links of before. Logout sits apart at the end of the top bar, and the date is
+      hidden between 901 and 1180 px. A page name upstream writes all in capitals
+      (MODIFY SYSTEM SETTINGS) is shown as a title in the top bar, with a short list
+      of initials (DID, QC, IVR ...) kept in capitals; only names in plain ASCII are
+      changed. Form section headings are small-caps labels. Checked by eye in Chromium at 1440 px (light
       and dark) on the home page, the campaign, user, list, in-group and system settings
       forms, the campaign, user, list, phone and screen colours listings, system
       statuses, the reports page and three reports, and at 760 px on the home page and
-      the campaign list and form; 28 pages loaded without JavaScript errors or sideways
+      the campaign list and form; 29 pages loaded without JavaScript errors or sideways
       scroll of the window. Not opened in Firefox or Safari this time.
     - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
       dependencies). They sit on top of the pages as upstream prints them: no form control
