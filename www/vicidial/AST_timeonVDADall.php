@@ -2204,6 +2204,36 @@ if ( (preg_match('/O/',$with_inbound)) or ($SLAinSTATS > 0) or ($report_display_
 
 
 
+##### BEGIN board of the skin: the HTML display inside realtime_report.php #####
+# The same figures and rows as upstream, laid out as a strip of agent states, the table of
+# agents and a column with the calls waiting and the dialing settings. What the blocks below
+# print is kept in a buffer and placed at the end. Every other display type, the page without
+# ajax and the mobile page are printed as upstream does.
+$rt_board = ( ($report_display_type=='HTML') and ($RTajax > 0) and (!$mobile_device) ) ? 1 : 0;
+$rt_count = array('call'=>0,'dial'=>0,'hold'=>0,'ring'=>0,'ready'=>0,'paused'=>0,'dispo'=>0,'dead'=>0);
+$rt_agents = '';
+$rt_long_colors = '/purple|olive|saddlebrown|darkred|midnightblue|black/';
+$rt_mid_colors = '/violet|yellow|TRblue|rust/';
+
+# headings that upstream writes in capitals, read as sentences; IP, ID, DID, SLA... stay
+function rt_sentence($rt_match)
+	{
+	$text = trim(str_replace('&nbsp;',' ',$rt_match[1]));
+	if ( ($text == '') or (preg_match('/[a-z&]/',$text)) or (!preg_match('/[A-Z]{3}/',$text)) ) {return $rt_match[0];}
+	$words = explode(' ',$text);
+	foreach ($words as $w => $word)
+		{
+		if (preg_match('/^[^A-Z]*(IP|ID|DID|SLA|TMA|ACW|DL|IVR)[^A-Z]*$/',$word)) {continue;}
+		$words[$w] = ( (function_exists('mb_strtolower')) and (preg_match('//u',$word)) ) ? mb_strtolower($word,'UTF-8') : strtolower($word);
+		if ($w < 1) {$words[$w] = ucfirst($words[$w]);}
+		}
+	return '>' . implode(' ',$words) . '<';
+	}
+if ($rt_board > 0) {ob_start();}
+##### END board of the skin #####
+
+
+
 ##### INBOUND ONLY ###
 if (preg_match('/O/',$with_inbound))
 	{
@@ -2968,7 +2998,7 @@ if ($icbq_ct > 0)
 	}
 
 ##### BEGIN HTML output for calls #####
-if ( ($report_display_type=='HTML') or ($report_display_type=='WALL_2') or ($report_display_type=='LIMITED') )
+if ( ( ($report_display_type=='HTML') and ($rt_board < 1) ) or ($report_display_type=='WALL_2') or ($report_display_type=='LIMITED') )
 	{
 	$section_width=860;
 	echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
@@ -4690,15 +4720,41 @@ if ($talking_to_print > 0)
 
 			$agentcount++;
 
+			$rt_tr = $tr_class;
+			$rt_status = "$G"._QXZ("$status",6)."$EG";
+			$rt_time = "$G$call_time_MS$EG";
+			$rt_type = $CM;
+			if ($rt_board > 0)
+				{
+				$rt_state='call';   $rt_label=_QXZ("On a call");
+				if ($Lstatus=='PARK')								{$rt_state='hold';		$rt_label=_QXZ("Customer on hold");}
+				else if (preg_match("/DIAL/i",$status))				{$rt_state='dial';		$rt_label=_QXZ("Dialing");}
+				else if ($Lstatus=='3-WAY')							{$rt_label=_QXZ("3-way call");}
+				else if (preg_match("/DEAD|3-WAYD/",$Lstatus))		{$rt_state='dead';		$rt_label=_QXZ("The customer hung up");}
+				else if ($Lstatus=='DISPO')							{$rt_state='dispo';		$rt_label=_QXZ("Call result");}
+				else if ($Lstatus=='PAUSED')						{$rt_state='paused';	$rt_label=_QXZ("Paused");}
+				else if (preg_match("/READY|CLOSER/i",$status))		{$rt_state='ready';		$rt_label=_QXZ("Available");}
+				if ($Astatus[$i]=='RING')							{$rt_state='ring';		$rt_label=_QXZ("Phone ringing");}
+				if ( ($rt_state=='call') and (preg_match("/CHAT|EMAIL/",$status)) )	{$rt_label=_QXZ(trim($status));}
+				$rt_tr = "rt-agent rt-s-$rt_state";
+				if (preg_match($rt_long_colors,$tr_class)) {$rt_tr .= " rt-long";}
+				else if (preg_match($rt_mid_colors,$tr_class)) {$rt_tr .= " rt-mid";}
+				$rt_status = "<span class='rt-chip'>$rt_label</span>";
+				$rt_time = "<b class='rt-time'>".trim($call_time_MS)."</b>";
+				$rt_types = array('A'=>_QXZ("Auto"),'I'=>_QXZ("Inbound"),'E'=>_QXZ("Email"),'M'=>_QXZ("Manual"));
+				if (isset($rt_types[$CM])) {$rt_type = $rt_types[$CM];}
+				if ($filtered_ingroup==1) {$rt_count[$rt_state]++;}
+				}
+
 			if ($filtered_ingroup==1) 
 				{
 				if ($realtime_block_user_info > 0)
 					{
-					$Aecho .= "<tr class='$tr_class'><td NOWRAP>$UGD $G$sessionid$EG$L$R$Aring_note[$i]</td><td NOWRAP align=center>$MO $G"._QXZ("$status",6)."$EG</td><td bgcolor=white align=center><font class='Hblank'>$CM</td>$pausecodeHTML<td NOWRAP align=right>$CP$CI$SVD$G$call_time_MS$EG </td><td NOWRAP align=right> $G$campaign_id$EG </td><td NOWRAP align=right> $G$calls_today$EG </td><td NOWRAP align=right> $G$inb_calls_today$EG </td>$LATENCY$ASTCT$INGRP</tr>\n";
+					$Aecho .= "<tr class='$rt_tr'><td NOWRAP>$UGD $G$sessionid$EG$L$R$Aring_note[$i]</td><td NOWRAP align=center>$MO $rt_status</td><td bgcolor=white align=center><font class='Hblank'>$rt_type</td>$pausecodeHTML<td NOWRAP align=right>$CP$CI$SVD$rt_time </td><td NOWRAP align=right> $G$campaign_id$EG </td><td NOWRAP align=right> $G$calls_today$EG </td><td NOWRAP align=right> $G$inb_calls_today$EG </td>$LATENCY$ASTCT$INGRP</tr>\n";
 					}
 				if ($realtime_block_user_info < 1)
 					{
-					$Aecho .= "<tr class='$tr_class'><td NOWRAP> $G$extension$EG$Aring_note[$i]</td><td NOWRAP>$phoneD<a href=\"./user_status.php?user=$Luser\" target=\"_blank\">$G$user$EG</a> <a href=\"javascript:ingroup_info('$Luser','$j');\">$G+$EG</a> </td><td NOWRAP align=right>$UGD $G$sessionid$EG$L$R </td><td NOWRAP align=center>$MO $G"._QXZ("$status",6)."$EG</td><td bgcolor=white align=center><font class='Hblank'>$CM</td>$pausecodeHTML<td NOWRAP align=right>$CP$CI$SVD$G$call_time_MS$EG </td><td NOWRAP align=right> $G$campaign_id$EG </td><td NOWRAP align=right> $G$calls_today$EG </td><td NOWRAP align=right> $G$inb_calls_today$EG </td>$LATENCY$ASTCT$INGRP</tr>\n";
+					$Aecho .= "<tr class='$rt_tr'><td NOWRAP> $G$extension$EG$Aring_note[$i]</td><td NOWRAP>$phoneD<a href=\"./user_status.php?user=$Luser\" target=\"_blank\">$G$user$EG</a> <a href=\"javascript:ingroup_info('$Luser','$j');\">$G+$EG</a> </td><td NOWRAP align=right>$UGD $G$sessionid$EG$L$R </td><td NOWRAP align=center>$MO $rt_status</td><td bgcolor=white align=center><font class='Hblank'>$rt_type</td>$pausecodeHTML<td NOWRAP align=right>$CP$CI$SVD$rt_time </td><td NOWRAP align=right> $G$campaign_id$EG </td><td NOWRAP align=right> $G$calls_today$EG </td><td NOWRAP align=right> $G$inb_calls_today$EG </td>$LATENCY$ASTCT$INGRP</tr>\n";
 					}
 				}
 			}
@@ -4706,6 +4762,7 @@ if ($talking_to_print > 0)
 		}
 	if ( ($report_display_type=='HTML') or ($report_display_type=='LIMITED') )
 		{$Aecho .= "</table>\n";}
+	$rt_agents = $Aecho;
 
 	$Aecho .= "$Aline";
 	$Aecho .= "  $agentcount "._QXZ("agents logged in on all servers")."\n";
@@ -4790,7 +4847,7 @@ if ( ($report_display_type!='HTML') and ($report_display_type!='WALL_2') and ($r
 	}
 
 ##### BEGIN HTML output for agents summary #####
-if ( ($report_display_type=='HTML') or ($report_display_type=='WALL_2') or ($report_display_type=='LIMITED') )
+if ( ( ($report_display_type=='HTML') and ($rt_board < 1) ) or ($report_display_type=='WALL_2') or ($report_display_type=='LIMITED') )
 	{
 	$AIDct='';   $AIDtx='';
 	if ($agent_indial > 0) {$AIDct = " / $agent_indial";   $AIDtx = ' / '._QXZ("dials");}
@@ -4882,6 +4939,89 @@ if ( ($report_display_type=='HTML') or ($report_display_type=='WALL_2') or ($rep
 		}
 	}
 ##### END HTML output for agents summary #####
+
+
+
+##### BEGIN output of the board of the skin #####
+if ($rt_board > 0)
+	{
+	$rt_settings = ob_get_clean();
+	$rt_wide = ( ($ALLINGROUPstats > 0) or (strlen("$DROPINGROUPstatsHTML$CARRIERstatsHTML$PRESETstatsHTML$ingroup_detail") > 10) ) ? ' rt-wide' : '';
+	$rt_settings = preg_replace('/&nbsp;/',' ',$rt_settings);
+	$rt_settings = preg_replace_callback('/(?<=[\'"])>([^<>]+)</','rt_sentence',$rt_settings);
+	$rt_calls = '';
+	for ($rt_c=0; $rt_c < $k; $rt_c++)
+		{
+		$rt_group = htmlspecialchars($CDcampaign_id[$rt_c], ENT_QUOTES, 'ISO-8859-1', false);
+		if ( ($CDcall_type[$rt_c] == 'IN') or ($CDcall_type[$rt_c] == 'CHAT') )
+			{$rt_group = "<a href=\"AST_VICIDIAL_ingrouplist.php?group=$rt_group&SUBMIT=SUBMIT\">$rt_group</a>";}
+		$rt_only = '';
+		if (strlen($CDagent_only[$rt_c]) > 0) {$rt_only = "<br><small>"._QXZ("Only for the agent")." ".htmlspecialchars($CDagent_only[$rt_c], ENT_QUOTES, 'ISO-8859-1', false)."</small>";}
+		$rt_calls .= "<tr title='".htmlspecialchars("$CDstatus[$rt_c] $CDcall_type[$rt_c] $CDserver_ip[$rt_c]", ENT_QUOTES, 'ISO-8859-1', false)."'><td><b>".htmlspecialchars($CDphone_number[$rt_c], ENT_QUOTES, 'ISO-8859-1', false)."</b>$rt_only</td><td>$rt_group</td><td>".($CDqueue_priority[$rt_c] + 0)."</td><td>".trim(sec_convert(($STARTtime - $CDcall_time[$rt_c]),'M'))."</td></tr>\n";
+		}
+	if (strlen($rt_calls) > 0)
+		{$rt_calls = "<table class='rt-calls'><tr><th>"._QXZ("Phone number")."</th><th>"._QXZ("In-Group")."</th><th>"._QXZ("Priority")."</th><th>"._QXZ("Time")."</th></tr>\n$rt_calls</table>\n";}
+	# the first row (title and time) is said by the heading of the card; the second is the headings
+	$rt_agents = preg_replace('/<tr>.*?<\/tr>\s*/s','',$rt_agents,1);
+	$rt_agents = str_replace('>MM:SS<','>'._QXZ("Time").'<',$rt_agents);
+	$rt_head_end = strpos($rt_agents,"<tr class='");
+	if ($rt_head_end > 0)
+		{
+		$rt_agents = str_replace('&nbsp;',' ',preg_replace_callback('/>([^<>]+)</','rt_sentence',substr($rt_agents,0,$rt_head_end))) . substr($rt_agents,$rt_head_end);
+		}
+
+	$rt_names = array('call'=>_QXZ("On a call"),'dial'=>_QXZ("Dialing"),'hold'=>_QXZ("Customer on hold"),'ring'=>_QXZ("Phone ringing"),'ready'=>_QXZ("Available"),'paused'=>_QXZ("Paused"),'dispo'=>_QXZ("Call result"),'dead'=>_QXZ("The customer hung up"));
+	$rt_shown = array_sum($rt_count);
+
+	echo "<div class='rt-board'>\n";
+	echo "<div class='rt-strip' role='group' aria-label='".htmlspecialchars(_QXZ("Show only the agents in one state"), ENT_QUOTES, 'ISO-8859-1', false)."'>\n";
+	foreach ($rt_names as $rt_state => $rt_label)
+		{
+		if ( ($rt_count[$rt_state] < 1) and (preg_match('/dial|hold|ring/',$rt_state)) ) {continue;}
+		echo "<button type='button' class='rt-state rt-s-$rt_state' data-rt-state='$rt_state' aria-pressed='false' style='flex-grow:".($rt_count[$rt_state] + 1)."'><b>".$rt_count[$rt_state]."</b><span>$rt_label</span></button>\n";
+		}
+	echo "</div>\n";
+
+	echo "<div class='rt-cols$rt_wide'>\n";
+	echo "<section class='rt-card rt-agents'><h2>$rt_shown "._QXZ("agents logged in")."</h2>\n";
+	if ($rt_shown > 0)
+		{
+		echo "<div class='rt-scroll' tabindex='0'>$rt_agents</div>\n";
+		echo "<p class='rt-note'>"._QXZ("The time is marked when the agent has been in the state for long.")."  "._QXZ("System Load Average").": $load_ave  &nbsp; $db_source</p>\n";
+		if ($ring_agents > 0) {echo "<p class='rt-note'>* "._QXZ("Denotes on-hook agent")."</p>\n";}
+		}
+	else
+		{echo "<p class='rt-none'>"._QXZ("No agent is logged in with these options.")."</p>\n";}
+	echo "</section>\n";
+
+	echo "<div class='rt-side'>\n";
+	echo "<section class='rt-card'><h2>"._QXZ("Calls now")."</h2><dl class='rt-figures'>\n";
+	if ($campaign_allow_inbound > 0) {$rt_active = _QXZ("current active calls");}
+	else {$rt_active = _QXZ("calls being placed");}
+	$rt_waiting = '';
+	if ($out_live > 0) {$rt_waiting = " class='rt-alert'";}
+	echo "<div$rt_waiting><dt>"._QXZ("calls waiting for agents")."</dt><dd>".($out_live + 0)."</dd></div>\n";
+	echo "<div><dt>$rt_active</dt><dd>".($out_total + 0)."</dd></div>\n";
+	echo "<div><dt>"._QXZ("calls ringing")."</dt><dd>".($out_ring + 0)."</dd></div>\n";
+	echo "<div><dt>"._QXZ("calls in IVR")."</dt><dd>".($in_ivr + 0)."</dd></div>\n";
+	if ($allow_chats)
+		{
+		$rt_waiting = '';
+		if ($chats_waiting > 0) {$rt_waiting = " class='rt-alert'";}
+		echo "<div$rt_waiting><dt>"._QXZ("chats waiting for agents")."</dt><dd>".($chats_waiting + 0)."</dd></div>\n";
+		}
+	echo "<div><dt>"._QXZ("callback queue calls")."</dt><dd>".($icbq_live + 0)."</dd></div>\n";
+	echo "</dl></section>\n";
+	if (strlen($rt_calls) > 0)
+		{echo "<section class='rt-card'><h2>"._QXZ("Calls Waiting")."</h2><div class='rt-scroll' tabindex='0'>$rt_calls</div></section>\n";}
+	$rt_settings = "<section class='rt-card rt-settings'><h2>"._QXZ("Dialing")."</h2><div class='rt-scroll'>$rt_settings</div></section>\n";
+	if (strlen($rt_wide) < 1) {echo $rt_settings;}
+	echo "</div>\n";
+	if (strlen($rt_wide) > 0) {echo $rt_settings;}
+	echo "</div>\n";
+	echo "</div>\n";
+	}
+##### END output of the board of the skin #####
 
 
 

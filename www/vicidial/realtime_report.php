@@ -1787,6 +1787,47 @@ function realtime_refresh_display()
 	}
 
 
+// puts the new content in place: the state chosen in the strip, the scroll of the tables and the focus are kept
+function rt_board_update(content)
+	{
+	var box = document.getElementById("realtime_content");
+	var sel = 'a, button, [tabindex]', old = box.querySelectorAll(sel), at = -1, pos = [], i, found;
+	for (i=0; i < old.length; i++) {if (old[i] === document.activeElement) {at = i;}}
+	found = box.querySelectorAll('.rt-scroll');
+	for (i=0; i < found.length; i++) {pos[i] = found[i].scrollLeft;}
+	box.innerHTML = content;
+	found = box.querySelectorAll('.rt-scroll');
+	for (i=0; i < found.length; i++) {if (pos[i]) {found[i].scrollLeft = pos[i];}}
+	rt_board_filter();
+	found = box.querySelectorAll(sel);
+	if ( (at >= 0) && (found[at]) ) {found[at].focus({preventScroll: true});}
+	}
+
+// marks the button of the chosen state; the rows of the other states are hidden by realtime_skin.css
+function rt_board_filter(state)
+	{
+	var box = document.getElementById("realtime_content"), i, found;
+	if (state) {box.setAttribute('data-rt-filter', (box.getAttribute('data-rt-filter') == state) ? '' : state);}
+	state = box.getAttribute('data-rt-filter') || '';
+	found = box.querySelectorAll('.rt-state');
+	for (i=0; i < found.length; i++)
+		{found[i].setAttribute('aria-pressed', (found[i].getAttribute('data-rt-state') == state) ? 'true' : 'false');}
+	}
+document.addEventListener('click', function(e)
+	{
+	var b = (e.target.closest) ? e.target.closest('.rt-state') : null;
+	if (b) {rt_board_filter(b.getAttribute('data-rt-state'));}
+	});
+
+// same setting as the dark mode of the rest of the admin
+function rt_theme_toggle()
+	{
+	var root = document.documentElement, dark = !/(^| )agc-dark( |$)/.test(root.className);
+	root.className = root.className.replace(/ ?agc-dark/g, '') + (dark ? ' agc-dark' : '');
+	try {window.localStorage.setItem('agc_theme', (dark ? 'dark' : 'light'));} catch (e) {}
+	document.getElementById('rt_theme').setAttribute('aria-pressed', (dark ? 'true' : 'false'));
+	}
+
 // function to gather calls and agents statistical content
 function gather_realtime_content()
 	{
@@ -1820,7 +1861,7 @@ function gather_realtime_content()
 			{ 
 			if (xmlhttp.readyState == 4 && xmlhttp.status == 200) 
 				{
-				document.getElementById("realtime_content").innerHTML = xmlhttp.responseText;
+				rt_board_update(xmlhttp.responseText);
 		//		alert(xmlhttp.responseText);
 				}
 			}
@@ -2262,11 +2303,12 @@ else
 	#echo "<INPUT TYPE=HIDDEN NAME=PRESETstats ID=PRESETstats VALUE=\"$PRESETstats\">\n";
 	#echo "<INPUT TYPE=HIDDEN NAME=AGENTtimeSTATS ID=AGENTtimeSTATS VALUE=\"$AGENTtimeSTATS\">\n";
 
-	echo "<font class='top_head_key'>"._QXZ("$report_name")." &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \n";
-	echo "<span style=\"position:absolute;left:160px;z-index:20;\" id=campaign_select_list_link>\n";
-	echo "<TABLE WIDTH=250 CELLPADDING=0 CELLSPACING=0 BGCOLOR=\"#D9E6FE\"><TR><TD ALIGN=CENTER>\n";
-	echo "<a href=\"#\" onclick=\"showDiv('campaign_select_list');\"><font class='top_head_key'>"._QXZ("Choose Report Display Options")."</a>";
-	echo "</TD></TR></TABLE>\n";
+	# heading of the page: name and refresh at the left, options at the right
+	echo "<div class='rt-head'><div class='rt-title'><h1>"._QXZ("$report_name")."</h1>\n";
+	echo "<p>"._QXZ("refresh").": <span id=refresh_countdown name=refresh_countdown></span></p></div>\n";
+	echo "<div class='rt-links'>\n";
+	echo "<span id=campaign_select_list_link>\n";
+	echo "<a href=\"#\" onclick=\"showDiv('campaign_select_list'); return false;\">"._QXZ("Choose Report Display Options")."</a>";
 	echo "</span>\n";
 	echo "<span style=\"position:absolute;left:0px;z-index:21;\" id=campaign_select_list>\n";
 	echo "<TABLE WIDTH=0 HEIGHT=0 CELLPADDING=0 CELLSPACING=0 BGCOLOR=\"#D9E6FE\"><TR><TD ALIGN=CENTER>\n";
@@ -2285,33 +2327,35 @@ else
 	if ($LOGuser_level > 7)
 		{
 		if (preg_match('/ALL\-ACTIVE/i',$group_string))
-			{echo " &nbsp; &nbsp; &nbsp; <a href=\"./admin.php?ADD=10\"><font class='top_settings_val'>"._QXZ("MODIFY")."</font></a> | \n";}
+			{echo " <a href=\"./admin.php?ADD=10\"><font class='top_settings_val'>"._QXZ("MODIFY")."</font></a> \n";}
 		else
-			{echo " &nbsp; &nbsp; &nbsp; <a href=\"./admin.php?ADD=34&campaign_id=$group\"><font class='top_settings_val'>"._QXZ("MODIFY")."</font></a> | \n";}
+			{echo " <a href=\"./admin.php?ADD=34&campaign_id=$group\"><font class='top_settings_val'>"._QXZ("MODIFY")."</font></a> \n";}
 		}
 
 	if ($SUMMARYauth > 0)
 		{echo "<a href=\"./AST_timeonVDADallSUMMARY.php?RR=$RR&DB=$DB&adastats=$adastats\"><font class='top_settings_val'>"._QXZ("SUMMARY")."</font></a> \n";}
 
 	if (isset($RS_logoutLINK) && $RS_logoutLINK > 0)
-		{echo " | <a href=\"./admin.php?force_logout=1\"><font class='top_settings_val'>"._QXZ("LOGOUT")."</font></a> \n";}
+		{echo " <a href=\"./admin.php?force_logout=1\"><font class='top_settings_val'>"._QXZ("LOGOUT")."</font></a> \n";}
 
-	echo "</FONT>\n";
+	echo "<button type=button id=rt_theme aria-pressed=false onclick=\"rt_theme_toggle();\">"._QXZ("Dark mode")."</button>\n";
+	echo "<script type=\"text/javascript\">if (/(^| )agc-dark( |$)/.test(document.documentElement.className)) {document.getElementById('rt_theme').setAttribute('aria-pressed','true');}</script>\n";
 	}
 
-echo " &nbsp; &nbsp; &nbsp; <font class='top_settings_val'>"._QXZ("refresh").": <span id=refresh_countdown name=refresh_countdown></span></font>\n\n";
+if (preg_match("/LIMITED/",$report_display_type))
+	{echo " &nbsp; &nbsp; &nbsp; <font class='top_settings_val'>"._QXZ("refresh").": <span id=refresh_countdown name=refresh_countdown></span></font>\n\n";}
 
 if (!preg_match("/WALL|LIMITED/",$report_display_type))
 	{
 	if ($is_webphone == 'Y')
-		{echo " &nbsp; &nbsp; &nbsp; <span id=webphone_visibility name=webphone_visibility><a href=\"#\" onclick=\"ShowWebphone('show');\"><font class='top_settings_val'>"._QXZ("webphone")." +</font></a></span>\n\n";}
+		{echo " <span id=webphone_visibility name=webphone_visibility><a href=\"#\" onclick=\"ShowWebphone('show');\"><font class='top_settings_val'>"._QXZ("webphone")." +</font></a></span>\n\n";}
 	else
-		{echo " &nbsp; &nbsp; &nbsp; <span id=webphone_visibility name=webphone_visibility></span>\n\n";}
+		{echo " <span id=webphone_visibility name=webphone_visibility></span>\n\n";}
 
 	if ($webphone_bufh > 10)
 		{echo "<BR><img src=\"images/pixel.gif\" width=1 height=$webphone_bufh>\n";}
-	echo "<BR>\n\n";
-
+	echo "</div></div>\n\n";
+	echo "<details class='rt-options'><summary>"._QXZ("Columns and figures")."</summary><div>\n";
 
 	if ($adastats<2)
 		{echo " &nbsp; &nbsp; &nbsp; <a href=\"#\" onclick=\"update_variables('adastats','');\"><font class=\"top_settings_val\"><span id=adastatsTXT>+ "._QXZ("VIEW MORE")."</span></font></a>";}
@@ -2358,7 +2402,10 @@ if (!preg_match("/WALL|LIMITED/",$report_display_type))
 				{echo " &nbsp; &nbsp; &nbsp; <a href=\"#\" onclick=\"update_variables('CUSTINFOdisplay','');\"><font class=\"top_settings_val\"><span id=CUSTINFOdisplayTXT>"._QXZ("SHOW CUST INFO")."</span></font></a>";}
 			}
 		}
+	echo "</div></details>\n";
 	}
+else if (!preg_match("/LIMITED/",$report_display_type))
+	{echo "</div></div>\n";}
 
 #echo "</TD></TR></TABLE>";
 ##### END header formatting #####

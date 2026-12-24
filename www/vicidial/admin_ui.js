@@ -12,7 +12,9 @@
 //   notices   the result of a save, also as a floating notice
 //   help      the help of a field in a side panel, reachable with the keyboard
 //   lists     a filter box and column sort on the listings
-//   sections  an index of the titled parts of a long form (the user form)
+//   sections  the titled parts of a long form, one at a time, with a search of its settings
+//             (it runs before the save row, which depends on the height of the form)
+//   hubs      the links of the settings page and of the reports page in groups, with a search
 //   marks     in the listings, a Y or N cell gets a class (drawn as a dot and the
 //             letter) and a link that stands alone under a heading of the same name
 //             (MODIFY, STATS ...) gets a class (drawn as a small button); the text is
@@ -81,6 +83,7 @@
 		}
 		check();
 		win.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(check, 150); });
+		if (table && win.ResizeObserver) { new win.ResizeObserver(function () { clearTimeout(timer); timer = setTimeout(check, 60); }).observe(table); }
 		if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) { doc.fonts.ready.then(check); }
 	}
 
@@ -403,7 +406,6 @@
 		});
 	}
 
-	// ---- sections: the titled parts of a long form, as an index above it ----
 	// A row that opens a record on click (Admin > System Settings > Admin Row Click) and
 	// holds no link or control of its own gets a place in the Tab order; Enter opens it.
 	function rowKeys() {
@@ -442,6 +444,7 @@
 		});
 	}
 
+	// ---- sections: the titled parts of a long form, as an index beside it ----
 	function sections() {
 		var main = doc.querySelector('main.adm-content');
 		if (!main) { return; }
@@ -457,32 +460,192 @@
 				found.push([r, t]);
 			});
 			if (found.length < 3) { return; }
-			var nav = make('nav', 'adm-sections');
+
+			// one part at a time, or all of them; the search looks in the labels of every part.
+			// Rows are only hidden: every field stays in the form and is sent as always.
+			var parts = [{ name: txt('general', 'General'), head: null, rows: [] }], at = 0, always = [];
+			each(table.rows, function (r) {
+				if (r.parentNode.parentNode !== table && r.parentNode !== table) { return; }
+				for (var k = 0; k < found.length; k++) {
+					if (found[k][0] === r) { parts.push({ name: found[k][1], head: r, rows: [r] }); at = parts.length - 1; return; }
+				}
+				if (/(^|\s)adm-hid(\s|$)/.test(r.className) || r.querySelector('td[colspan] input[type=submit]')) { always.push(r); return; }
+				parts[at].rows.push(r);
+			});
+			if (!parts[0].rows.length) { parts.shift(); }
+
+			var nav = make('nav', 'adm-sections'), items = [], current = 0, key = '';
 			nav.setAttribute('aria-label', txt('sections', 'Sections'));
-			each(found, function (f) {
-				var b = make('button', 'adm-sections-item', f[1]);
+			try { key = 'adm_part_' + ((win.location.search.match(/[?&]ADD=(\d+)/) || [])[1] || (doc.querySelector('input[name=ADD]') || {}).value || ''); } catch (e) { key = ''; }
+			// a save (ADD=4...) comes back to the same form (ADD=3...)
+			key = key.replace(/^(adm_part_)4/, '$13');
+			var find = make('input', 'adm-filter-box adm-sections-find');
+			find.type = 'search';
+			find.setAttribute('form', 'adm-ui-none');
+			find.setAttribute('autocomplete', 'off');
+			find.setAttribute('aria-label', txt('find-setting', 'Find a setting'));
+			find.placeholder = txt('find-setting', 'Find a setting');
+			nav.appendChild(find);
+			var none = make('p', 'adm-sections-none', txt('no-setting', 'No setting matches'));
+			none.hidden = true;
+			nav.appendChild(none);
+
+			function off(r, hide) { r.classList.toggle('adm-part-off', hide); }
+			function label(r) { return r.cells.length ? clean(r.cells[0].textContent).toLowerCase() : ''; }
+			function show() {
+				var q = clean(find.value).toLowerCase(), hits = 0;
+				each(parts, function (p, k) {
+					var any = false;
+					each(p.rows, function (r) {
+						if (r === p.head) { return; }
+						var hit = q ? label(r).indexOf(q) >= 0 : (current < 0 || current == k);
+						if (hit) { any = true; hits++; }
+						off(r, !hit);
+					});
+					if (p.head) { off(p.head, !(any || (!q && current == k))); }
+				});
+				none.hidden = !q || hits > 0;
+				each(items, function (b, k) { b.setAttribute('aria-pressed', !q && k - 1 == current ? 'true' : 'false'); });
+			}
+			function choose(k, keep) {
+				current = k;
+				find.value = '';
+				if (keep) { try { win.sessionStorage.setItem(key, k < 0 ? '*' : parts[k].name); } catch (e) {} }
+				show();
+			}
+			function add(k, name) {
+				var b = make('button', 'adm-sections-item', name);
 				b.type = 'button';
 				b.setAttribute('form', 'adm-ui-none');
 				b.addEventListener('click', function () {
-					f[0].cells[0].tabIndex = -1;
-					f[0].scrollIntoView({ block: 'start' });
-					f[0].cells[0].focus({ preventScroll: true });
+					choose(k, true);
+					// the part starts at the top of the form: bring it back when it is above the window
+					if (nav.getBoundingClientRect().top < 0 || table.getBoundingClientRect().top < 0) { table.scrollIntoView({ block: 'start' }); }
 				});
+				items.push(b);
 				nav.appendChild(b);
-			});
+			}
+			add(-1, txt('all-settings', 'All settings'));
+			each(parts, function (p, k) { add(k, p.name); });
+			find.addEventListener('input', show);
+			find.addEventListener('keydown', function (e) { if (e.key == 'Enter' || e.keyCode == 13) { e.preventDefault(); } });
+
+			var kept = '';
+			try { kept = win.sessionStorage.getItem(key) || ''; } catch (e) {}
+			if (kept == '*') { current = -1; }
+			else { each(parts, function (p, k) { if (p.name == kept) { current = k; } }); }
+			// a link to a place inside the form (System Settings#screen_colors) opens its part
+			function fromHash() {
+				var id = decodeURIComponent(win.location.hash.slice(1)), t = id ? (doc.getElementById(id) || doc.getElementsByName(id)[0]) : null;
+				if (!t || !table.contains(t)) { return; }
+				each(parts, function (p, k) { each(p.rows, function (r) { if (r.contains(t)) { choose(k, false); t.scrollIntoView(); } }); });
+			}
 			table.parentNode.insertBefore(nav, table);
+			table.classList.add('adm-has-parts');
+			show();
+			fromHash();
+			win.addEventListener('hashchange', fromHash);
+			// a field the browser refuses (a required one, a number out of range) has to be on screen
+			table.addEventListener('invalid', function (e) {
+				var r = e.target.closest ? e.target.closest('tr.adm-part-off') : null;
+				if (r) { choose(-1, false); }
+			}, true);
+			// printing takes the whole form
+			win.addEventListener('beforeprint', function () { table.classList.add('adm-print-all'); });
+			win.addEventListener('afterprint', function () { table.classList.remove('adm-print-all'); });
+		});
+	}
+
+	// ---- hubs: the page of settings (ADD=999998) and the page of reports (ADD=999999) ----
+	// The links are moved, not copied: the ones the system hides for this user are not there.
+	function hubs() {
+		var main = doc.querySelector('main.adm-content'), add = (win.location.search.match(/[?&]ADD=(\d+)/) || [])[1];
+		if (!main || (add != '999998' && add != '999999')) { return; }
+		var groups = [], from = null;
+
+		if (add == '999998') {
+			var kinds = [
+				['phones', 'Phones and servers', /ADD=(10000000000|100000000000|1000000000000|140000000000|130000000000|195000000000)$/],
+				['hours', 'Hours and shifts', /ADD=(100000000|130000000)$/],
+				['audio', 'Audio', /audio_store|admin_soundboard|ADD=(160000000000|170000000000|197000000000|150000000000)$/],
+				['screen', 'Agent screen', /admin_languages|ADD=(180000000000|182000000000)$/],
+				['results', 'Statuses and numbers', /ADD=(321111111111111|193000000000|196000000000|190000000000|198000000000)$/],
+				['system', 'System', /./]
+			];
+			each(kinds, function (k) { groups.push({ name: txt('hub-' + k[0], k[1]), items: [], test: k[2] }); });
+			each(main.querySelectorAll('tr.adminmenu_style_selected a > span'), function (span) {
+				var a = span.parentNode;
+				for (var i = 0; i < groups.length; i++) {
+					if (groups[i].test.test(a.getAttribute('href'))) { groups[i].items.push(a); break; }
+				}
+				from = from || a;
+			});
+			// up to the table that holds the columns of tiles
+			while (from && from.parentNode !== main && !(from.tagName == 'TABLE' && from.width == '800')) { from = from.parentNode; }
+		} else {
+			each(main.querySelectorAll('ul'), function (ul) {
+				var b = ul.previousElementSibling;
+				while (b && b.tagName == 'BR') { b = b.previousElementSibling; }
+				if (!b || b.tagName != 'B') { return; }
+				groups.push({ name: clean(b.textContent), items: [].slice.call(ul.children) });
+				from = from || ul;
+			});
+			while (from && from.tagName != 'TABLE') { from = from.parentNode; }
+		}
+		if (!from || from === main || !from.parentNode) { return; }
+
+		var hub = make('div', 'adm-hub'), cards = make('div', 'adm-hub-cards');
+		var find = make('input', 'adm-filter-box adm-hub-find');
+		find.type = 'search';
+		find.setAttribute('autocomplete', 'off');
+		var hint = add == '999998' ? txt('find-setting', 'Find a setting') : txt('find-report', 'Find a report');
+		find.setAttribute('aria-label', hint);
+		find.placeholder = hint;
+		var none = make('p', 'adm-hub-none', add == '999998' ? txt('no-setting', 'No setting matches') : txt('no-report', 'No report matches'));
+		none.hidden = true;
+		none.setAttribute('role', 'status');
+		hub.appendChild(find);
+		hub.appendChild(none);
+		hub.appendChild(cards);
+		each(groups, function (g) {
+			if (!g.items.length) { return; }
+			var card = make('section', 'adm-hub-card'), list = make('ul');
+			card.appendChild(make('h2', '', g.name));
+			each(g.items, function (el) {
+				var li = el;
+				if (el.tagName != 'LI') { li = make('li'); li.appendChild(el); }
+				list.appendChild(li);
+			});
+			card.appendChild(list);
+			cards.appendChild(card);
+		});
+		from.parentNode.insertBefore(hub, from);
+		from.style.display = 'none';
+		find.addEventListener('input', function () {
+			var q = clean(find.value).toLowerCase(), hits = 0;
+			each(cards.children, function (card) {
+				var any = false;
+				each(card.querySelectorAll('li'), function (li) {
+					var hit = !q || clean(li.textContent).toLowerCase().indexOf(q) >= 0;
+					li.hidden = !hit;
+					if (hit) { any = true; hits++; }
+				});
+				card.hidden = !any;
+			});
+			none.hidden = hits > 0;
 		});
 	}
 
 	function start() {
 		run('menu', menu);
+		run('hubs', hubs);
+		run('sections', sections);
 		run('save row', saveRow);
 		run('confirm', confirmLinks);
 		run('notices', notices);
 		run('help', help);
 		run('lists', lists);
 		run('marks', marks);
-		run('sections', sections);
 		run('row keys', rowKeys);
 	}
 	if (doc.readyState == 'loading') { doc.addEventListener('DOMContentLoaded', start); } else { start(); }

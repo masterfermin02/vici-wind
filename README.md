@@ -5,8 +5,9 @@ The [VICIdial](https://www.vicidial.org/) agent screen with a new visual layer b
 
 - **Base:** VICIdial SVN trunk, revision 4073 (`svn://svn.eflo.net/agc_2-X/trunk`),
   agent screen version 2.14-733c, build 261213-2305.
-- **Scope:** the agent interface (`www/agc`), plus the admin: a stylesheet for the real-time
-  report (`www/vicidial/realtime_report.php` gains one `<link>` and one class), and the shared
+- **Scope:** the agent interface (`www/agc`), plus the admin: a board for the real-time
+  report (`www/vicidial/realtime_report.php` and `AST_timeonVDADall.php`), a search page
+  (`www/vicidial/admin_find.php`, new), and the shared
   admin header (`www/vicidial/admin_header.php`) rewritten as semantic HTML with its own
   stylesheet, with `www/vicidial/admin.php` cleaned by a script (`tools/admin-html.py`). The
   rest of the tree is the original VICIdial, unchanged.
@@ -54,9 +55,9 @@ The same agent screen in a 400 px wide window:
 | --- | --- |
 | ![Admin campaign page](docs/screenshots/admin-campaign.png) | ![Admin reports page](docs/screenshots/admin-reports.png) |
 
-| Admin: campaign list | Admin: dark mode |
+| Admin: campaign list | Real-time report in dark mode |
 | --- | --- |
-| ![Admin campaign list](docs/screenshots/admin-campaign-list.png) | ![Admin user form in dark mode](docs/screenshots/admin-dark.png) |
+| ![Admin campaign list](docs/screenshots/admin-campaign-list.png) | ![Real-time report in dark mode](docs/screenshots/admin-dark.png) |
 
 | Admin: a report | Admin: narrow window |
 | --- | --- |
@@ -126,11 +127,41 @@ The custom fields form, email and customer chat pictures were taken before the t
     their simpler layout there.
   - **Other pages:** `timeclock.php` and `phone_only.php` use the login card.
   - **Real-time report** (`www/vicidial/realtime_report.php`): a stylesheet of its own
-    (`realtime_skin.css`) with the same typeface, the view switches as buttons, the campaign
-    settings and the text tables as cards, and the counters as tiles. Its markup, its
-    JavaScript, the text tables and the status colours of the agent rows are not changed.
+    (`realtime_skin.css`) with the same typeface, a heading with the options as buttons, the
+    view switches under "Columns and figures" and a dark mode switch. The HTML display is a
+    board, described under "The call rail in the admin"; the TEXT, WALL and LIMITED displays
+    keep the output and the status colours of upstream.
   - **Admin pages**, for the pages that use the long admin header (`admin.php` and about 30
     pages built on it, such as user stats, lead search and list custom fields):
+    - **The call rail in the admin** (last pass; where it differs from the notes below, this
+      is what the code does now):
+        - *Colours and type* are the ones of the agent screen: the same neutrals, indigo as
+          the only accent, and one colour per state of the call.
+        - *Menu* (`admin_header.php`): the entries are in four groups (Operation, Dialing,
+          People, System) with one set of line icons, and "Real-Time" is an entry of its own.
+          Every link and permission check is the one of before; Users now comes before User
+          Groups. The reports show the same menu at the left from 1101 px; under that it is a
+          bar on top.
+        - *Top bar*: a search box that opens `admin_find.php`. It looks for campaigns, users,
+          lists and in-groups by id or name, and offers the lead search for a phone number.
+          It only reads, asks for user level 8 or 9 like the listings, and leaves out what
+          the user may not modify, the campaigns outside the allowed ones and the user
+          groups that are not viewable. The name of the page is a heading under the bar, with
+          the links of the section beside it as buttons.
+        - *Long forms* (`admin_ui.js`): the titled parts are a list at the left and one part
+          shows at a time, with "All settings" and a box that finds a setting by its label.
+          Rows are only hidden: the same fields and values are sent. The part is kept in the
+          tab, so the form comes back to it after a save. Printing takes the whole form.
+        - *Admin* (`ADD=999998`) and *Reports* (`ADD=999999`): the links in groups, with a
+          search. The links are moved, not copied, so what a user may not see is not there.
+        - *Real-time board*: printed by `AST_timeonVDADall.php` for the HTML display inside
+          `realtime_report.php`. A strip with the agents in each state (a click shows only
+          that state, and it stays through the refresh), the table of agents with the state
+          in words, and a column with the calls now, the calls waiting and the dialing
+          settings. The time turns amber or red with the limits upstream uses for its row
+          colours (`$rt_report_times`). The long colour legend is left out there. The menu
+          link asks for `report_display_type=HTML`; other links still follow the default of
+          the system settings.
     - **Shell** (`admin_header.php`): the outer layout table and `<center>` are gone. The
       page is a CSS grid with a skip link, a `<nav>` holding the menu as a `<ul>` (it was 107
       table rows with unclosed `<font>` tags), a `<header>` with the top bar and the section
@@ -187,7 +218,7 @@ The custom fields form, email and customer chat pictures were taken before the t
     - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
       dependencies). They sit on top of the pages as upstream prints them: no form control
       is added, moved or renamed, and with scripts off every page works as before.
-        - The top bar reads "Section > Page", and the name of the page is the `h1` (it is
+        - The heading shows the section and the page, and the name of the page is the `h1` (it is
           the text upstream prints in `<title>`; `tools/admin-html.py` adds two lines that
           capture it).
         - Under 900 px the menu folds behind a "Menu" button.
@@ -219,8 +250,7 @@ The custom fields form, email and customer chat pictures were taken before the t
           simulated key press.
         - The home page shows its four figures as tiles, and the voicemail and QC blocks
           as cards of their own.
-        - A form with titled parts gets an index of them above it; a click goes to the
-          part. The user form has its seven parts from upstream. The three longest
+        - A form with titled parts gets an index of them (see above). The user form has its seven parts from upstream. The three longest
           forms (campaign detail `ADD=31`, in-group `ADD=3111` and system settings
           `ADD=311111111111111`) had none: `tools/admin-html.py` adds 58 heading rows to
           them (18, 18 and 22), in the markup upstream uses for the user form, so they
@@ -256,8 +286,8 @@ The custom fields form, email and customer chat pictures were taken before the t
       (`body:has(nav.adm-bar)`). The real-time report keeps its own stylesheet and only
       takes the bar.
     - **Dark mode on the reports:** the pages with the short header follow the choice
-      made with the switch of the admin pages (they have no switch of their own; the
-      real-time report is left out and keeps its own look). The page, the controls and the buttons take
+      made with the switch of the admin pages (they have no switch of their own, but for the
+      real-time report, whose stylesheet has its own dark colours). The page, the controls and the buttons take
       the dark palette, and the row colours of Admin > Screen Colors are let go. A colour
       a report writes itself (a bar, a status cell, the paper of a graph) stays, and a
       short script in the header then compares each piece of text with what is behind
@@ -345,13 +375,13 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
 
    `agc_ui.php` is loaded by every modified page; if it is missing, they fail.
 
-   Optional, for the real-time report: copy `www/vicidial/realtime_report.php` (modified) and
-   `www/vicidial/realtime_skin.css` (new) into the admin folder (usually `vicidial/`). The
+   Optional, for the real-time report: copy `www/vicidial/realtime_report.php` and
+   `www/vicidial/AST_timeonVDADall.php` (modified) and `www/vicidial/realtime_skin.css` (new) into the admin folder (usually `vicidial/`). The
    stylesheet reads the fonts from `../agc/fonts`.
 
    Optional, for the admin pages: copy `www/vicidial/admin_header.php` and
    `www/vicidial/admin.php` (modified) and `www/vicidial/admin_skin.css` and
-   `www/vicidial/admin_ui.js` (new) into the same folder. The header, the stylesheet and the
+   `www/vicidial/admin_ui.js` and `www/vicidial/admin_find.php` (new) into the same folder. The header, the stylesheet and the
    script must go together (without the script the pages still work, the menu included); `admin.php` must match the
    VICIdial revision of the server (on another revision, run `tools/admin-html.py` on that
    server's own `admin.php` instead and change its footer by hand, or keep its `admin.php`:
@@ -449,6 +479,17 @@ screen", "Time in this state", "Call connected", "Call ended", the states of the
 "Call result"), the groups of the form ("Contact", "Address", "Account and notes") and of the
 results ("Sale", "Call again", "Spoke with the customer", "No contact", "Other results"), "How
 did the call end?", and the empty-state texts of the tab frames.
+
+In the admin: "Operation", "Dialing", "People", "System", "Real-Time", the texts of the search
+("Search the admin", "Find a campaign, user, list or phone number", "Type an id, a name or a
+phone number in the box above.", "Search the leads with the phone number", "No campaign, user,
+list or in-group matches", "inactive", "Only the first results are shown"), of the long forms
+("General", "All settings", "Find a setting", "No setting matches"), of the grouped pages
+("Phones and servers", "Hours and shifts", "Audio", "Agent screen", "Statuses and numbers",
+"Find a report", "No report matches") and of the board (the states of the rail, "3-way call",
+"Phone ringing", "Calls now", "Only for the agent", "Columns and figures", "Show only the agents
+in one state", "The time is marked when the agent has been in the state for long.", "No agent is
+logged in with these options.").
 
 ## Testing locally without Asterisk
 
@@ -569,10 +610,24 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
     and the fallback block forced on (main screen, disposition box, script tab, transfer
     panel). It was not run in a real Firefox ESR 115.
   - Dark mode does not restyle campaign scripts or web forms (their HTML is written by the
-    administrator), the real-time report, or the web phone.
+    administrator) or the web phone.
   - Not rendered in the third pass: the form, email and chat tabs with content, the agents
     view, the bar web phone, the state descriptions banner with the controls bar, and the
     real-time report with calls waiting or agents on calls.
+- The call rail in the admin was checked in Chromium only, with a local PHP and MariaDB and
+  made-up agents and calls written straight to the tables (no Asterisk). Looked at: at
+  1440 px light and dark and at 390 px, the home page, the campaign, list and user listings,
+  the campaign and user forms, the settings and reports pages, the search and an agent
+  report; at 1440 px light, five more reports, the lead search, user stats and the list
+  loader; and the board with ten agents, with none, with extra columns and at 390 px. The
+  campaign, user, in-group, system settings and list forms send the same fields and values
+  with and without `admin_ui.js`, and a campaign was saved with one part showing. The search
+  was tried with odd input, with a user limited to one campaign and with users of a level
+  too low. Not checked: Firefox, Safari, a telephone system, the LISTEN / BARGE / WHISPER
+  buttons and the web phone over the board, chats and emails in progress, many agents at
+  once, a translated system. `AST_timeonVDADall.php` opened on its own (not through
+  `realtime_report.php`) has the JavaScript error it has upstream.
+  The rest of this list was written for the earlier passes.
 - Admin: checked in Firefox on 113 pages (80 `admin.php` pages reached from the menu, the
   section links and the first MODIFY link of each list, plus 33 other pages that load the
   long header). A snapshot of every page was taken before the HTML changes and compared

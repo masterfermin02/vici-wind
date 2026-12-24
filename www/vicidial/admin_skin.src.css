@@ -45,6 +45,30 @@
 /* dark palette, shared with the agent screen: html.agc-dark swaps the theme variables */
 @import "../agc/css/tailwind.theme.css";
 @theme {
+	/* the accent (sky) and neutral (slate) ramps of the agent screen: keep the two in step */
+	--color-sky-50: #f2f2fd;
+	--color-sky-100: #e5e5fa;
+	--color-sky-200: #cfcff5;
+	--color-sky-300: #aeadec;
+	--color-sky-400: #8582de;
+	--color-sky-500: #5f5bd0;
+	--color-sky-600: #4a45c4;
+	--color-sky-700: #3a35b8;
+	--color-sky-800: #2f2b98;
+	--color-sky-900: #252277;
+	--color-sky-950: #17154d;
+	--color-slate-50: #f4f5fa;
+	--color-slate-100: #eceef5;
+	--color-slate-200: #e2e5ef;
+	--color-slate-300: #d8dce8;
+	--color-slate-400: #878da8;
+	--color-slate-500: #6b7090;
+	--color-slate-600: #535872;
+	--color-slate-700: #3f435b;
+	--color-slate-800: #262942;
+	--color-slate-900: #14162b;
+	--color-slate-950: #0b0c1a;
+	--font-condensed: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -83,6 +107,13 @@
 	font-weight: 700;
 	font-display: swap;
 	src: url("../agc/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "IBM Plex Sans Condensed";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../agc/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2") format("woff2");
 }
 
 
@@ -503,7 +534,7 @@ nav.adm-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 	--adm-link: var(--tw-color-sky-700);
 	margin: 0;
 	padding: 0 18px 28px;
-	background: var(--adm-canvas, #f6f7f9);
+	background: var(--adm-canvas, #eceef5);
 	color: var(--adm-ink);
 	@apply tw:font-sans;
 	font-size: 14px;
@@ -516,11 +547,13 @@ body:has(> span > nav.adm-bar):not(.rt-skin) > span:has(> nav.adm-bar) { box-siz
 /* ...with the whole page inside it: the span takes the page padding */
 body:not(.rt-skin) > span:not(#admin_header):has(> nav.adm-bar) { padding: 0 18px 28px; }
 /* ...or with the report in other layers placed 30px from the top: a bar of that height */
-body:not(.rt-skin) > span#admin_header > nav.adm-bar { margin: 0; padding: 0 12px; height: 28px; flex-wrap: nowrap; overflow: hidden; }
-body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo img { width: 58px; height: 18px; padding: 1px 4px; }
-body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu a { padding: 3px 8px; font-size: 12px; }
-body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo { flex: none; }
+@media (max-width: 1100px) {
+	body:not(.rt-skin) > span#admin_header > nav.adm-bar { margin: 0; padding: 0 12px; height: 28px; flex-wrap: nowrap; overflow: hidden; }
+	body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo img { width: 58px; height: 18px; padding: 1px 4px; }
+	body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu a { padding: 3px 8px; font-size: 12px; }
+	body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-menu { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+	body:not(.rt-skin) > span#admin_header > nav.adm-bar .adm-bar-logo { flex: none; }
+}
 body:not(.rt-skin):has(> span#admin_header > nav.adm-bar) > span[style*="left:3px"] { margin-left: 12px; margin-top: 8px; }
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) table[bgcolor] { border-radius: 8px; }
 :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) table,
@@ -958,12 +991,12 @@ html:not(.agc-dark) :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) tab
    The components read the theme variables, which tailwind.theme.css swaps. What
    is left here is what upstream paints by hand: black font tags, cell colours
    that are not in the screen colours setting, and black icons. ==== */
-html.agc-dark { --adm-canvas: #0b1220; }
+html.agc-dark { --adm-canvas: #0f1020; }
 html.agc-dark body.adm-skin {
 	color-scheme: dark;
-	--adm-page: #0b1220;
+	--adm-page: #0f1020;
 	--adm-side: var(--tw-color-slate-50);
-	--adm-row-c: #1c2840;
+	--adm-row-c: #22243d;
 }
 /* the icons of the menu and of the reports bar are drawn in ink: light ink here */
 html.agc-dark body.adm-skin .adm-menu img,
@@ -1358,3 +1391,224 @@ html.agc-dark body:not(.rt-skin) table:is(.horizontalgraph, .verticalgraph) a { 
 
 /* a row that opens a record and was given a place in the Tab order by admin_ui.js */
 body.adm-skin .adm-content tr.adm-rowkey:focus-visible { outline: 2px solid var(--tw-color-sky-600); outline-offset: -2px; }
+
+
+/* ==== the call rail design in the admin ====
+   Same neutrals and accent as the agent screen. The menu is in groups with one set of
+   line icons, the top bar holds a search box, and the name of the page is a heading
+   with the links of the section beside it. The reports get the same menu at the left. ==== */
+.adm-ico { flex: none; vertical-align: -4px; }
+body.adm-skin { --adm-page: var(--tw-color-slate-100); --adm-side: var(--tw-color-white); }
+html.agc-dark body.adm-skin { --adm-page: #0f1020; --adm-side: var(--tw-color-white); }
+
+/* ---- menu ---- */
+body.adm-skin .adm-logo { @apply tw:mb-4; }
+body.adm-skin .adm-menu .adm-group,
+nav.adm-bar .adm-bar-group { @apply tw:m-0 tw:px-3 tw:pt-4 tw:pb-1 tw:text-[13px] tw:font-normal tw:text-slate-600; }
+body.adm-skin .adm-menu .adm-group:first-child { @apply tw:pt-0; }
+body.adm-skin .adm-menu .head_style,
+body.adm-skin .adm-menu .head_style_selected { @apply tw:rounded-md tw:p-0 tw:text-[14.5px] tw:font-medium tw:text-slate-900; }
+body.adm-skin .adm-menu .head_style > a,
+body.adm-skin .adm-menu .head_style_selected > a { @apply tw:flex tw:min-h-[38px] tw:items-center tw:gap-2.5 tw:rounded-md tw:px-3; }
+body.adm-skin .adm-menu .head_style_selected,
+body.adm-skin .adm-menu .head_style_selected:hover { background: var(--tw-color-sky-100) !important; @apply tw:text-sky-700; }
+body.adm-skin .adm-menu li.subhead_style_selected,
+body.adm-skin .adm-menu li:has(> span.subhead_style_selected),
+body.adm-skin .adm-menu li:has(> span.adminmenu_style_selected) { @apply tw:text-sky-700; }
+
+/* ---- top bar and heading ---- */
+body.adm-skin .adm-top { @apply tw:static tw:border-0 tw:bg-transparent; backdrop-filter: none; }
+html.agc-dark body.adm-skin .adm-top { background: transparent; }
+body.adm-skin .adm-topbar { @apply tw:sticky tw:top-0 tw:z-30 tw:min-h-[60px] tw:border-0 tw:border-b tw:border-solid tw:border-slate-300 tw:bg-white; }
+/* the header is as tall as its content: the bar can only stay in view if its box does not count */
+body.adm-skin .adm-top { display: contents; }
+body.adm-skin .adm-find { @apply tw:m-0 tw:mr-auto tw:max-w-[460px]; flex: 1 1 240px; }
+body.adm-skin .adm-find input {
+	@apply tw:box-border tw:min-h-[40px] tw:w-full tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-3 tw:text-[14.5px] tw:text-slate-900;
+}
+body.adm-skin .adm-find input::placeholder { color: var(--tw-color-slate-600); opacity: 1; }
+body.adm-skin .adm-find input:focus-visible { @apply tw:border-sky-600 tw:outline-[3px] tw:outline-sky-500/25; }
+body.adm-skin .adm-topbar-links { @apply tw:gap-1; margin-left: auto; }
+body.adm-skin .adm-topbar-links a { @apply tw:inline-flex tw:min-h-[36px] tw:items-center tw:py-0 tw:text-[14px] tw:font-semibold tw:text-slate-900; }
+body.adm-skin .adm-topbar-links a.adm-theme-toggle,
+body.adm-skin .adm-topbar-links a[href*="force_logout"] { @apply tw:border-slate-300 tw:py-0; }
+body.adm-skin .adm-user { @apply tw:bg-transparent tw:font-sans tw:text-[14px] tw:font-semibold tw:text-slate-900; }
+body.adm-skin .adm-date { @apply tw:hidden; }
+/* the heading already says the name of the page */
+body.adm-skin .adm-content .adm-title-icon { display: none; }
+body.adm-skin .adm-head { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-x-5 tw:gap-y-3 tw:px-8 tw:pt-6; }
+body.adm-skin .adm-crumb { @apply tw:mr-auto tw:block; }
+body.adm-skin .adm-crumb-sec { @apply tw:block tw:text-[14px] tw:font-normal tw:text-slate-600; }
+body.adm-skin .adm-crumb-sep { @apply tw:hidden; }
+body.adm-skin h1.adm-crumb-page { @apply tw:text-[28px] tw:leading-[1.2] tw:font-semibold; letter-spacing: -0.01em; }
+/* the links of the section, as buttons; the ones that add a record are the main action */
+body.adm-skin .adm-sub { @apply tw:gap-2 tw:p-0; }
+body.adm-skin .adm-sub a {
+	@apply tw:inline-flex tw:min-h-[36px] tw:items-center tw:rounded-md tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3.5 tw:py-0 tw:text-[14px] tw:font-semibold tw:text-slate-900;
+}
+body.adm-skin .adm-sub a:hover { @apply tw:border-sky-600 tw:bg-white tw:text-sky-700; }
+body.adm-skin .adm-content { @apply tw:pt-5; }
+
+/* ---- buttons, cards, lists ---- */
+.adm-btn,
+body.adm-skin .adm-content input[type="submit"],
+body.adm-skin .adm-content input[type="button"],
+body.adm-skin .adm-content button {
+	@apply tw:min-h-[38px] tw:rounded-md tw:border-sky-700 tw:bg-sky-700! tw:text-[14px];
+}
+.adm-btn:hover,
+body.adm-skin .adm-content input[type="submit"]:hover,
+body.adm-skin .adm-content input[type="button"]:hover,
+body.adm-skin .adm-content button:hover { @apply tw:border-sky-800 tw:bg-sky-800!; }
+html.agc-dark :is(.adm-btn, body.adm-skin .adm-content input[type="submit"], body.adm-skin .adm-content input[type="button"]) { color: #14162b !important; }
+body.adm-skin .adm-content tr:has(> td:nth-child(10)) > td input[type="submit"] { @apply tw:min-h-0 tw:border-slate-300 tw:bg-white! tw:text-[12px] tw:text-slate-900!; }
+.adm-input,
+body.adm-skin .adm-content input[type="text"],
+body.adm-skin .adm-content input[type="password"],
+body.adm-skin .adm-content input[type="number"],
+body.adm-skin .adm-content input:not([type]),
+body.adm-skin .adm-content select,
+body.adm-skin .adm-content textarea { @apply tw:rounded-md tw:border-slate-400 tw:text-[14px]; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td > :is(input[type="text"], input[type="password"], input:not([type]), select:not([multiple]):not([size])) { @apply tw:min-h-[36px]; }
+body.adm-skin .adm-content table.adm-form,
+body.adm-skin .adm-content table.adm-list { @apply tw:rounded-[10px] tw:border-slate-300; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td { font-size: 14px; }
+body.adm-skin .adm-content table.adm-form > tbody > tr > td[align="right" i]:first-child { @apply tw:text-[14px] tw:text-slate-900; }
+body.adm-skin .adm-content table.adm-list:not(:has(> tbody > tr > :nth-child(15))) { max-width: none; }
+body.adm-skin .adm-content table.adm-list[width="700"] { max-width: none; }
+body.adm-skin .adm-content table.adm-list tr[bgcolor="black" i]:not(:has(> :nth-child(15))) > *,
+body.adm-skin .adm-content table.adm-list tr[bgcolor="black" i]:not(:has(> :nth-child(15))) > * font {
+	@apply tw:bg-white! tw:text-[13px] tw:font-medium tw:tracking-normal tw:normal-case;
+}
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td { @apply tw:py-[9px]; }
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td,
+body.adm-skin .adm-content table.adm-list tr:is(.records_list_x, .records_list_y):not(:has(> td:nth-child(15))) > td font[size="1"] { font-size: 14px; }
+body.adm-skin .adm-content tr:is(.records_list_x, .records_list_y) a.adm-act { @apply tw:rounded-md tw:border-slate-300 tw:px-2.5 tw:py-1 tw:text-[13px] tw:tracking-normal tw:text-slate-900; }
+body.adm-skin .adm-content tr:is(.records_list_x, .records_list_y) a.adm-act font { font-size: 13px !important; }
+body.adm-skin .adm-filter { @apply tw:mx-0; }
+body.adm-skin .adm-content .adm-filter-box { @apply tw:min-h-[38px] tw:w-72; }
+
+/* ---- results of the search box ---- */
+body.adm-skin .adm-found { @apply tw:grid tw:items-start tw:gap-5 tw:text-[14.5px]; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+body.adm-skin .adm-found > p { @apply tw:m-0; grid-column: 1 / -1; }
+body.adm-skin .adm-found-group { @apply tw:rounded-[10px] tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:pb-2; }
+body.adm-skin .adm-found-group h2 { @apply tw:m-0 tw:px-4 tw:pt-3.5 tw:pb-1.5 tw:text-[17px] tw:font-semibold; }
+body.adm-skin .adm-found-group ul { @apply tw:m-0 tw:p-0; }
+body.adm-skin .adm-found-group ul > li { @apply tw:p-0; }
+body.adm-skin .adm-found-group ul > li a { @apply tw:flex tw:min-h-[42px] tw:items-center tw:gap-2.5 tw:px-4 tw:text-slate-900 tw:no-underline; overflow-wrap: anywhere; }
+body.adm-skin .adm-found-group ul > li a:hover { @apply tw:bg-slate-50 tw:text-sky-700; }
+body.adm-skin .adm-found-group i { @apply tw:ml-auto tw:text-[13px] tw:text-slate-600 tw:not-italic; }
+body.adm-skin .adm-found-more { @apply tw:mx-4 tw:my-1 tw:text-[13px] tw:text-slate-600; }
+
+/* ---- reports: the same menu, at the left of the window ----
+   The pages place their own layers from the edge of the body, so it is the body that
+   moves: a margin of the width of the menu, and the layers start from there. */
+nav.adm-bar .adm-bar-menu a { @apply tw:gap-2.5 tw:text-[14.5px]; }
+nav.adm-bar .adm-bar-menu a[aria-current],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) nav.adm-bar a[aria-current] { @apply tw:bg-sky-100 tw:font-semibold tw:text-sky-700; }
+@media (max-width: 1100px) { nav.adm-bar .adm-bar-group { display: none; } }
+@media screen and (min-width: 1101px) {
+	body:has(nav.adm-bar:not(.adm-bar-logo-only)) { margin-left: 216px !important; position: relative; }
+	html body:not(.x) nav.adm-bar:not(.adm-bar-logo-only) {
+		position: fixed;
+		inset: 0 auto 0 0;
+		z-index: 60;
+		box-sizing: border-box;
+		width: 216px;
+		height: auto;
+		margin: 0;
+		padding: 20px 12px 24px;
+		display: block;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		border: 0;
+		border-right: 1px solid var(--tw-color-slate-300);
+	}
+	html body:not(.x) nav.adm-bar:not(.adm-bar-logo-only) .adm-bar-logo { display: block; margin: 0 8px 16px; }
+	html body:not(.x) nav.adm-bar:not(.adm-bar-logo-only) .adm-bar-logo img { width: 124px; height: auto; }
+	html body:not(.x) nav.adm-bar:not(.adm-bar-logo-only) .adm-bar-menu { display: block; overflow: visible; }
+	html body:not(.x) nav.adm-bar:not(.adm-bar-logo-only) .adm-bar-menu a { min-height: 38px; box-sizing: border-box; margin: 2px 0; padding: 0 12px; font-size: 14.5px; }
+	nav.adm-bar .adm-bar-group:first-child { padding-top: 0; }
+	:is(body:has(nav.adm-bar:not(.adm-bar-logo-only))):not(.rt-skin) { padding-top: 14px; }
+}
+@media print {
+	nav.adm-bar { display: none !important; }
+	body:has(nav.adm-bar) { margin-left: 0 !important; }
+}
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="submit"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"],
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button {
+	border-color: var(--tw-color-sky-700);
+	border-radius: 6px;
+	background: var(--tw-color-sky-700) !important;
+}
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="submit"]:hover,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) input[type="button"]:hover,
+:is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) button:hover { background: var(--tw-color-sky-800) !important; }
+html.agc-dark :is(body:has(nav.adm-bar), body.adm-plain):not(.rt-skin) :is(input[type="submit"], input[type="button"], button) { color: #14162b !important; }
+
+/* ---- a long form by parts: the list of parts at the left, the form beside it ----
+   The table is not moved (the fields would lose their form): the list floats. */
+body.adm-skin .adm-content button:is(.adm-sections-item, .adm-sort, .adm-toast-x),
+body.adm-skin .adm-content th button, body.adm-skin .adm-content td button.adm-sort { min-height: 0; }
+body.adm-skin .adm-sections { @apply tw:mx-0 tw:mt-0; }
+body.adm-skin .adm-content button.adm-sections-item,
+body.adm-skin .adm-content button.adm-sections-item:hover { @apply tw:min-h-[36px] tw:border-0 tw:px-3 tw:text-left tw:text-[14px] tw:whitespace-normal; background: transparent !important; color: var(--tw-color-slate-900) !important; }
+body.adm-skin .adm-content button.adm-sections-item:hover { background: var(--tw-color-slate-200) !important; }
+body.adm-skin .adm-content button.adm-sections-item[aria-pressed="true"] { background: var(--tw-color-sky-100) !important; color: var(--tw-color-sky-700) !important; font-weight: 600; }
+body.adm-skin .adm-content .adm-sections-find { @apply tw:mb-2 tw:w-full; }
+body.adm-skin .adm-sections-none { @apply tw:m-0 tw:px-3 tw:py-1 tw:text-[14px] tw:text-slate-600; }
+body.adm-skin .adm-content table.adm-form.adm-has-parts:not(.adm-print-all) > tbody > tr.adm-part-off.adm-part-off.adm-part-off { display: none !important; }
+@media screen and (min-width: 1101px) {
+	body.adm-skin .adm-sections { position: sticky; top: 76px; float: left; width: 220px; max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: thin; flex-flow: column nowrap; gap: 2px; padding: 3px; box-sizing: border-box; }
+	body.adm-skin .adm-content table.adm-form.adm-has-parts { width: calc(100% - 244px) !important; max-width: none !important; margin: 0 0 0 244px !important; }
+	body.adm-skin .adm-content table.adm-form.adm-has-parts ~ :is(table, center, div, form) { clear: both; }
+}
+@media (max-width: 1100px) {
+	body.adm-skin .adm-sections { flex-wrap: nowrap; overflow-x: auto; align-items: center; padding: 3px; margin-bottom: 8px; }
+	body.adm-skin .adm-content .adm-sections-find { width: 190px; flex: none; margin: 0; }
+	body.adm-skin .adm-content button.adm-sections-item { flex: none; min-height: 44px; white-space: nowrap !important; }
+}
+@media print { body.adm-skin .adm-sections { display: none; } }
+
+/* ---- settings and reports pages: links in groups ---- */
+body.adm-skin .adm-hub { @apply tw:mb-6 tw:text-left tw:font-sans tw:text-[14.5px]; }
+body.adm-skin .adm-content .adm-hub-find { @apply tw:mb-4 tw:w-full tw:max-w-[420px]; }
+body.adm-skin .adm-hub-none { @apply tw:my-2 tw:text-slate-600; }
+body.adm-skin .adm-hub-cards { columns: 300px 3; column-gap: 20px; }
+body.adm-skin .adm-hub-card { @apply tw:mb-5 tw:rounded-[10px] tw:border tw:border-solid tw:border-slate-300 tw:bg-white tw:pb-2; break-inside: avoid; }
+body.adm-skin .adm-hub-card h2 { @apply tw:m-0 tw:px-4 tw:pt-3.5 tw:pb-1.5 tw:text-[17px] tw:font-semibold tw:text-slate-900; }
+body.adm-skin .adm-hub-card ul { @apply tw:m-0 tw:list-none tw:p-0; }
+body.adm-skin .adm-hub-card li { @apply tw:flex tw:flex-wrap tw:items-center tw:px-2 tw:py-0 tw:text-slate-400; margin: 0; }
+body.adm-skin .adm-hub-card li[hidden], body.adm-skin .adm-hub-card[hidden] { display: none; }
+body.adm-skin .adm-hub-card a { @apply tw:flex tw:min-h-[36px] tw:items-center tw:rounded-md tw:px-2 tw:text-slate-900 tw:no-underline; }
+body.adm-skin .adm-hub-card a:only-child { flex: 1; }
+body.adm-skin .adm-hub-card li > font { display: contents; }
+body.adm-skin .adm-hub-card a:hover { @apply tw:bg-slate-100 tw:text-sky-700; }
+body.adm-skin .adm-hub-card a :is(font, span) { font: inherit !important; color: inherit !important; }
+
+@media print {
+	body.adm-skin :is(.adm-side, .adm-topbar, .adm-sub, .adm-filter) { display: none !important; }
+	body.adm-skin .adm-content table.adm-form.adm-has-parts > tbody > tr.adm-part-off.adm-part-off.adm-part-off { display: table-row !important; }
+}
+/* bands in the default colour of the system */
+body.adm-skin .adm-content :is(tr, td, table)[bgcolor="#015B91" i] { background-color: #2a2e8c !important; }
+
+/* figures of the first page: the icon on the accent colour, not on the colour of the menu */
+body.adm-skin .adm-content td:has(> a > .adm-kpi-icon), body.adm-skin .adm-content .adm-kpi-icon { background-color: #2a2e8c !important; }
+
+/* the heading of the page already says it */
+body.adm-skin .adm-content:has(.adm-hub) font[size="4"] { display: none; }
+body.adm-skin .adm-hub-card :is(li, li font) { font: inherit !important; }
+body.adm-skin .adm-sub a { margin-left: 0; margin-right: 0; }
+
+@media (max-width: 900px) {
+	body.adm-skin .adm-topbar { @apply tw:static tw:px-3; }
+	body.adm-skin .adm-topbar-links { margin-left: 0; }
+	body.adm-skin .adm-head { @apply tw:px-3 tw:pt-4; }
+	body.adm-skin h1.adm-crumb-page { @apply tw:text-[23px]; }
+	body.adm-skin .adm-content table.adm-form :is(input[type="text"], input:not([type]), select, textarea) { box-sizing: border-box; max-width: calc(100vw - 72px); }
+	body.adm-skin .adm-menu .adm-group { @apply tw:w-full tw:pt-2; }
+	body.adm-skin .adm-menu .head_style > a, body.adm-skin .adm-menu .head_style_selected > a { @apply tw:min-h-[44px]; }
+	body.adm-skin .adm-find input { @apply tw:min-h-[44px]; }
+}

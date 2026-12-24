@@ -387,6 +387,27 @@ else
 	}
 ##### END populate dynamic header content #####
 
+##### admin skin: the sections of the menu, drawn with one set of line icons. They take
+##### the colour of the text, so the open section and the dark mode need no other set.
+$adm_icon_paths = array(
+	'realtime' => '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+	'reports' => '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>',
+	'campaigns' => '<path d="M5 21V4h13l-3 4 3 4H5"/>',
+	'qc' => '<path d="M5 12l4 4L19 6M4 20h16"/>',
+	'lists' => '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+	'scripts' => '<path d="M5 4h14v12H9l-4 4zM9 8h6M9 12h4"/>',
+	'filters' => '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+	'inbound' => '<path d="M20 4L9 15M9 8v7h7M4 20h16"/>',
+	'users' => '<circle cx="12" cy="7" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/>',
+	'usergroups' => '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>',
+	'remoteagents' => '<path d="M4 6h16v10H4zM9 20h6"/>',
+	'admin' => '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>');
+$adm_icons = array();
+foreach ($adm_icon_paths as $adm_icon_name => $adm_icon_path)
+	{$adm_icons[$adm_icon_name] = "<svg class=\"adm-ico\" aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">$adm_icon_path</svg>";}
+# the board of the skin is the HTML display: asked for here, so the default of the system settings still rules everywhere else
+$adm_realtime_link = 'realtime_report.php?RR=4&amp;DB=0&amp;report_display_type=HTML';
+
 ######################### SMALL HTML HEADER BEGIN #######################################
 if($short_header)
 	{
@@ -399,6 +420,7 @@ if($short_header)
 		# short header of the reports: a bar with the sections, as a list of links.
 		# It also loads the admin stylesheet (the page printed its own <head> before this file).
 		$adm_bar_class='adm-bar';
+		$adm_bar_rt = (basename($_SERVER['SCRIPT_NAME']) == 'realtime_report.php') ? 1 : 0;
 		$adm_bar_logo=$selected_small_logo;	$adm_bar_logo_size='WIDTH=71 HEIGHT=22';	$adm_bar_home=$ADMIN;
 		if ( ($LOGreports_header_override == 'LOGO_ONLY_SMALL') or ($LOGreports_header_override == 'LOGO_ONLY_LARGE') )
 			{
@@ -409,13 +431,14 @@ if($short_header)
 		echo "<link rel=\"stylesheet\" type=\"text/css\" href=\"admin_skin.css?v=".@filemtime(dirname(__FILE__).'/admin_skin.css')."\" />\n";
 		if (preg_match('/^[0-9a-fA-F]{6}$/',$SSmenu_background)) {echo "<style>nav.adm-bar {--adm-menu: #$SSmenu_background;}</style>\n";}
 		# dark mode on the reports: follows the choice made with the switch of the admin pages
-		# (localStorage "agc_theme"), except the real-time report, which has its own stylesheet.
+		# (localStorage "agc_theme"). The real-time report only takes the class: its own
+		# stylesheet has the dark colours and its status colours are not to be mended.
 		# The row colours of Admin > Screen Colors are the ones
 		# that are let go; a colour a report writes itself (bars, status cells) is kept.
 		# The script also mends what is left unreadable: a report may paint a cell in any
 		# colour, so after the page loads each piece of text is compared with what is behind
 		# it, and where the two are too close the text takes the ink that suits that paper.
-		echo "<script type=\"text/javascript\">(function(){var k=null;try{k=window.localStorage.getItem('agc_theme');}catch(e){}if(k!='dark'){return;}var d=document;if(d.body&&/(^| )rt-skin( |\$)/.test(d.body.className)){return;}d.documentElement.className+=' agc-dark';function L(c){var m=c.match(/[\\d.]+/g);if(!m){return null;}if(c.indexOf('oklch')>=0){var l=parseFloat(m[0]);return l>1?l/100:l;}if(m.length>3&&parseFloat(m[3])<0.5){return null;}return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;}function B(e){var c=[],l=null,s,i;while(e&&e.nodeType==1){if(e.admB!==undefined){l=e.admB;break;}c.push(e);if(e.tagName=='CAPTION'&&e.parentNode){e=e.parentNode.parentNode;continue;}s=window.getComputedStyle(e);l=L(s.backgroundColor);if(l===null&&s.backgroundImage!='none'){l=0.95;}if(l!==null){break;}e=e.parentNode;}if(l===null){l=0.08;}for(i=0;i<c.length;i++){c[i].admB=l;}return l;}function fix(){if(!d.body||!d.createTreeWalker){return;}var w=d.createTreeWalker(d.body,4,null,false),t,e,seen=[],i=0;while((t=w.nextNode())){e=t.parentNode;if(!e||e.nodeType!=1||e.admInk||!/\\S/.test(t.nodeValue)||/^(SCRIPT|STYLE|OPTION|TEXTAREA)\$/.test(e.tagName)){continue;}e.admInk=1;seen.push(e);}function part(){var n=0,f,b;for(;i<seen.length&&n<2500;i++,n++){e=seen[i];if(e.closest&&e.closest('nav.adm-bar')){continue;}f=L(window.getComputedStyle(e).color);b=B(e);if(f!==null&&Math.abs(f-b)<0.3){e.style.setProperty('color',b>0.5?'#0f172a':'#e2e8f0','important');}}if(i<seen.length){window.setTimeout(part,0);}}part();}if(d.addEventListener){d.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);}})();</script>\n";
+		echo "<script type=\"text/javascript\">(function(){var k=null;try{k=window.localStorage.getItem('agc_theme');}catch(e){}if(k!='dark'){return;}var d=document;d.documentElement.className+=' agc-dark';if(d.body&&/(^| )rt-skin( |\$)/.test(d.body.className)){return;}function L(c){var m=c.match(/[\\d.]+/g);if(!m){return null;}if(c.indexOf('oklch')>=0){var l=parseFloat(m[0]);return l>1?l/100:l;}if(m.length>3&&parseFloat(m[3])<0.5){return null;}return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;}function B(e){var c=[],l=null,s,i;while(e&&e.nodeType==1){if(e.admB!==undefined){l=e.admB;break;}c.push(e);if(e.tagName=='CAPTION'&&e.parentNode){e=e.parentNode.parentNode;continue;}s=window.getComputedStyle(e);l=L(s.backgroundColor);if(l===null&&s.backgroundImage!='none'){l=0.95;}if(l!==null){break;}e=e.parentNode;}if(l===null){l=0.08;}for(i=0;i<c.length;i++){c[i].admB=l;}return l;}function fix(){if(!d.body||!d.createTreeWalker){return;}var w=d.createTreeWalker(d.body,4,null,false),t,e,seen=[],i=0;while((t=w.nextNode())){e=t.parentNode;if(!e||e.nodeType!=1||e.admInk||!/\\S/.test(t.nodeValue)||/^(SCRIPT|STYLE|OPTION|TEXTAREA)\$/.test(e.tagName)){continue;}e.admInk=1;seen.push(e);}function part(){var n=0,f,b;for(;i<seen.length&&n<2500;i++,n++){e=seen[i];if(e.closest&&e.closest('nav.adm-bar')){continue;}f=L(window.getComputedStyle(e).color);b=B(e);if(f!==null&&Math.abs(f-b)<0.3){e.style.setProperty('color',b>0.5?'#0f172a':'#e2e8f0','important');}}if(i<seen.length){window.setTimeout(part,0);}}part();}if(d.addEventListener){d.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);}})();</script>\n";
 		$adm_dark_rows='';
 		foreach (array($SSstd_row1_background,$SSstd_row2_background,$SSstd_row3_background,$SSstd_row4_background,$SSstd_row5_background,$SSalt_row1_background,$SSalt_row2_background,$SSalt_row3_background,$SSframe_background) as $adm_dark_color)
 			{
@@ -432,19 +455,24 @@ if($short_header)
 			if ( ($reports_only_user < 1) and ($qc_only_user < 1) )
 				{
 				?>
-				<li><a href="<?php echo $ADMIN ?>?ADD=999999"><?php echo $reports_icon ?> <span><?php echo _QXZ("Reports"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=0A"><?php echo $users_icon ?> <span><?php echo _QXZ("Users"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=10"><?php echo $campaigns_icon ?> <span><?php echo _QXZ("Campaigns"); ?></span></a></li>
+				<li class="adm-bar-group"><?php echo _QXZ("Operation"); ?></li>
+				<li><a href="<?php echo $adm_realtime_link ?>"<?php if ($adm_bar_rt > 0) {echo " aria-current=\"page\"";} ?>><?php echo $adm_icons['realtime'] ?> <span><?php echo _QXZ("Real-Time"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=999999"<?php if ($adm_bar_rt < 1) {echo " aria-current=\"true\"";} ?>><?php echo $adm_icons['reports'] ?> <span><?php echo _QXZ("Reports"); ?></span></a></li>
+				<li class="adm-bar-group"><?php echo _QXZ("Dialing"); ?></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10"><?php echo $adm_icons['campaigns'] ?> <span><?php echo _QXZ("Campaigns"); ?></span></a></li>
 				<?php if (($SSqc_features_active=='1') && ($qc_auth=='1')) { ?>
-				<li><a href="<?php echo $ADMIN ?>?ADD=100000000000000"><?php echo $qc_icon ?> <span><?php echo _QXZ("Quality Control"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100000000000000"><?php echo $adm_icons['qc'] ?> <span><?php echo _QXZ("Quality Control"); ?></span></a></li>
 				<?php } ?>
-				<li><a href="<?php echo $ADMIN ?>?ADD=100"><?php echo $lists_icon ?> <span><?php echo _QXZ("Lists"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=1000000"><?php echo $scripts_icon ?> <span><?php echo _QXZ("Scripts"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=10000000"><?php echo $filters_icon ?> <span><?php echo _QXZ("Filters"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=1001"><?php echo $inbound_icon ?> <span><?php echo _QXZ("Inbound"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=100000"><?php echo $usergroups_icon ?> <span><?php echo _QXZ("User Groups"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=10000"><?php echo $remoteagents_icon ?> <span><?php echo _QXZ("Remote Agents"); ?></span></a></li>
-				<li><a href="<?php echo $ADMIN ?>?ADD=999998"><?php echo $admin_icon ?> <span><?php echo _QXZ("Admin"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100"><?php echo $adm_icons['lists'] ?> <span><?php echo _QXZ("Lists"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=1000000"><?php echo $adm_icons['scripts'] ?> <span><?php echo _QXZ("Scripts"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10000000"><?php echo $adm_icons['filters'] ?> <span><?php echo _QXZ("Filters"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=1001"><?php echo $adm_icons['inbound'] ?> <span><?php echo _QXZ("Inbound"); ?></span></a></li>
+				<li class="adm-bar-group"><?php echo _QXZ("People"); ?></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=0A"><?php echo $adm_icons['users'] ?> <span><?php echo _QXZ("Users"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=100000"><?php echo $adm_icons['usergroups'] ?> <span><?php echo _QXZ("User Groups"); ?></span></a></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=10000"><?php echo $adm_icons['remoteagents'] ?> <span><?php echo _QXZ("Remote Agents"); ?></span></a></li>
+				<li class="adm-bar-group"><?php echo _QXZ("System"); ?></li>
+				<li><a href="<?php echo $ADMIN ?>?ADD=999998"><?php echo $adm_icons['admin'] ?> <span><?php echo _QXZ("Admin"); ?></span></a></li>
 				<?php
 				}
 			else
@@ -2092,7 +2120,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
  data-confirm="<?php echo htmlspecialchars(_QXZ("Confirm"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-cancel="<?php echo htmlspecialchars(_QXZ("Cancel"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-close="<?php echo htmlspecialchars(_QXZ("Close"), ENT_QUOTES, 'ISO-8859-1', false); ?>"
  data-success="<?php echo htmlspecialchars(_QXZ("Success"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-error="<?php echo htmlspecialchars(_QXZ("Error"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-help="<?php echo htmlspecialchars(_QXZ("Help"), ENT_QUOTES, 'ISO-8859-1', false); ?>"
  data-loading="<?php echo htmlspecialchars(_QXZ("Loading help..."), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-help-failed="<?php echo htmlspecialchars(_QXZ("Help could not be loaded."), ENT_QUOTES, 'ISO-8859-1', false); ?>"
- data-filter="<?php echo htmlspecialchars(_QXZ("Filter rows"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-nomatch="<?php echo htmlspecialchars(_QXZ("No matching rows"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-page-only="<?php echo htmlspecialchars(_QXZ("Filters the rows of this page only"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-sections="<?php echo htmlspecialchars(_QXZ("Sections"), ENT_QUOTES, 'ISO-8859-1', false); ?>"></span>
+ data-filter="<?php echo htmlspecialchars(_QXZ("Filter rows"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-nomatch="<?php echo htmlspecialchars(_QXZ("No matching rows"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-page-only="<?php echo htmlspecialchars(_QXZ("Filters the rows of this page only"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-phones="<?php echo htmlspecialchars(_QXZ("Phones and servers"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-hours="<?php echo htmlspecialchars(_QXZ("Hours and shifts"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-audio="<?php echo htmlspecialchars(_QXZ("Audio"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-screen="<?php echo htmlspecialchars(_QXZ("Agent screen"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-results="<?php echo htmlspecialchars(_QXZ("Statuses and numbers"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-hub-system="<?php echo htmlspecialchars(_QXZ("System"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-find-report="<?php echo htmlspecialchars(_QXZ("Find a report"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-no-report="<?php echo htmlspecialchars(_QXZ("No report matches"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-general="<?php echo htmlspecialchars(_QXZ("General"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-all-settings="<?php echo htmlspecialchars(_QXZ("All settings"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-find-setting="<?php echo htmlspecialchars(_QXZ("Find a setting"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-no-setting="<?php echo htmlspecialchars(_QXZ("No setting matches"), ENT_QUOTES, 'ISO-8859-1', false); ?>" data-sections="<?php echo htmlspecialchars(_QXZ("Sections"), ENT_QUOTES, 'ISO-8859-1', false); ?>"></span>
 <a class="adm-skip" href="#adm-main"><?php echo _QXZ("Skip to content"); ?></a>
 <!-- BEGIN SIDEBAR NAVIGATION -->
 <nav class="adm-side" aria-label="<?php echo _QXZ("ADMINISTRATION"); ?>">
@@ -2105,81 +2133,21 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 	if ( ($reports_only_user < 1) and ($qc_only_user < 1) )
 		{
 	?>
+	<li class="adm-group"><?php echo _QXZ("Operation"); ?></li>
+	<li class="adm-item"><span class="head_style">
+	<a href="<?php echo $adm_realtime_link ?>" STYLE="text-decoration:none;"><?php echo $adm_icons['realtime'] ?> <?php echo _QXZ("Real-Time"); ?></a></span>
+	</li>
 	<!-- REPORTS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=999999';\"";} ?>><span <?php echo $reports_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=999999" STYLE="text-decoration:none;"><?php echo $reports_icon ?>  <?php echo _QXZ("Reports"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=999999" STYLE="text-decoration:none;"><?php echo $adm_icons['reports'] ?>  <?php echo _QXZ("Reports"); ?> </a>
 	</li>
 
-	<!-- USERS NAVIGATION -->
-	<li class="horiz_line" role="separator"></li>
-	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=0A';\"";} ?>><span <?php echo $users_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=0A" STYLE="text-decoration:none;"><?php echo $users_icon ?> <?php echo _QXZ("Users"); ?></a>
-	</li>
-	<?php
-	if (strlen($users_hh) > 25) 
-		{ 
-		$list_sh="CLASS=\"subhead_style\"";
-		$new_sh="CLASS=\"subhead_style\"";
-		$copy_sh="CLASS=\"subhead_style\"";
-		$search_sh="CLASS=\"subhead_style\"";
-		$stats_sh="CLASS=\"subhead_style\"";
-		$status_sh="CLASS=\"subhead_style\"";
-		$sheet_sh="CLASS=\"subhead_style\"";
-		$territory_sh="CLASS=\"subhead_style\"";
-		$newlimit_sh="CLASS=\"subhead_style\"";
-
-		if (!isset($user)) {$user="";}
-
-		if ($sh=='list') {$list_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='new') {$new_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='copy') {$copy_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='search') {$search_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='stats') {$stats_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='status') {$status_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='sheet') {$sheet_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='territory') {$territory_sh="CLASS=\"subhead_style_selected\"";}
-		if ($sh=='newlimit') {$newlimit_sh="CLASS=\"subhead_style_selected\"";}
-
-		?>
-	<li <?php echo $list_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=0A';\"";} ?>><span>
-	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=0A" STYLE="text-decoration:none;"><?php echo _QXZ("Show Users"); ?> </a>
-	</li><li <?php echo $new_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1';\"";} ?>><span>
-	<?php if ($add_copy_disabled < 1) { ?>
-	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=1" STYLE="text-decoration:none;"><?php echo _QXZ("Add A New User"); ?> </a>
-	</li><li <?php echo $copy_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1A';\"";} ?>><span>
-	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=1A" STYLE="text-decoration:none;"><?php echo _QXZ("Copy User"); ?> </a>
-	</li><li <?php echo $search_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=550';\"";} ?>><span>
-	<?php } ?>
-	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=550" STYLE="text-decoration:none;"><?php echo _QXZ("Search For A User"); ?> </a>
-	</li><li <?php echo $stats_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_stats.php?user=$user';\"";} ?>><span>
-	 &nbsp; <a href="./user_stats.php?user=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Stats"); ?> </a>
-	</li><li <?php echo $status_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_status.php?user=$user';\"";} ?>><span>
-	 &nbsp; <a href="./user_status.php?user=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Status"); ?> </a>
-	</li><li <?php echo $sheet_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./AST_agent_time_sheet.php?agent=$user';\"";} ?>><span>
-	 &nbsp; <a href="./AST_agent_time_sheet.php?agent=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("Time Sheet"); ?> </a> </li>
-	 <?php
-	if ( ($SSuser_territories_active > 0) or (isset($user_territories_active) && $user_territories_active > 0) )
-		{ ?>
-
-	</li><li <?php echo $territory_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_territories.php?agent=$user';\"";} ?>><span>
-	 &nbsp; <a href="./user_territories.php?agent=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Territories"); ?> </a> </li>
-
-	 <?php
-		}
-	if ($SSuser_new_lead_limit > 0)
-		{ ?>
-
-	</li><li <?php echo $newlimit_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./admin_user_list_new.php?user=---ALL---&list_id=NONE&stage=overall';\"";} ?>><span>
-	 &nbsp; <a href="./admin_user_list_new.php?user=---ALL---&list_id=NONE&stage=overall" STYLE="text-decoration:none;"><?php echo _QXZ("Overall New Lead Limits"); ?> </a> </li>
-
-	<?php }
-	  }
-	?>
+	<li class="adm-group"><?php echo _QXZ("Dialing"); ?></li>
 	<!-- CAMPAIGNS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=10';\"";} ?>><span <?php echo $campaigns_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=10" STYLE="text-decoration:none;"><?php echo $campaigns_icon ?> <?php echo _QXZ("Campaigns"); ?></a>
+	<a href="<?php echo $ADMIN ?>?ADD=10" STYLE="text-decoration:none;"><?php echo $adm_icons['campaigns'] ?> <?php echo _QXZ("Campaigns"); ?></a>
 	</li>
 	<?php
 	if (strlen($campaigns_hh) > 25) 
@@ -2248,7 +2216,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 		{
 		?>
 		<li class="horiz_line" role="separator"></li>
-		<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=100';\"";} ?>><span <?php echo $lists_hh ?>><a href="<?php echo $ADMIN ?>?ADD=100" STYLE="text-decoration:none;"><?php echo $lists_icon ?> <?php echo _QXZ("Lists"); ?></a></li>
+		<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=100';\"";} ?>><span <?php echo $lists_hh ?>><a href="<?php echo $ADMIN ?>?ADD=100" STYLE="text-decoration:none;"><?php echo $adm_icons['lists'] ?> <?php echo _QXZ("Lists"); ?></a></li>
 		<?php
 		if (strlen($lists_hh) > 25) 
 			{ 
@@ -2320,7 +2288,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=100000000000000';\"";} ?>>
 		<span <?php echo $qc_hh ?>>
-			<a href="<?php echo $ADMIN ?>?ADD=100000000000000" STYLE="text-decoration:none;"><?php echo $qc_icon ?>  <?php echo _QXZ("Quality Control"); ?> </a>
+			<a href="<?php echo $ADMIN ?>?ADD=100000000000000" STYLE="text-decoration:none;"><?php echo $adm_icons['qc'] ?>  <?php echo _QXZ("Quality Control"); ?> </a>
 		
 	</li>
 	<?php
@@ -2386,7 +2354,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 	<!-- SCRIPTS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1000000';\"";} ?>><span <?php echo $scripts_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=1000000" STYLE="text-decoration:none;"><?php echo $scripts_icon ?>  <?php echo _QXZ("Scripts"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=1000000" STYLE="text-decoration:none;"><?php echo $adm_icons['scripts'] ?>  <?php echo _QXZ("Scripts"); ?> </a>
 	</li>
 	<?php
 	if (strlen($scripts_hh) > 25) 
@@ -2413,7 +2381,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 		{
 		?>
 		<li class="horiz_line" role="separator"></li>
-		<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=10000000';\"";} ?>><span <?php echo $filters_hh ?>><a href="<?php echo $ADMIN ?>?ADD=10000000" STYLE="text-decoration:none;"><?php echo $filters_icon ?>  <?php echo _QXZ("Filters"); ?> </a></li>
+		<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=10000000';\"";} ?>><span <?php echo $filters_hh ?>><a href="<?php echo $ADMIN ?>?ADD=10000000" STYLE="text-decoration:none;"><?php echo $adm_icons['filters'] ?>  <?php echo _QXZ("Filters"); ?> </a></li>
 		<?php
 		if (strlen($filters_hh) > 25) 
 			{ 
@@ -2436,7 +2404,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 	<!-- INGROUPS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1001';\"";} ?>><span <?php echo $ingroups_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=1001" STYLE="text-decoration:none;"><?php echo $inbound_icon ?>  <?php echo _QXZ("Inbound"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=1001" STYLE="text-decoration:none;"><?php echo $adm_icons['inbound'] ?>  <?php echo _QXZ("Inbound"); ?> </a>
 	</li>
 	<?php
 	if (strlen($ingroups_hh) > 25) 
@@ -2564,10 +2532,76 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 		</li>
 		<?php } 
 		?>
+	<li class="adm-group"><?php echo _QXZ("People"); ?></li>
+	<!-- USERS NAVIGATION -->
+	<li class="horiz_line" role="separator"></li>
+	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=0A';\"";} ?>><span <?php echo $users_hh ?>>
+	<a href="<?php echo $ADMIN ?>?ADD=0A" STYLE="text-decoration:none;"><?php echo $adm_icons['users'] ?> <?php echo _QXZ("Users"); ?></a>
+	</li>
+	<?php
+	if (strlen($users_hh) > 25) 
+		{ 
+		$list_sh="CLASS=\"subhead_style\"";
+		$new_sh="CLASS=\"subhead_style\"";
+		$copy_sh="CLASS=\"subhead_style\"";
+		$search_sh="CLASS=\"subhead_style\"";
+		$stats_sh="CLASS=\"subhead_style\"";
+		$status_sh="CLASS=\"subhead_style\"";
+		$sheet_sh="CLASS=\"subhead_style\"";
+		$territory_sh="CLASS=\"subhead_style\"";
+		$newlimit_sh="CLASS=\"subhead_style\"";
+
+		if (!isset($user)) {$user="";}
+
+		if ($sh=='list') {$list_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='new') {$new_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='copy') {$copy_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='search') {$search_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='stats') {$stats_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='status') {$status_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='sheet') {$sheet_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='territory') {$territory_sh="CLASS=\"subhead_style_selected\"";}
+		if ($sh=='newlimit') {$newlimit_sh="CLASS=\"subhead_style_selected\"";}
+
+		?>
+	<li <?php echo $list_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=0A';\"";} ?>><span>
+	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=0A" STYLE="text-decoration:none;"><?php echo _QXZ("Show Users"); ?> </a>
+	</li><li <?php echo $new_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1';\"";} ?>><span>
+	<?php if ($add_copy_disabled < 1) { ?>
+	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=1" STYLE="text-decoration:none;"><?php echo _QXZ("Add A New User"); ?> </a>
+	</li><li <?php echo $copy_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=1A';\"";} ?>><span>
+	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=1A" STYLE="text-decoration:none;"><?php echo _QXZ("Copy User"); ?> </a>
+	</li><li <?php echo $search_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=550';\"";} ?>><span>
+	<?php } ?>
+	 &nbsp; <a href="<?php echo $ADMIN ?>?ADD=550" STYLE="text-decoration:none;"><?php echo _QXZ("Search For A User"); ?> </a>
+	</li><li <?php echo $stats_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_stats.php?user=$user';\"";} ?>><span>
+	 &nbsp; <a href="./user_stats.php?user=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Stats"); ?> </a>
+	</li><li <?php echo $status_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_status.php?user=$user';\"";} ?>><span>
+	 &nbsp; <a href="./user_status.php?user=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Status"); ?> </a>
+	</li><li <?php echo $sheet_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./AST_agent_time_sheet.php?agent=$user';\"";} ?>><span>
+	 &nbsp; <a href="./AST_agent_time_sheet.php?agent=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("Time Sheet"); ?> </a> </li>
+	 <?php
+	if ( ($SSuser_territories_active > 0) or (isset($user_territories_active) && $user_territories_active > 0) )
+		{ ?>
+
+	</li><li <?php echo $territory_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./user_territories.php?agent=$user';\"";} ?>><span>
+	 &nbsp; <a href="./user_territories.php?agent=<?php echo $user ?>" STYLE="text-decoration:none;"><?php echo _QXZ("User Territories"); ?> </a> </li>
+
+	 <?php
+		}
+	if ($SSuser_new_lead_limit > 0)
+		{ ?>
+
+	</li><li <?php echo $newlimit_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='./admin_user_list_new.php?user=---ALL---&list_id=NONE&stage=overall';\"";} ?>><span>
+	 &nbsp; <a href="./admin_user_list_new.php?user=---ALL---&list_id=NONE&stage=overall" STYLE="text-decoration:none;"><?php echo _QXZ("Overall New Lead Limits"); ?> </a> </li>
+
+	<?php }
+	  }
+	?>
 	<!-- USERGROUPS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=100000';\"";} ?>><span <?php echo $usergroups_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=100000" STYLE="text-decoration:none;"><?php echo $usergroups_icon ?>  <?php echo _QXZ("User Groups"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=100000" STYLE="text-decoration:none;"><?php echo $adm_icons['usergroups'] ?>  <?php echo _QXZ("User Groups"); ?> </a>
 	</li>
 	<?php
 	if (strlen($usergroups_hh) > 25)
@@ -2598,7 +2632,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 	<!-- REMOTEAGENTS NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=10000';\"";} ?>><span <?php echo $remoteagent_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=10000" STYLE="text-decoration:none;"><?php echo $remoteagents_icon ?>  <?php echo _QXZ("Remote Agents"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=10000" STYLE="text-decoration:none;"><?php echo $adm_icons['remoteagents'] ?>  <?php echo _QXZ("Remote Agents"); ?> </a>
 	</li>
 	<?php
 	if (strlen($remoteagent_hh) > 25) 
@@ -2628,10 +2662,11 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 		</li>
 	<?php } 
 	?>
+	<li class="adm-group"><?php echo _QXZ("System"); ?></li>
 	<!-- ADMIN NAVIGATION -->
 	<li class="horiz_line" role="separator"></li>
 	<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=999998';\"";} ?>><span <?php echo $admin_hh ?>>
-	<a href="<?php echo $ADMIN ?>?ADD=999998" STYLE="text-decoration:none;"><?php echo $admin_icon ?>  <?php echo _QXZ("Admin"); ?> </a>
+	<a href="<?php echo $ADMIN ?>?ADD=999998" STYLE="text-decoration:none;"><?php echo $adm_icons['admin'] ?>  <?php echo _QXZ("Admin"); ?> </a>
 	</li>
 	<?php
 	if (strlen($admin_hh) > 25) 
@@ -2825,7 +2860,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 			<!-- REPORTS NAVIGATION -->
 			<li class="horiz_line" role="separator"></li>
 			<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=999999';\"";} ?>><span <?php echo $reports_hh ?>>
-			<a href="<?php echo $ADMIN ?>?ADD=999999" STYLE="text-decoration:none;"><?php echo $reports_icon ?>  <?php echo _QXZ("Reports"); ?> </a>
+			<a href="<?php echo $ADMIN ?>?ADD=999999" STYLE="text-decoration:none;"><?php echo $adm_icons['reports'] ?>  <?php echo _QXZ("Reports"); ?> </a>
 			</li>
 			<?php
 			}
@@ -2837,7 +2872,7 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 			<li class="horiz_line" role="separator"></li>
 			<li class="adm-item"<?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='$ADMIN?ADD=100000000000000';\"";} ?>>
 				<span <?php echo $qc_hh ?>>
-					<a href="<?php echo $ADMIN ?>?ADD=100000000000000" STYLE="text-decoration:none;"><?php echo $reports_icon ?>  <?php echo _QXZ("Quality Control"); ?> </a>
+					<a href="<?php echo $ADMIN ?>?ADD=100000000000000" STYLE="text-decoration:none;"><?php echo $adm_icons['reports'] ?>  <?php echo _QXZ("Quality Control"); ?> </a>
 				
 			</li>
 			<?php
@@ -2903,6 +2938,7 @@ if ( ($adm_pg != '') and (preg_match('/^[A-Z0-9 \-:,.\/()]+$/',$adm_pg)) and (pr
 	$adm_pg=preg_replace_callback('/\b(Did|Qc|Cid|Ivr|Dnc|Api|Url|Ip|Id|Tts|Moh|Db|Sip|Iax|Ac|Gmt|Fpg|Hci|Vm)(s?)\b/',function($m){return strtoupper($m[1]).$m[2];},$adm_pg);
 	$adm_pg=str_replace('Vicidial','VICIdial',$adm_pg);
 	}
+ob_start();
 echo '<div class="adm-crumb">';
 if ( ($adm_pg != '') and ($adm_sec != '') )
 	{echo '<span class="adm-crumb-sec">'.$adm_sec.'</span><span class="adm-crumb-sep" aria-hidden="true">&rsaquo;</span><h1 class="adm-crumb-page">'.$adm_pg.'</h1>';}
@@ -2916,6 +2952,11 @@ else
 		}
 	}
 echo '</div>';
+$adm_crumb=ob_get_clean();
+if ( ($reports_only_user < 1) and ($qc_only_user < 1) )
+	{
+	echo '<form class="adm-find" action="admin_find.php" method="get" role="search"><input type="search" name="q" maxlength="50" value="'.(isset($adm_find_q) ? htmlspecialchars($adm_find_q, ENT_QUOTES, 'ISO-8859-1') : '').'" aria-label="'.htmlspecialchars(_QXZ("Search the admin"), ENT_QUOTES, 'ISO-8859-1', false).'" placeholder="'.htmlspecialchars(_QXZ("Find a campaign, user, list or phone number"), ENT_QUOTES, 'ISO-8859-1', false).'"></form>';
+	}
 ?><div class="adm-topbar-links"><a href="<?php echo $admin_home_url_LU ?>" STYLE="text-decoration:none;"><?php echo _QXZ("HOME"); ?></a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"> <?php echo _QXZ("Timeclock"); ?></A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Chat"); ?></a> | <a href="<?php echo $ADMIN ?>?force_logout=1" STYLE="text-decoration:none;"><?php echo _QXZ("Logout"); ?></a> (<span class="adm-user"><?php echo $PHP_AUTH_USER ?></span>) | <a href="#" class="adm-theme-toggle" onclick="return adm_theme_toggle();" STYLE="text-decoration:none;"><?php echo _QXZ("Dark mode"); ?></a>
 
 <?php
@@ -2942,6 +2983,7 @@ if ($LOGuser_level >= 9)
 ?>
 
 </div><div class="adm-date"><?php echo date("l F j, Y G:i:s A") ?></div></div>
+<div class="adm-head"><?php echo $adm_crumb ?>
 
 
 	<?php
@@ -3085,6 +3127,7 @@ else
 		<?php } 
 	}
 ?>
+</div>
 </header>
 <main class="adm-content" id="adm-main">
 <?php 
