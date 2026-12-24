@@ -3092,6 +3092,7 @@ else
 				$VARSALEstatuses='';
 				$VARMINstatuses='';
 				$VARMAXstatuses='';
+				$VARgroupstatuses='';
 				$VARCBstatusesLIST='';
 				$VARSALEstatusesLIST='';
 				$cVARstatuses='';
@@ -3109,7 +3110,7 @@ else
 				$HKstatusnames='';
 
 				##### grab the statuses that can be used for dispositioning by an agent for all calls
-				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_statuses WHERE status != 'NEW' order by status limit 500;";
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale,human_answered,customer_contact FROM vicidial_statuses WHERE status != 'NEW' order by status limit 500;";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01010',$VD_login,$server_ip,$session_name,$one_mysql_log);}
 				if ($DB) {echo "$stmt\n";}
@@ -3125,6 +3126,7 @@ else
 					$MINsec[$i] =		$row[4];
 					$MAXsec[$i] =		$row[5];
 					$SALEstatuses[$i] =	$row[6];
+					$VARgroupstatuses .= agc_status_group($row);
 					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
 					$VARstatuses = "$VARstatuses'$statuses[$i]',";
 					$VARstatusnames = "$VARstatusnames'$status_names[$i]',";
@@ -3145,7 +3147,7 @@ else
 				##### grab the additional user statuses that can be used for dispositioning by an agent for all calls
 				if (strlen($VU_status_group_id) > 0)
 					{
-					$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VU_status_group_id' order by status limit 500;";
+					$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale,human_answered,customer_contact FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VU_status_group_id' order by status limit 500;";
 					$rslt=mysql_to_mysqli($stmt, $link);
 					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01093',$VD_login,$server_ip,$session_name,$one_mysql_log);}
 					if ($DB) {echo "$stmt\n";}
@@ -3161,6 +3163,7 @@ else
 						$MINsec[$i] =		$row[4];
 						$MAXsec[$i] =		$row[5];
 						$SALEstatuses[$i] =	$row[6];
+						$VARgroupstatuses .= agc_status_group($row);
 						if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
 						$VARstatuses = "$VARstatuses'$statuses[$i]',";
 						$VARstatusnames = "$VARstatusnames'$status_names[$i]',";
@@ -3181,7 +3184,7 @@ else
 					}
 
 				##### grab the campaign-specific statuses that can be used for dispositioning by an agent
-				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VD_campaign' order by status limit 500;";
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale,human_answered,customer_contact FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VD_campaign' order by status limit 500;";
 				$rslt=mysql_to_mysqli($stmt, $link);
 				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01011',$VD_login,$server_ip,$session_name,$one_mysql_log);}
 				if ($DB) {echo "$stmt\n";}
@@ -3197,6 +3200,7 @@ else
 					$MINsec[$i] =		$row[4];
 					$MAXsec[$i] =		$row[5];
 					$SALEstatuses[$i] =	$row[6];
+					$VARgroupstatuses .= agc_status_group($row);
 					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
 					$cVARstatuses = "$cVARstatuses'$statuses[$i]',";
 					$cVARstatusnames = "$cVARstatusnames'$status_names[$i]',";
@@ -6283,6 +6287,8 @@ if ( ($calls_waiting_vl_two != 'DISABLED') and (strlen($calls_waiting_vl_two) > 
 	cVARSALEstatuses = new Array(<?php echo $cVARSALEstatuses ?>);
 	cVARMINstatuses = new Array(<?php echo $cVARMINstatuses ?>);
 	cVARMAXstatuses = new Array(<?php echo $cVARMAXstatuses ?>);
+	// outcome group of each status, only used to arrange the disposition screen
+	var agc_status_groups = {<?php echo (isset($VARgroupstatuses) ? substr($VARgroupstatuses, 0, -1) : '') ?>};
 	var cVARCBstatusesLIST = '<?php echo $cVARCBstatusesLIST ?>';
 	var cVARSALEstatusesLIST = '<?php echo $cVARSALEstatusesLIST ?>';
 	var cVD_statuses_ct = '<?php echo $VD_statuses_camp ?>';
@@ -17305,11 +17311,19 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 			var CBflag = '';
 			var MINMAXbegin='';
 			var MINMAXend='';
-			var VD_statuses_ct_onethird = parseInt(VARSELstatuses_ct / 3);
-			var VD_statuses_ct_twothird = (VD_statuses_ct_onethird * 2);
-			var dispo_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"760px\"><tr><td colspan=\"2\"><b> <?php echo _QXZ("CALL DISPOSITION"); ?></b></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"DispoSelectA\">";
+			// one column per kind of outcome; a status without a known kind (the
+			// statuses of an in-group) goes by its callback flag or to "Other"
+			var agc_groups = ['sale','callback','talk','nocontact','other'];
+			var agc_group_names = {
+				sale: "<?php echo _QXZ("Sale"); ?>",
+				callback: "<?php echo _QXZ("Call again"); ?>",
+				talk: "<?php echo _QXZ("Spoke with the customer"); ?>",
+				nocontact: "<?php echo _QXZ("No contact"); ?>",
+				other: "<?php echo _QXZ("Other results"); ?>"
+				};
+			var agc_group_HTML = {sale:'', callback:'', talk:'', nocontact:'', other:''};
+			var dispo_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" class=\"agc-options-table\"><tr><td bgcolor=\"#99FF99\" valign=\"top\">";
 			var loop_ct = 0;
-			var print_ct = 0;
 			if (hide_dispo_list < 1)
 				{
 				while (loop_ct < VD_statuses_ct)
@@ -17318,37 +17332,41 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 						{
 						CBflag = '';
 						if (VARCBstatuses[loop_ct] == 'Y')
-							{CBflag = '*';}
+							{CBflag = " <span class=\"agc-option-flag\">*</span>";}
+						var agc_group = agc_status_groups[VARstatuses[loop_ct]];
+						if (!agc_group) {agc_group = (VARCBstatuses[loop_ct] == 'Y') ? 'callback' : 'other';}
+						var agc_option = "<span class=\"agc-option-name\">" + VARstatusnames[loop_ct] + CBflag + "</span> <span class=\"agc-option-code\">" + VARstatuses[loop_ct] + "</span>";
 						// check for minimum and maximum customer talk seconds to see if status is non-selectable
 						if ( ( (VARMINstatuses[loop_ct] > 0) && (customer_sec < VARMINstatuses[loop_ct]) ) || ( (VARMAXstatuses[loop_ct] > 0) && (customer_sec > VARMAXstatuses[loop_ct]) ) )
 							{
-							dispo_HTML = dispo_HTML + '<DEL>' + VARstatuses[loop_ct] + " - " + VARstatusnames[loop_ct] + "</DEL> " + CBflag + "<br /><br />";
+							agc_option = "<del class=\"agc-option agc-option-off\">" + agc_option + "</del>";
 							}
 						else
 							{
 							if (taskDSgrp == VARstatuses[loop_ct]) 
 								{
-								dispo_HTML = dispo_HTML + "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"DispoSelect_submit('','','YES');return false;\">" + VARstatuses[loop_ct] + " - " + VARstatusnames[loop_ct] + "</a> " + CBflag + "</b></span><br /><br />";
+								agc_option = "<a href=\"#\" class=\"agc-option agc-option-selected\" aria-current=\"true\" onclick=\"DispoSelect_submit('','','YES');return false;\">" + agc_option + "</a>";
 								}
 							else
 								{
-								dispo_HTML = dispo_HTML + "<span style=\"font-size:small;font-family:Arial, Helvetica, sans-serif\"><a href=\"#\" onclick=\"DispoSelectContent_create('" + VARstatuses[loop_ct] + "','ADD','YES');return false;\" onMouseOver=\"this.style.backgroundColor = '#FFFFCC'\" onMouseOut=\"this.style.backgroundColor = 'transparent'\";>" + VARstatuses[loop_ct] + " - " + VARstatusnames[loop_ct] + "</a></span> " + CBflag + "<br /><br />";
+								agc_option = "<a href=\"#\" class=\"agc-option\" onclick=\"DispoSelectContent_create('" + VARstatuses[loop_ct] + "','ADD','YES');return false;\">" + agc_option + "</a>";
 								}
 							}
-						if (print_ct == VD_statuses_ct_onethird) 
-							{dispo_HTML = dispo_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"DispoSelectB\">";}
-						if (print_ct == VD_statuses_ct_twothird) 
-							{dispo_HTML = dispo_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"DispoSelectC\">";}
-						print_ct++;
+						agc_group_HTML[agc_group] = agc_group_HTML[agc_group] + agc_option;
 						}
 					loop_ct++;
+					}
+				for (var agc_g = 0; agc_g < agc_groups.length; agc_g++)
+					{
+					if (agc_group_HTML[agc_groups[agc_g]].length > 0)
+						{dispo_HTML = dispo_HTML + "<div class=\"agc-option-group agc-option-group-" + agc_groups[agc_g] + "\"><div class=\"agc-option-title\">" + agc_group_names[agc_groups[agc_g]] + "</div>" + agc_group_HTML[agc_groups[agc_g]] + "</div>";}
 					}
 				}
 			else
 				{
-				dispo_HTML = dispo_HTML + "<?php echo _QXZ("Disposition Status List Hidden"); ?><br /><br />";
+				dispo_HTML = dispo_HTML + "<?php echo _QXZ("Disposition Status List Hidden"); ?>";
 				}
-			dispo_HTML = dispo_HTML + "</span></span></td></tr></table>";
+			dispo_HTML = dispo_HTML + "</td></tr></table>";
 
 			if (taskDSstage == 'ReSET') {document.vicidial_form.DispoSelection.value = '';}
 			else {document.vicidial_form.DispoSelection.value = taskDSgrp;}
@@ -17398,25 +17416,20 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 				PauseCode_HTML = '';
 				var mgrapr_ct=0;
 				document.vicidial_form.PauseCodeSelection.value = '';		
-				var VD_pause_codes_ct_half = parseInt(VD_pause_codes_ct / 2);
-                PauseCode_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" width=\"500px\"><tr><td colspan=\"2\"> <?php echo _QXZ("PAUSE CODE"); ?></td></tr><tr><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=\"PauseCodeSelectA\">";
+				PauseCode_HTML = "<table cellpadding=\"5\" cellspacing=\"5\" class=\"agc-options-table\"><tr><td bgcolor=\"#99FF99\" valign=\"top\"><div class=\"agc-option-grid\">";
 				var loop_ct = 0;
 				while (loop_ct < VD_pause_codes_ct)
 					{
 					var temp_mgrapr='';
+					var temp_onclick = "PauseCodeSelect_submit('" + VARpause_codes[loop_ct] + "','YES');return false;";
 					if (VARpause_code_mgrapr[loop_ct] == 'YES') 
 						{
 						mgrapr_ct++;
-						temp_mgrapr=' *';
-						PauseCode_HTML = PauseCode_HTML + "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"PauseCodeOpen_mgrapr('" + VARpause_codes[loop_ct] + "','" + VARpause_code_names[loop_ct] + "','YES');return false;\">" + VARpause_codes[loop_ct] + " - " + VARpause_code_names[loop_ct] + '' + temp_mgrapr + "</a></b></span><br /><br />";
+						temp_mgrapr=" <span class=\"agc-option-flag\">*</span>";
+						temp_onclick = "PauseCodeOpen_mgrapr('" + VARpause_codes[loop_ct] + "','" + VARpause_code_names[loop_ct] + "','YES');return false;";
 						}
-					else
-						{
-						PauseCode_HTML = PauseCode_HTML + "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"PauseCodeSelect_submit('" + VARpause_codes[loop_ct] + "','YES');return false;\">" + VARpause_codes[loop_ct] + " - " + VARpause_code_names[loop_ct] + "</a></b></span><br /><br />";
-						}
+					PauseCode_HTML = PauseCode_HTML + "<a href=\"#\" class=\"agc-option agc-option-big\" onclick=\"" + temp_onclick + "\"><span class=\"agc-option-name\">" + VARpause_code_names[loop_ct] + temp_mgrapr + "</span> <span class=\"agc-option-code\">" + VARpause_codes[loop_ct] + "</span></a>";
 					loop_ct++;
-					if (loop_ct == VD_pause_codes_ct_half) 
-                        {PauseCode_HTML = PauseCode_HTML + "</span></span></td><td bgcolor=\"#99FF99\" height=\"300px\" width=\"240px\" valign=\"top\"><span class=\"log_text\"><span id=PauseCodeSelectB>";}
 					}
 
 				if (agent_pause_codes_active=='FORCE')
@@ -17424,7 +17437,7 @@ function set_length(SLnumber,SLlength_goal,SLdirection)
 				else
                     {var Go_BacK_LinK = "<span style=\"BACKGROUND-COLOR: #FFFFCC;font-size:medium;font-family:Arial, Helvetica, sans-serif\"><b><a href=\"#\" onclick=\"PauseCodeSelect_submit('','YES');return false;\"><?php echo _QXZ("Go Back"); ?></a></b></span>";}
 
-                PauseCode_HTML = PauseCode_HTML + "</span></span></td></tr></table><br /><br />" + Go_BacK_LinK;
+                PauseCode_HTML = PauseCode_HTML + "</div></td></tr></table><br />" + Go_BacK_LinK;
 				document.getElementById("PauseCodeSelectContent").innerHTML = PauseCode_HTML;
 
 				agent_events('pause_code_open', '', aec);   aec++;
@@ -23263,19 +23276,62 @@ function phone_number_format(formatphone) {
 		?>
 
 		}
-	// Status band of the skin: name of the customer on screen and time on the call.
-	// Called once a second by all_refresh(): the agent screen fills the name fields
-	// from javascript, which fires no event, and already counts the call seconds.
-	var agc_call_head_last = '';
+	// Call rail of the skin: what the agent is doing, for how long, and with whom.
+	// Called once a second by all_refresh(): the agent screen changes all of this
+	// from javascript, which fires no event. The state goes into data-agc-state on
+	// the form, and the stylesheet takes the colour of the rail from it.
+	var agc_rail_labels = {
+		ready: "<?php echo _QXZ("Available"); ?>",
+		paused: "<?php echo _QXZ("Paused"); ?>",
+		dialing: "<?php echo _QXZ("Dialing"); ?>",
+		call: "<?php echo _QXZ("On a call"); ?>",
+		hold: "<?php echo _QXZ("Customer on hold"); ?>",
+		dead: "<?php echo _QXZ("The customer hung up"); ?>",
+		dispo: "<?php echo _QXZ("Call result"); ?>"
+		};
+	var agc_rail_state = '';
+	var agc_rail_since = 0;
+	var agc_rail_last = '';
 	var agc_live_call_last = 0;
-	function agc_call_head_refresh()
+	function agc_box_open(divvar)
+		{
+		var box = document.getElementById(divvar);
+		return ( (box) && (box.style.visibility == 'visible') );
+		}
+	function agc_call_state()
+		{
+		var badge = document.getElementById("agc_state_livecall");
+		var badge_class = (badge) ? badge.className : '';
+		if ( (AgentDispoing > 0) || (agc_box_open('DispoSelectBox')) || (agc_box_open('CallBackSelectBox')) ) {return 'dispo';}
+		if (VD_live_customer_call==1)
+			{
+			if (/_DEAD/.test(badge_class)) {return 'dead';}
+			if (customerparked==1) {return 'hold';}
+			return 'call';
+			}
+		if ( (MD_channel_look==1) || (alt_dial_active==1) ) {return 'dialing';}
+		if ( (VDRP_stage=='READY') || (VDRP_stage=='CLOSER') || (AutoDialWaiting==1) ) {return 'ready';}
+		return 'paused';
+		}
+	function agc_mmss(seconds)
+		{
+		var hours = Math.floor(seconds / 3600);
+		var min = Math.floor((seconds % 3600) / 60);
+		var sec = Math.floor(seconds % 60);
+		if (sec < 10) {sec = '0' + sec;}
+		if ( (hours > 0) && (min < 10) ) {min = '0' + min;}
+		return ((hours > 0) ? hours + ':' : '') + min + ':' + sec;
+		}
+	function agc_rail_refresh()
 		{
 		var name_span = document.getElementById("agc_call_name");
 		var timer_span = document.getElementById("agc_call_timer");
-		if ( (!name_span) || (!timer_span) ) {return false;}
-		var head_name = '';
-		var head_timer = '';
+		var state_span = document.getElementById("agc_rail_state");
 		var form = document.vicidial_form;
+		if ( (!name_span) || (!timer_span) || (!state_span) || (!form) ) {return false;}
+		var now = new Date().getTime();
+		var state = agc_call_state();
+		var head_name = '';
 		if ( (form.lead_id) && (form.lead_id.value.length > 0) )
 			{
 			// a name field that the campaign hides is not shown here either
@@ -23283,52 +23339,57 @@ function phone_number_format(formatphone) {
 			if ( (form.last_name) && (form.last_name.type != 'hidden') ) {head_name = head_name + ' ' + form.last_name.value;}
 			head_name = head_name.replace(/^\s+|\s+$/g,'');
 			}
-		if (VD_live_customer_call==1)
+		if (state != agc_rail_state)
 			{
-			var head_min = Math.floor(VD_live_call_secondS / 60);
-			var head_sec = VD_live_call_secondS % 60;
-			if (head_sec < 10) {head_sec = '0' + head_sec;}
-			head_timer = head_min + ':' + head_sec;
+			agc_rail_state = state;
+			agc_rail_since = now;
+			form.setAttribute('data-agc-state', state);
 			}
+		// on a call: the counter VICIdial keeps; anywhere else: time in this state
+		var seconds = ( (state == 'call') || (state == 'dead') ) ? VD_live_call_secondS : Math.floor((now - agc_rail_since) / 1000);
+		var head_timer = agc_mmss(seconds);
+		// an email or a chat takes its name from the badge of the header
+		var head_state = agc_rail_labels[state];
+		var badge = document.getElementById("agc_state_livecall");
+		if ( (state == 'call') && (badge) && (/live(email|chat)/.test(badge.className)) ) {head_state = badge.textContent;}
 		if (VD_live_customer_call != agc_live_call_last)
 			{
 			if (VD_live_customer_call==1) {agc_announce("<?php echo _QXZ("Call connected"); ?>" + ((head_name.length > 0) ? ': ' + head_name : ''));}
 			else if (agc_live_call_last==1) {agc_announce("<?php echo _QXZ("Call ended"); ?>");}
 			agc_live_call_last = VD_live_customer_call;
 			}
-		if (agc_call_head_last != head_name + '|' + head_timer)
+		if (agc_rail_last != head_state + '|' + head_name + '|' + head_timer)
 			{
-			agc_call_head_last = head_name + '|' + head_timer;
+			agc_rail_last = head_state + '|' + head_name + '|' + head_timer;
+			state_span.textContent = head_state;
 			name_span.textContent = head_name;
 			timer_span.textContent = head_timer;
+			timer_span.className = 'agc-rail-timer' + ((head_timer.length > 5) ? ' agc-rail-timer-long' : '');
 			}
+		// the script sits beside the customer form while there is one loaded
+		var script_box = document.getElementById("ScriptContents");
+		var has_script = ( (form.lead_id) && (form.lead_id.value.length > 0) && (script_box) && ( (script_box.textContent.replace(/\s+/g,'').length > 0) || (script_box.querySelector('iframe, img')) ) ) ? 'yes' : 'no';
+		if (form.getAttribute('data-agc-script') != has_script) {form.setAttribute('data-agc-script', has_script);}
+		agc_rail_lock();
 		return true;
 		}
-
-	// Call controls bar of the skin: its height goes into the CSS variable
-	// --agc-bar-h (0 while the controls are a column, in narrow windows) so the
-	// tab panels and the transfer side panel start under it.
-	var agc_bar_height_last = -1;
-	function agc_bar_height()
+	// The full-screen boxes leave the rail in view: while one is open its buttons
+	// take neither clicks nor focus, as when the box used to cover them.
+	function agc_rail_lock()
 		{
-		var bar_form = document.getElementById("vicidial_form");
-		var bar = (bar_form) ? bar_form.querySelector(".agc-main-controls") : null;
-		if (!bar) {return false;}
-		var bar_px = 0;
-		if ( (window.matchMedia) && (window.matchMedia("(min-width: 641px)").matches) ) {bar_px = bar.offsetHeight;}
-		if (bar_px != agc_bar_height_last)
-			{
-			agc_bar_height_last = bar_px;
-			bar_form.style.setProperty("--agc-bar-h", bar_px + "px");
-			}
+		var rail = document.getElementById("agcRail");
+		if (!rail) {return false;}
+		var lock = (agc_dialog_top()) ? true : false;
+		if (rail.agc_locked === lock) {return true;}
+		rail.agc_locked = lock;
+		rail.inert = lock;
+		rail.className = 'agc-rail' + ((lock) ? ' agc-rail-locked' : '');
 		return true;
 		}
-	if (window.addEventListener) {window.addEventListener("resize", agc_bar_height, false);}
 
 	function all_refresh()
 		{
-		agc_call_head_refresh();
-		agc_bar_height();
+		agc_rail_refresh();
 		UnixTime++;
 		epoch_sec++;
 		check_n++;
@@ -23645,6 +23706,7 @@ function phone_number_format(formatphone) {
 		if ( (box_title) && (box_title.textContent.replace(/\s+/g,'').length > 0) ) {box.setAttribute('aria-label', box_title.textContent.replace(/\s+/g,' '));}
 		if (!agc_dialog_top()) {agc_dialog_return = document.activeElement;}
 		agc_dialogs_open.push(divvar);
+		agc_rail_lock();
 		try {box.focus({preventScroll:true});} catch(e) {}
 		return true;
 		}
@@ -23658,6 +23720,7 @@ function phone_number_format(formatphone) {
 		if (was_open < 1) {return false;}
 		var box = document.getElementById(divvar);
 		var next_box = agc_dialog_top();
+		agc_rail_lock();
 		if ( (box) && (box.contains(document.activeElement)) )
 			{
 			try
@@ -24362,78 +24425,16 @@ $zi=2;
     </td></tr></table>
 </span>
 
-<!-- ZZZZZZZZZZZZ  header -->
-
-<span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="Header">
-    <div class="agc-topline">
-    <div class="tw:truncate">
-    <input type="hidden" name="extension" id="extension" />
-    <input type="hidden" name="custom_field_values" id="custom_field_values" value="" />
-    <input type="hidden" name="FORM_LOADED" id="FORM_LOADED" value="0" />
-	<?php
-	if ($logged_in_refresh_link > 0)
-		{echo "<a href=\"#\" onclick=\"start_all_refresh();\" class=\"tw:text-slate-600 tw:no-underline tw:hover:text-sky-700\">"._QXZ("Logged in as User")."</a>";}
-	else
-		{echo _QXZ("Logged in as User");}
-	echo "<span class=\"tw:font-semibold tw:text-slate-900\">"._QXZ(": %1s on Phone: %2s",0,'',$VD_login,$SIP_user)."</span>"; 
-	if ($on_hook_agent == 'Y')
-		{echo "(<a href=\"#\" onclick=\"NoneInSessionCalL();return false;\" class=\"tw:text-sky-700 tw:hover:text-sky-900\">"._QXZ("ring")."</a>)";}
-	echo "&nbsp; "._QXZ("to campaign").": <span class=\"tw:font-semibold tw:text-slate-900\">$VD_campaign</span>&nbsp; "; 
-	?> &nbsp; &nbsp; <span id="agentchannelSPAN"></span></div>
-    <div class="tw:shrink-0 tw:whitespace-nowrap tw:pl-2 tw:font-semibold tw:tracking-wide">
-	<?php if ($territoryCT > 0) {echo "<a href=\"#\" onclick=\"OpeNTerritorYSelectioN();return false;\" class=\"tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline\">"._QXZ("TERRITORIES")."</a> &nbsp; &nbsp; \n";} ?>
-	<?php if ($INgrpCT > 0) {echo "<a href=\"#\" onclick=\"OpeNGrouPSelectioN();return false;\" class=\"tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline\">"._QXZ("GROUPS")."</a> &nbsp; &nbsp; \n";} ?>
-	<?php	echo "<a href=\"#\" onclick=\"return agc_theme_toggle();\" class=\"agc-theme-toggle\" role=\"button\" title=\""._QXZ("Light or dark screen")."\" aria-label=\""._QXZ("Light or dark screen")."\"></a> &nbsp; \n"; ?>
-	<?php	echo "<a href=\"#\" onclick=\"NormalLogout();return false;needToConfirmExit = false;\" class=\"tw:text-rose-600 tw:no-underline tw:hover:text-rose-800 tw:hover:underline\">"._QXZ("LOGOUT")."</a>\n"; ?>
+<!-- ZZZZZZZZZZZZ  call rail: state of the call, customer, call controls -->
+<div id="agcRail" class="agc-rail">
+    <div class="agc-rail-brand">
+    <a href="#" onclick="MainPanelToFront('NO','YES');" class="agc-rail-logo" style="background-color:#<?php echo $SSstd_row5_background ?>"><img src="<?php echo $selected_logo ?>" alt="MAIN" width="115px" height="30px" border="0" /></a>
+    <span class="agc-rail-campaign"><?php echo $VD_campaign ?></span>
     </div>
-    </div>
-</span>
-
-<div id="agc_live_region" class="agc-sr-only" role="status" aria-live="assertive" aria-atomic="true"></div>
-
-<!-- ZZZZZZZZZZZZ  tabs -->
-<span style="position:absolute;left:0px;top:13px;z-index:<?php $zi++; echo $zi ?>;" id="Tabs">
-    <div class="agc-tabbar">
-    <a href="#" onclick="MainPanelToFront('NO','YES');" class="tw:block tw:h-[30px] tw:shrink-0 tw:overflow-hidden tw:rounded" style="background-color:#<?php echo $SSstd_row5_background ?>"><img src="<?php echo $selected_logo ?>" alt="MAIN" width="115px" height="30px" border="0" class="tw:block" /></a>
-    <a href="#" onclick="MainPanelToFront('NO','YES');return false;" class="agc-tab agc-tab-main"><?php echo _QXZ("CUSTOMER"); ?></a>
-    <a href="#" onclick="ScriptPanelToFront('YES');" class="agc-tab"><?php echo _QXZ("SCRIPT"); ?></a>
-	<?php if ($SSenable_second_script > 0)
-    {echo "<a href=\"#\" onclick=\"ScriptPanel2ToFront('YES');\" class=\"agc-tab\">"._QXZ("SCRIPT 2")."</a>\n";}
-	?>
-	<?php if ($custom_fields_enabled > 0)
-    {echo "<a href=\"#\" onclick=\"FormPanelToFront('YES');\" class=\"agc-tab\">"._QXZ("FORM")."</a>\n";}
-	?>
-	<?php if ($email_enabled > 0)
-    {echo "<a href=\"#\" onclick=\"EmailPanelToFront('YES');\" class=\"agc-tab\">"._QXZ("EMAIL")."</a>\n";}
-	?>
-	<?php if ($chat_enabled > 0)
-		{
-		# INTERNAL CHAT
-		# Always show if chat is enabled for the system
-		# (the agent screen javascript changes its state with agc_state() to signal new messages)
-		echo "<a href=\"#\" onclick=\"InternalChatContentsLoad('YES');\" class=\"agc-chat-tab\"><span id='agc_state_InternalChatImg' class='agc-state agc-state-internal_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("INTERNAL")."</span></a>\n";
-
-		if ($campaign_chat_enabled=='Y')
-			{
-			# CUSTOMER CHAT
-			# Only show if chat is enabled for the system AND the campaign the agent is using.
-			echo "<a href=\"#\" onclick=\"CustomerChatPanelToFront('1', 'YES');\" class=\"agc-chat-tab\"><span id='agc_state_CustomerChatImg' class='agc-state agc-state-customer_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("CUSTOMER")."</span></a>\n";
-			}
-		}
-	?>
-    <div class="tw:flex-1 tw:text-center tw:whitespace-nowrap"><div class="tw:text-[11px] tw:leading-[13px] tw:text-slate-600">&nbsp; <span id="status" class="tw:font-semibold tw:text-emerald-800"><?php echo _QXZ("LIVE"); ?></span>&nbsp; &nbsp; <?php echo _QXZ("session ID:"); ?> <span id="sessionIDspan" class="tw:font-mono tw:text-slate-700"></span></div><div class="tw:text-[13px] tw:leading-[15px] tw:text-slate-900">&nbsp; &nbsp;<span id="AgentStatusCalls"></span>&nbsp; &nbsp;<span id="AgentStatusEmails"></span></div></div>
-    <span id="agc_state_livecall" class="agc-state agc-state-livecall_OFF"><?php echo _QXZ("NO LIVE CALL"); ?></span>
-    </div>
-</span>
-
-<span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="WelcomeBoxA">
-    <table border="0" bgcolor="#FFFFFF" class="agc-modal agc-modal-plain" width="<?php echo $CAwidth ?>px" height="<?php echo $HKwidth ?>px"><tr><td align="center"><br /><span id="WelcomeBoxAt"><?php echo _QXZ("Agent Screen"); ?></span></td></tr></table>
-</span>
-
-
-<!-- BEGIN *********   Here is the main VICIDIAL display panel -->
-<span style="position:absolute;left:0px;top:46px;z-index:<?php $zi++; echo $zi ?>;" id="MainPanel">
-    <div id="MainTable" class="agc-main" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
+    <div class="agc-rail-head">
+    <div id="agc_rail_state" class="agc-rail-state"></div>
+    <div id="agc_call_timer" class="agc-rail-timer" title="<?php echo _QXZ("Time in this state"); ?>"></div>
+    <div id="agc_call_name" class="agc-rail-name"></div>
     <div class="agc-main-status">
 	<?php
 	if ($webphone_location == 'bar')
@@ -24442,8 +24443,7 @@ $zi=2;
 		}
 	?>	
 	<span id="post_phone_time_diff_span" class="tw:font-bold tw:text-[red]"><span id="post_phone_time_diff_span_contents"></span></span>
-    <span class="tw:font-sans tw:text-[13px] tw:text-slate-900"> <span class="tw:text-[11px] tw:font-semibold tw:uppercase tw:tracking-wide tw:text-slate-600"><?php echo _QXZ("STATUS:"); ?></span> <span id="MainStatuSSpan" class="tw:rounded-sm tw:font-semibold"></span><span id=timer_alt_display></span><span id=manual_auto_next_display></span></span>
-    <span class="agc-call-head"><span id="agc_call_name" class="agc-call-name"></span><span id="agc_call_timer" class="agc-call-timer" title="<?php echo _QXZ("Time on this call"); ?>"></span></span>
+    <span class="agc-rail-status"><span id="MainStatuSSpan"></span><span id=timer_alt_display></span><span id=manual_auto_next_display></span></span>
 	<?php
 	if ($state_descriptions_banner > 0)
         {echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$banner_height."px\"  alt=\"banner spacer\" /><br />\n";}
@@ -24452,8 +24452,10 @@ $zi=2;
 		{$alt_phone_selected='CHECKED';}
 	?>
     </div>
+    <div class="agc-rail-time"><?php echo _QXZ("Customer Time:"); ?> <span name="custdatetime" id="custdatetime"></span></div>
+    <div class="agc-rail-queue"><span id="AgentStatusCalls"></span> <span id="AgentStatusEmails"></span></div>
+    </div>
     <div><span id="busycallsdebug"></span></div>
-    <div class="agc-main-body">
 
 	<!-- ZZZZZZZZZZZZ  call controls -->
     <div class="agc-main-controls">
@@ -24515,6 +24517,156 @@ $zi=2;
     <span id="SpacerSpanD"><img src="./images/<?php echo _QXZ("blank.gif"); ?>" width="145px" height="16px" border="0" /></span><br />
     <div id="SendDTMFdiv"><span style="background-color: <?php echo $MAIN_COLOR ?>" id="SendDTMF"><a href="#" onclick="SendConfDTMF(session_id,'YES');return false;"><?php echo agc_btn("vdc_LB_senddtmf.gif","Send DTMF"); ?></a>  <input type="text" size="5" name="conf_dtmf" class="agc-input" value="" maxlength="50" /></span></div><br />
     </div>
+<span style="position:absolute;left:550px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="PauseCodeButtons"><span class="body_text">
+<span id="PauseCodeLinkSpan"></span> <br />
+</span></span>
+    <div class="agc-rail-foot">
+    <div class="agc-rail-volume">
+<span style="position:absolute;left:5px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="VolumeControlSpan"><span id="VolumeUpSpan"><?php echo agc_btn("vdc_volume_up_off.gif"); ?></span><br /><span id="VolumeDownSpan"><?php echo agc_btn("vdc_volume_down_off.gif"); ?></span>
+</span>
+<span style="position:absolute;left:<?php echo $MUwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteSpan"></span>
+    </div>
+<span style="position:absolute;left:35px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentStatusSpan"><span class="body_text">
+<?php echo _QXZ("Your Status:"); ?> <span id="AgentStatusStatus"></span> <br /><?php echo _QXZ("Calls Dialing:"); ?> <span id="AgentStatusDiaLs"></span>
+</span></span>
+<span style="position:absolute;left:<?php echo $SCwidth ?>px;top:<?php echo $SCheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="SecondSspan"><span class="body_text"> <?php echo _QXZ("seconds:"); ?> 
+<span id="SecondSDISP"> &nbsp; &nbsp; </span></span>
+</span>
+<span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="Header">
+    <div class="agc-topline">
+    <div>
+    <input type="hidden" name="extension" id="extension" />
+    <input type="hidden" name="custom_field_values" id="custom_field_values" value="" />
+    <input type="hidden" name="FORM_LOADED" id="FORM_LOADED" value="0" />
+	<?php
+	if ($logged_in_refresh_link > 0)
+		{echo "<a href=\"#\" onclick=\"start_all_refresh();\">"._QXZ("Logged in as User")."</a>";}
+	else
+		{echo _QXZ("Logged in as User");}
+	echo "<span>"._QXZ(": %1s on Phone: %2s",0,'',$VD_login,$SIP_user)."</span>"; 
+	if ($on_hook_agent == 'Y')
+		{echo "(<a href=\"#\" onclick=\"NoneInSessionCalL();return false;\">"._QXZ("ring")."</a>)";}
+	echo "&nbsp; "._QXZ("to campaign").": <span>$VD_campaign</span>&nbsp; "; 
+	?> &nbsp; &nbsp; <span id="agentchannelSPAN"></span></div>
+    </div>
+</span>
+    <div><?php echo _QXZ("Channel:"); ?> <span name="callchannel" id="callchannel"></span></div>
+    <div><span id="status"><?php echo _QXZ("LIVE"); ?></span> &nbsp; <?php echo _QXZ("session ID:"); ?> <span id="sessionIDspan"></span></div>
+    <span id="agc_state_livecall" class="agc-state agc-state-livecall_OFF"><?php echo _QXZ("NO LIVE CALL"); ?></span>
+    </div>
+</div>
+<!-- end of call rail -->
+
+<div id="agc_live_region" class="agc-sr-only" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ZZZZZZZZZZZZ  tabs -->
+<span style="position:absolute;left:0px;top:13px;z-index:<?php $zi++; echo $zi ?>;" id="Tabs">
+    <div class="agc-tabbar">
+    <a href="#" onclick="MainPanelToFront('NO','YES');return false;" class="agc-tab agc-tab-main"><?php echo _QXZ("CUSTOMER"); ?></a>
+    <a href="#" onclick="ScriptPanelToFront('YES');" class="agc-tab"><?php echo _QXZ("SCRIPT"); ?></a>
+	<?php if ($SSenable_second_script > 0)
+    {echo "<a href=\"#\" onclick=\"ScriptPanel2ToFront('YES');\" class=\"agc-tab\">"._QXZ("SCRIPT 2")."</a>\n";}
+	?>
+	<?php if ($custom_fields_enabled > 0)
+    {echo "<a href=\"#\" onclick=\"FormPanelToFront('YES');\" class=\"agc-tab\">"._QXZ("FORM")."</a>\n";}
+	?>
+	<?php if ($email_enabled > 0)
+    {echo "<a href=\"#\" onclick=\"EmailPanelToFront('YES');\" class=\"agc-tab\">"._QXZ("EMAIL")."</a>\n";}
+	?>
+	<?php if ($chat_enabled > 0)
+		{
+		# INTERNAL CHAT
+		# Always show if chat is enabled for the system
+		# (the agent screen javascript changes its state with agc_state() to signal new messages)
+		echo "<a href=\"#\" onclick=\"InternalChatContentsLoad('YES');\" class=\"agc-chat-tab\"><span id='agc_state_InternalChatImg' class='agc-state agc-state-internal_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("INTERNAL")."</span></a>\n";
+
+		if ($campaign_chat_enabled=='Y')
+			{
+			# CUSTOMER CHAT
+			# Only show if chat is enabled for the system AND the campaign the agent is using.
+			echo "<a href=\"#\" onclick=\"CustomerChatPanelToFront('1', 'YES');\" class=\"agc-chat-tab\"><span id='agc_state_CustomerChatImg' class='agc-state agc-state-customer_chat_OFF'>"._QXZ("CHAT")." <br />"._QXZ("CUSTOMER")."</span></a>\n";
+			}
+		}
+	?>
+    <div class="agc-tabbar-end">
+    <!-- actions: callbacks, dialing, call log, other agents (laid out by .agc-actions) -->
+    <div class="agc-actions">
+<span style="position:absolute;left:300px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="CallbacksButtons"><span class="body_text">
+<span id="CBstatusSpan"><?php echo _QXZ("X ACTIVE CALLBACKS"); ?></span> <br />
+</span></span>
+<span style="position:absolute;left:300px;top:<?php echo $MBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="DiaLlOgButtonspan">
+<span id="ManuaLDiaLButtons"><span class="body_text"><span id="MDstatusSpan"><a href="#" onclick="NeWManuaLDiaLCalL('NO','','','','','YES','YES');return false;"><?php echo _QXZ("MANUAL DIAL"); ?></a></span>&nbsp; &nbsp; 
+<?php if ( ($agentcall_manual == '1') and (!preg_match("/ONLY/",$manual_dial_lead_id)) ) { ?>
+<a href="#" onclick="NeWManuaLDiaLCalL('FAST','','','','','YES','YES');return false;"><?php echo _QXZ("FAST DIAL"); ?></a>
+<?php } ?>
+</span></span><span class="body_text">&nbsp; &nbsp; </span>
+<span id="CallLogButtons"><span class="body_text"><span id="CallLogLinkSpan"><a href="#" onclick="VieWCalLLoG();return false;"><?php echo _QXZ("VIEW CALL LOG"); ?></a></span><br /></span></span>
+</span>
+<span style="position:absolute;left:165px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentTimeSpan">
+<span class="body_text"><a href="#" onclick="AgentTimeReport('open');return false;"><?php echo _QXZ("AGENT TIME"); ?></a></span>
+</span>
+<span class="body_small"><span style="position:absolute;left:<?php echo $CLwidth ?>px;top:<?php echo $QLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="callsinqueuelink">
+<?php 
+if ($view_calls_in_queue > 0)
+	{ 
+	if ($view_calls_in_queue_launch > 0) 
+		{echo "<a href=\"#\" onclick=\"show_calls_in_queue('HIDE');\">"._QXZ("Hide Calls In Queue")."</a>\n";}
+	else 
+		{echo "<a href=\"#\" onclick=\"show_calls_in_queue('SHOW');\">"._QXZ("Show Calls In Queue")."</a>\n";}
+	}
+?>
+</span></span>
+<span style="position:absolute;left:<?php echo $SCwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentViewLinkSpan"><table cellpadding="0" cellspacing="0" border="0" width="91px"><tr><td align="right"><span class="body_small"><span id="AgentViewLink"><a href="#" onclick="AgentsViewOpen('AgentViewSpan','open');return false;"><?php echo _QXZ("Agents View +"); ?></a></span></span></td></tr></table></span>
+<?php 
+if ($is_webphone=='Y')
+	{ 
+	?>
+
+    <span style="position:absolute;left:<?php echo $SBwidth ?>px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="webphoneLinkSpan"><table cellpadding="0" cellspacing="0" border="0" width="120px"><tr><td align="right"><span class="body_small"><span id="webphoneLink"> &nbsp; <a href="#" onclick="webphoneOpen('webphoneSpan','close');return false;"><?php echo _QXZ("WebPhone View -"); ?></a></span></span></td></tr></table></span>
+
+	<?php 
+	}
+?>
+<span style="position:absolute;left:<?php echo $PDwidth ?>px;top:<?php echo $AMheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteANDPreseTDiaL"><span class="body_text">
+	<?php
+	if ($PreseT_DiaL_LinKs)
+		{
+		echo "<a href=\"#\" onclick=\"DtMf_PreSet_a_DiaL('NO','YES');return false;\"><span class=\"body_tiny\">"._QXZ("D1 - DIAL")."</span></a>\n";
+        echo " &nbsp; \n";
+		echo "<a href=\"#\" onclick=\"DtMf_PreSet_b_DiaL('NO','YES');return false;\"><span class=\"body_tiny\">"._QXZ("D2 - DIAL")."</span></a>\n";
+		}
+    else {echo "<br />\n";}
+	?>
+    <br /><br /> &nbsp; <br />
+</span></span>
+<span class="body_small"><span style="position:absolute;left:165px;top:<?php echo $SDLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="dialableleadsspan">
+<?php 
+if ($agent_display_dialable_leads > 0)
+	{ 
+    echo _QXZ("Dialable Leads:")." &nbsp;\n";
+	}
+?>
+</span></span>
+    </div>
+    <div class="agc-session">
+	<?php if ($territoryCT > 0) {echo "<a href=\"#\" onclick=\"OpeNTerritorYSelectioN();return false;\">"._QXZ("TERRITORIES")."</a>\n";} ?>
+	<?php if ($INgrpCT > 0) {echo "<a href=\"#\" onclick=\"OpeNGrouPSelectioN();return false;\">"._QXZ("GROUPS")."</a>\n";} ?>
+	<?php	echo "<a href=\"#\" onclick=\"return agc_theme_toggle();\" class=\"agc-theme-toggle\" role=\"button\" title=\""._QXZ("Light or dark screen")."\" aria-label=\""._QXZ("Light or dark screen")."\"></a>\n"; ?>
+	<?php	echo "<a href=\"#\" onclick=\"NormalLogout();return false;needToConfirmExit = false;\">"._QXZ("LOGOUT")."</a>\n"; ?>
+    </div>
+    </div>
+    </div>
+</span>
+
+<span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="WelcomeBoxA">
+    <table border="0" bgcolor="#FFFFFF" class="agc-modal agc-modal-plain" width="<?php echo $CAwidth ?>px" height="<?php echo $HKwidth ?>px"><tr><td align="center"><br /><span id="WelcomeBoxAt"><?php echo _QXZ("Agent Screen"); ?></span></td></tr></table>
+</span>
+
+
+<!-- BEGIN *********   Here is the main VICIDIAL display panel -->
+<span style="position:absolute;left:0px;top:46px;z-index:<?php $zi++; echo $zi ?>;" id="MainPanel">
+    <div id="MainTable" class="agc-main" style="background-color:<?php echo $MAIN_COLOR ?>;width:<?php echo $MNwidth ?>px">
+    <div class="agc-main-body">
 
     <div class="agc-main-data" style="width:<?php echo $SDwidth ?>px">
     <input type="hidden" name="lead_id" id="lead_id" value="" />
@@ -24540,7 +24692,6 @@ $zi=2;
 	<!-- ZZZZZZZZZZZZ  customer info -->
 
     <div id="MainPanelCustInfo">
-    <div class="tw:font-sans tw:text-[12px] tw:leading-[20px] tw:text-slate-600">&nbsp; <?php echo _QXZ("Customer Time:"); ?> <span name="custdatetime" id="custdatetime" class="tw:font-mono tw:text-[12px] tw:font-bold tw:text-slate-900"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span> &nbsp; &nbsp; <?php echo _QXZ("Channel:"); ?> <span name="callchannel" id="callchannel" class="tw:font-mono tw:text-[10px] tw:text-slate-700"> </span></div>
     <div class="agc-form-heading"> <span class="tw:font-sans tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-600 tw:uppercase"><?php echo _QXZ("Customer Information:"); ?></span> <span id="CusTInfOSpaN" class="tw:rounded-sm tw:font-sans tw:text-[12px]"></span> &nbsp; &nbsp; &nbsp; &nbsp; 
 	<?php
 	if ( ($agent_lead_search == 'ENABLED') or ($agent_lead_search == 'LIVE_CALL_INBOUND') or ($agent_lead_search == 'LIVE_CALL_INBOUND_AND_MANUAL') )
@@ -24578,6 +24729,7 @@ $zi=2;
 
 	echo "<div class=\"agc-card agc-form\">\n";
 
+	echo "<div class=\"agc-form-group\"><h2 class=\"agc-form-title\">"._QXZ("Contact")."</h2>\n";
 	### row 1: title, first name, middle initial, last name
 	$Ftitle =			agc_cust_field('title',$label_title,4,$MAXtitle,$required_fields);
 	$Ffirst_name =		agc_cust_field('first_name',$label_first_name,17,$MAXfirst_name,$required_fields);
@@ -24587,22 +24739,6 @@ $zi=2;
 	echo agc_cust_cells($Ffirst_name,4);
 	echo agc_cust_cells($Fmiddle_initial,2);
 	echo agc_cust_cells($Flast_name,4);
-
-	### row 2: address1
-	echo agc_cust_cells(agc_cust_field('address1',$label_address1,85,$MAXaddress1,$required_fields),12);
-
-	### row 3: address2, address3
-	echo agc_cust_cells(agc_cust_field('address2',$label_address2,20,$MAXaddress2,$required_fields));
-	echo agc_cust_cells(agc_cust_field('address3',$label_address3,45,$MAXaddress3,$required_fields),8);
-
-	### row 4: city, state, postal code
-	echo agc_cust_cells(agc_cust_field('city',$label_city,20,$MAXcity,$required_fields));
-	echo agc_cust_cells(agc_cust_field('state',$label_state,4,$MAXstate,$required_fields));
-	echo agc_cust_cells(agc_cust_field('postal_code',$label_postal_code,14,$MAXpostal_code,$required_fields));
-
-	### row 5: province, vendor lead code, gender
-	echo agc_cust_cells(agc_cust_field('province',$label_province,20,$MAXprovince,$required_fields));
-	echo agc_cust_cells(agc_cust_field('vendor_lead_code',$label_vendor_lead_code,15,$MAXvendor_lead_code,$required_fields));
 	if ($label_gender == '---HIDE---')
 		{$Fgender = array('', "<span id=\"GENDERhideFORie\"><input type=\"hidden\" name=\"gender_list\" id=\"gender_list\" value=\"\" /></span>");}
 	else
@@ -24622,10 +24758,27 @@ $zi=2;
 	echo agc_cust_cells($Fphone_number);
 	echo agc_cust_cells(agc_cust_field('phone_code',$label_phone_code,4,$MAXphone_code,$required_fields));
 	echo agc_cust_cells(agc_cust_field('alt_phone',$label_alt_phone,14,$MAXalt_phone,$required_fields));
-
-	### row 7: security phrase, email
-	echo agc_cust_cells(agc_cust_field('security_phrase',$label_security_phrase,20,$MAXsecurity_phrase,$required_fields));
 	echo agc_cust_cells(agc_cust_field('email',$label_email,45,$MAXemail,$required_fields),8);
+
+	echo "</div>\n";
+	echo "<div class=\"agc-form-group\"><h2 class=\"agc-form-title\">"._QXZ("Address")."</h2>\n";
+	### row 2: address1
+	echo agc_cust_cells(agc_cust_field('address1',$label_address1,85,$MAXaddress1,$required_fields),12);
+
+	### row 3: address2, address3
+	echo agc_cust_cells(agc_cust_field('address2',$label_address2,20,$MAXaddress2,$required_fields));
+	echo agc_cust_cells(agc_cust_field('address3',$label_address3,45,$MAXaddress3,$required_fields),8);
+
+	### row 4: city, state, postal code
+	echo agc_cust_cells(agc_cust_field('city',$label_city,20,$MAXcity,$required_fields));
+	echo agc_cust_cells(agc_cust_field('state',$label_state,4,$MAXstate,$required_fields));
+	echo agc_cust_cells(agc_cust_field('postal_code',$label_postal_code,14,$MAXpostal_code,$required_fields));
+	echo agc_cust_cells(agc_cust_field('province',$label_province,20,$MAXprovince,$required_fields));
+
+	echo "</div>\n";
+	echo "<div class=\"agc-form-group\"><h2 class=\"agc-form-title\">"._QXZ("Account and notes")."</h2>\n";
+	echo agc_cust_cells(agc_cust_field('vendor_lead_code',$label_vendor_lead_code,15,$MAXvendor_lead_code,$required_fields));
+	echo agc_cust_cells(agc_cust_field('security_phrase',$label_security_phrase,20,$MAXsecurity_phrase,$required_fields));
 
 	### optional row: read-only lead fields
 	if (strlen($agent_display_fields) > 3)
@@ -24683,6 +24836,7 @@ $zi=2;
 		echo "<div class=\"agc-field agc-field-12\"><div class=\"agc-form-label\"></div><div class=\"agc-form-control\"><input type=\"hidden\" name=\"call_notes\" id=\"call_notes\" value=\"\" /><span id=\"CallNotesButtons\"></span></div></div>\n";
 		}
 
+	echo "</div>\n";
 	echo "<input type=\"hidden\" name=\"required_fields\" id=\"required_fields\" value=\"$required_fields\" />\n";
 	echo "</div>\n";
 	?>
@@ -24704,19 +24858,6 @@ $zi=2;
 
 <!-- dock: status, volume, links (laid out by .agc-dock in css/tailwind.src.css) -->
 <div id="agcDock" class="agc-dock">
-<span style="position:absolute;left:300px;top:<?php echo $MBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="DiaLlOgButtonspan">
-<span id="ManuaLDiaLButtons"><span class="body_text"><span id="MDstatusSpan"><a href="#" onclick="NeWManuaLDiaLCalL('NO','','','','','YES','YES');return false;"><?php echo _QXZ("MANUAL DIAL"); ?></a></span>&nbsp; &nbsp; 
-<?php if ( ($agentcall_manual == '1') and (!preg_match("/ONLY/",$manual_dial_lead_id)) ) { ?>
-<a href="#" onclick="NeWManuaLDiaLCalL('FAST','','','','','YES','YES');return false;"><?php echo _QXZ("FAST DIAL"); ?></a>
-<?php } ?>
-</span></span><span class="body_text">&nbsp; &nbsp; </span>
-<span id="CallLogButtons"><span class="body_text"><span id="CallLogLinkSpan"><a href="#" onclick="VieWCalLLoG();return false;"><?php echo _QXZ("VIEW CALL LOG"); ?></a></span><br /></span></span>
-</span>
-
-<span style="position:absolute;left:165px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentTimeSpan">
-<span class="body_text"><a href="#" onclick="AgentTimeReport('open');return false;"><?php echo _QXZ("AGENT TIME"); ?></a></span>
-</span>
-
 <?php
 if ( ($SSwebrtc_ping_url != '') and ($disable_ping_widget < 1) )
         {
@@ -24727,10 +24868,6 @@ if ( ($SSwebrtc_ping_url != '') and ($disable_ping_widget < 1) )
 	echo "</span>";
         }
 ?>
-
-<span style="position:absolute;left:550px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="PauseCodeButtons"><span class="body_text">
-<span id="PauseCodeLinkSpan"></span> <br />
-</span></span>
 
 <span style="position:absolute;left:0px;top:<?php echo $PBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="MaiNfooterspan">
 <span id="blind_monitor_notice_span"><b><span style="color:red"> &nbsp; &nbsp; <span id="blind_monitor_notice_span_contents"></span></span></b></span>
@@ -24756,47 +24893,8 @@ if ( ($SSwebrtc_ping_url != '') and ($disable_ping_widget < 1) )
 </span>
 
 
-<span style="position:absolute;left:<?php echo $SCwidth ?>px;top:<?php echo $SCheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="SecondSspan"><span class="body_text"> <?php echo _QXZ("seconds:"); ?> 
-<span id="SecondSDISP"> &nbsp; &nbsp; </span></span>
-</span>
-
-<span style="position:absolute;left:5px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="VolumeControlSpan"><span id="VolumeUpSpan"><?php echo agc_btn("vdc_volume_up_off.gif"); ?></span><br /><span id="VolumeDownSpan"><?php echo agc_btn("vdc_volume_down_off.gif"); ?></span>
-</span>
-
-<span style="position:absolute;left:35px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentStatusSpan"><span class="body_text">
-<?php echo _QXZ("Your Status:"); ?> <span id="AgentStatusStatus"></span> <br /><?php echo _QXZ("Calls Dialing:"); ?> <span id="AgentStatusDiaLs"></span>
-</span></span>
-
-<span style="position:absolute;left:<?php echo $PDwidth ?>px;top:<?php echo $AMheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteANDPreseTDiaL"><span class="body_text">
-	<?php
-	if ($PreseT_DiaL_LinKs)
-		{
-		echo "<a href=\"#\" onclick=\"DtMf_PreSet_a_DiaL('NO','YES');return false;\"><span class=\"body_tiny\">"._QXZ("D1 - DIAL")."</span></a>\n";
-        echo " &nbsp; \n";
-		echo "<a href=\"#\" onclick=\"DtMf_PreSet_b_DiaL('NO','YES');return false;\"><span class=\"body_tiny\">"._QXZ("D2 - DIAL")."</span></a>\n";
-		}
-    else {echo "<br />\n";}
-	?>
-    <br /><br /> &nbsp; <br />
-</span></span>
 
 <span style="position:absolute;left:0px;top:<?php echo $CQheight ?>px;width:<?php echo $MNwidth ?>px;overflow:scroll;z-index:<?php $zi++; echo $zi ?>;background-color:<?php echo $SIDEBAR_COLOR ?>;" id="callsinqueuedisplay"><table cellpadding="0" cellspacing="0" border="0"><tr><td width="5px" rowspan="2">&nbsp;</td><td align="center"><span class="body_text"><?php echo _QXZ("Calls In Queue:"); ?> &nbsp; </span></td></tr><tr><td align="center"><span id="callsinqueuelist">&nbsp;</span></td></tr></table></span>
-
-<span class="body_small"><span style="position:absolute;left:<?php echo $CLwidth ?>px;top:<?php echo $QLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="callsinqueuelink">
-<?php 
-if ($view_calls_in_queue > 0)
-	{ 
-	if ($view_calls_in_queue_launch > 0) 
-		{echo "<a href=\"#\" onclick=\"show_calls_in_queue('HIDE');\">"._QXZ("Hide Calls In Queue")."</a>\n";}
-	else 
-		{echo "<a href=\"#\" onclick=\"show_calls_in_queue('SHOW');\">"._QXZ("Show Calls In Queue")."</a>\n";}
-	}
-?>
-</span></span>
-
-<span style="position:absolute;left:300px;top:<?php echo $CBheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="CallbacksButtons"><span class="body_text">
-<span id="CBstatusSpan"><?php echo _QXZ("X ACTIVE CALLBACKS"); ?></span> <br />
-</span></span>
 
 <span style="position:absolute;left:500px;top:<?php echo $AMheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="OtherTabCommentsSpan">
 <?php 
@@ -24835,30 +24933,6 @@ else
 	}
 ?>
 
-
-<span style="position:absolute;left:<?php echo $SCwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentViewLinkSpan"><table cellpadding="0" cellspacing="0" border="0" width="91px"><tr><td align="right"><span class="body_small"><span id="AgentViewLink"><a href="#" onclick="AgentsViewOpen('AgentViewSpan','open');return false;"><?php echo _QXZ("Agents View +"); ?></a></span></span></td></tr></table></span>
-
-<?php 
-if ($is_webphone=='Y')
-	{ 
-	?>
-
-    <span style="position:absolute;left:<?php echo $SBwidth ?>px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="webphoneLinkSpan"><table cellpadding="0" cellspacing="0" border="0" width="120px"><tr><td align="right"><span class="body_small"><span id="webphoneLink"> &nbsp; <a href="#" onclick="webphoneOpen('webphoneSpan','close');return false;"><?php echo _QXZ("WebPhone View -"); ?></a></span></span></td></tr></table></span>
-
-	<?php 
-	}
-?>
-
-<span class="body_small"><span style="position:absolute;left:165px;top:<?php echo $SDLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="dialableleadsspan">
-<?php 
-if ($agent_display_dialable_leads > 0)
-	{ 
-    echo _QXZ("Dialable Leads:")." &nbsp;\n";
-	}
-?>
-</span></span>
-
-<span style="position:absolute;left:<?php echo $MUwidth ?>px;top:<?php echo $SLheight ?>px;z-index:<?php $zi++; echo $zi ?>;" id="AgentMuteSpan"></span>
 
 </div>
 <!-- end of dock -->
@@ -25187,7 +25261,7 @@ if ($agent_display_dialable_leads > 0)
 </span>
 
 <span style="position:absolute;left:0px;top:0px;z-index:<?php $zi++; echo $zi ?>;" id="DispoSelectBox">
-    <table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("DISPOSITION CALL :"); ?></span><span class="sh_text"> <span id="DispoSelectPhonE"></span> &nbsp; &nbsp; &nbsp; <span id="DispoSelectHAspan"><a href="#" onclick="DispoHanguPAgaiN()"><?php echo _QXZ("Hangup Again"); ?></a></span> &nbsp; &nbsp; &nbsp; <span id="DispoSelectMaxMin"><a href="#" onclick="DispoMinimize()"> <?php echo _QXZ("minimize"); ?> </a></span></span><br />
+    <table border="0" bgcolor="#CCFFCC" class="agc-modal" width="<?php echo $CAwidth ?>px" height="<?php echo $WRheight ?>px"><tr><td align="center" valign="top"> <span class="sd_text"><?php echo _QXZ("How did the call end?"); ?></span><span class="sh_text"> <span id="DispoSelectPhonE"></span> &nbsp; &nbsp; &nbsp; <span id="DispoSelectHAspan"><a href="#" onclick="DispoHanguPAgaiN()"><?php echo _QXZ("Hangup Again"); ?></a></span> &nbsp; &nbsp; &nbsp; <span id="DispoSelectMaxMin"><a href="#" onclick="DispoMinimize()"> <?php echo _QXZ("minimize"); ?> </a></span></span><br />
 	<?php
 	if ($webphone_location == 'bar')
         {echo "<br /><img src=\"./images/"._QXZ("pixel.gif")."\" width=\"1px\" height=\"".$webphone_height."px\" /><br />\n";}

@@ -100,6 +100,19 @@ function agc_btn($gif, $alt='', $valign_middle=0)
 	return "<span class='$class' style='width:".$width."px;height:".$height."px' title='$label'>$stereo$label</span>";
 	}
 
+# Kind of outcome of a status, for the disposition screen: returns one entry of
+# a javascript object. $row is a row of the status queries of vicidial.php:
+# status, name, scheduled_callback, selectable, min_sec, max_sec, sale,
+# human_answered, customer_contact.
+function agc_status_group($row)
+	{
+	$group='nocontact';
+	if ( ($row[7] == 'Y') or ($row[8] == 'Y') ) {$group='talk';}
+	if ($row[2] == 'Y') {$group='callback';}
+	if ($row[6] == 'Y') {$group='sale';}
+	return "'$row[0]':'$group',";
+	}
+
 # Empty state of a tab frame (form, email, customer chat, internal chat): a
 # complete small page, shown until there is something to load in the frame.
 function agc_frame_empty($title, $text='')

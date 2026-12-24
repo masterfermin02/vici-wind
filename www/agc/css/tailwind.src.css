@@ -20,7 +20,7 @@
 @import "./tailwind.theme.css";
 
 /*
- * Typeface: IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1, see
+ * Typeface: IBM Plex Sans, Sans Condensed and Mono (SIL Open Font License 1.1, see
  * ../fonts/LICENSE-IBM-Plex.txt). The files are served from www/agc/fonts so
  * the agent screen asks nothing from other sites; if they are missing the
  * screen falls back to the system font.
@@ -105,8 +105,40 @@
 	src: url("../fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
 	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+@font-face {
+	font-family: "IBM Plex Sans Condensed";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-sans-condensed-latin-500-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 @theme {
 	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	/* neutral ramp and accent of the skin (the dark values are in tailwind.theme.css) */
+	--color-sky-50: #f2f2fd;
+	--color-sky-100: #e5e5fa;
+	--color-sky-200: #cfcff5;
+	--color-sky-300: #aeadec;
+	--color-sky-400: #8582de;
+	--color-sky-500: #5f5bd0;
+	--color-sky-600: #4a45c4;
+	--color-sky-700: #3a35b8;
+	--color-sky-800: #2f2b98;
+	--color-sky-900: #252277;
+	--color-sky-950: #17154d;
+	--color-slate-50: #f4f5fa;
+	--color-slate-100: #eceef5;
+	--color-slate-200: #e2e5ef;
+	--color-slate-300: #d8dce8;
+	--color-slate-400: #878da8;
+	--color-slate-500: #6b7090;
+	--color-slate-600: #535872;
+	--color-slate-700: #3f435b;
+	--color-slate-800: #262942;
+	--color-slate-900: #14162b;
+	--color-slate-950: #0b0c1a;
+	--font-condensed: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -140,17 +172,8 @@
 	.agc-main {
 		@apply tw:box-border tw:px-px tw:py-[2px];
 	}
-	.agc-main-status {
-		@apply tw:min-h-[19px] tw:p-px;
-	}
 	.agc-main-body {
 		@apply tw:flex tw:items-start tw:gap-[2px];
-	}
-	.agc-main-controls {
-		@apply tw:box-border tw:w-[152px] tw:flex-none tw:p-px tw:text-center tw:font-sans tw:text-[11px] tw:leading-[17px] tw:font-semibold tw:tracking-wide;
-	}
-	.agc-main-controls {
-		@apply tw:text-slate-700;
 	}
 
 	/*
@@ -159,10 +182,6 @@
 	 */
 	body:has(#MainTable) {
 		background-color: var(--tw-color-slate-200) !important;
-	}
-	/* call seconds counter and the commit link over the main panel */
-	#SecondSspan {
-		@apply tw:font-sans tw:text-[12px] tw:text-slate-700;
 	}
 	/* keyboard focus: one visible ring for every link, button and field */
 	#vicidial_form a:focus-visible,
@@ -552,12 +571,6 @@
 	.agc-btn-vol.agc-btn-off {
 		@apply tw:border-slate-300 tw:bg-slate-200 tw:text-slate-400;
 	}
-	#VolumeControlSpan {
-		@apply tw:leading-none;
-	}
-	#VolumeDownSpan {
-		@apply tw:mt-px tw:inline-block;
-	}
 	.agc-btn-mute {
 		@apply tw:border-slate-400 tw:bg-white tw:text-slate-800;
 	}
@@ -604,9 +617,6 @@
 	#AgentViewStatus table,
 	#callsinqueuelist table {
 		@apply tw:font-sans;
-	}
-	#AgentStatusSpan {
-		@apply tw:font-sans tw:text-[11px] tw:text-slate-700;
 	}
 
 	#callsinqueuelist td[bgcolor="#CCCCCC"] {
@@ -1133,10 +1143,9 @@
 	}
 	.agc-app {
 		@apply tw:m-0 tw:grid tw:min-h-screen tw:font-sans;
-		grid-template-columns: var(--agc-controls-w, 184px) minmax(0, 1fr);
+		grid-template-columns: var(--agc-rail-w) minmax(0, 1fr);
 		grid-template-rows: auto auto minmax(430px, 1fr) repeat(8, auto);
 	}
-	.agc-app > #Header,
 	.agc-app > #Tabs,
 	.agc-app > #MainPanel,
 	.agc-app > #agcDock,
@@ -1162,21 +1171,8 @@
 		position: static !important;
 		@apply tw:block tw:min-w-0;
 	}
-	.agc-app > #Header {
-		grid-area: 1 / 1 / 2 / -1;
-	}
 	.agc-app > #Tabs {
 		grid-area: 2 / 1 / 3 / -1;
-	}
-	.agc-topline {
-		@apply tw:flex tw:items-center tw:justify-between tw:gap-3 tw:bg-slate-800 tw:px-3 tw:py-1 tw:font-sans tw:text-[12px] tw:leading-[18px] tw:text-slate-300;
-	}
-	.agc-topline span,
-	.agc-topline a {
-		color: #fff !important;
-	}
-	.agc-topline > div:last-child a {
-		@apply tw:ml-2 tw:inline-block tw:rounded tw:border tw:border-solid tw:border-slate-500 tw:px-2.5 tw:py-0.5 tw:hover:bg-slate-700 tw:hover:no-underline;
 	}
 	.agc-tabbar {
 		@apply tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:border-0 tw:border-b tw:border-solid tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1.5 tw:font-sans;
@@ -1201,14 +1197,8 @@
 	.agc-app .agc-main-buffer {
 		@apply tw:hidden;
 	}
-	.agc-app .agc-main-status {
-		@apply tw:box-border tw:min-h-[34px] tw:px-3 tw:py-1.5 tw:pr-24;
-	}
 	.agc-app .agc-main-body {
 		@apply tw:gap-0;
-	}
-	.agc-app .agc-main-controls {
-		@apply tw:w-[184px] tw:px-3 tw:pt-1 tw:pb-14 tw:leading-[14px];
 	}
 	.agc-app .agc-main-data {
 		@apply tw:min-w-0 tw:flex-1 tw:px-3 tw:pb-3;
@@ -1382,20 +1372,6 @@
 		height: 28px !important;
 		min-width: 64px;
 	}
-	.agc-app .agc-main-controls .agc-btn {
-		@apply tw:mb-[4px] tw:align-top;
-		width: 100% !important;
-		height: 30px !important;
-	}
-	.agc-app .agc-main-controls a {
-		@apply tw:no-underline;
-	}
-	.agc-app .agc-main-controls .agc-btn.agc-btn-tall {
-		height: 44px !important;
-	}
-	.agc-app .agc-main-controls img[src*="blank.gif"] {
-		@apply tw:hidden;
-	}
 	.agc-app .agc-btn-vol,
 	.agc-app .agc-btn-mute,
 	.agc-app .agc-btn-unmute {
@@ -1442,24 +1418,6 @@
 	.agc-dock a {
 		@apply tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:text-sky-900 tw:hover:underline;
 	}
-	.agc-dock > #VolumeControlSpan {
-		@apply tw:order-1 tw:flex tw:gap-1;
-	}
-	.agc-dock #VolumeDownSpan {
-		@apply tw:mt-0;
-	}
-	.agc-dock > #AgentMuteSpan { @apply tw:order-2; }
-	.agc-dock > #AgentStatusSpan { @apply tw:order-3; }
-	.agc-dock > #SecondSspan { @apply tw:order-4; }
-	.agc-dock > #PauseCodeButtons { @apply tw:order-5; }
-	.agc-dock > #CallbacksButtons { @apply tw:order-6; }
-	.agc-dock > #DiaLlOgButtonspan { @apply tw:order-7; }
-	.agc-dock > #AgentTimeSpan { @apply tw:order-8; }
-	.agc-dock #dialableleadsspan { @apply tw:order-9; }
-	.agc-dock > #WebRTCPingSpan { @apply tw:order-10; }
-	.agc-dock > #AgentMuteANDPreseTDiaL { @apply tw:order-11 tw:ml-auto; }
-	.agc-dock #callsinqueuelink { @apply tw:order-12; }
-	.agc-dock > #AgentViewLinkSpan { @apply tw:order-13; }
 	.agc-dock > #OtherTabCommentsSpan { @apply tw:order-20 tw:basis-full; }
 	/* comments field shown under the other tabs */
 	.agc-dock > #OtherTabCommentsSpan table {
@@ -1570,7 +1528,7 @@
 		position: fixed !important;
 		right: 0;
 		bottom: 0;
-		left: 0 !important;
+		left: var(--agc-box-left, 0px) !important;
 		@apply tw:overflow-auto;
 	}
 	.agc-app > #WelcomeBoxA > table,
@@ -1838,25 +1796,9 @@
 		left: 50% !important;
 		@apply tw:max-w-[94vw] tw:-translate-x-1/2;
 	}
-
-	/* the tab panels start right under the status line, so it stays on one line */
-	@media (max-width: 900px) {
-		.agc-app .agc-main-status {
-			@apply tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
-		}
-	}
-	/* narrow windows: one field per row, narrower controls */
-	@media (max-width: 900px) {
-	}
 	@media (max-width: 640px) {
 		.agc-app {
 			grid-template-columns: 150px minmax(0, 1fr);
-		}
-		.agc-app .agc-main-controls {
-			@apply tw:w-[150px] tw:px-1.5;
-		}
-		.agc-topline {
-			@apply tw:flex-wrap;
 		}
 	}
 
@@ -1870,20 +1812,6 @@
 	 */
 	body:has(.agc-app) {
 		@apply tw:bg-slate-100;
-	}
-	.agc-topline {
-		@apply tw:bg-white tw:pt-2 tw:pb-0 tw:text-slate-500;
-	}
-	.agc-topline span,
-	.agc-topline a {
-		color: var(--tw-color-slate-700) !important;
-	}
-	.agc-topline b,
-	.agc-topline strong {
-		color: var(--tw-color-slate-900);
-	}
-	.agc-topline > div:last-child a {
-		@apply tw:border-slate-300 tw:bg-white tw:px-3 tw:py-1 tw:font-semibold tw:hover:bg-slate-100;
 	}
 	.agc-tabbar {
 		@apply tw:gap-1 tw:border-slate-200 tw:py-2;
@@ -1904,24 +1832,6 @@
 		@apply tw:bg-sky-100 tw:text-sky-900;
 	}
 
-	/* call status: a dark band across the screen */
-	.agc-app .agc-main-status {
-		@apply tw:box-border tw:flex tw:h-12 tw:min-h-0 tw:items-center tw:gap-2 tw:overflow-hidden tw:bg-slate-900 tw:py-0 tw:pr-40 tw:pl-4 tw:text-white;
-	}
-	.agc-app .agc-main-status > span:not(#post_phone_time_diff_span) {
-		@apply tw:flex tw:min-w-0 tw:items-center tw:gap-3 tw:text-white;
-	}
-	.agc-app .agc-main-status > span:not(.agc-call-head) > span:first-child {
-		@apply tw:text-[11px];
-		/* a fixed colour: the band is dark in both themes, and the utility
-		   class on the element would win over a themed one */
-		color: #94a3b8 !important;
-	}
-	.agc-app #MainStatuSSpan {
-		background: transparent !important;
-		color: #fff !important;
-		@apply tw:overflow-hidden tw:p-0 tw:text-[16px] tw:font-semibold tw:text-ellipsis tw:whitespace-nowrap;
-	}
 	/* chat tabs: the same pill; red when there is something new */
 	.agc-tabbar .agc-chat-tab {
 		@apply tw:no-underline;
@@ -1952,8 +1862,7 @@
 	.agc-app > #EmailPanel,
 	.agc-app > #CustomerChatPanel,
 	.agc-app > #InternalChatPanel {
-		/* --agc-bar-h: height of the call controls bar, set by agc_bar_height() */
-		margin-top: calc(60px + var(--agc-bar-h, 0px));
+		margin-top: 12px;
 	}
 	.agc-app > #MainCommit,
 	.agc-app > #ScriptRefresH,
@@ -1972,27 +1881,12 @@
 
 	/* with the state descriptions banner everything sits 24px lower */
 	.agc-app:has(> #BannerPanel > table) > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
-		margin-top: calc(84px + var(--agc-bar-h, 0px));
+		margin-top: 36px;
 	}
 	.agc-app:has(> #BannerPanel > table) > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) {
 		@apply tw:mt-[39px];
 	}
 
-	/* call controls column */
-	.agc-app .agc-main-controls {
-		@apply tw:pt-3;
-	}
-	.agc-app .agc-main-controls .agc-btn:not(.agc-btn-vol):not(.agc-btn-mute) {
-		height: 36px !important;
-		@apply tw:rounded-md tw:text-[12px];
-	}
-	/* the blank lines around HANGUP become a margin, half as tall */
-	.agc-app .agc-main-controls > [id^="SpacerSpan"] + br {
-		@apply tw:hidden;
-	}
-	.agc-app .agc-main-controls > #HangupControl {
-		@apply tw:my-2 tw:inline-block tw:w-full;
-	}
 	.agc-app .agc-main-data {
 		container-type: inline-size;
 		@apply tw:pt-2 tw:pr-4;
@@ -2070,12 +1964,12 @@
 	   (not while the agents view or the side web phone take the right edge) */
 	@media (min-width: 1280px) {
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) {
-			grid-template-columns: var(--agc-controls-w, 184px) minmax(0, 1fr) 372px;
+			grid-template-columns: var(--agc-rail-w) minmax(0, 1fr) 372px;
 		}
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain {
 			grid-area: 3 / 3 / 4 / 4;
 			align-self: start;
-			margin-top: calc(60px + var(--agc-bar-h, 0px));
+			margin-top: 12px;
 			@apply tw:mr-3;
 		}
 		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) > #MainPanel {
@@ -2173,16 +2067,6 @@
 		}
 	}
 	@media (max-width: 640px) {
-		/* room for the whole phone number in the status band */
-		.agc-app .agc-main-status {
-			@apply tw:pr-20 tw:pl-2;
-		}
-		.agc-app .agc-main-status > span > span:first-child {
-			@apply tw:hidden;
-		}
-		.agc-app #MainStatuSSpan {
-			@apply tw:text-[13px];
-		}
 		.agc-app .agc-field {
 			grid-column: 1 / -1;
 		}
@@ -2207,14 +2091,6 @@
 		background: linear-gradient(90deg, var(--tw-color-slate-700) 50%, transparent 50%);
 	}
 
-	/* bands that are dark in both modes: the mirror would turn them light */
-	html.agc-dark .agc-app .agc-main-status {
-		background-color: #1e293b !important;
-		color: #fff !important;
-	}
-	html.agc-dark .agc-app #MainStatuSSpan {
-		color: #fff !important;
-	}
 }
 
 @layer components {
@@ -2223,8 +2099,7 @@
 		background-color: var(--tw-color-slate-100) !important;
 		color: var(--tw-color-slate-900);
 	}
-	html.agc-dark .agc-app #MainTable,
-	html.agc-dark .agc-app .agc-main-controls span[id] {
+	html.agc-dark .agc-app #MainTable {
 		background-color: transparent !important;
 	}
 	html.agc-dark .queue_text {
@@ -2240,113 +2115,6 @@
 	}
 	html.agc-dark .agc-app tr[bgcolor] {
 		background-color: var(--tw-color-slate-200) !important;
-	}
-}
-
-/*
- * Status band: name of the customer on screen and time on the call
- * (filled once a second by agc_call_head_refresh() in vicidial.php).
- */
-@layer components {
-	.agc-app .agc-main-status > span.agc-call-head {
-		@apply tw:ml-auto tw:max-w-[55%] tw:shrink-0 tw:gap-3;
-	}
-	.agc-app .agc-main-status > .agc-call-head > .agc-call-name {
-		@apply tw:min-w-0 tw:overflow-hidden tw:font-sans tw:text-[16px] tw:font-semibold tw:text-ellipsis tw:whitespace-nowrap;
-		color: #fff;
-	}
-	.agc-app .agc-main-status > .agc-call-head > .agc-call-timer {
-		@apply tw:shrink-0 tw:rounded tw:bg-emerald-600 tw:px-2 tw:py-0.5 tw:font-mono tw:text-[15px] tw:leading-[20px] tw:font-bold tw:text-white tw:tabular-nums;
-	}
-	.agc-app .agc-main-status > .agc-call-head > span:empty {
-		@apply tw:hidden;
-	}
-	@media (max-width: 640px) {
-		.agc-app .agc-main-status > .agc-call-head > .agc-call-name {
-			@apply tw:hidden;
-		}
-	}
-}
-
-/*
- * Call controls as one bar. From 641px wide the controls leave their left
- * column and become a bar under the status band, so the customer form and
- * the tab panels get the whole width. The bar wraps, so its height changes:
- * agc_bar_height() in vicidial.php measures it into --agc-bar-h, which the
- * tab panels and the transfer side panel add to their top margin.
- * Narrower windows keep the left column.
- */
-@layer components {
-	@media (min-width: 641px) {
-		.agc-app {
-			--agc-controls-w: 0px;
-		}
-		.agc-app .agc-main-body {
-			@apply tw:flex-col tw:items-stretch;
-		}
-		.agc-app .agc-main-controls {
-			@apply tw:flex tw:w-auto tw:flex-wrap tw:items-center tw:gap-x-2 tw:gap-y-1.5 tw:border-0 tw:border-b tw:border-solid tw:border-slate-300 tw:bg-white tw:px-4 tw:py-2 tw:text-left;
-		}
-		.agc-app .agc-main-controls > br,
-		.agc-app .agc-main-controls br,
-		.agc-app .agc-main-controls > span:empty,
-		.agc-app .agc-main-controls > [id^="SpacerSpan"],
-		.agc-app .agc-main-controls > [style*="visibility: hidden"],
-		.agc-app .agc-main-controls > [style*="visibility:hidden"] {
-			display: none !important;
-		}
-		/* the legacy colour behind each button would show as a fringe */
-		.agc-app .agc-main-controls > span[id],
-		.agc-app .agc-main-controls #SendDTMF {
-			background-color: transparent !important;
-		}
-		.agc-app .agc-main-controls #SendDTMF {
-			@apply tw:inline-flex tw:items-center tw:gap-1.5;
-		}
-		.agc-app .agc-main-data {
-			width: auto !important;
-		}
-		.agc-app .agc-main-controls > span,
-		.agc-app .agc-main-controls > div,
-		.agc-app .agc-main-controls .agc-check {
-			@apply tw:inline-flex tw:items-center tw:gap-1.5 tw:whitespace-nowrap;
-		}
-		.agc-app .agc-main-controls .agc-btn:not(.agc-btn-vol):not(.agc-btn-mute) {
-			width: auto !important;
-			@apply tw:m-0 tw:px-3.5;
-		}
-		.agc-app .agc-main-controls > #HangupControl {
-			@apply tw:m-0 tw:w-auto;
-		}
-		.agc-app .agc-main-controls > .agc-rec-info {
-			@apply tw:gap-2 tw:font-normal tw:text-slate-600;
-		}
-		.agc-app .agc-main-controls > .agc-rec-info > div {
-			@apply tw:inline-flex tw:items-center tw:gap-2;
-		}
-		.agc-app .agc-main-controls input.agc-input {
-			@apply tw:w-[72px];
-		}
-		/* hot keys switch: bottom left corner of the main panel */
-		.agc-app > #hotkeysdisplay {
-			grid-area: 3 / 2 / 4 / 3;
-			@apply tw:mb-3 tw:ml-4 tw:self-end tw:justify-self-start;
-		}
-		.agc-app .agc-main-data {
-			@apply tw:pb-14 tw:pl-4;
-		}
-		/* a tab panel in front leaves the hot keys switch its corner */
-		.agc-app > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
-			@apply tw:mb-14;
-		}
-	}
-}
-
-@layer components {
-	/* dark mode: links drawn on the status band, which stays dark */
-	html.agc-dark .agc-app > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) a {
-		border-color: #64748b !important;
-		color: #e2e8f0 !important;
 	}
 }
 
@@ -2375,5 +2143,716 @@
 	#NothingBox2 {
 		opacity: 0 !important;
 		pointer-events: none;
+	}
+}
+
+/*
+ * Call rail. The left column of the agent screen: state of the call, time,
+ * customer and call controls, in the colour of the state. agc_rail_refresh() in
+ * vicidial.php writes the state into data-agc-state on the form, once a second.
+ *
+ *   --agc-rail-w      width of the column (0 when it is a band on top)
+ *   --agc-row         rows the rail takes above the rest (1 when it is on top)
+ *   --agc-rail-bg     colour of the state      --agc-rail-ink   text on it
+ *   --agc-rail-tile   button on it             --agc-rail-line  edge of a button
+ */
+@layer components {
+	.agc-app {
+		--agc-rail-w: 304px;
+		--agc-row: 0;
+		--agc-rail-bg: #2a2e8c;
+		--agc-rail-ink: #fff;
+		--agc-rail-tile: rgb(255 255 255 / 0.13);
+		--agc-rail-tile-hover: rgb(255 255 255 / 0.24);
+		--agc-rail-line: rgb(255 255 255 / 0.34);
+		grid-template-rows: auto auto minmax(430px, 1fr) repeat(8, auto);
+	}
+	.agc-app[data-agc-state="dialing"] { --agc-rail-bg: #0a5c80; }
+	.agc-app[data-agc-state="call"] { --agc-rail-bg: #0c6b4f; }
+	.agc-app[data-agc-state="hold"] { --agc-rail-bg: #8a4310; }
+	.agc-app[data-agc-state="dispo"] { --agc-rail-bg: #5f2a86; }
+	.agc-app[data-agc-state="dead"] { --agc-rail-bg: #a3201a; }
+	.agc-app[data-agc-state="paused"] {
+		--agc-rail-bg: #f2b72e;
+		--agc-rail-ink: #221a00;
+		--agc-rail-tile: rgb(255 255 255 / 0.35);
+		--agc-rail-tile-hover: rgb(255 255 255 / 0.6);
+		--agc-rail-line: rgb(34 26 0 / 0.45);
+	}
+	@media (max-width: 1099px) {
+		.agc-app { --agc-rail-w: 248px; }
+	}
+	@media (max-width: 640px) {
+		.agc-app {
+			--agc-rail-w: 0px;
+			--agc-row: 1;
+			grid-template-rows: auto auto auto minmax(430px, 1fr) repeat(8, auto);
+		}
+	}
+
+	/* everything else moves to the right of the rail */
+	.agc-app > #Tabs {
+		grid-area: calc(1 + var(--agc-row)) / 2 / span 1 / -1;
+	}
+	.agc-app > #MainPanel,
+	.agc-app > #ScriptPanel,
+	.agc-app > #Script2Panel,
+	.agc-app > #FormPanel,
+	.agc-app > #EmailPanel,
+	.agc-app > #CustomerChatPanel,
+	.agc-app > #InternalChatPanel,
+	.agc-app > #MainCommit,
+	.agc-app > #ScriptRefresH,
+	.agc-app > #Script2RefresH,
+	.agc-app > #FormRefresH,
+	.agc-app > #EmailRefresH,
+	.agc-app > #hotkeysdisplay {
+		grid-area: calc(3 + var(--agc-row)) / 2 / span 1 / -1;
+	}
+	.agc-app > #BannerPanel {
+		grid-column: 2 / -1;
+		grid-row: calc(3 + var(--agc-row));
+	}
+	.agc-app > #TransferMain,
+	.agc-app > #EAcommentsBox,
+	.agc-app > #EAcommentsMinBox,
+	.agc-app > #CBcommentsBox,
+	.agc-app > #AMDnotesBox,
+	.agc-app > #ViewCommentsBox {
+		grid-column: 2 / -1;
+	}
+	.agc-app > #TransferMain { grid-row: calc(4 + var(--agc-row)); }
+	.agc-app > #EAcommentsBox,
+	.agc-app > #EAcommentsMinBox { grid-row: calc(6 + var(--agc-row)); }
+	.agc-app > #CBcommentsBox { grid-row: calc(7 + var(--agc-row)); }
+	.agc-app > #AMDnotesBox { grid-row: calc(8 + var(--agc-row)); }
+	.agc-app > #ViewCommentsBox { grid-row: calc(9 + var(--agc-row)); }
+	.agc-app > #agcDock {
+		grid-area: calc(11 + var(--agc-row)) / 2 / span 1 / -1;
+	}
+
+	.agc-rail {
+		grid-area: 1 / 1 / -1 / 2;
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		overflow: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--agc-rail-line) transparent;
+		background: var(--agc-rail-bg);
+		color: var(--agc-rail-ink);
+		@apply tw:box-border tw:flex tw:flex-col tw:gap-4 tw:self-start tw:px-5 tw:py-4 tw:font-sans tw:text-[13px] tw:leading-[1.4];
+	}
+	.agc-rail > *,
+	.agc-rail-foot > * {
+		@apply tw:min-w-0 tw:flex-none;
+	}
+	.agc-rail br,
+	.agc-rail img[src*="blank.gif"],
+	.agc-rail #SecondSspan,
+	.agc-rail #agc_state_livecall,
+	.agc-rail > div:has(> #busycallsdebug:empty),
+	.agc-rail :is([style*="visibility: hidden"], [style*="visibility:hidden"]) {
+		display: none !important;
+	}
+	/* the legacy inline styles: pixel positions, colours behind the buttons */
+	.agc-rail span[id] {
+		position: static !important;
+		background: transparent !important;
+		color: inherit !important;
+	}
+	.agc-rail :is(.body_text, .body_small, .body_tiny, .skb_text, .body_small_bold) {
+		font: inherit;
+	}
+	.agc-rail a {
+		@apply tw:no-underline;
+		color: inherit;
+	}
+	#vicidial_form .agc-rail :is(a, input):focus-visible {
+		outline: 3px solid var(--agc-rail-ink);
+		outline-offset: 2px;
+	}
+
+	.agc-rail-brand {
+		@apply tw:flex tw:items-center tw:justify-between tw:gap-3;
+	}
+	.agc-rail-logo {
+		@apply tw:block tw:h-[30px] tw:shrink-0 tw:overflow-hidden tw:rounded;
+	}
+	.agc-rail-logo img {
+		@apply tw:block;
+	}
+	.agc-rail-campaign {
+		@apply tw:min-w-0 tw:truncate tw:text-[13px] tw:font-semibold;
+	}
+	.agc-rail-head {
+		@apply tw:flex tw:flex-col tw:gap-1;
+	}
+	.agc-rail-state {
+		@apply tw:text-[20px] tw:leading-tight tw:font-semibold;
+	}
+	.agc-rail-timer {
+		margin-left: -4px;
+		@apply tw:font-condensed tw:text-[104px] tw:leading-[0.95] tw:font-medium tw:tracking-tight tw:tabular-nums;
+	}
+	.agc-rail-timer-long {
+		@apply tw:text-[72px];
+	}
+	.agc-rail-name {
+		@apply tw:mt-2 tw:text-[26px] tw:leading-[1.15] tw:font-semibold tw:text-balance tw:wrap-anywhere;
+	}
+	.agc-rail-name:empty {
+		@apply tw:hidden;
+	}
+	.agc-rail-status {
+		@apply tw:block tw:text-[15px] tw:leading-snug tw:font-medium tw:wrap-anywhere;
+	}
+	/* calls and emails waiting */
+	.agc-rail-queue *,
+	html.agc-dark .agc-rail-queue * {
+		color: inherit !important;
+		@apply tw:font-sans! tw:text-[13px]! tw:no-underline!;
+	}
+	.agc-rail-queue .queue_text_red {
+		@apply tw:font-bold!;
+	}
+	.agc-rail #post_phone_time_diff_span {
+		@apply tw:font-bold;
+	}
+	.agc-app:not(:is([data-agc-state="call"], [data-agc-state="hold"], [data-agc-state="dead"])) .agc-rail-time {
+		@apply tw:hidden;
+	}
+
+	/* call controls: two columns of tiles; the main action takes the width */
+	.agc-app .agc-main-controls {
+		@apply tw:grid tw:grid-cols-2 tw:gap-2;
+	}
+	.agc-main-controls > * {
+		@apply tw:min-w-0;
+	}
+	.agc-main-controls > span:not(:has(a, input, img)):not(.agc-rec-info, #ParkCounterSpan, #ManualQueueNotice, #ManualQueueChoice),
+	.agc-main-controls > span:empty,
+	.agc-main-controls > [id^="SpacerSpan"] {
+		@apply tw:hidden;
+	}
+	.agc-main-controls > :is(#DiaLControl, #HangupControl, #SendDTMFdiv, #ManualQueueNotice, #ManualQueueChoice, #DiaLLeaDPrevieW, #DiaLDiaLAltPhonE, .skb_text, .agc-rec-info) {
+		grid-column: 1 / -1;
+	}
+	.agc-main-controls > #HangupControl {
+		order: -1;
+	}
+	/* park and transfer first, then recording and web forms */
+	.agc-main-controls > :is([id^="RecorD"], #StRecorDControl, [id^="WebFormSpan"]) {
+		order: 2;
+	}
+	.agc-main-controls > :is(#SendDTMFdiv, .agc-rec-info) {
+		order: 5;
+	}
+	.agc-main-controls > .agc-rec-info,
+	.agc-main-controls > .agc-rec-info > div {
+		@apply tw:flex tw:flex-wrap tw:gap-x-2 tw:text-[12px] tw:wrap-anywhere;
+	}
+	/* the time on park is the timer of the rail */
+	.agc-main-controls > #ParkCounterSpan,
+	.agc-main-controls > .agc-rec-info:has(#RecorDingFilename:empty):has(#RecorDID:empty),
+	.agc-app[data-agc-state="dispo"] .agc-rail > :is(.agc-main-controls, #PauseCodeButtons) {
+		@apply tw:hidden;
+	}
+	/* the preview options are for before a call */
+	.agc-app:is([data-agc-state="call"], [data-agc-state="hold"], [data-agc-state="dead"], [data-agc-state="dispo"]) .agc-main-controls > :is(#DiaLLeaDPrevieW, #DiaLDiaLAltPhonE) {
+		@apply tw:hidden;
+	}
+	.agc-main-controls .agc-check {
+		color: inherit;
+		@apply tw:flex tw:min-h-8 tw:items-center tw:gap-2 tw:text-[14px] tw:font-medium tw:tracking-normal;
+	}
+	.agc-main-controls .agc-check input {
+		@apply tw:h-5 tw:w-5;
+		accent-color: var(--agc-rail-ink);
+	}
+	.agc-rail .agc-main-controls .agc-btn,
+	.agc-rail #PauseCodeLinkSpan a {
+		width: 100% !important;
+		height: auto !important;
+		min-height: 48px;
+		border: 1px solid var(--agc-rail-line);
+		background: var(--agc-rail-tile);
+		color: var(--agc-rail-ink);
+		@apply tw:m-0 tw:box-border tw:block tw:rounded-md tw:px-2 tw:py-[15px] tw:text-center tw:text-[13px]! tw:leading-[16px]! tw:font-semibold tw:tracking-normal tw:whitespace-normal tw:lowercase tw:shadow-none;
+	}
+	/* labels that come in capitals are shown as sentences, like the tabs */
+	.agc-rail .agc-main-controls .agc-btn::first-letter,
+	.agc-rail #PauseCodeLinkSpan a::first-letter,
+	.agc-actions a::first-letter,
+	.agc-session a::first-letter {
+		text-transform: uppercase;
+	}
+	.agc-rail #SendDTMF .agc-btn {
+		text-transform: none;
+	}
+	.agc-rail .agc-main-controls a:hover .agc-btn,
+	.agc-rail #PauseCodeLinkSpan a:hover {
+		background: var(--agc-rail-tile-hover);
+	}
+	.agc-rail .agc-main-controls .agc-btn-off {
+		opacity: 0.6;
+	}
+	/* the one thing to do now is solid: dial or resume, and hang up */
+	.agc-rail #DiaLControl .agc-btn:not(.agc-btn-off),
+	.agc-rail #HangupControl .agc-btn:not(.agc-btn-off) {
+		min-height: 60px;
+		border-color: transparent;
+		background: #fff;
+		color: #14162b;
+		@apply tw:py-[20px] tw:text-[17px]! tw:leading-[20px]!;
+	}
+	.agc-rail #HangupControl .agc-btn:not(.agc-btn-off) {
+		color: #a3201a;
+	}
+	.agc-rail #DiaLControl a:hover .agc-btn:not(.agc-btn-off),
+	.agc-rail #HangupControl a:hover .agc-btn:not(.agc-btn-off) {
+		background: #eceef5;
+	}
+	.agc-rail #DiaLControl {
+		@apply tw:flex tw:flex-col tw:gap-2;
+	}
+	.agc-rail #DiaLControl .agc-btn-off {
+		@apply tw:hidden;
+	}
+	/* a control that is on: white tile */
+	.agc-rail .agc-main-controls .agc-btn-recording,
+	.agc-app[data-agc-state="hold"] .agc-rail #ParkControl .agc-btn,
+	.agc-app:has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) .agc-rail #XferControl .agc-btn {
+		background: #fff;
+		color: #14162b;
+	}
+	.agc-rail #SendDTMF {
+		@apply tw:flex tw:gap-2;
+	}
+	.agc-rail #SendDTMF > a {
+		@apply tw:flex-1;
+	}
+	.agc-app .agc-rail #SendDTMF input {
+		height: 48px;
+		background: #fff;
+		color: #14162b;
+		border-color: transparent;
+		@apply tw:w-[96px] tw:rounded-md tw:text-[17px];
+	}
+	.agc-rail #PauseCodeLinkSpan {
+		@apply tw:block;
+	}
+
+	.agc-rail-foot {
+		border-top: 1px solid var(--agc-rail-line);
+		@apply tw:mt-auto tw:flex tw:flex-col tw:gap-1 tw:pt-3 tw:text-[12px] tw:wrap-anywhere;
+	}
+	.agc-rail-volume,
+	.agc-rail-volume > span {
+		@apply tw:flex tw:gap-2;
+	}
+	.agc-rail-volume {
+		@apply tw:mb-1;
+	}
+	.agc-app .agc-rail-volume .agc-btn {
+		width: auto !important;
+		min-width: 44px;
+		height: 36px !important;
+		border: 1px solid var(--agc-rail-line);
+		background-color: var(--agc-rail-tile);
+		color: var(--agc-rail-ink);
+	}
+	/* a full-screen box is open beside the rail */
+	.agc-rail-locked .agc-main-controls,
+	.agc-rail-locked #PauseCodeButtons {
+		opacity: 0.45;
+		pointer-events: none;
+	}
+
+	/* narrow windows: the rail is a band on top */
+	@media (max-width: 640px) {
+		.agc-app {
+			grid-template-columns: 0 minmax(0, 1fr);
+		}
+		.agc-rail {
+			grid-area: 1 / 1 / 2 / -1;
+			position: static;
+			height: auto;
+			@apply tw:gap-3 tw:px-4 tw:py-3;
+		}
+		.agc-rail-timer {
+			@apply tw:text-[72px];
+		}
+		.agc-rail-timer-long {
+			@apply tw:text-[56px];
+		}
+		.agc-rail-foot {
+			@apply tw:mt-0;
+		}
+		/* who is logged in, channel and session: only where there is room */
+		.agc-rail-foot > :not(.agc-rail-volume) {
+			@apply tw:hidden;
+		}
+		.agc-app .agc-main-controls {
+			@apply tw:grid-cols-3;
+		}
+	}
+
+	/*
+	 * Header: tabs on the left, then the actions and the session
+	 */
+	.agc-tabbar {
+		@apply tw:gap-x-1 tw:gap-y-1 tw:border-slate-300 tw:bg-white tw:px-4 tw:py-2;
+	}
+	.agc-tabbar .agc-tab,
+	.agc-tabbar .agc-chat-tab .agc-state {
+		@apply tw:h-10 tw:rounded-full tw:px-4 tw:text-[14px] tw:leading-[38px] tw:font-semibold;
+	}
+	/* actions and session wrap to a second line together */
+	.agc-tabbar-end {
+		@apply tw:ml-auto tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-1;
+	}
+	.agc-actions {
+		/* the &nbsp; between the links take no room */
+		font-size: 0;
+		@apply tw:flex tw:flex-wrap tw:items-center;
+	}
+	.agc-actions > span,
+	.agc-actions > span > span {
+		position: static !important;
+	}
+	.agc-actions br,
+	.agc-actions :is([style*="visibility: hidden"], [style*="visibility:hidden"]) {
+		display: none !important;
+	}
+	.agc-actions :is(table, tbody, tr, td) {
+		display: contents;
+	}
+	.agc-actions .body_text,
+	.agc-actions .body_small {
+		font-size: 0 !important;
+	}
+	.agc-actions #dialableleadsspan {
+		font-size: 13px !important;
+		@apply tw:px-2 tw:text-slate-700;
+	}
+	.agc-actions a,
+	.agc-session a {
+		@apply tw:inline-block tw:h-10 tw:rounded-md tw:px-2 tw:font-sans tw:text-[13px]! tw:leading-10 tw:font-semibold tw:whitespace-nowrap tw:text-slate-700! tw:lowercase tw:no-underline tw:hover:bg-slate-100 tw:hover:no-underline;
+	}
+	.agc-actions a > span {
+		font: inherit;
+	}
+	.agc-session {
+		@apply tw:flex tw:items-center tw:gap-1 tw:border-0 tw:border-l tw:border-solid tw:border-slate-300 tw:pl-1;
+	}
+	.agc-session .agc-theme-toggle {
+		@apply tw:flex tw:w-10 tw:items-center tw:justify-center tw:px-0;
+	}
+	.agc-session .agc-theme-toggle::before {
+		@apply tw:h-[15px] tw:w-[15px];
+	}
+
+	/*
+	 * Customer form: one card, three groups
+	 */
+	.agc-app #MainTable,
+	.agc-app .agc-main-body {
+		background: transparent !important;
+	}
+	.agc-app .agc-main-data {
+		width: auto !important;
+		@apply tw:px-4 tw:pt-2 tw:pb-14;
+	}
+	.agc-app .agc-form {
+		display: block;
+		box-shadow: none;
+		@apply tw:rounded-[10px] tw:px-5 tw:py-4;
+	}
+	.agc-form-group {
+		@apply tw:grid tw:grid-cols-12 tw:items-start tw:gap-x-3 tw:gap-y-3;
+	}
+	.agc-form-group + .agc-form-group {
+		@apply tw:mt-5 tw:border-0 tw:border-t tw:border-solid tw:border-slate-200 tw:pt-4;
+	}
+	.agc-form-group:not(:has(.agc-field input:not([type="hidden"]), .agc-field select, .agc-field textarea, .agc-field span[id$="DISP"])) {
+		@apply tw:hidden;
+	}
+	.agc-form-title {
+		grid-column: 1 / -1;
+		@apply tw:m-0 tw:font-sans tw:text-[15px] tw:leading-5 tw:font-semibold tw:text-slate-900;
+	}
+	.agc-app .agc-form-label {
+		@apply tw:text-[13px];
+	}
+	.agc-app .agc-form-control .agc-input:not(textarea),
+	.agc-app .agc-form-control > span > select.agc-input,
+	.agc-app .agc-form-control > span[id$="DISP"] {
+		@apply tw:h-11 tw:rounded-md tw:text-[15px];
+	}
+	.agc-app .agc-form-control .agc-input {
+		@apply tw:font-sans tw:text-[15px];
+	}
+	.agc-app .agc-form-control textarea.agc-input {
+		@apply tw:h-[88px];
+	}
+	.agc-app .agc-field { grid-column: span 6; }
+	.agc-app .agc-field:has(:is(#title, #middle_initial)) { grid-column: span 2; }
+	.agc-app .agc-field:has(:is(#first_name, #last_name)) { grid-column: span 4; }
+	@container (min-width: 520px) {
+		.agc-app .agc-field:has(#address1),
+		.agc-app .agc-field:has(#email) { grid-column: 1 / -1; }
+		.agc-app .agc-field:has(#address2),
+		.agc-app .agc-field:has(#address3),
+		.agc-app .agc-field:has(#vendor_lead_code) { grid-column: span 6; }
+		.agc-app .agc-field:has(#city),
+		.agc-app .agc-field:has(#alt_phone) { grid-column: span 4; }
+		.agc-app .agc-field:has(#state),
+		.agc-app .agc-field:has(#phone_code) { grid-column: span 2; }
+		.agc-app .agc-field:has(#postal_code),
+		.agc-app .agc-field:has(#province),
+		.agc-app .agc-field:has(#GENDERhideFORie),
+		.agc-app .agc-field:has(:is(#phone_number, #phone_numberDISP)) { grid-column: span 3; }
+	}
+	@container (min-width: 880px) {
+		.agc-app .agc-field:has(#address1) { grid-column: span 6; }
+		.agc-app .agc-field:has(:is(#address2, #address3)) { grid-column: span 3; }
+	}
+	.agc-app .agc-field:is(.agc-field-comments, .agc-field-notes) {
+		grid-column: span 6;
+	}
+	.agc-app .agc-form:not(:has(textarea#call_notes)) .agc-field-comments {
+		grid-column: 1 / -1;
+	}
+	@container (max-width: 519px) {
+		.agc-app .agc-form-group > .agc-field.agc-field { grid-column: 1 / -1; }
+	}
+	.agc-app > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) {
+		@apply tw:mt-2 tw:mr-4 tw:self-start tw:justify-self-end;
+	}
+	.agc-app > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) a {
+		@apply tw:box-border tw:inline-block tw:h-8 tw:rounded-md tw:border-slate-400 tw:bg-white tw:px-3 tw:py-0 tw:text-[13px] tw:leading-[30px] tw:font-semibold tw:text-slate-800 tw:hover:bg-slate-100 tw:hover:text-slate-900;
+	}
+	.agc-app > :is(#MainCommit, #ScriptRefresH, #Script2RefresH, #FormRefresH, #EmailRefresH) a .body_small {
+		font: inherit !important;
+	}
+	/* the script comes in a box with the pixel size measured at login */
+	/* dark mode: a white script takes the dark surface; one with a colour of its
+	   own keeps it, with dark text */
+	html.agc-dark .agc-app :is(#ScriptContents, #Script2Contents)[style*="background-color"] {
+		color: #14162b;
+	}
+	html.agc-dark .agc-app :is(#ScriptContents, #Script2Contents):is([style*="background-color: white"], [style*="background-color: rgb(255, 255, 255)"]) {
+		background-color: var(--tw-color-white) !important;
+		color: var(--tw-color-slate-900);
+	}
+	.agc-app :is(#ScriptContents, #Script2Contents) > table {
+		width: 100% !important;
+	}
+	.agc-app :is(#ScriptContents, #Script2Contents) .scroll_script {
+		width: auto !important;
+		height: auto !important;
+		@apply tw:font-sans! tw:text-[15px]! tw:leading-relaxed;
+	}
+	.agc-app > :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel) {
+		@apply tw:mx-4 tw:mt-[42px] tw:mb-14 tw:rounded-[10px];
+	}
+	.agc-app > #hotkeysdisplay {
+		@apply tw:mb-3 tw:ml-4 tw:self-end tw:justify-self-start;
+	}
+	.agc-app > #HotKeyEntriesBox {
+		left: calc(var(--agc-rail-w) + 16px) !important;
+		max-width: calc(100vw - var(--agc-rail-w) - 32px);
+	}
+
+	/* the script beside the customer form, while the Customer tab is in front and
+	   the transfer panel, the agents view and the side web phone are closed */
+	@media (min-width: 1280px) {
+		.agc-app[data-agc-script="yes"]:not(:has(> :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel)[style*="visibility: visible"])):not(:has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))):not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))) {
+			grid-template-columns: var(--agc-rail-w) minmax(0, 1fr) 316px;
+		}
+		.agc-app[data-agc-script="yes"]:not(:has(> :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel)[style*="visibility: visible"])):not(:has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))):not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))) > :is(#MainPanel, #MainCommit, #hotkeysdisplay) {
+			grid-column: 2 / 3;
+		}
+		.agc-app[data-agc-script="yes"]:not(:has(> :is(#ScriptPanel, #Script2Panel, #FormPanel, #EmailPanel, #CustomerChatPanel, #InternalChatPanel)[style*="visibility: visible"])):not(:has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))):not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"]))) > #ScriptPanel {
+			visibility: visible !important;
+			grid-column: 3 / 4;
+			@apply tw:mr-4 tw:ml-0;
+		}
+		/* transfer panel: column 3 */
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))) > #TransferMain {
+			grid-area: 3 / 3 / 4 / 4;
+			@apply tw:mt-[42px] tw:mr-4 tw:rounded-[10px] tw:border-slate-300 tw:shadow-none;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) > :is(#MainPanel, #MainCommit, #hotkeysdisplay) {
+			grid-column: 2 / 3;
+		}
+		.agc-app:where(:not(:has(:is(#AgentViewSpan, #webphoneSpan:not([style*="overflow:hidden"])):not([style*="visibility: hidden"]):not([style*="visibility:hidden"])))):has(> #TransferMain:not([style*="visibility: hidden"]):not([style*="visibility:hidden"])) .agc-main-data {
+			@apply tw:mr-0;
+		}
+	}
+
+	/*
+	 * Full-screen boxes: beside the rail, which keeps the state in view and is
+	 * locked by agc_rail_lock(). Boxes marked agc-modal-plain still cover it.
+	 */
+	.agc-app > span:has(> table.agc-modal:not(.agc-modal-plain)) {
+		--agc-box-left: var(--agc-rail-w);
+		@apply tw:bg-slate-100;
+	}
+	.agc-app > :is(span, #agcDock) > table.agc-modal:not(.agc-modal-plain) {
+		@apply tw:rounded-[10px] tw:shadow-none;
+	}
+	.agc-app .agc-modal .sd_text {
+		font-size: 22px !important;
+	}
+	.agc-app .agc-modal :is(.sd_text, .sh_text, .body_text, .log_text, .body_small) {
+		font-family: var(--tw-font-sans) !important;
+	}
+	.agc-app > :is(#DispoSelectBox, #PauseCodeSelectBox) > table.agc-modal:not(.agc-modal-plain) {
+		width: min(100%, 1040px) !important;
+	}
+	.agc-app > :is(#DispoSelectBox, #PauseCodeSelectBox) > table.agc-modal > tbody > tr > td {
+		@apply tw:text-left;
+	}
+	.agc-app .agc-modal :is(#PerCallNotesContent, #DispoCommentsContent),
+	.agc-app #DispoCommentsContent :is(table, tbody, tr, td) {
+		@apply tw:block;
+	}
+	.agc-app .agc-modal .sh_text a[onclick] {
+		@apply tw:text-[14px];
+	}
+	.agc-app :is(#PerCallNotesContent, #DispoCommentsContent) textarea {
+		@apply tw:mb-3 tw:block tw:box-border tw:h-[72px] tw:w-full tw:text-[15px]!;
+	}
+
+	/* narrow windows: the transfer table scrolls inside its panel */
+	@media (max-width: 1279px) {
+		.agc-app > #TransferMain {
+			@apply tw:overflow-x-auto;
+		}
+	}
+	/* transfer panel: the type of the rest of the screen */
+	.agc-app #TransferMain :is(input, select, .body_text, .body_tiny, .body_small, .cust_form, .text_input) {
+		@apply tw:font-sans! tw:text-[13px]!;
+	}
+	.agc-app #TransferMain a:not(:has(.agc-btn)) {
+		@apply tw:font-semibold tw:text-sky-700 tw:no-underline tw:hover:underline;
+	}
+	/* covers of the minimised disposition box: the rail is locked by then */
+	.agc-app > :is(#DispoButtonHideA, #DispoButtonHideB) {
+		display: none;
+	}
+	.agc-app > #DispoButtonHideC {
+		left: var(--agc-rail-w) !important;
+	}
+
+	/* results and pause codes: big buttons instead of a list of links */
+	.agc-app .agc-options-table {
+		@apply tw:w-full tw:text-left;
+	}
+	.agc-app .agc-modal .agc-options-table td[bgcolor="#99FF99"] {
+		@apply tw:block tw:border-0 tw:bg-transparent tw:p-0;
+	}
+	.agc-app #DispoSelectContent .agc-options-table td[bgcolor="#99FF99"] {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		@apply tw:gap-4;
+	}
+	.agc-option-title {
+		@apply tw:mb-2 tw:font-sans tw:text-[13px] tw:leading-5 tw:font-semibold tw:text-slate-600;
+	}
+	.agc-option-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		@apply tw:gap-3;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] .agc-option {
+		@apply tw:mb-2 tw:box-border tw:flex tw:min-h-[48px] tw:w-full tw:items-center tw:justify-between tw:gap-2 tw:rounded-md tw:border tw:border-solid tw:border-slate-400 tw:bg-white tw:px-3 tw:py-2 tw:font-sans tw:text-[15px] tw:leading-tight tw:font-semibold tw:text-slate-900 tw:no-underline;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] a.agc-option:hover {
+		@apply tw:border-sky-700 tw:bg-sky-100 tw:text-slate-900 tw:no-underline;
+	}
+	.agc-option-code {
+		@apply tw:shrink-0 tw:font-mono tw:text-[12px] tw:font-normal tw:text-slate-600;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] .agc-option-selected,
+	.agc-app .agc-modal td[bgcolor="#99FF99"] a.agc-option-selected:hover {
+		@apply tw:border-sky-700 tw:bg-sky-700 tw:text-white;
+	}
+	.agc-option-selected .agc-option-code {
+		color: inherit;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] .agc-option-off {
+		@apply tw:border-dashed tw:bg-transparent tw:text-slate-500;
+	}
+	.agc-app .agc-modal td[bgcolor="#99FF99"] .agc-option-big {
+		@apply tw:mb-0 tw:min-h-[84px] tw:flex-col tw:items-start tw:justify-center tw:text-[17px];
+	}
+
+	/*
+	 * Login: the first row of the table (logo and title) is the coloured half
+	 */
+	@media (min-width: 720px) {
+		.agc-login.agc-login {
+			display: grid;
+			grid-template-columns: 300px minmax(0, 1fr);
+			width: 780px;
+			@apply tw:min-h-[440px] tw:rounded-[10px] tw:bg-white tw:text-left;
+		}
+		.agc-login > tbody {
+			display: contents;
+		}
+		.agc-login > tbody > tr {
+			grid-column: 2;
+			@apply tw:block tw:px-10;
+		}
+		.agc-login > tbody > tr:first-child {
+			grid-area: 1 / 1 / span 20 / 2;
+			@apply tw:flex tw:flex-col tw:justify-between tw:px-7 tw:py-7;
+		}
+		.agc-login > tbody > tr:nth-child(2) {
+			@apply tw:pt-4;
+		}
+		.agc-login > tbody > tr > td {
+			width: auto;
+			@apply tw:block tw:px-0 tw:py-1 tw:text-left;
+		}
+		.agc-login td[colspan="2"]:has(input[type="submit"]) {
+			@apply tw:pl-0;
+		}
+		.agc-login :is(input[type="text"], input[type="password"], select, input[type="submit"], input[type="button"]) {
+			@apply tw:h-11 tw:max-w-none;
+		}
+		.agc-login .sh_text_white {
+			@apply tw:text-[30px]! tw:leading-tight;
+		}
+	}
+	.agc-login {
+		background: var(--tw-color-white) !important;
+		@apply tw:shadow-none;
+	}
+	.agc-login > tbody > tr:first-child,
+	.agc-login > tbody > tr:first-child > td {
+		background: #2a2e8c !important;
+	}
+	html.agc-accent .agc-login > tbody > tr:first-child,
+	html.agc-accent .agc-login > tbody > tr:first-child > td {
+		background: var(--agc-accent) !important;
+	}
+	.agc-login > tbody > tr:first-child .sh_text_white {
+		color: #fff;
+	}
+	.agc-login :is(.skb_text, .sk_text, .sh_text_white, .body_tiny) {
+		font-family: var(--tw-font-sans) !important;
+	}
+	.agc-login > tbody > tr:first-child img {
+		@apply tw:h-auto tw:w-[150px];
+	}
+	body:has(.agc-login),
+	body:has(.agc-login-plain),
+	body:has(.agc-2fa-title),
+	body:has(#MainTable) {
+		background-color: var(--tw-color-slate-100) !important;
 	}
 }

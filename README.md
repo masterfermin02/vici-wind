@@ -18,7 +18,7 @@ changes, so `git diff <first-commit> HEAD -- www/agc` shows exactly what was tou
 
 Taken in a local test environment with sample data.
 
-| Agent screen (dialing) | Login |
+| Agent screen (on a call) | Login |
 | --- | --- |
 | ![Agent screen](docs/screenshots/agent-screen.png) | ![Login](docs/screenshots/login.png) |
 
@@ -63,7 +63,7 @@ The same agent screen in a 400 px wide window:
 | ![Agent performance report](docs/screenshots/admin-report-page.png) | <img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" /> |
 
 The custom fields form, email and customer chat pictures were taken before the third pass
-(they still show the call controls as a left column and the system typeface).
+(they do not show the call rail or the new colours).
 
 ## What changes
 
@@ -275,6 +275,35 @@ The custom fields form, email and customer chat pictures were taken before the t
       `closer_popup.php`, `remote_dispo.php`) are left as upstream, because they could not
       be opened in a working state on the test system. The pages have no doctype, as
       upstream.
+- Fourth pass of the agent screen, the **call rail**. It replaces the status band, the bar of
+  call controls and the bottom dock of links of the passes above:
+  - **Rail:** a column on the left, as tall as the window, in the colour of what the agent is
+    doing: available (indigo), dialing (blue), on a call (green), customer on hold (brown),
+    the customer hung up (red), call result (purple), paused (yellow). It shows the state in
+    words, a large timer, the customer, the call controls as tiles (Hangup is the large white
+    one), the pause code, the volume and the session data. Controls that cannot be used at
+    that moment are not shown. `agc_rail_refresh()` works out the state once a second from the
+    variables VICIdial already keeps (`agc_call_state()`) and writes it to `data-agc-state` on
+    the form; the stylesheet does the rest. On a call the timer is VICIdial's own counter; in
+    any other state it is the time in that state, counted by the browser. In a manual dial
+    campaign an idle agent shows as paused, as in the real-time report.
+  - **Header:** the tabs, then callbacks, manual dial, call log, agents view, theme and logout.
+  - **Customer form:** the same fields in three groups (Contact, Address, Account and notes)
+    with 44 px controls. The order of the fields changed, so the Tab key follows the new one.
+  - **Script beside the form** from 1280 px wide, while there is a lead with a script on
+    screen; the transfer panel takes that place while it is open. The Script tab is still there.
+  - **Call result and pause codes:** large buttons. The results are grouped as Sale, Call again,
+    Spoke with the customer and No contact, from the flags of each status
+    (`agc_status_group()` in `agc_ui.php`); the statuses of an in-group status group carry no
+    flags, so they go under Call again (callbacks) or Other results.
+  - **Boxes** open beside the rail instead of over it. While one is open `agc_rail_lock()`
+    makes the rail inert, so its buttons take neither clicks nor focus, as when they were
+    covered.
+  - **Palette and login:** new neutral and accent colours, light and dark, and login screens
+    with the title on a coloured half (they stack under 720 px).
+  - Under 641 px the rail is a band on top of the page.
+  - Browsers without `:has()` keep the rail and its colours, but not the script beside the
+    form, and they show the controls that are off. Not opened in such a browser.
 - The actions of the full-screen boxes (Submit, Clear form, Go back, Dial now...) are drawn as
   buttons, one filled main action per box. They are still the same links, matched by their
   `onclick` handler in the stylesheet.
@@ -288,7 +317,8 @@ The logic does not change: the `id`s, `name`s, JavaScript functions and server c
 same. `vicidial.php` still prints every layer with the pixel coordinates it computes at login;
 the stylesheet places the layers in the grid by `id` and overrides those coordinates (see the
 "Responsive shell" section of `css/tailwind.src.css`). The only markup added for it is the
-`agc-app` class on the form and the `agcDock` wrapper around the bottom action layers.
+`agc-app` class on the form, the `agcRail` column with the call controls, and the `agcDock`
+wrapper around the bottom layers.
 
 ## Installing on a VICIdial server
 
@@ -311,7 +341,7 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    | `phone_only.php` | modified |
    | `agc_ui.php` | **new, required** |
    | `css/tailwind.css` | **new, required** |
-   | `fonts/` (11 files) | new; without it the screen uses the system font |
+   | `fonts/` (12 files) | new; without it the screen uses the system font |
 
    `agc_ui.php` is loaded by every modified page; if it is missing, they fail.
 
@@ -359,7 +389,9 @@ over layered rules; the list of `adm-*` components is at the top of the source f
 rules for browsers without `:has()`. `watch:css` only runs the first, so run `build:css`
 before committing. `node tools/agc-css-fallback.js --list` prints the `:has()` selectors that
 have no fallback. `css/tailwind.theme.css` (dark palette and accent scale) is imported by
-`tailwind.src.css`; its colour lists are generated by mirroring Tailwind's palette.
+`tailwind.src.css`. Its neutral (slate) and accent (sky) ramps are written by hand, next to the
+light ones in the `@theme` block of `tailwind.src.css`; the other colour lists are generated by
+mirroring Tailwind's palette.
 
 ### Conventions
 
@@ -388,6 +420,9 @@ have no fallback. `css/tailwind.theme.css` (dark palette and accent scale) is im
   (`livecall`, `InternalChatImg`, `CustomerChatImg`).
 - `agc_cust_field()` / `agc_cust_cells()` in `vicidial.php`: generate the customer form fields,
   honouring `---HIDE---`, `---READONLY---` and `---REQUIRED---`.
+- `agc_rail_refresh()`, `agc_call_state()` and `agc_rail_lock()` in the JavaScript of
+  `vicidial.php`: the call rail. To change the colour of a state, edit the
+  `[data-agc-state=...]` rules in the "Call rail" section of `tailwind.src.css`.
 
 ### Background colours
 
@@ -409,8 +444,11 @@ fixed width. The `agc_btn()` labels reach `_QXZ()` through a variable, so a tool
 literal `_QXZ("...")` calls will not find them: they have to be added by hand.
 
 The texts added by the skin are literal `_QXZ()` calls: "CUSTOMER" (tab), "Light or dark
-screen", "Time on this call", "Call connected", "Call ended", and the empty-state texts of the
-tab frames.
+screen", "Time in this state", "Call connected", "Call ended", the states of the rail
+("Available", "Paused", "Dialing", "On a call", "Customer on hold", "The customer hung up",
+"Call result"), the groups of the form ("Contact", "Address", "Account and notes") and of the
+results ("Sale", "Call again", "Spoke with the customer", "No contact", "Other results"), "How
+did the call end?", and the empty-state texts of the tab frames.
 
 ## Testing locally without Asterisk
 
