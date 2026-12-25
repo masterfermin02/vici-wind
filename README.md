@@ -725,6 +725,10 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
   `getenv("SERVER_NAME")` empty). There, pass the login fields in the URL instead:
   `vicidial.php?phone_login=...&phone_pass=...&VD_login=...&VD_pass=...&VD_campaign=...`.
 
+## Support this project
+
+If this project helps you, you can **[sponsor it on GitHub](https://github.com/sponsors/masterfermin02)**. Need help with VICIdial or Asterisk? See my **[integration and support services](https://fperdomo.dev/vicidial)**.
+
 ## Disclaimer
 
 VICIdial is a registered trademark of the Vicidial Group, which I am not related to in any way.
