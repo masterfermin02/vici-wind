@@ -15,6 +15,8 @@ The [VICIdial](https://www.vicidial.org/) agent screen with a new visual layer b
 The first commit of the repository is the original VICIdial and the following ones are the
 changes, so `git diff <first-commit> HEAD -- www/agc` shows exactly what was touched.
 
+> Want help installing or adapting it? [See my VICIdial services](https://fperdomo.dev/vicidial).
+
 ## Screenshots
 
 Taken in a local test environment with sample data.
