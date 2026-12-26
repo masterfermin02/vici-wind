@@ -2338,6 +2338,16 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 		
 	</li>
 //-->
+	<?php
+	# vici-qa is a separate program: its page is only here if it is installed
+	if (file_exists(dirname(__FILE__).'/vici_qa.php'))
+		{ ?>
+	<li <?php echo ((isset($sh)) and ($sh=='ai')) ? "CLASS=\"subhead_style_selected\"" : "CLASS=\"subhead_style\"" ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='vici_qa.php';\"";} ?>>
+		<span>
+			<a href="vici_qa.php" STYLE="text-decoration:none;"> <?php echo _QXZ("AI Call Review"); ?> </a>
+		
+	</li>
+	<?php } ?>
 	<li <?php echo $scorecard_sh ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"qc_scorecards.php';\"";} ?>>
 		<span>
 			<a href="qc_scorecards.php" STYLE="text-decoration:none;"> <?php echo _QXZ("Show QC Scorecards"); ?> </a>
@@ -2889,6 +2899,16 @@ if (!isset($subcamp_font_size) || $subcamp_font_size < 4) {$subcamp_font_size='1
 					<a href="<?php echo $ADMIN ?>?ADD=100000000000000" STYLE="text-decoration:none;"> <?php echo _QXZ("Enter QC Queue"); ?> </a>
 				
 			</li>
+			<?php
+			# vici-qa is a separate program: its page is only here if it is installed
+			if (file_exists(dirname(__FILE__).'/vici_qa.php'))
+				{ ?>
+			<li <?php echo ((isset($sh)) and ($sh=='ai')) ? "CLASS=\"subhead_style_selected\"" : "CLASS=\"subhead_style\"" ?><?php if ($SSadmin_row_click > 0) {echo " onclick=\"window.document.location='vici_qa.php';\"";} ?>>
+				<span>
+					<a href="vici_qa.php" STYLE="text-decoration:none;"> <?php echo _QXZ("AI Call Review"); ?> </a>
+		
+			</li>
+			<?php } ?>
 			<li class="subhead_style">
 				<span>
 					<a href="<?php echo $ADMIN ?>?ADD=341111111111111" STYLE="text-decoration:none;"> <?php echo _QXZ("Modify QC Codes"); ?> </a>

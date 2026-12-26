@@ -217,6 +217,9 @@ The custom fields form, email and customer chat pictures were taken before the t
       statuses, the reports page and three reports, and at 760 px on the home page and
       the campaign list and form; 29 pages loaded without JavaScript errors or sideways
       scroll of the window. Not opened in Firefox or Safari this time.
+    - **AI Call Review** (`vici_qa.php`) appears under Quality Control only if that file is in
+      the folder. It belongs to vici-qa, a separate program that puts it there when it is
+      installed; without it the menu is the same as before.
     - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
       dependencies). They sit on top of the pages as upstream prints them: no form control
       is added, moved or renamed, and with scripts off every page works as before.
