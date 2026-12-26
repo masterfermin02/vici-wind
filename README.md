@@ -65,6 +65,12 @@ The same agent screen in a 400 px wide window:
 | --- | --- |
 | ![Agent performance report](docs/screenshots/admin-report-page.png) | <img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" /> |
 
+The optional [AI call review](#optional-ai-call-review-vici-qa), with invented calls:
+
+| Admin: AI call review | Admin: one reviewed call |
+| --- | --- |
+| ![List of reviewed calls](docs/screenshots/ai-call-review.png) | ![Scorecard and transcript of a call](docs/screenshots/ai-call-review-call.png) |
+
 The custom fields form, email and customer chat pictures were taken before the third pass
 (they do not show the call rail or the new colours).
 
@@ -218,8 +224,8 @@ The custom fields form, email and customer chat pictures were taken before the t
       the campaign list and form; 29 pages loaded without JavaScript errors or sideways
       scroll of the window. Not opened in Firefox or Safari this time.
     - **AI Call Review** (`vici_qa.php`) appears under Quality Control only if that file is in
-      the folder. It belongs to vici-qa, a separate program that puts it there when it is
-      installed; without it the menu is the same as before.
+      the folder. It belongs to [vici-qa](#optional-ai-call-review-vici-qa), a separate program that
+      puts it there when it is installed; without it the menu is the same as before.
     - **Behaviours** (`admin_ui.js`, new, loaded by `admin_header.php`; plain JavaScript, no
       dependencies). They sit on top of the pages as upstream prints them: no form control
       is added, moved or renamed, and with scripts off every page works as before.
@@ -402,6 +408,55 @@ Node is not needed on the server: `css/tailwind.css` and `admin_skin.css` are al
 compiled (the `.src.css` files are not needed there).
 
 To roll back, restore the backup from step 1.
+
+### Optional: AI call review (vici-qa)
+
+vici-qa is a separate program that adds a page to the admin, under **Quality Control > AI Call
+Review**. It turns the recordings of the campaigns you choose into text, suggests the points of
+your own QC scorecards with the sentence that supports each one, and lists first the calls that
+need attention. A supervisor always decides.
+
+> **Prototype.** It has not been tried on a production VICIdial or with real calls. Do not use
+> it to evaluate agents yet. vici-wind works the same without it.
+
+vici-qa is not in this repository and its own is private: [ask for access](https://fperdomo.dev/vicidial).
+
+It needs a 64-bit Linux server with systemd, about 1.5 GB of free memory while it works, 1 GB of
+disk, QC turned on in VICIdial with a scorecard in the campaign, and a
+[Claude API key](https://platform.claude.com/settings/keys), which is paid by use.
+
+1. Copy `admin_header.php` and the other admin files of step 2 above: that header has the menu
+   entry. Without them the page still works, at `/vicidial/vici_qa.php`.
+2. Copy the package you received to the VICIdial web server, and as root:
+
+   ```sh
+   tar xzf vici-qa-linux.tar.gz
+   cd vici-qa-linux
+   ./vici-qa install     # ./vici-qa-compat install on a processor without AVX2
+   ```
+
+   If the admin is not in the folder that `/etc/astguiclient.conf` says, add
+   `--web-folder /path/to/vicidial`.
+3. In the admin, open **Quality Control > AI Call Review > Settings** and complete the four
+   steps: the connection to VICIdial, the Claude key, the download of the speech recognition
+   (874 MB, once), and the campaigns and dispositions to review.
+
+   <img src="docs/screenshots/ai-call-review-settings.png" alt="Settings of the AI call review" width="640" />
+4. In **Analyze**, start with five calls when nobody is calling: it uses the processor of the
+   server, one to two minutes for each minute of a call with two cores.
+5. In **Calls**, open each one to see the suggested points and listen from any sentence.
+
+It uses VICIdial's own users. To see calls, a user needs QC enabled, and only gets the campaigns
+of their user group. Settings and analysis also need user level 9 and "Modify Servers".
+
+The audio stays on the server. The text of each call goes to the Claude API, so make sure that
+your customers' consent allows it.
+
+To remove it, run `/opt/vici-qa/vici-qa uninstall` as root. The menu entry goes away, and the
+settings and reviews stay in `/opt/vici-qa`.
+
+The calls in the pictures are invented and read by synthetic voices, and their points and
+comments are samples, not the work of Claude.
 
 ## Development
 
