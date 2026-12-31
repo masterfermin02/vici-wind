@@ -635,12 +635,22 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
    `confbridge-vicidial.conf` or `app_confbridge` will not load.
 6. Run `ADMIN_keepalive_ALL.pl` every 30-60 seconds (it starts the screen sessions) and log
    in with the `EXTERNAL` phone.
+7. For the web phone: a certificate and `tlsbindaddr` in `http.conf`, `transport=udp,ws,wss` in
+   `sip.conf`, `noload` for `res_pjsip_transport_websocket`, and a phone with Set As Webphone `Y`
+   and the template of the [phone's README](https://github.com/masterfermin02/vici-softphone#install).
+   Leave `bindaddr=0.0.0.0` in `sip.conf`: bound to `127.0.0.1`, Firefox gets no audio.
+
+On Ubuntu 24.04 `ps -o "%p %a"` cuts the command at 27 characters and the VICIdial processes
+believe the others are dead: in the test copy, change it to `ps -ww -o "pid args"`.
 
 ## Status and limits
 
-- Web phone: tested in Chromium with the agent screen, a local Asterisk (`pjsip`) and the default
-  `VICIPHONE_SETTINGS`: it registers, enters the agent session and follows the dark mode. Not
-  tested on a production VICIdial, with a customer call, or in Firefox or Safari.
+- Web phone: tested with a full VICIdial backend (Asterisk 20 with `chan_sip`, ConfBridge, the
+  keepalive processes and the SIP account VICIdial generates) and a simulated customer, in
+  Chromium, Firefox and WebKit on Linux (WebKit with a synthetic microphone). It enters the
+  session, by itself or with "Call Agent Webphone"; the agent and the customer hear each other;
+  mute silences the agent for the customer; hang up, call result, leaving and joining the session
+  and logout work. Not tested: a production server, a real carrier, a real headset, Safari on a Mac.
 - Tested in Firefox on macOS. Connected calls were tested against a local Asterisk 18.10
   with the VICIdial backend (ConfBridge, the `AST_update`, `AST_manager_send` / `listen`,
   `FastAGI_log` and `AST_conf_update_screen` processes) in a container with no outside

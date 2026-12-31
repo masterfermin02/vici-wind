@@ -10,7 +10,7 @@ commit=$(git -C "$src" rev-parse HEAD)
 version=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$src/package.json")
 rm -rf "$dest/assets"
 cp -R "$src/dist/." "$dest/"
-cp "$src/THIRD_PARTY.md" "$dest/"
+cp "$src/THIRD_PARTY.md" "$src/LICENSE" "$dest/"
 sed "s/^\`[0-9a-f]\{40\}\` (version [^)]*)/\`$commit\` (version $version)/" "$dest/README.md" > "$dest/README.tmp"
 mv "$dest/README.tmp" "$dest/README.md"
 echo "softphone $version ($commit)"
