@@ -122,6 +122,27 @@ function agc_frame_empty($title, $text='')
 	$css_v = @filemtime(dirname(__FILE__).'/css/tailwind.css');
 	return "<!DOCTYPE html>\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<link rel=\"stylesheet\" type=\"text/css\" href=\"css/tailwind.css?v=$css_v\" />\n".agc_theme_head()."</head>\n<body class=\"agc-frame agc-frame-empty\">\n<div class=\"agc-empty\"><p class=\"agc-empty-title\">$title</p><p class=\"agc-empty-text\">$text</p></div>\n</body>\n</html>\n";
 	}
+### Web phone
+# agc_softphone_url() picks the web phone when the user group sets no URL of its
+# own: the one in agc/softphone if the system Webphone URL is empty or points to
+# ViciPhone, otherwise that URL (another web phone chosen by the administrator).
+# $enabled: the $agc_softphone option, $agc_dir: address of the agc folder.
+function agc_softphone_url($system_url, $enabled, $agc_dir)
+	{
+	if ( ($enabled != '1') or (!file_exists(dirname(__FILE__).'/softphone/index.html')) ) {return $system_url;}
+	if ( (strlen($system_url) > 5) and (!preg_match('/viciphone/i',$system_url)) ) {return $system_url;}
+	# behind a proxy that ends the https connection PHP only sees http, and the
+	# browser would block the frame
+	if ( (getenv('HTTPS') == 'on') or (getenv('HTTP_X_FORWARDED_PROTO') == 'https') )
+		{$agc_dir = preg_replace('/^http:/i','https:',$agc_dir);}
+	return $agc_dir.'softphone/index.html';
+	}
+
+function agc_is_softphone($url)
+	{
+	return (bool) preg_match('/\/softphone\/(index\.html)?$/i',$url);
+	}
+
 ### Theme (dark mode and accent colour)
 # agc_accent() turns the menu_background of a vicidial_screen_colors entry into
 # the accent colour of the skin: it returns 'rrggbb', darkened until white text

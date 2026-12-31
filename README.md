@@ -65,6 +65,10 @@ The same agent screen in a 400 px wide window:
 | --- | --- |
 | ![Agent performance report](docs/screenshots/admin-report-page.png) | <img src="docs/screenshots/admin-narrow.png" alt="Admin in a narrow window" width="320" /> |
 
+| Web phone in the agent screen | The same in dark mode |
+| --- | --- |
+| ![Web phone](docs/screenshots/softphone.png) | ![Web phone in dark mode](docs/screenshots/softphone-dark.png) |
+
 The optional [AI call review](#optional-ai-call-review-vici-qa), with invented calls:
 
 | Admin: AI call review | Admin: one reviewed call |
@@ -382,6 +386,7 @@ version, `vicidial.php` may not match `vdc_db_query.php` and the rest of the ser
    | `phone_only.php` | modified |
    | `agc_ui.php` | **new, required** |
    | `css/tailwind.css` | **new, required** |
+   | `softphone/` (whole folder) | new; the [web phone](#web-phone). Without it the system Webphone URL is used |
    | `fonts/` (12 files) | new; without it the screen uses the system font |
 
    `agc_ui.php` is loaded by every modified page; if it is missing, they fail.
@@ -408,6 +413,24 @@ Node is not needed on the server: `css/tailwind.css` and `admin_skin.css` are al
 compiled (the `.src.css` files are not needed there).
 
 To roll back, restore the backup from step 1.
+
+### Web phone
+
+`www/agc/softphone` is [vici-softphone](https://github.com/masterfermin02/vici-softphone), a
+browser phone that takes the place of ViciPhone. Phones with **Set As Webphone** `Y` use it when
+**Admin > System Settings > Webphone URL** is empty or is a ViciPhone address. Nothing has to be
+changed in the admin, and the phone reads the same phone settings and settings container.
+
+- A URL of another web phone in the system settings is respected, and so is any URL in
+  **Admin > User Groups > Webphone URL Override**. To keep ViciPhone for one group, put its
+  address there.
+- To go back to the system URL for everyone, set `$agc_softphone = '0';` in `options.php`.
+- In the side drawer the phone is 280 px wide when `$webphone_width` has its default (460).
+- Browsers only give the microphone to pages on `https://` (or `localhost`). The server must
+  already be set up for web phones: see the
+  [requirements](https://github.com/masterfermin02/vici-softphone#install).
+
+The folder holds built files. To update it: `tools/update-softphone.sh ../vici-softphone`.
 
 ### Optional: AI call review (vici-qa)
 
@@ -615,6 +638,9 @@ The same database can be driven by a real Asterisk that cannot reach anything ou
 
 ## Status and limits
 
+- Web phone: tested in Chromium with the agent screen, a local Asterisk (`pjsip`) and the default
+  `VICIPHONE_SETTINGS`: it registers, enters the agent session and follows the dark mode. Not
+  tested on a production VICIdial, with a customer call, or in Firefox or Safari.
 - Tested in Firefox on macOS. Connected calls were tested against a local Asterisk 18.10
   with the VICIdial backend (ConfBridge, the `AST_update`, `AST_manager_send` / `listen`,
   `FastAGI_log` and `AST_conf_update_screen` processes) in a container with no outside

@@ -202,6 +202,7 @@ $webphone_width			= 460;	# set the webphone frame width
 $webphone_height		= 500;	# set the webphone frame height
 $webphone_pad			= 0;	# set the table cellpadding for the webphone
 $webphone_location		= 'right';	# set the location on the agent screen 'right' or 'bar'
+$agc_softphone			= '1';	# 1 = use the web phone in agc/softphone when the system Webphone URL is empty or is ViciPhone, 0 = always use the system one
 $MAIN_COLOR				= '#CCCCCC';	# old default is E0C2D6
 $SCRIPT_COLOR			= '#E6E6E6';	# old default is FFE7D0
 $FORM_COLOR				= '#EFEFEF';
@@ -864,6 +865,7 @@ else
 				$row=mysqli_fetch_row($rslt);
 				$webphone_url =$row[0];
 				}
+			$webphone_url = agc_softphone_url($webphone_url,$agc_softphone,$agcDIR);
 			}
 		if (strlen($system_key) < 1)
 			{

@@ -1487,6 +1487,15 @@
 		@apply tw:w-[300px] tw:max-w-[90vw] tw:overflow-auto! tw:border-0 tw:border-l tw:border-solid tw:border-slate-300 tw:shadow-xl;
 	}
 
+	/* $SIDEBAR_COLOR is a light colour written inline: not in dark mode */
+	html.agc-dark .agc-dock > :is(#AgentViewSpan, #webphoneSpan) {
+		@apply tw:bg-slate-100!;
+	}
+	/* the title of the web phone, like the one of the agents view */
+	#webphoneSpan .body_text {
+		@apply tw:font-sans tw:text-[11px] tw:font-semibold tw:tracking-wide tw:text-slate-600 tw:uppercase;
+	}
+
 	/* full-screen boxes: fixed to the window instead of a table sized at login.
 	   "top" is left to the inline style: the javascript moves the disposition
 	   box down to minimise it. */
