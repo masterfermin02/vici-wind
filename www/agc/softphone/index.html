@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self' ws: wss:; base-uri 'none'; form-action 'none'">
+  <title>Softphone</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BzgOQ6AR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bs1Jhgge.css">
+</head>
+<body>
+  <main id="phone" class="phone" data-link="connecting" data-call="none">
+    <header class="top">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="status" class="status" role="status"></span>
+      <span id="extension" class="ext"></span>
+      <span id="quality" class="quality" data-level="none" role="img"><i></i><i></i><i></i></span>
+      <button id="settings-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </header>
+
+    <div id="notice" class="notice" role="alert" hidden>
+      <span id="notice-text"></span>
+      <button id="notice-action" class="link-btn" type="button" hidden></button>
+    </div>
+
+    <section class="stage">
+      <p id="peer" class="peer"></p>
+      <p id="timer" class="timer"></p>
+      <div id="meter" class="meter" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="actions">
+      <button id="answer" class="btn go" type="button" hidden></button>
+      <button id="join" class="btn go" type="button" hidden></button>
+      <button id="mute" class="btn" type="button" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg>
+        <span id="mute-label"></span>
+      </button>
+      <button id="hangup" class="btn stop" type="button" hidden></button>
+    </section>
+
+    <label id="volume-row" class="volume">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg>
+      <input id="volume" type="range" min="0" max="100" step="5">
+      <output id="volume-value"></output>
+    </label>
+
+    <form id="dial-form" class="dial">
+      <input id="number" type="text" inputmode="tel" autocomplete="off" spellcheck="false">
+      <button id="call" class="btn go" type="submit"></button>
+    </form>
+
+    <section id="keypad" class="keypad"></section>
+    <button id="keypad-toggle" class="link-btn keypad-toggle" type="button" aria-controls="keypad" hidden></button>
+
+    <section id="settings" class="settings" hidden>
+      <label><span id="mic-label"></span><select id="mic"></select></label>
+      <label><span id="speaker-label"></span><select id="speaker"></select></label>
+      <p id="speaker-note" class="note" hidden></p>
+      <button id="test-sound" class="btn" type="button"></button>
+      <dl id="details" class="details"></dl>
+      <button id="settings-close" class="btn" type="button"></button>
+    </section>
+
+    <audio id="remote" autoplay></audio>
+  </main>
+</body>
+</html>

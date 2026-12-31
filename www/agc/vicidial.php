@@ -1130,6 +1130,7 @@ $webphone_width			= 460;	# set the webphone frame width
 $webphone_height		= 500;	# set the webphone frame height
 $webphone_pad			= 0;	# set the table cellpadding for the webphone
 $webphone_location		= 'right';	# set the location on the agent screen 'right' or 'bar'
+$agc_softphone			= '1';	# 1 = use the web phone in agc/softphone when the system Webphone URL is empty or is ViciPhone, 0 = always use the system one
 $banner_height			= 15;	# state description banner
 $MAIN_COLOR				= '#E2E8F0';	# old default is E0C2D6
 $SCRIPT_COLOR			= '#F1F5F9';	# old default is FFE7D0
@@ -5210,6 +5211,7 @@ else
 						$row=mysqli_fetch_row($rslt);
 						$webphone_url =$row[0];
 						}
+					$webphone_url = agc_softphone_url($webphone_url,$agc_softphone,$agcDIR);
 					}
 				if (strlen($system_key) < 1)
 					{
@@ -5285,6 +5287,8 @@ else
 				if (strlen($session_id) > 0) { $webphone_options .= "--SESSION$session_id";}
 				if (strlen($webphone_settings_scrubbed) > 0) {$webphone_options .= "--SETTINGS$webphone_settings_scrubbed";}
 				$webphone_url = preg_replace("/LOCALFQDN/",$FQDN,$webphone_url);
+				if ( (agc_is_softphone($webphone_url)) and ($webphone_location != 'bar') and ($webphone_width == 460) )
+					{$webphone_width = 280;}	# the side drawer is 300px wide
 
 				### base64 encode variables
 				$b64_phone_login =		base64_encode($extension);
